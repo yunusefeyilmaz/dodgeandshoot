@@ -105,6 +105,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
     r: def.r * (elite ? 1.25 : 1),
     col: def.col,
     shape: def.shape,
+    spriteId: def.id, // ileride sprite/animasyon anahtarı (data/enemies.js, data/bosses.js id'leri)
     xp: def.xp * (elite ? 3 : 1),
     coin: Math.ceil(def.coin * (1 + n * 0.1) * power * (elite ? 3 : 1)),
     base: {
