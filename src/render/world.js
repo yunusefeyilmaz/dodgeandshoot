@@ -4,9 +4,17 @@ import { stat } from '../core/stats.js';
 import { RARITIES } from '../core/rarity.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle } from './canvas.js';
+import { decorIsTiled } from './decor.js';
 
 // Zemin ızgarası + harita sınırı
 export function drawGround(th) {
+  if (decorIsTiled()) {
+    // karo zeminde ızgara yok; yalnız harita sınırı
+    g.strokeStyle = th.border;
+    g.lineWidth = 4;
+    g.strokeRect(0, 0, W, H);
+    return;
+  }
   g.strokeStyle = th.grid;
   g.lineWidth = 1;
   g.beginPath();

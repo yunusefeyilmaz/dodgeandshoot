@@ -1,6 +1,7 @@
 // Harita arka plan süsleri (ağaç, kaktüs, kristal); harita başına bir kez önbelleğe çizilir.
 import { state, W, H } from '../core/state.js';
 import { g as mainCtx, v } from './canvas.js';
+import { loadTiles, tilesReady, drawTiledMap } from './tiles.js';
 
 // Dekor kendi tuvaline çizilirken context değişir; bu yüzden yerel `g` ve yerel `circle` kullanılır.
 let g = mainCtx;
@@ -18,18 +19,25 @@ let decorKey = null,
 const DS = 0.5;
 
 export function drawDecorCached(th) {
-  // dekor harita başına BİR kez ayrı tuvale çizilir; her karede tek drawImage
-  if (decorKey !== state.map.id) {
-    decorKey = state.map.id;
+  // dekor harita başına BİR kez ayrı tuvale çizilir; her karede tek drawImage.
+  // Karo setleri yüklenince (tilesReady) önbellek karo zeminle yeniden kurulur; o zamana dek vektör dekor.
+  loadTiles();
+  const tiled = tilesReady(),
+    key = state.map.id + (tiled ? ':tiles' : ':vec');
+  if (decorKey !== key) {
+    decorKey = key;
     decorCv = document.createElement('canvas');
     decorCv.width = W * DS;
     decorCv.height = H * DS;
     const keep = g;
     g = decorCv.getContext('2d');
-    g.setTransform(DS, 0, 0, DS, 0, 0);
-    drawDecor(th, 0, 0, W, H, 0);
+    if (!(tiled && drawTiledMap(g, th.decor, decorCv.width, decorCv.height, th.density))) {
+      g.setTransform(DS, 0, 0, DS, 0, 0);
+      drawDecor(th, 0, 0, W, H, 0);
+    }
     g = keep;
   }
+  g.imageSmoothingEnabled = false; // karo pikselleri keskin kalsın
   g.drawImage(
     decorCv,
     v.x * DS,
@@ -41,7 +49,11 @@ export function drawDecorCached(th) {
     v.w,
     v.h,
   );
+  g.imageSmoothingEnabled = true;
 }
+
+// Önbellek karo zemin mi? (world.js ızgara çizgilerini o zaman atlar)
+export const decorIsTiled = () => !!decorKey && decorKey.endsWith(':tiles');
 
 function drawDecor(th, x0, y0, x1, y1, t) {
   // haritaya özel zemin süsleri (ağaç, kaktüs, kristal): hücre başına sabit
