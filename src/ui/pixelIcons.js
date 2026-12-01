@@ -3,7 +3,7 @@
 // 2) tuvale yazılan emojiler için drawIcon() sunar.
 // Eşleme ve atlas: tools/make-icons.py → src/ui/pixelIconMap.js + assets/ui/icons.png. Eşlenmeyen
 // karakterler (→, ★, ✓ gibi tipografik işaretler) olduğu gibi kalır.
-import { EMOJI_ICON, ICON_COLS, ICON_ROWS } from './pixelIconMap.js';
+import { EMOJI_ICON, ITEM_ICON, ICON_COLS, ICON_ROWS } from './pixelIconMap.js';
 
 const SRC = 'assets/ui/icons.png';
 const keys = Object.keys(EMOJI_ICON).sort((a, b) => b.length - a.length);
@@ -63,6 +63,14 @@ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' &
   document.documentElement.style.setProperty('--pxi-rows', ICON_ROWS);
 }
 
+// ---- eşyalar (data/items.js; emoji alanları yok, id ile eşlenir). Lanetli/bilinmeyen eşya: kafatası/çanta.
+const itemIndex = (def) =>
+  (def && ITEM_ICON[def.id]) ?? iconIndex(def && def.cursed ? '💀' : '🎒');
+export const itemIconHtml = (def) => {
+  const i = itemIndex(def);
+  return `<pxi-icon class="pxi" style="--x:${i % ICON_COLS};--y:${Math.floor(i / ICON_COLS)}"></pxi-icon>`;
+};
+
 // ---- tuval
 let img = null;
 if (typeof Image !== 'undefined') {
@@ -72,9 +80,10 @@ if (typeof Image !== 'undefined') {
 }
 // Tuvale emoji yerine piksel ikon çizer (merkez x, taban çizgisi y — fillText gibi). Eşleme yoksa
 // ya da atlas yüklenmediyse fillText'e düşer. size: piksel yüksekliği (≈ font boyutu).
-export function drawIcon(g, text, x, y, size) {
-  const i = iconIndex(text);
-  if (i === undefined || !img) return g.fillText(text, x, y);
+export const drawItemIcon = (g, def, x, y, size) => drawIconAt(g, itemIndex(def), '', x, y, size);
+export const drawIcon = (g, text, x, y, size) => drawIconAt(g, iconIndex(text), text, x, y, size);
+function drawIconAt(g, i, text, x, y, size) {
+  if (i === undefined || !img) return text && g.fillText(text, x, y);
   const s = Math.round(size / 16) * 16 || 16; // tam piksel katı: keskin kalsın
   const prev = g.imageSmoothingEnabled;
   g.imageSmoothingEnabled = false;

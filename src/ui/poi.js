@@ -1,5 +1,6 @@
 import { RARITIES } from '../core/rarity.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
+import { itemIconHtml } from './pixelIcons.js';
 // Sunak: anlaşma seç
 export function openAltar(deals, pick) {
   showOverlay(
@@ -27,7 +28,8 @@ export function openMerchant(q, api) {
     const nodes = q.stock.map((s, i) => {
       const r = RARITIES[s.def.rarity];
       return btn(
-        '<b style="color:' +
+        itemIconHtml(s.def) +
+          ' <b style="color:' +
           r.col +
           '">' +
           s.def.name +

@@ -174,6 +174,38 @@ CUSTOM = {
 }
 
 
+P = (176, 112, 230)
+# Eşya id -> (1-Bit karo no, yeniden boyama rengi ya da None). Envanter ve yerdeki düşüşler kullanır.
+ITEMS = {
+    'boots': ('👟', None),  # 1-Bit'te çizme yok: elle çizilen ikon
+    'amulet': (388, None),
+    'sword': (375, None),
+    'rod': (278, None),
+    'ring': (337, None),
+    'cloak': (86, None),
+    'vamp': (424, R),
+    'guard': (82, None),
+    'orb': (523, None),
+    'lens': (1056, B),
+    'piercer': (179, None),
+    'fang': (473, G),
+    'storm': (280, B),
+    'gauntlet': (90, L),
+    'frostring': (340, None),
+    'drinker': (476, P),
+    'windcharm': (389, G),
+    'stormcrown': (141, B),
+    'titanplate': (85, Y),
+    'chalice': (824, R),
+}
+
+
+def recolor(tile, rgb):
+    out = Image.new('RGBA', tile.size, (0, 0, 0, 0))
+    out.paste(Image.new('RGBA', tile.size, rgb + (255,)), mask=tile.split()[3])
+    return out
+
+
 def draw(rgb, rows):
     im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for y, row in enumerate(rows):
@@ -202,6 +234,15 @@ if __name__ == '__main__':
     for e, (rgb, rows) in CUSTOM.items():
         emoji_idx[norm(e)] = len(tiles)
         tiles.append(draw(rgb, rows))
+    item_idx = {}
+    for iid, (src, rgb) in ITEMS.items():
+        if isinstance(src, str):  # emoji ikonunu paylaş
+            item_idx[iid] = emoji_idx[norm(src)]
+            continue
+        x, y = (src % COLS_SRC) * 16, (src // COLS_SRC) * 16
+        t = sheet.crop((x, y, x + 16, y + 16))
+        item_idx[iid] = len(tiles)
+        tiles.append(recolor(t, rgb) if rgb else t)
     rows_n = (len(tiles) + COLS - 1) // COLS
     atlas = Image.new('RGBA', (COLS * 16, rows_n * 16), (0, 0, 0, 0))
     for i, t in enumerate(tiles):
@@ -213,7 +254,9 @@ if __name__ == '__main__':
         '// OTOMATİK ÜRETİLDİ: tools/make-icons.py (elle düzenlemeyin; tools/icon-map.json\'u değiştirip yeniden çalıştırın).\n'
         f'// Emoji (U+FE0F atılmış) -> assets/ui/icons.png içindeki 16 px karo indeksi ({COLS} sütun).\n'
         f'export const ICON_COLS = {COLS},\n  ICON_ROWS = {rows_n};\n'
-        f'export const EMOJI_ICON = {{\n{body},\n}};\n',
+        f'export const EMOJI_ICON = {{\n{body},\n}};\n'
+        '// Eşya id -> atlas indeksi (data/items.js; eşyaların emoji alanı yok)\n'
+        f'export const ITEM_ICON = {json.dumps(item_idx)};\n',
         encoding='utf8',
     )
-    print('tiles', len(tiles), 'emojis', len(emoji_idx), 'atlas', atlas.size)
+    print('tiles', len(tiles), 'emojis', len(emoji_idx), 'items', len(item_idx), 'atlas', atlas.size)

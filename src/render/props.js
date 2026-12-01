@@ -6,7 +6,7 @@ import { g, circle } from './canvas.js';
 import { atlasAnim, atlasFrame, atlasImage } from './sprites.js';
 import { sheetTile } from './tiles.js';
 import { vfxFrames } from './vfx.js';
-import { drawIcon } from '../ui/pixelIcons.js';
+import { drawItemIcon } from '../ui/pixelIcons.js';
 
 const S = 2; // 16 px kaynak → 32 dünya birimi (karakterlerle aynı piksel yoğunluğu)
 const now = () => performance.now();
@@ -140,8 +140,7 @@ export function drawItemDrop(k) {
   circle(k.x, y, 14);
   g.fill();
   g.restore();
-  g.fillStyle = '#fff';
-  drawIcon(g, k.def.icon || '🎒', k.x, y + 13, 32);
+  drawItemIcon(g, k.def, k.x, y + 13, 32);
   return true;
 }
 

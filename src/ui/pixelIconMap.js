@@ -1,7 +1,7 @@
 // OTOMATİK ÜRETİLDİ: tools/make-icons.py (elle düzenlemeyin; tools/icon-map.json'u değiştirip yeniden çalıştırın).
 // Emoji (U+FE0F atılmış) -> assets/ui/icons.png içindeki 16 px karo indeksi (16 sütun).
 export const ICON_COLS = 16,
-  ICON_ROWS = 5;
+  ICON_ROWS = 6;
 export const EMOJI_ICON = {
   "🎯": 0,
   "🛡": 1,
@@ -87,3 +87,5 @@ export const EMOJI_ICON = {
   "🔄": 73,
   "🔁": 74,
 };
+// Eşya id -> atlas indeksi (data/items.js; eşyaların emoji alanı yok)
+export const ITEM_ICON = {"boots": 70, "amulet": 75, "sword": 76, "rod": 77, "ring": 78, "cloak": 79, "vamp": 80, "guard": 81, "orb": 82, "lens": 83, "piercer": 84, "fang": 85, "storm": 86, "gauntlet": 87, "frostring": 88, "drinker": 89, "windcharm": 90, "stormcrown": 91, "titanplate": 92, "chalice": 93};

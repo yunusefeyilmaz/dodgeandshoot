@@ -1,12 +1,12 @@
 import { RARITIES } from '../core/rarity.js';
 import { ITEMS } from '../data/items.js';
+import { itemIconHtml } from './pixelIcons.js';
 import { sfx } from '../core/audio.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
 // Sandık/ödül çarkı (Vampire Survivors tarzı): şeritler döner, yavaşlayarak ödül item'a oturur; nadirliğe göre renk, parlama ve kıvılcım.
 const TW = 112,
   WIN = 30,
-  GL = ['⚔️', '🛡️', '🔮', '💍', '👑', '🗡️'],
-  glyph = (it) => (it.cursed ? '💀' : GL[it.id.length % GL.length]);
+  glyph = (it) => itemIconHtml(it); // eşyanın kendi piksel ikonu
 export function revealItem(def) {
   const strip = document.createElement('div');
   strip.className = 'wstrip';

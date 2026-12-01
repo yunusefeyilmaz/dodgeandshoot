@@ -419,3 +419,14 @@ h4,
 .tipline {
   font-size: 13px;
 }
+
+/* ---------- Eşya ikonları (envanter slotu: büyük 2x ikon, adı ipucunda) ---------- */
+.slot.has {
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  padding: 0;
+}
+.slot.has .pxi {
+  filter: drop-shadow(2px 2px 0 #000);
+}

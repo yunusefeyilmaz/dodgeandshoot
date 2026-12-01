@@ -6,6 +6,7 @@ import { sfx } from '../../core/audio.js';
 import { CARDS } from '../../data/cards.js';
 import { CLASSES } from '../../data/classes.js';
 import { ITEMS } from '../../data/items.js';
+import { itemIconHtml } from '../pixelIcons.js';
 import { PETS } from '../../data/pets.js';
 import { BOSSES } from '../../data/enemies.js';
 import { cardGlyph, CLASS_GLYPH } from '../icons.js';
@@ -56,7 +57,7 @@ export function codexScreen() {
         id: i.id,
         name: i.name,
         r: i.rarity,
-        ic: '💎',
+        ic: itemIconHtml(i),
         d: i.desc,
         f: !!F.items[i.id],
       })),

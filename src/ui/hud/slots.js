@@ -10,6 +10,7 @@ import { setTip, itemTip, partLines } from '../tooltip.js';
 import { glyphOf, CLASS_GLYPH } from '../icons.js';
 import { $ } from './dom.js';
 import { hudState } from './hudState.js';
+import { itemIconHtml } from '../pixelIcons.js';
 
 export function buildInv() {
   const g = $('invGrid');
@@ -21,7 +22,8 @@ export function buildInv() {
       const r = RARITIES[inst.def.rarity];
       d.style.borderColor = r.col;
       d.style.color = r.col;
-      d.textContent = inst.def.name;
+      d.innerHTML = itemIconHtml(inst.def); // ad ipucunda (itemTip)
+      d.classList.add('has');
       d.onmouseenter = () => setTip(() => itemTip(inst));
       d.onmouseleave = () => setTip(null);
       d.onclick = () => {
