@@ -24,6 +24,8 @@ export const SKILL_NAMES = {
   Parçala: 'Cleave',
   'Kesik Yelpazesi': 'Cleave Fan',
   'Hadō #90': 'Hado #90',
+  'Sürü Ruhu': 'Pack Spirit',
+  '+%20 saldırı hızı': '+20% attack speed',
 };
 
 export const MUTATORS = {
@@ -31,6 +33,9 @@ export const MUTATORS = {
   Kalabalık: 'Crowded',
   '%40 daha çok düşman, %30 daha çok altın': '40% more enemies, 30% more gold',
   'Cam Top': 'Glass Cannon',
+  'Hasar +%35 ama max can -%40': 'Damage +35% but max health -40%',
+  'Zehir Ruhu': 'Poison Spirit',
+  'Vampir Gecesi': 'Vampire Night',
   'Vuruşların %40 zehirler ama hasar -%15':
     'Hits poison for 40% but damage -15%',
   'Hızlı Dünya': 'Fast World',
@@ -66,7 +71,7 @@ export const SKILL_TIPS = {
   'Çevresine alan hasarı:': 'Area damage around you:',
   yarıçap: 'radius',
   'Rüzgarla iter': 'Pushes with wind',
-  'düşman çağırır': 'summons enemies',
+  'düşman çağırır': 'enemies summoned',
   'Yakın müttefikleri iyileştirir': 'Heals nearby allies',
   'Işınlanıp alan hasarı:': 'Teleports and deals area damage:',
   'Yavaşlatan alanlar': 'Slowing zones',

@@ -27,7 +27,7 @@ export const STATS = {
   'Zehir (süreli hasar)': 'Poison (damage over time)',
   'Büyü zinciri': 'Chain lightning',
   Yavaşlatma: 'Slow',
-  'Void aşındırma': 'Void erosion',
+  'Void aşındırma': 'Void shred',
   'Efekt gücü': 'Effect power',
   'Direnç delme': 'Resist penetration',
   'Patlama ihtimali': 'Blast chance',
@@ -55,8 +55,10 @@ export const STATS = {
   Sersemletme: 'Stun',
   Yavaşlama: 'Slowed',
   Zehir: 'Poison',
-  'Void aşınması': 'Void erosion',
+  'Void aşınması': 'Void shred',
   'Seri Katil': 'Killing Spree',
+  'Can yenileme/sn': 'Health regen/s',
+  'Dash dokunulmazlığı (sn)': 'Dash invulnerability (s)',
 };
 
 export const STAT_LABELS = {
@@ -79,6 +81,7 @@ export const STAT_LABELS = {
   'Ruh hasadı aralığı (öldürme)': 'Soul harvest interval (kills)',
   'Asker sınırı': 'Soldier limit',
   'Asker ömrü (sn)': 'Soldier lifetime (s)',
+  'Can çalma (silah)': 'Lifesteal (weapon)',
 };
 
 export const STAT_DESCS = {
@@ -131,7 +134,24 @@ export const STAT_DESCS = {
   'Patlama alanı çarpanı.': 'Blast area multiplier.',
   'Bir patlama tetiklenince oluşan ek patlama sayısı.':
     'Number of extra explosions when a blast triggers.',
-  'Art arda atabileceğin dash sayısı.': 'Number of dashes you can chain.',
+  'Art arda atabileceğin dash sayısı.': 'Number of dashes you can use back to back.',
+  // labels.js'teki güncel açıklamalar
+  'Hareket hızı.': 'Movement speed.',
+  'Vuruşun kritik olma şansı.': 'Chance for each hit to be a critical hit.',
+  'Kritik vuruşun hasar çarpanı.': 'Damage multiplier of a critical hit.',
+  'Nadir kart/sınıf/item çıkma şansını ve drop oranını artırır.':
+    'Raises the chance of rare cards, classes and items, and the drop rate.',
+  'Vuruşun yüzdesi kadar 3 sn zehir hasarı.':
+    'Poison damage over 3 s, equal to a percentage of the hit.',
+  'Vuruşun yüzdesi kadar yakındaki 2 düşmana şimşek.':
+    'Lightning to 2 nearby enemies, equal to a percentage of the hit.',
+  'Vurulan düşmanın yavaşlama oranı.': 'How much the hit enemy is slowed.',
+  "Hedefin zırh/MR'sini aşındırır + void hasarı.":
+    "Shreds the target's armor/MR + void damage.",
+  'Her vuruşun bu ihtimalle patlama yaratması.':
+    'Chance for each hit to cause an explosion.',
+  'Patlamanın, vuruş hasarının yüzde kaçını vurduğu.':
+    "Percentage of the hit's damage that the blast deals.",
   'Dash dolum süresi çarpanı (düşük = hızlı).':
     'Dash recharge time multiplier (lower = faster).',
   'Dash bittiğinde patlama hasarı çarpanı.':
@@ -175,7 +195,15 @@ export const STAT_FRAGMENTS = {
   'ile güçlenir; bu stat silahını değil diğer skillerini etkiler.':
     'scales with it; this stat affects your other skills, not your weapon.',
   'vuruşu:': 'hit:',
-  'için geçerli': 'applies to',
+  Sadece: 'Only valid for',
+  'için geçerli': '',
+  'Skill slotu': 'Skill slots',
   '· BOSS': '· BOSS',
-  'Kısa mesafe atılır ve': 'Dashes a short distance and',
+  'Kısa mesafe atılır ve': 'Dashes a short distance, and you are invulnerable for',
+  'sn dokunulmaz olursun.': 's.',
+  '+%25 saldırı hızı, +%15 hareket hızı': '+25% attack speed, +15% move speed',
+  '+%15 saldırı hızı': '+15% attack speed',
+  'hasar/sn · savunmayı yok sayar': 'damage/s · ignores defenses',
 };
+// Hesap bonusu satırı ("Hasar +%12") koddan üretilir; yüzde işareti İngilizcede sayıdan sonra gelir.
+for (let n = 1; n <= 100; n++) STATS['Hasar +%' + n] = 'Damage +' + n + '%';

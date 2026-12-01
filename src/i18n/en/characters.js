@@ -133,6 +133,7 @@ export const WEAPONS = {
   'Kılıç hızı': 'Sword speed',
   'Ağır vuruş (geri itme)': 'Heavy hit (knockback)',
   'Kılıç kritik şansı': 'Sword crit chance',
+  'Kılıç zırh delme': 'Sword armor penetration',
   'Uzaktan otomatik ok atar. Delme ve çoklu ok ile güçlenir.':
     'Automatically fires arrows from range. Grows with pierce and multishot.',
   'Keskin Uç': 'Keen Tip',
@@ -158,6 +159,7 @@ export const WEAPONS = {
   'Ok atış hızı': 'Arrow fire rate',
   'Ok hızı': 'Arrow speed',
   'Ok kritik şansı': 'Arrow crit chance',
+  'Ok zırh delme': 'Arrow armor penetration',
   'Büyü mermileri atar (AP ile güçlenir). Zincir, delme ve patlama ile büyür.':
     'Fires magic projectiles (scales with AP). Grows with chain, pierce and blast.',
   'Büyülü Uç': 'Enchanted Tip',

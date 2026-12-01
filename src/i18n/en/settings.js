@@ -16,8 +16,12 @@ export const KEYS = {
   'Görev listesi': 'Quest list',
   'Sesi aç/kapa': 'Toggle sound',
   'Menü / Geri': 'Menu / Back',
+  'Bir tuşa tıkla, sonra yeni tuşa bas. Ok tuşları her zaman da hareket ettirir. İptal için Esc.':
+    'Click a key, then press the new key. The arrow keys always move you too. Press Esc to cancel.',
   'Sağ Shift': 'Right Shift',
   'Sol Shift': 'Left Shift',
+  'Sol Ctrl': 'Left Ctrl',
+  'Sol Alt': 'Left Alt',
   Boşluk: 'Space',
 };
 

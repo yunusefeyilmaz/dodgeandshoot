@@ -59,6 +59,10 @@ export const ITEM_NAMES = {
     'Drops from Hulud. Hits explode with 20% chance, projectiles pierce +2.',
   '☠ LANETLİ: Saldırı hızı +%25, hız +25 ama max can -30.':
     '☠ CURSED: Attack speed +25%, speed +25 but max health -30.',
+  '☠ LANETLİ: Hasar +%30 ama max can -%25.':
+    '☠ CURSED: Damage +30% but max health -25%.',
+  '☠ LANETLİ: +40 AP ama zırh ve büyü direnci -15.':
+    '☠ CURSED: +40 AP but armor and magic resist -15.',
 };
 
 export const PICKUPS = {

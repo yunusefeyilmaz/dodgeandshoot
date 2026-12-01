@@ -48,15 +48,15 @@ export const LOADOUT = {
 
 export const CLASS_NAMES = {
   // — sınıflar —
-  'Arkadan vuruş +%40 hasar. Her öldürmede +%0.01 kritik şansı (100 öldürme = +%1).':
-    'Backstab +40% damage. Each kill gives +0.01% crit chance (100 kills = +1%).',
+  'Arkadan vuruş +%40 hasar. Her öldürmede +%0.005 kritik şansı (en fazla +%12).':
+    'Backstab +40% damage. Each kill gives +0.005% crit chance (max +12%).',
   '%10 tam can çalma. Her öldürmede 3 can.': '10% omnivamp. 3 health per kill.',
   '+60 can, +12 zırh, +12 büyü direnci. Her 20 öldürmede +1 zırh.':
     '+60 health, +12 armor, +12 magic resist. +1 armor per 20 kills.',
   'Öldürdüğün düşmanın (güvenli) skilini çalarsın. +10 yetenek hızlandırma.':
     'Steal the (safe) skill of enemies you kill. +10 ability haste.',
-  '+5 luck. Her öldürmede +0.05 luck (20 öldürme = +1). Luck: drop, altın ve nadir kart şansı.':
-    '+5 luck. +0.05 luck per kill (20 kills = +1). Luck: drops, gold and rare card chance.',
+  '+5 luck. Her öldürmede +0.015 luck (en fazla +15). Luck: drop, altın ve nadir kart şansı.':
+    '+5 luck. Each kill gives +0.015 luck (max +15). Luck: drops, gold and rare card chance.',
   '+6 AD. Canın azaldıkça hasarın artar (en fazla +%60).':
     '+6 AD. Damage rises as your health drops (up to +60%).',
   '+12 AP, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.':
@@ -64,7 +64,7 @@ export const CLASS_NAMES = {
   Paladin: 'Paladin',
   "+50 can, +8 zırh. Canın %50'nin altındayken yenileme +3/sn.":
     '+50 health, +8 armor. Regen +3/s while below 50% health.',
-  Avcı: 'Ranger',
+  Avcı: 'Hunter',
   'Kritik şansı +%8, mermi hızı +%20, mermiler +1 düşmanı deler.':
     'Crit chance +8%, projectile speed +20%, projectiles pierce +1 enemy.',
   Piroman: 'Pyromancer',
@@ -77,3 +77,24 @@ export const CLASS_NAMES = {
   'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 tam can çalma, %15 büyü delme.':
     'Hits shred 25% armor and magic resist, 4% omnivamp, 15% magic penetration.',
 };
+// Kombo açıklaması koddan üretilir (systems/player/classes.js): [bonus %, can dönüşü %, zırh etkisi]
+for (const [b, h, a] of [
+  [20, 50, false],
+  [10, 0, true],
+  [10, 60, true],
+  [18, 0, false],
+  [20, 0, false],
+  [12, 0, false],
+])
+  CLASS_NAMES[
+    'Her vuruşa +%' +
+      b +
+      ' ekstra kombo hasarı (zırh yok sayılır, kritik vurabilir)' +
+      (h ? ', hasarın %' + h + "'si can" : '') +
+      (a ? ', zırhından hasar' : '')
+  ] =
+    'Every hit deals +' +
+    b +
+    '% extra combo damage (ignores armor, can crit)' +
+    (h ? ', ' + h + '% of it returns as health' : '') +
+    (a ? ', scales with your armor' : '');

@@ -62,9 +62,9 @@ export const CARD_NAMES = {
   // — kart adları —
   'Patlama: İhtimal': 'Blast: Chance',
   'Ateş Topu: Hız': 'Fireball: Speed',
-  'Buz Patlaması: Hız': 'Frost Burst: Speed',
+  'Buz Patlaması: Hız': 'Frost Nova: Speed',
   'Zehir Dikeni: Hız': 'Venom Spike: Speed',
-  'Gök Gürültüsü: Hız': 'Thunder: Speed',
+  'Gök Gürültüsü: Hız': 'Thunderclap: Speed',
   'Meteor: Hız': 'Meteor: Speed',
   'Bıçak Halkası: Hız': 'Blade Ring: Speed',
   'Meteor Yağmuru: Hız': 'Meteor Rain: Speed',
@@ -112,7 +112,7 @@ export const CARD_DESCS = {
   'Yeni skill: Ateş Topu (AP ile güçlenir)':
     'New skill: Fireball (scales with AP)',
   'Yeni skill: Buz Patlaması, yavaşlatır (AP)':
-    'New skill: Frost Burst, slows (AP)',
+    'New skill: Frost Nova, slows (AP)',
   'Ateş skilleri +%25': 'Fire skills +25%',
   '+3 luck': '+3 luck',
   'Tüm mermiler +1 düşman deler': 'All projectiles pierce +1 enemy',
@@ -173,7 +173,7 @@ export const CARD_DESCS = {
   'Mermiler: patlama +%15, +1 ek patlama':
     'Projectiles: blast +15%, +1 extra explosion',
   'Buz Patlaması: yavaşlatma +%30, alan +%25, hızlandırma +20':
-    'Frost Burst: slow +30%, area +25%, haste +20',
+    'Frost Nova: slow +30%, area +25%, haste +20',
   '+1 dash hakkı, +0.1 sn dokunulmazlık, ateş izi':
     '+1 dash charge, +0.1s invulnerability, fire trail',
   'Zincir +%40, void aşındırma +%20': 'Chain +40%, void shred +20%',
@@ -185,8 +185,36 @@ export const CARD_DESCS = {
   '+%8 zırh delme, +%8 büyü delme': '+8% armor pen, +8% magic pen',
   '+4 şans, kritik hasarı +%25': '+4 luck, crit damage +25%',
   'Hasar +%10, +100 max can, +3 şans': 'Damage +10%, +100 max health, +3 luck',
+  // sabit sayılı kart açıklamaları (yüzde işareti İngilizcede sayının sonuna gelir)
+  '+%2 kritik şansı': '+2% crit chance',
+  'Tüm hasar +%10': 'All damage +10%',
+  'Silah saldırı hızı +%10': 'Weapon attack speed +10%',
+  'Kritik hasarı +%20': 'Crit damage +20%',
+  'Yeni skill: zehirleyen diken (AP)': 'New skill: poison spike (AP)',
+  'Patlama ihtimali +%10': 'Blast chance +10%',
+  'Patlama hasarı +%30': 'Blast damage +30%',
+  'Patlama alanı +%25': 'Blast radius +25%',
+  'Patlama ihtimali +%15, +1 patlama, hasar +%30':
+    'Blast chance +15%, +1 blast, damage +30%',
+  'Dash patlaması +%50': 'Dash blast +50%',
+  'Dash dokunulmazlığı +0.1 sn': 'Dash invulnerability +0.1 s',
+  '+%4 kritik şansı, +%10 kritik hasarı': '+4% crit chance, +10% crit damage',
+  '+40 max can, +0.5 can/sn': '+40 max health, +0.5 health/s',
+  'Saldırı hızı +%8, hasar +%6': 'Attack speed +8%, damage +6%',
+  'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12':
+    'Attack speed +12%, move speed +20, ability haste +12',
+  'Hasar +%12, +25 AD, +25 AP': 'Damage +12%, +25 AD, +25 AP',
+  'Zehir +%30, +4 luck': 'Poison +30%, +4 luck',
+  'Fırtına Kalbi': 'Storm Heart',
+  'Kadim Kan': 'Ancient Blood',
+  'Zırh Delici': 'Armor Piercer',
   'Hız +%10, saldırı hızı +%8': 'Speed +10%, attack speed +8%',
 };
+
+// Kadim / İlahi / Kozmik kartların açıklaması koddan üretilir (data/cards.js): k = 1..3
+for (let k = 1; k <= 3; k++)
+  CARD_DESCS['Hasar +%' + (4 + k * 4) + ', +' + 40 * k + ' can, +' + 2 * k + ' luck'] =
+    'Damage +' + (4 + k * 4) + '%, +' + 40 * k + ' health, +' + 2 * k + ' luck';
 
 export const SYNERGIES = {
   // — sinerji adları ve açıklamaları —
@@ -208,7 +236,7 @@ export const SYNERGIES = {
   'Yaya +1 ok.': '+1 arrow for the bow.',
   'Büyü Fırtınası': 'Spell Storm',
   'Asa %30 zincir, +10 AP.': 'Staff 30% chain, +10 AP.',
-  'Ruh Emici': 'Soul Drinker',
+  'Ruh Emici': 'Soul Leech',
   "Asa hasarının %10'u can olarak döner.":
     '10% of staff damage returns as health.',
   'Sessiz Büyü': 'Silent Spell',

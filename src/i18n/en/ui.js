@@ -88,7 +88,7 @@ export const UI = {
   'Elit Kampı': 'Elite Camp',
   'Risk Portalı': 'Risk Portal',
   'Can iksiri': 'Health potion',
-  'Stoğu yenile': 'Refresh stock',
+  'Stoğu yenile': 'Restock',
   SATILDI: 'SOLD',
   Taklitçi: 'Mimic',
 };
@@ -111,7 +111,7 @@ export const SUMMARY = {
   DÜŞTÜN: 'YOU FELL',
   'Koşu bitti': 'Run over',
   'HARİTA TAMAMLANDI': 'MAP CLEARED',
-  TUR: 'WAVES',
+  TUR: 'WAVE',
   ÖLDÜRME: 'KILLS',
   'EN İYİ SERİ': 'BEST STREAK',
   'EN YÜKSEK GÜÇ': 'HIGHEST POWER',

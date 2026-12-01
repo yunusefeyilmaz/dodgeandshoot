@@ -22,7 +22,7 @@ export const BESTIARY = {
   Şaman: 'Shaman',
   Büyücü: 'Mage',
   Tırpancı: 'Scytheman',
-  Atılgan: 'Charger',
+  Atılgan: 'Swift', // 'Atılgan' hem düşman adı hem bağ adı: aynı çeviri (cards.js BONDS ile tutarlı)
   Sürü: 'Swarm',
   'Kılıç Ustası': 'Swordsman',
   'İskelet Okçu': 'Skeleton Archer',
@@ -134,9 +134,11 @@ export const BOSS_ARENA = {
   'Daha hızlı ve iki yerden çıkıyor!': 'Faster and emerging from two spots!',
   'Yolu asitle doluyor, yavrular çıkıyor!':
     'Its path floods with acid, hatchlings emerge!',
+  'öfkelendi! Bitkin düştü, şimdi vur!': 'is enraged! Exhausted - strike now!',
+  'çıldırdı! Yavrular çağrıldı!': 'went berserk! Hatchlings summoned!',
   'Itsugo · Kızıl Mod': 'Itsugo · Crimson Mode',
   'Itsugo yeniden doğdu!': 'Itsugo has been reborn!',
-  'Yavrular çağrıldı!': 'Spawn summoned!',
+  'Yavrular çağrıldı!': 'Hatchlings summoned!',
   'Daha hızlı!': 'Faster!',
   'Kalkan kırıldı!': 'Shield broken!',
   'Titan bitkin!': 'Titan is exhausted!',
@@ -227,7 +229,7 @@ export const BOSS_ARENA = {
   '(Karşılığında kalıcı hasar bonusu aldın)':
     '(You gained a permanent damage bonus in return)',
   'Tıkla:': 'Click:',
-  'AÇ (şu an KAPALI)': 'ON (currently OFF)',
+  'AÇ (şu an KAPALI)': 'turn on (currently off)',
   'HARİTA TAMAMLANDI': 'MAP CLEARED',
   'yeni yıldız kazandın!': 'new stars earned!',
   '(Ana menü → Yıldız Yetenekleri)': '(Main menu → Star Perks)',
@@ -236,4 +238,21 @@ export const BOSS_ARENA = {
   ZAFER: 'VICTORY',
   'Sonsuz modda devam et': 'Continue in endless mode',
   'Menüye dön': 'Back to menu',
+  // HUD ipuçları (ui/hud)
+  'Tur bitince %25 yenilenir.': 'Restores 25% when a wave ends.',
+  'Her seviyede kazanç artar (+%8).': 'Gain increases every level (+8%).',
+  'Hareket edemiyor ve skill kullanamıyor': 'Cannot move or use skills',
+  'Bir saldırı değmeden hemen önce dash atarsan':
+    'If you dash right before an attack lands, it is a',
+  'MÜKEMMEL KAÇIŞ': 'PERFECT DODGE',
+  'Henüz kombo yok. İki sınıf birleşince kombo oluşur.':
+    'No combos yet. Combine two classes to unlock a combo.',
+  'İki sınıf birlikteyken her vuruşa ekstra kombo hasarı.':
+    'While two classes are active, every hit deals extra combo damage.',
 };
+// Zayıflatma ipuçlarındaki yüzde sayısı metnin ortasında olduğundan 1-100 arası tek tek yazılır ("%30" -> "30%").
+for (let n = 1; n <= 100; n++) {
+  BOSS_ARENA['Hareket hızı %' + n + ' düştü'] = 'Move speed reduced by ' + n + '%';
+  BOSS_ARENA['Zırh ve büyü direnci %' + n + ' düştü'] =
+    'Armor and magic resist reduced by ' + n + '%';
+}

@@ -9,7 +9,7 @@ const AE = {
   w5: ['Survivor', 'Reach wave 5'],
   w10: ['Resilient', 'Reach wave 10'],
   w25: ['Undying Soul', 'Reach wave 25'],
-  s25: ['Serial Killer', '25 kill streak'],
+  s25: ['Killing Spree', '25 kill streak'],
   s50: ['Hurricane', '50 kill streak'],
   s100: ['Unstoppable', '100 kill streak'],
   b1: ['Boss Hunter', 'Defeat your first boss'],

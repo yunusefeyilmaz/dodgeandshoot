@@ -28,7 +28,7 @@ export const ARENA = {
   'Titan kristalleri yeniledi!': 'The Titan renewed its crystals!',
   Kristal: 'Crystal',
   'Buz Mızrağı': 'Ice Lance',
-  'Gölge Hançerleri': 'Shadow Knives',
+  'Gölge Hançerleri': 'Shadow Daggers',
   'Şifa Çiçeği': 'Healing Bloom',
   'Şifa Çeşmesi': 'Healing Fountain',
   'Çeşme Suyu': 'Fountain Water',
