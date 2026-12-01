@@ -1,6 +1,7 @@
+/* KATMAN 4/4 — MOBİL (eski mobile.css). En son yüklenir; önceki tüm katmanları ezer. */
 /* ============================================================
    MOBİL / TABLET — body sınıfları touch.js'ten gelir: touch · sm (<900w veya <520h) · xs (<600w) · short (<520h) · portrait
-   Yükleme sırası: en son (ui2.css'i ezer).
+   Yükleme sırası: en son (3-ui.css'i ezer).
    ============================================================ */
 html,
 body {

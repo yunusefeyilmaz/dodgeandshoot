@@ -1,5 +1,6 @@
+/* KATMAN 3/4 — UI v2 (eski ui2.css). 1-base.css ve 2-theme.css'i ezer; 4-mobile.css bunu ezer. */
 /* ============================================================
-   UI v2 — tasarım dili: obsidyen + kor altını. style.css ve theme.css'in ÜSTÜNE biner.
+   UI v2 — tasarım dili: obsidyen + kor altını. 1-base.css ve 2-theme.css'in ÜSTÜNE biner.
    Bölümler: 1 değişkenler · 2 düğmeler · 3 HUD · 4 navigasyon · 5 skill çubuğu · 6 paneller · 7 tooltip/toast
    (kartlar, yükseltmeler, menü bölümleri aşağıda ayrı başlıklarla)
    ============================================================ */
@@ -489,7 +490,6 @@ kbd {
 #side {
   top: 72px;
   right: 14px;
-  width: 300px;
 }
 .slot,
 .cslot {
@@ -744,7 +744,6 @@ kbd {
 }
 .c2-rar {
   font: 700 11px var(--serif);
-  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--c);
   text-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, #0000);
@@ -1140,7 +1139,6 @@ kbd {
 .tn-main b {
   font: 700 13.5px var(--serif);
   color: #f3e7c4;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }

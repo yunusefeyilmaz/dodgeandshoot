@@ -1,8 +1,6 @@
+/* KATMAN 1/4 — TEMEL (eski style.css). Sonraki katmanlar (2-theme, 3-ui, 4-mobile) bunu sırayla ezer. */
 :root {
   color-scheme: dark;
-  --bg: #12141bd9;
-  --bd: #ffffff22;
-  --dim: #9aa3b5;
 }
 * {
   box-sizing: border-box;
@@ -12,8 +10,6 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #1d2029;
-  color: #e8e6df;
   font:
     13px/1.4 system-ui,
     sans-serif;
@@ -39,17 +35,9 @@ canvas {
   pointer-events: none;
 }
 button {
-  background: var(--bg);
-  color: inherit;
-  border: 1px solid var(--bd);
-  border-radius: 6px;
-  padding: 6px 10px;
   cursor: pointer;
   font: inherit;
   text-align: left;
-}
-button:hover:not(:disabled) {
-  border-color: #e0b040;
 }
 button:disabled {
   opacity: 0.4;
@@ -57,41 +45,19 @@ button:disabled {
 }
 kbd {
   font-size: 10px;
-  color: var(--dim);
   border: 1px solid var(--bd);
-  border-radius: 3px;
   padding: 0 4px;
   margin-left: 4px;
 }
 #tl {
   position: absolute;
-  left: 14px;
-  top: 14px;
-  width: 230px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-}
-.bar {
-  position: relative;
-  height: 16px;
-  background: #0009;
-  border-radius: 4px;
-  overflow: hidden;
 }
 .bar i {
   position: absolute;
   inset: 0 auto 0 0;
   width: 50%;
-}
-.hp i {
-  background: #d9534f;
-}
-.xp {
-  height: 6px;
-}
-.xp i {
-  background: #e0b040;
 }
 .bar span {
   position: absolute;
@@ -102,24 +68,18 @@ kbd {
   text-shadow: 0 1px 2px #000;
 }
 #coins {
-  color: #e0b040;
   font-weight: 600;
-  text-shadow: 0 1px 3px #000;
 }
 #tc {
   position: absolute;
   left: 50%;
-  top: 12px;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
 }
 #wave {
-  font-size: 18px;
   font-weight: 600;
-  text-shadow: 0 1px 4px #000;
 }
 #tc label {
   color: var(--dim);
@@ -127,17 +87,12 @@ kbd {
 }
 #bossbar {
   display: none;
-  width: 340px;
-  height: 12px;
-  background: #0009;
-  border-radius: 4px;
   position: relative;
   overflow: hidden;
 }
 #bossbar i {
   position: absolute;
   inset: 0 auto 0 0;
-  background: #b04fff;
 }
 #bossbar span {
   position: absolute;
@@ -148,17 +103,13 @@ kbd {
 }
 #tr {
   position: absolute;
-  right: 14px;
-  top: 14px;
   display: flex;
-  gap: 6px;
 }
 #bl {
   position: absolute;
   left: 14px;
   bottom: 14px;
   display: flex;
-  gap: 6px;
   flex-wrap: wrap;
 }
 #bl span {
@@ -171,24 +122,15 @@ kbd {
 #toast {
   position: absolute;
   left: 50%;
-  top: 110px;
   transform: translateX(-50%);
-  font-size: 15px;
-  text-shadow: 0 1px 4px #000;
   transition: opacity 0.3s;
 }
 .panel {
   position: absolute;
   display: none;
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-  padding: 12px;
 }
 .panel h4 {
-  margin: 0 0 8px;
   font-size: 13px;
-  color: var(--dim);
 }
 #invP {
   right: 14px;
@@ -229,7 +171,6 @@ kbd {
   overflow: auto;
 }
 #statGrid {
-  display: grid;
   grid-template-columns: 1fr auto;
   gap: 2px 12px;
 }
@@ -244,17 +185,13 @@ kbd {
 #ov {
   position: fixed;
   inset: 0;
-  background: #000a;
   display: none;
   flex-direction: column;
-  align-items: center;
   justify-content: flex-start;
   padding: 60px 16px 16px;
-  gap: 14px;
   overflow: auto;
 }
 #ovt {
-  font-size: 20px;
   font-weight: 600;
 }
 #choices {
@@ -262,7 +199,6 @@ kbd {
   gap: 12px;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 900px;
 }
 #choices button {
   width: 200px;
@@ -278,12 +214,6 @@ kbd {
   position: fixed;
   display: none;
   pointer-events: none !important;
-  max-width: 260px;
-  background: #0b0c10f2;
-  border: 1px solid var(--bd);
-  border-radius: 6px;
-  padding: 8px 10px;
-  z-index: 10;
 }
 #tip .dim {
   color: var(--dim);
@@ -292,14 +222,10 @@ kbd {
 }
 #pips {
   display: flex;
-  gap: 6px;
 }
 .pip {
-  width: 22px;
-  height: 22px;
   border-radius: 50%;
   border: 2px solid #ffffff44;
-  background: #0007;
   display: grid;
   place-items: center;
   font-size: 11px;
@@ -309,16 +235,12 @@ kbd {
   border-color: #ff9a4a;
 }
 .pip.boss {
-  border-color: #b04fff;
   color: #d9a8ff;
 }
 .pip.done {
-  background: #3d9a4acc;
-  border-color: #5fd36b;
   color: #fff;
 }
 .pip.cur {
-  box-shadow: 0 0 8px #e0b040;
   border-color: #e0b040;
   color: #fff;
 }
@@ -331,11 +253,6 @@ kbd {
   padding: 14px;
   border: 2px solid var(--c);
   border-radius: 10px;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--c) 26%, #12141b),
-    #12141b 70%
-  );
   box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent);
   cursor: pointer;
   display: flex;
@@ -359,15 +276,6 @@ kbd {
   margin: 0;
   color: #cfd3dc;
 }
-.treewrap {
-  overflow: auto;
-  max-height: 64vh;
-  max-width: 94vw;
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-  background: #0b0c10aa;
-  padding: 14px;
-}
 .treebox {
   position: relative;
 }
@@ -378,43 +286,18 @@ kbd {
 }
 .tn {
   position: absolute;
-  border: 2px solid #ffffff2a;
-  border-radius: 8px;
-  background: #161922;
-  padding: 6px 8px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 2px;
 }
 .tn small {
   color: var(--dim);
   font-size: 11px;
 }
-.tn.can {
-  border-color: #6fd36f;
-  cursor: pointer;
-}
-.tn.can:hover {
-  background: #1f2a1f;
-}
-.tn.own {
-  border-color: #e0b040;
-  background: #2a2618;
-}
-.tn.ghost {
-  opacity: 0.4;
-  border-style: dashed;
-}
 #menu {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: radial-gradient(ellipse at center, #1b2030f2, #0b0c10fa);
   display: none;
-  justify-content: center;
-  align-items: flex-start;
-  overflow: auto;
   padding: 30px 16px;
 }
 .mwrap {
@@ -433,10 +316,8 @@ kbd {
   text-align: center;
 }
 .mwrap h1 {
-  font-size: 44px;
   line-height: 1.05;
   margin: 0 0 6px;
-  letter-spacing: 0.08em;
 }
 .mwrap h2 {
   margin: 0;
@@ -448,7 +329,6 @@ kbd {
   width: 260px;
   font-size: 18px;
   text-align: center;
-  padding: 12px;
 }
 .go {
   align-self: center;
@@ -464,8 +344,6 @@ kbd {
   margin-left: auto;
 }
 .mfoot {
-  display: flex;
-  gap: 8px;
   margin-top: 20px;
 }
 .wlist {
@@ -485,7 +363,6 @@ kbd {
   gap: 4px;
 }
 .wcard.sel {
-  border-color: #e0b040;
   background: #2a2618;
 }
 .wcard.lock {
@@ -541,10 +418,7 @@ kbd {
   gap: 0 30px;
 }
 .srow {
-  display: flex;
-  justify-content: space-between;
   border-bottom: 1px solid #ffffff14;
-  padding: 4px 0;
 }
 #pop {
   position: fixed;
@@ -557,10 +431,8 @@ kbd {
   z-index: 25;
 }
 .popup {
-  background: #12141bf2;
   border: 1px solid var(--bd);
   border-left: 4px solid #4aa3ff;
-  border-radius: 6px;
   padding: 8px 12px;
   min-width: 230px;
   animation: pin 0.25s;
@@ -585,14 +457,9 @@ kbd {
 /* --- v5: yan paneller, ikonlar, hedef kartı */
 #side {
   position: absolute;
-  right: 14px;
-  top: 56px;
-  width: 272px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: calc(100% - 140px);
-  overflow: auto;
   pointer-events: none;
 }
 #side .panel {
@@ -605,9 +472,7 @@ kbd {
   gap: 5px;
 }
 #tr {
-  flex-wrap: wrap;
   justify-content: flex-end;
-  max-width: 60vw;
 }
 .irow {
   display: flex;
@@ -619,8 +484,6 @@ kbd {
   width: 38px;
   height: 38px;
   border: 2px solid #fff4;
-  border-radius: 5px;
-  background: #10131aee;
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -630,16 +493,9 @@ kbd {
 .ico i {
   position: absolute;
   inset: 0;
-  background: conic-gradient(
-    transparent calc((1 - var(--f, 0)) * 1turn),
-    #000b 0
-  );
 }
 .ico b {
   position: absolute;
-  right: 2px;
-  bottom: 0;
-  font-size: 10px;
   text-shadow: 0 0 3px #000;
 }
 .ico .g {
@@ -647,7 +503,6 @@ kbd {
   z-index: 1;
 }
 #buffs {
-  margin-top: 2px;
   min-height: 0;
 }
 #tgt {
@@ -674,14 +529,7 @@ kbd {
 #skills {
   position: absolute;
   left: 50%;
-  bottom: 14px;
   transform: translateX(-50%);
-  gap: 6px;
-}
-#skills .ico {
-  width: 46px;
-  height: 46px;
-  font-size: 22px;
 }
 #bl {
   flex-direction: column;
@@ -742,9 +590,6 @@ kbd {
   text-align: right;
 }
 #obj {
-  font-size: 12px;
-  color: #ffd84f;
-  text-shadow: 0 1px 3px #000;
   min-height: 14px;
 }
 @keyframes pl {
@@ -757,7 +602,6 @@ button.pulse {
   animation: pl 1s infinite;
 }
 #obj {
-  display: none;
   min-width: 340px;
   max-width: 92vw;
   background: #0d1016e8;

@@ -1,13 +1,8 @@
-/* TEMA: koyu fantezi — demir, bronz ve kor altını. style.css'i ezer. */
+/* KATMAN 2/4 — TEMA (eski theme.css). 1-base.css'i ezer; 3-ui.css ve 4-mobile.css bunu ezer. */
+/* TEMA: koyu fantezi — demir, bronz ve kor altını. 1-base.css'i ezer. */
 :root {
   --bg: #120f18ea;
   --bd: #6b5a3a;
-  --dim: #a79f8c;
-  --gold: #e8b04a;
-  --gold2: #b8832a;
-  --bronze: #6b5a3a;
-  --serif:
-    'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 }
 html,
 body {
@@ -28,7 +23,6 @@ body {
 button {
   background: linear-gradient(#2c2335, #18131e);
   border: 1px solid var(--bronze);
-  border-radius: 5px;
   color: #efe6d2;
   box-shadow:
     inset 0 1px 0 #ffffff14,
@@ -55,20 +49,8 @@ kbd {
 }
 /* HUD */
 .bar {
-  border: 1px solid #000;
-  box-shadow:
-    0 0 0 1px var(--bronze),
-    0 2px 8px #000a;
   border-radius: 3px;
   height: 18px;
-  background: #07050a;
-}
-.bar::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 50% 0;
-  background: linear-gradient(#ffffff2e, #fff0);
-  pointer-events: none;
 }
 .hp i {
   background: linear-gradient(#e0574b, #8f1d14);
@@ -85,17 +67,9 @@ kbd {
   color: #f3d07a;
   text-shadow: 0 1px 3px #000;
 }
-#coins::before {
-  content: '🪙 ';
-}
 #wave {
   font-family: var(--serif);
   font-size: 20px;
-  letter-spacing: 0.2em;
-  color: #f3e2b0;
-  text-shadow:
-    0 2px 6px #000,
-    0 0 14px #e8b04a55;
 }
 .pip {
   background: radial-gradient(#1b1622, #0b0910);
@@ -105,10 +79,6 @@ kbd {
   box-shadow: 0 0 12px var(--gold);
 }
 #toast {
-  background: #0d0a12d0;
-  border: 1px solid var(--gold2);
-  border-radius: 20px;
-  padding: 6px 20px;
   font-family: var(--serif);
   letter-spacing: 0.05em;
   color: #f3e2b0;
@@ -119,20 +89,10 @@ kbd {
   display: none !important;
 }
 .panel {
-  background: linear-gradient(#17121eee, #0e0b13ee);
-  border: 2px solid var(--bronze);
-  border-radius: 8px;
-  box-shadow:
-    inset 0 0 0 1px #000,
-    0 8px 28px #000b;
   animation: pin2 0.2s both;
 }
 .panel h4 {
   font-family: var(--serif);
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  border-bottom: 1px solid var(--bronze);
-  padding-bottom: 4px;
 }
 @keyframes pin2 {
   from {
@@ -144,29 +104,15 @@ kbd {
   border-color: var(--bronze);
   border-radius: 6px;
   background: linear-gradient(#1d1725, #0d0a12);
-  box-shadow:
-    inset 0 0 8px #000c,
-    0 2px 6px #000a;
 }
 .slot,
 .cslot {
   background: linear-gradient(#1d1725, #0d0a12);
-  border-radius: 6px;
-}
-#tip {
-  background: linear-gradient(#17121ef6, #0e0b13f6);
-  border: 1px solid var(--gold2);
-  border-radius: 7px;
-  box-shadow: 0 8px 26px #000d;
-  padding: 9px 12px;
 }
 /* görev listesi */
 #quests {
   position: absolute;
   left: 14px;
-  top: 46%;
-  transform: translateY(-50%);
-  width: 232px;
   display: none;
   pointer-events: none;
 }
@@ -332,7 +278,6 @@ kbd {
 }
 /* kartlar, yükseltmeler, çark */
 #ov {
-  background: radial-gradient(ellipse at center, #0a0810cc, #050308f4);
   animation: ovin 0.2s both;
 }
 @keyframes ovin {
@@ -342,12 +287,7 @@ kbd {
 }
 #ovt {
   font-family: var(--serif);
-  letter-spacing: 0.14em;
-  color: #f3e2b0;
   font-size: 26px;
-  text-shadow:
-    0 2px 12px #000,
-    0 0 18px #e8b04a44;
 }
 .card {
   background: radial-gradient(
@@ -374,15 +314,7 @@ kbd {
   letter-spacing: 0.04em;
 }
 .tn {
-  background: linear-gradient(#262030, #16121c);
   border-color: var(--bronze);
-}
-.tn.can {
-  border-color: #6fd36f;
-}
-.tn.own {
-  border-color: var(--gold);
-  background: linear-gradient(#32281a, #1b150d);
 }
 .ni {
   font-size: 16px;
@@ -418,22 +350,14 @@ kbd {
   font-size: 12px;
 }
 .bar2 {
-  position: relative;
-  height: 20px;
   margin: 3px 0;
-  background: #0007;
-  border-radius: 3px;
-  overflow: hidden;
 }
 .bar2 i {
-  position: absolute;
   inset: 0 auto 0 0;
-  background: linear-gradient(90deg, #8a5a1a, #e8b04a);
   opacity: 0.55;
 }
 .bar2 span,
 .bar2 b {
-  position: relative;
   padding: 0 8px;
   line-height: 20px;
   font-size: 12px;
@@ -443,9 +367,6 @@ kbd {
   color: #f3d07a;
 }
 /* menü */
-#menu {
-  background: radial-gradient(ellipse at 50% 30%, #2e1f3eee, #0a0810fa 72%);
-}
 #menu::before {
   content: '';
   position: fixed;
@@ -555,17 +476,10 @@ kbd {
 
 #cpass {
   margin-top: 6px;
-  width: 220px;
   pointer-events: auto;
 }
 #cpass .cn {
   font-size: 12px;
-  color: #e8d8a8;
-  letter-spacing: 0.06em;
-  margin-bottom: 2px;
-}
-#cpass .bar {
-  height: 14px;
 }
 #cpass .bar span {
   font-size: 11px;
