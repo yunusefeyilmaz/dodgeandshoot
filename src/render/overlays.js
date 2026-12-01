@@ -2,7 +2,7 @@
 import { state } from '../core/state.js';
 import { stat } from '../core/stats.js';
 import { T } from '../i18n/index.js';
-import { g, v, circle } from './canvas.js';
+import { g, v, circle, UI_FONT } from './canvas.js';
 
 // Vignette: can düştükçe kırmızılaşır + hasar yiyince flaş
 export function drawVignette(p) {
@@ -113,7 +113,7 @@ export function drawBossArrows(p) {
     g.fill();
     g.restore();
     g.fillStyle = '#e8e6df';
-    g.font = '12px system-ui';
+    g.font = '14px ' + UI_FONT;
     g.fillText(
       T(e.name) +
         ' · ' +

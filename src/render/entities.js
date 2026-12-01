@@ -2,7 +2,7 @@
 // Tek giriş noktası: drawEntity(e, p). Gövde şekli drawEntityBody'de çizilir.
 import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
-import { g, v, circle } from './canvas.js';
+import { g, v, circle, UI_FONT } from './canvas.js';
 import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
 
@@ -242,7 +242,7 @@ export function drawOrbits() {
 export function drawBossNames() {
   g.shadowBlur = 0;
   g.textAlign = 'center';
-  g.font = 'bold 13px system-ui';
+  g.font = 'bold 15px ' + UI_FONT;
   g.lineWidth = 3;
   g.strokeStyle = '#000b';
   for (const e of state.ents)

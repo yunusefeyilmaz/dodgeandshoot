@@ -1,0 +1,140 @@
+/* KATMAN 5/5 — PİKSEL TEMA. 1–4'ün ÜSTÜNE biner (en son yüklenir); kaldırılırsa eski görünüm geri gelir.
+   Dil: koyu fantastik piksel art — Pixelify Sans yazı, köşeli kutular, sert (bulanıksız) gölgeler,
+   büyük panellerde Kenney Fantasy UI Borders çerçeveleri (assets/ui/, tools/make-ui-frames.py ile boyanır).
+   Kural: kenar rengi anlam taşıyan kutular (kart nadirliği, kilitli/açık düğüm, sekme seçimi) çerçeve
+   görseli ALMAZ; yalnız köşeleri düzleşir ve kenarı kalınlaşır — renkleri eski katmanlardan gelir. */
+
+/* ---------- 1. Yazı ---------- */
+:root {
+  --serif: 'Pixelify Sans', 'Trajan Pro', Georgia, serif;
+  --pixel: 'Pixelify Sans', system-ui, sans-serif;
+  --r: 0px;
+  --shadow: 6px 6px 0 #000a;
+  --glow: 0 0 0 2px #f0c86955;
+}
+html,
+body,
+button,
+input,
+select {
+  font-family: var(--pixel);
+}
+* {
+  /* Pixelify Sans'ın x-yüksekliği düşük: tüm yazılar eski (system-ui) okunaklılığına eşitlenir,
+     böylece 3-ui.css'teki px boyutlarına dokunmak gerekmez. !important: eski katmanlardaki
+     `font:` kısaltmaları bu özelliği sıfırlıyor. */
+  font-size-adjust: 0.5 !important;
+}
+body {
+  -webkit-font-smoothing: none;
+}
+/* ana menü logosu: altın degrade kalır, sert piksel gölge */
+.mm h1 {
+  font-size: 50px;
+  letter-spacing: 0.12em;
+  text-shadow: none;
+  filter: drop-shadow(4px 4px 0 #000) drop-shadow(0 0 18px #f0a83044);
+}
+
+/* ---------- 2. Köşeler: her şey köşeli; gerçek daireler (rozet, nokta, simge) yuvarlak kalır ---------- */
+body *:not(#badge):not(#bLv):not(.pip):not(.rk-badge):not(.pk-ico):not(.tn-ico):not(.tn-cost):not(#joy):not(#joy i) {
+  border-radius: 0 !important;
+}
+
+/* ---------- 3. Düğmeler: eğimli (bevel) piksel düğme, sert gölge ---------- */
+button {
+  border-width: 2px;
+  box-shadow:
+    inset 2px 2px 0 #ffffff1c,
+    inset -2px -2px 0 #0000008c,
+    0 3px 0 #000c;
+  transition: none;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 2px 2px 0 #ffffff2a,
+    inset -2px -2px 0 #0000008c,
+    0 4px 0 #000c,
+    0 0 0 2px #f0c86940;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 #0000008c,
+    inset -2px -2px 0 #ffffff14;
+}
+
+/* ---------- 4. Büyük paneller: süslü bronz çerçeve (2x piksel) ---------- */
+aside.rank,
+.treewrap,
+#statP,
+#cxd,
+aside.tdetail,
+#ctree,
+#invP,
+#clsP,
+#petP,
+.launch,
+.pwrcard,
+#goals {
+  border-style: solid;
+  border-image: url('../assets/ui/frame-bronze.png') 16 / 32px / 0 stretch;
+  box-shadow: var(--shadow);
+}
+/* küçük bilgi kutuları: düz ince çerçeve (1x) */
+.rk-next,
+#cpass,
+.popup,
+#toast {
+  border-style: solid;
+  border-image: url('../assets/ui/frame-small.png') 16 / 16px / 0 stretch;
+}
+/* ana "Oyna" ve "Başla" düğmeleri: altın çentikli çerçeve */
+#mPlay,
+#mGo {
+  border-image: url('../assets/ui/frame-gold.png') 16 / 16px / 0 stretch;
+}
+
+/* ---------- 5. Anlamlı kenar renkli kutular: köşeli + kalın kenar + sert gölge ---------- */
+.card2,
+.tn,
+.wcard,
+.tile,
+.cx,
+.pick,
+.q,
+.slot,
+.cslot,
+.ico,
+.trk {
+  border-width: 2px;
+  box-shadow:
+    inset 2px 2px 0 #ffffff0f,
+    4px 4px 0 #0009;
+}
+.card2 {
+  border-width: 3px;
+}
+
+/* ---------- 6. Çubuklar (can/XP/boss): kenarlı piksel şerit ---------- */
+.bar,
+.bar2,
+.xpb,
+.rk-bar {
+  box-shadow:
+    0 0 0 2px #000,
+    inset 0 2px 0 #ffffff1a;
+}
+
+/* ---------- 7. Başlıklar: harf aralığı piksel fontta daha dar okunur; bulanık gölge yerine sert gölge ---------- */
+h1,
+h2,
+h3,
+h4,
+.qtitle,
+#wave,
+#toast {
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 #000;
+}

@@ -1,7 +1,7 @@
 // Alan efektleri ve kısa ömürlü görsel katmanlar (ölüm, halka, parçacık, çizgi, hasar sayıları).
 import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
-import { g, v, circle } from './canvas.js';
+import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawDeathSprite } from './sprites.js';
 import { fxSprite } from './vfx.js';
 
@@ -220,7 +220,7 @@ export function drawDamageTexts() {
     )
       continue;
     const grow = x.big ? 1 + Math.max(0, x.t - 0.5) * 7 : 1,
-      font = 'bold ' + Math.round((x.big ? 20 : 13) * grow) + 'px system-ui';
+      font = 'bold ' + Math.round((x.big ? 23 : 15) * grow) + 'px ' + UI_FONT;
     if (font !== lastFont) {
       g.font = font;
       lastFont = font;

@@ -3,7 +3,7 @@ import { state, W, H } from '../core/state.js';
 import { stat } from '../core/stats.js';
 import { RARITIES } from '../core/rarity.js';
 import { T } from '../i18n/index.js';
-import { g, v, circle } from './canvas.js';
+import { g, v, circle, UI_FONT } from './canvas.js';
 import { decorIsTiled } from './decor.js';
 
 // Zemin ızgarası + harita sınırı
@@ -140,7 +140,7 @@ export function drawWaypoint(p) {
       g.fill();
       g.restore();
     }
-    g.font = 'bold 13px system-ui';
+    g.font = 'bold 15px ' + UI_FONT;
     g.textAlign = 'center';
     g.lineWidth = 3;
     g.strokeStyle = '#000';
@@ -211,7 +211,7 @@ export function drawPois() {
     }
   }
   if (state.prompt) {
-    g.font = 'bold 14px system-ui';
+    g.font = 'bold 16px ' + UI_FONT;
     g.textAlign = 'center';
     g.lineWidth = 4;
     g.strokeStyle = '#000';
