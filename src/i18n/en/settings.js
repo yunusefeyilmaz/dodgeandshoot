@@ -1,0 +1,52 @@
+// İngilizce sözlük: ayarlar ve tuşlar.
+
+export const KEYS = {
+  // — tuşlar —
+  Yukarı: 'Up',
+  Aşağı: 'Down',
+  Sola: 'Left',
+  Sağa: 'Right',
+  'Etkileşim (E)': 'Interact (E)',
+  'Turu başlat': 'Start wave',
+  Envanter: 'Inventory',
+  Statlar: 'Stats',
+  Sınıflar: 'Classes',
+  Petler: 'Pets',
+  Yükseltmeler: 'Upgrades',
+  'Görev listesi': 'Quest list',
+  'Sesi aç/kapa': 'Toggle sound',
+  'Menü / Geri': 'Menu / Back',
+  'Sağ Shift': 'Right Shift',
+  'Sol Shift': 'Left Shift',
+  Boşluk: 'Space',
+};
+
+export const SETTINGS_GRAPHICS = {
+  Performans: 'Performance',
+  'Grafik kalitesi': 'Graphics quality',
+  'FPS göstergesi': 'FPS counter',
+  Otomatik: 'Auto',
+  Yüksek: 'High',
+  Orta: 'Medium',
+  Düşük: 'Low',
+};
+
+export const SETTINGS_SHAKE = {
+  'Ekran sarsıntısı': 'Screen shake',
+  Kapalı: 'Off',
+  Az: 'Low',
+  Normal: 'Normal',
+};
+
+export const SETTINGS_EFFECTS = {
+  'Yavaşlatma/sersemletme (sana)': 'Slow/stun effects on you',
+};
+
+export const SETTINGS_TOUCH = {
+  'Dokunmatik kontroller': 'Touch controls',
+  'Tam ekran': 'Fullscreen',
+  'Aç / Kapat': 'On / Off',
+  '↻ Daha iyi oynanış için telefonu yatay çevir':
+    '↻ Rotate your phone to landscape for a better experience',
+  Dash: 'Dash',
+};
