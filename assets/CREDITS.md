@@ -13,5 +13,12 @@ Hepsi **CC0** (kamu malı): ticari kullanım ve dağıtım serbest, atıf zorunl
 | `foozle-magic/` | Pixel Magic Effects | Foozle (çizen: lordfitoi) | https://foozlecc.itch.io/pixel-magic-sprite-effects |
 | `cs5475-effects/` | Free Pixel Effects | cs5475 | https://cs5475.itch.io/free-pixel-effects |
 
+## Türetilmiş görseller (`assets/ui/`)
+
+- `frame-*.png`: Kenney Fantasy UI Borders çerçevelerinin oyun renklerine boyanmışı (`tools/make-ui-frames.py`).
+- `icons.png`: arayüz ikonları — Kenney 1-Bit Pack karoları (`tools/icon-map.json` eşlemesi) + paket
+  karşılığı olmayan 8 ikon (şimşek, yıldız, ay, kan, çizme, salyangoz, dalga, döngü) aynı stille elle çizildi
+  (`tools/make-icons.py`). Emojiler `src/ui/pixelIcons.js` ile bu ikonlara çevrilir.
+
 Yeni paket eklerken: yalnızca CC0 / OFL gibi yeniden dağıtıma izin veren lisanslar (repo herkese açık).
 "No redistribution" lisanslı paketler (BDragon, Pimen, CraftPix, Unity Asset Store, Fab) repoya konmaz.

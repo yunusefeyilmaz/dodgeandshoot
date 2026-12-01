@@ -4,6 +4,7 @@ import { stat } from '../core/stats.js';
 import { RARITIES } from '../core/rarity.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
+import { drawIcon } from '../ui/pixelIcons.js';
 import { decorIsTiled } from './decor.js';
 
 // Zemin ızgarası + harita sınırı
@@ -160,7 +161,7 @@ export function drawWaypoint(p) {
     g.font = '24px system-ui';
     g.textAlign = 'center';
     g.fillStyle = '#fff';
-    g.fillText('📍', wp.x, wp.y - 38);
+    drawIcon(g, '📍', wp.x, wp.y - 38, 32);
     g.textAlign = 'left';
   }
 }
@@ -202,7 +203,7 @@ export function drawPois() {
     g.font = '26px system-ui';
     g.textAlign = 'center';
     g.fillStyle = '#fff';
-    g.fillText(q.glyph, q.x, q.y + 9);
+    drawIcon(g, q.glyph, q.x, q.y + 9, 32);
     if (q.type === 'camp') {
       g.strokeStyle = q.col;
       g.lineWidth = 2;

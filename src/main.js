@@ -27,6 +27,7 @@ import { openMenu } from './ui/menu/index.js';
 import { MAPS } from './data/maps.js';
 import './ui/achievements.js';
 import './i18n/index.js';
+import './ui/pixelIcons.js'; // emojileri piksel ikonlara çevirir (DOM)
 
 const player = make({
   team: 'p',

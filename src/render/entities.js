@@ -3,8 +3,10 @@
 import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
+import { drawIcon } from '../ui/pixelIcons.js';
 import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
+import { drawHeldWeapon } from './weapon.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -127,6 +129,7 @@ function drawSpriteEntity(e, p, s) {
   } // boss/elit hâlesi
   g.globalAlpha = me && p.invuln > 0 ? 0.45 : 1;
   drawSprite(e, s);
+  if (me) drawHeldWeapon(p);
   g.globalAlpha = 1;
   drawStatusRings(e);
   drawHpBar(e, p);
@@ -184,7 +187,7 @@ export function drawEntity(e, p) {
   if (e.icon) {
     g.font = '16px system-ui';
     g.textAlign = 'center';
-    g.fillText(e.icon, e.x, e.y + 6);
+    drawIcon(g, e.icon, e.x, e.y + 6, 16);
     g.textAlign = 'left';
   }
   if (e.hurt > 0) {

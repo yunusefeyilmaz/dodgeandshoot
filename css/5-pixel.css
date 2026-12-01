@@ -127,6 +127,25 @@ aside.tdetail,
     inset 0 2px 0 #ffffff1a;
 }
 
+/* ---------- 6b. Piksel ikonlar (emoji yerine; src/ui/pixelIcons.js ekler). Boyut yazı boyutuna göre (1em) ---------- */
+.pxi {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background-image: url('../assets/ui/icons.png');
+  background-size: calc(var(--pxi-cols, 16) * 1.15em) calc(var(--pxi-rows, 5) * 1.15em);
+  background-position: calc(var(--x) * -1.15em) calc(var(--y) * -1.15em);
+  image-rendering: pixelated;
+  font-style: normal;
+  color: transparent; /* içindeki emoji metni gizli (yalnız textContent/erişilebilirlik için) */
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 2em;
+  line-height: 1;
+  filter: drop-shadow(1px 1px 0 #000a);
+}
+
 /* ---------- 7. Başlıklar: harf aralığı piksel fontta daha dar okunur; bulanık gölge yerine sert gölge ---------- */
 h1,
 h2,

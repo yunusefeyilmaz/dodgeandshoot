@@ -13,7 +13,7 @@ import {
   drawDamageTexts,
 } from './fx.js';
 import { drawEntities, drawOrbits, drawBossNames } from './entities.js';
-import { loadSprites } from './sprites.js';
+import { loadSprites, drawGhosts } from './sprites.js';
 import { loadVfx, drawVfx, endProjFrame } from './vfx.js';
 import {
   drawGround,
@@ -73,6 +73,7 @@ export function render() {
   drawTelegraphs();
   drawTargetMark();
   drawBeamLines();
+  drawGhosts(); // dash hayaletleri
   drawEntities(p);
   drawOrbits();
   drawVfx('over'); // vuruş kıvılcımları, mermi çarpmaları

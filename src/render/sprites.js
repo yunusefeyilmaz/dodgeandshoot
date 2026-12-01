@@ -4,11 +4,13 @@
 import { state } from '../core/state.js';
 import { g } from './canvas.js';
 import { SPRITE_MAP } from './spriteMap.js';
+import { spawnVfx } from './vfx.js';
 
 const DIR = 'assets/vendor/0x72/';
 const anims = {}; // 'knight_m_run_anim' -> [[x,y,w,h], ...]
 let atlas = null, // yüklenmiş atlas görseli
   white = null, // aynı atlasın beyaz silueti (vuruş parlaması)
+  blue = null, // mavi silüet (dash hayaletleri)
   started = false;
 
 export function loadSprites() {
@@ -30,20 +32,21 @@ export function loadSprites() {
       }
       // boşlukları at (kaynakta 'zombie_anim_f10' gibi numara hataları var; döngü sırası yine doğru kalır)
       for (const k in anims) anims[k] = anims[k].filter(Boolean);
-      white = silhouette(img);
+      white = silhouette(img, '#fff');
+      blue = silhouette(img, '#6fd3ff');
       atlas = img;
     })
     .catch((err) => console.warn('Sprite atlası yüklenemedi, şekiller kullanılacak.', err));
 }
 
-function silhouette(img) {
+function silhouette(img, col) {
   const c = document.createElement('canvas');
   c.width = img.width;
   c.height = img.height;
   const x = c.getContext('2d');
   x.drawImage(img, 0, 0);
   x.globalCompositeOperation = 'source-in';
-  x.fillStyle = '#fff';
+  x.fillStyle = col;
   x.fillRect(0, 0, c.width, c.height);
   return c;
 }
@@ -77,17 +80,49 @@ function track(e, now) {
   return now - (e._movedAt || 0) < 120;
 }
 
-// Bir kareyi ayak noktası (x, footY) altta-ortada olacak şekilde çizer.
-function blit(src, f, x, footY, k, flip) {
+// Bir kareyi ayak noktası (x, footY) altta-ortada olacak şekilde çizer. qx/qy: ezilme-uzama çarpanı.
+function blit(src, f, x, footY, k, flip, qx = 1, qy = 1) {
   const [sx, sy, sw, sh] = f;
   const w = sw * k,
     h = sh * k;
   g.save();
   g.imageSmoothingEnabled = false;
   g.translate(Math.round(x), Math.round(footY));
-  if (flip) g.scale(-1, 1);
+  g.scale(flip ? -qx : qx, qy);
   g.drawImage(src, sx, sy, sw, sh, -w / 2, -h, w, h);
   g.restore();
+}
+
+// Saldırı nabzı: herhangi bir yeteneğin bekleme süresi yeniden dolduysa (yeni atış) 0→1→0 kısa nabız.
+function attackPulse(e, now) {
+  const seen = (e._cdSeen ??= {});
+  for (const id in e.cd) {
+    const c = e.cd[id];
+    if (c > (seen[id] ?? 0) + 0.05) {
+      e._atkAt = now;
+      e._atkId = id;
+    }
+    seen[id] = c;
+  }
+  const t = (now - (e._atkAt ?? -1e9)) / 150;
+  return t < 1 ? Math.sin(t * Math.PI) : 0;
+}
+export const lastAttack = (e) => [e._atkAt ?? -1e9, e._atkId];
+
+// Dash hayaletleri: atılış sırasında bırakılan, sönen mavi silüetler (varlıkların altında çizilir).
+const ghosts = [];
+export function drawGhosts() {
+  const now = performance.now();
+  let n = 0;
+  for (const q of ghosts) {
+    const a = 1 - (now - q.t0) / 260;
+    if (a <= 0) continue;
+    ghosts[n++] = q;
+    g.globalAlpha = a * 0.55;
+    blit(blue, q.f, q.x, q.y, q.k, q.flip);
+  }
+  ghosts.length = n;
+  g.globalAlpha = 1;
 }
 
 // Ölçek: sprite karesinin içeriği genişliğin ~%70'i; bu, çarpışma çapına (2r) oturacak şekilde büyütülür.
@@ -103,12 +138,26 @@ export function drawSprite(e, s) {
   const f = frames[Math.floor(now / (1000 / fps) + e._ph) % frames.length];
   const k = scaleFor(e, s, f);
   const footY = e.y + e.r * 0.9;
-  blit(atlas, f, e.x, footY, k, e._flip);
+  // saldırırken ezilip genişler; koşarken hafif zıplar
+  const atk = attackPulse(e, now),
+    bob = moving ? Math.abs(Math.sin((now / 1000) * 12 + e._ph)) * 0.06 : 0,
+    qx = 1 + atk * 0.16,
+    qy = 1 - atk * 0.12 + bob;
+  // dash: hayalet bırak (+ başlangıçta toz)
+  if (e.dashV) {
+    if (!e._dashing) spawnVfx('hitFrost', e.x, footY - 4, e.r * 1.3, {});
+    if (now - (e._ghostAt || 0) > 22) {
+      e._ghostAt = now;
+      ghosts.push({ x: e.x, y: footY, f, k, flip: e._flip, t0: now });
+    }
+  }
+  e._dashing = !!e.dashV;
+  blit(atlas, f, e.x, footY, k, e._flip, qx, qy);
   if (hurt) {
     // vuruş: beyaz siluet parlaması
     const a = g.globalAlpha;
     g.globalAlpha = a * Math.min(0.85, (e.hurt / 0.12) * 0.85);
-    blit(white, f, e.x, footY, k, e._flip);
+    blit(white, f, e.x, footY, k, e._flip, qx, qy);
     g.globalAlpha = a;
   }
 }

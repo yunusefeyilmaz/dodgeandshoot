@@ -3,6 +3,7 @@ import { state } from '../core/state.js';
 import { stat } from '../core/stats.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
+import { drawIcon } from '../ui/pixelIcons.js';
 
 // Vignette: can düştükçe kırmızılaşır + hasar yiyince flaş
 export function drawVignette(p) {
@@ -162,7 +163,7 @@ export function drawEdgeMarkers(ob) {
     g.font = '16px system-ui';
     g.textAlign = 'center';
     g.fillStyle = '#fff';
-    g.fillText(q.glyph, ax, ay + 6);
+    drawIcon(g, q.glyph, ax, ay + 6, 16);
     g.globalAlpha = 1;
   }
   g.textAlign = 'left';
