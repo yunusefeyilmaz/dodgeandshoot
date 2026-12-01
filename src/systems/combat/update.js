@@ -1,0 +1,137 @@
+import { state, dist } from '../../core/state.js';
+import { stat } from '../../core/stats.js';
+import { nearest } from '../../core/entity.js';
+import { burst, shake, updateFx } from '../fx.js';
+import { updateTele } from '../telegraph.js';
+import { sfx } from '../../core/audio.js';
+import { BAL } from '../../data/balance.js';
+import { SCRIPTS } from '../bossScripts.js';
+import { updateBuffs } from '../buffs.js';
+import { reviveIfPossible } from '../campaign.js';
+import { charCast } from '../characters.js';
+import { EFFECTS } from './effects.js';
+import { dealDamage } from './damage.js';
+import { tryDodge, enemyAI, updateOrbits, deathBlast } from './enemyAI.js';
+import { weaponExtras, updateProjectiles } from './projectiles.js';
+import { updateZones } from './zones.js';
+import { clampX, clampY } from './helpers.js';
+
+export function updateCombat(dt) {
+  state.fc = {
+    enemies: state.ents.filter((e) => e.team === 'e' && e.hp > 0 && !e.under),
+    friends: state.ents.filter((e) => e.team === 'p' && e.hp > 0 && !e.isPet),
+  };
+  const p = state.player;
+  for (const e of state.ents) {
+    if (e.crystal && e.owner.hp <= 0) e.hp = 0; // kristaller boss ile birlikte yok olur
+    e.hurt = Math.max(0, (e.hurt || 0) - dt);
+    e.barT = Math.max(0, (e.barT || 0) - dt);
+    if (e.slow && (e.slow.t -= dt) <= 0) e.slow = null;
+    if (e.shred && (e.shred.t -= dt) <= 0) e.shred = null;
+    if (e.lock > 0) e.lock -= dt;
+    if (e.poison) {
+      const z = e.poison;
+      z.acc += z.dps * dt;
+      z.tick -= dt;
+      z.t -= dt;
+      if (z.tick <= 0 || z.t <= 0) {
+        if (z.acc > 0)
+          dealDamage(z.src, e, z.acc, ['Status', 'Poison'], {
+            trueDmg: true,
+            type: 'poison',
+            ab: z.ab,
+          });
+        z.acc = 0;
+        z.tick = 0.5;
+      }
+      if (z.t <= 0) e.poison = null;
+    }
+    if (e.kx || e.ky) {
+      e.x = clampX(e.x + e.kx * dt);
+      e.y = clampY(e.y + e.ky * dt);
+      const f = Math.exp(-9 * dt);
+      e.kx *= f;
+      e.ky *= f;
+      if (Math.hypot(e.kx, e.ky) < 5) e.kx = e.ky = 0;
+    }
+    if (e.buffs.length) updateBuffs(e, dt);
+    if (e.stun > 0) {
+      e.stun -= dt;
+      if (e.team === 'e') continue;
+    }
+    if (e.dormant) {
+      if (dist(e, p) < 420 || e.hp < e.hpMax) e.dormant = false;
+      else continue;
+    } // elit kampı: oyuncu yaklaşana kadar uyur
+    const S = e.script && SCRIPTS[e.script];
+    if (e.dodge) tryDodge(e, dt);
+    if (e.team === 'e') {
+      if (S && S.custom) S.update(e, p, dt);
+      else enemyAI(e, p, dt);
+      if (S && S.tick) S.tick(e, p, dt);
+    }
+    if (!(e.lock > 0) && !e.under && !(e.stun > 0) && !(e.exposed > 0))
+      for (const ab of e.abilities) {
+        if (e.off && e.off[ab.id]) continue; // oyuncu bu skili kapattı
+        e.cd[ab.id] = Math.max(-dt, (e.cd[ab.id] || 0) - dt);
+        const t = nearest(e);
+        if (
+          e.cd[ab.id] <= 0 &&
+          t &&
+          dist(e, t) < (ab.range || 340) * stat(e, 'area', ab.tags)
+        ) {
+          const n = (e.wc[ab.id] = (e.wc[ab.id] || 0) + 1),
+            sg = stat(e, 'surge', ab.tags);
+          e.surging = sg > 0 && n % 3 === 0 ? sg : 0; // üçleme: her 3. saldırı güçlü
+          for (const fx of ab.effects) EFFECTS[fx.type](e, fx, ab);
+          weaponExtras(e, ab, n);
+          e.surging = 0;
+          if (e === state.player) charCast(e);
+          const as = ab.tags.includes('Weapon')
+            ? stat(e, 'attackSpeed', ab.tags)
+            : 1;
+          const cdv = Math.max(
+            ab.tags.includes('Weapon') ? BAL.minCd.weapon : BAL.minCd.skill,
+            (ab.cooldown * 100) /
+              (100 + stat(e, 'haste', ab.tags)) /
+              Math.min(3, as),
+          );
+          e.cd[ab.id] += cdv;
+          e.cdMax[ab.id] = cdv;
+          if (ab.suicide) e.hp = 0;
+          if (e.lock > 0) break;
+        }
+      }
+    if (e.orbits.length) updateOrbits(e, dt);
+  }
+  updateProjectiles(dt);
+  for (const e of state.ents)
+    if (e.hp <= 0 && e !== p) {
+      state.deaths.push({ x: e.x, y: e.y, r: e.r, col: e.col, t: 0.4 });
+      burst(e.x, e.y, e.col, e.boss ? 40 : 8, e.boss ? 320 : 160, 0.6);
+      sfx('kill');
+      if (e.boss) shake(0.8);
+      if (e.deathBlast) deathBlast(e);
+      else if (state.mut.explode && e.team === 'e' && !e.boss) {
+        e.deathBlast = { radius: 70, damage: 18 };
+        deathBlast(e);
+      }
+    }
+  state.projs = state.projs.filter((x) => x.life > 0);
+  state.ents = state.ents.filter((e) => e === p || e.hp > 0);
+  state.fx = state.fx.filter((f) => (f.t -= dt) > 0);
+  state.deaths = state.deaths.filter((d) => (d.t -= dt) > 0);
+  state.lines = state.lines.filter((l) => (l.t -= dt) > 0);
+  for (const x of state.texts) {
+    x.t -= dt;
+    x.y += x.vy * dt;
+  }
+  state.texts = state.texts.filter((x) => x.t > 0);
+  state.flash = Math.max(0, state.flash - dt * 2.5);
+  p.hp = Math.min(stat(p, 'maxHp'), p.hp + stat(p, 'regen') * dt);
+  updateZones(dt);
+  updateTele(dt);
+  updateFx(dt);
+  state.fc = null;
+  if (p.hp <= 0 && !reviveIfPossible(p, stat(p, 'maxHp'))) state.over = true;
+}
