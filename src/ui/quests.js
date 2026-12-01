@@ -1,5 +1,5 @@
 import { state } from '../core/state.js';
-import { objectiveInfo } from '../systems/objectives.js';
+import { objectiveInfo } from '../systems/run/objectives.js';
 // Sol taraftaki GÖREVLER listesi (MMO tarzı): tur hedefi, boss, mini boss, elit kampı, haritadaki olaylar. at: konumu olan (tıklanabilir) girdiler.
 const m = (a, p) => Math.round(Math.hypot(a.x - p.x, a.y - p.y) / 10);
 let seq = 0;

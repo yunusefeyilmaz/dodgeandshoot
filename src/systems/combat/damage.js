@@ -4,11 +4,11 @@ import { stat } from '../../core/stats.js';
 import { emit } from '../../core/events.js';
 import { foes } from '../../core/entity.js';
 import { burst, shake } from '../fx.js';
-import { addTele } from '../telegraph.js';
+import { addTele } from './telegraph.js';
 import { sfx } from '../../core/audio.js';
 import { BAL } from '../../data/balance.js';
-import { SCRIPTS, checkPhase } from '../bossScripts.js';
-import { perfectDodge } from '../dash.js';
+import { SCRIPTS, checkPhase } from '../boss/bossScripts.js';
+import { perfectDodge } from '../player/dash.js';
 import { ccOn, reach, resistFactor } from './helpers.js';
 
 export const DMG_COL = {

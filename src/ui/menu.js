@@ -16,11 +16,11 @@ import {
   buyNode,
   resetTree,
   isUnlocked,
-} from '../systems/meta.js';
-import { startRun } from '../systems/run.js';
+} from '../systems/meta/bossTree.js';
+import { startRun } from '../systems/run/run.js';
 import { MAP_LIST } from '../data/maps.js';
 import { guideList, tipOf } from '../data/tips.js';
-import { acc } from '../systems/progress.js';
+import { acc } from '../systems/meta/progress.js';
 import { applyLayout, toggleFullscreen } from './touch.js';
 import {
   REWARDS,
@@ -41,7 +41,7 @@ import {
   buyPerk,
   resetPerks,
   starReq,
-} from '../systems/campaign.js';
+} from '../systems/meta/campaign.js';
 import {
   charMeta,
   isCharUnlocked,
@@ -50,7 +50,7 @@ import {
   charOwned,
   buyCharNode,
   resetCharTree,
-} from '../systems/characters.js';
+} from '../systems/player/characters.js';
 import { renderTree } from './tree.js';
 import { nodeGlyph, statGlyph, CLASS_GLYPH, cardGlyph } from './icons.js';
 import { setTip } from './tooltip.js';

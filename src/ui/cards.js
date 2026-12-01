@@ -6,28 +6,28 @@ import { discover, meta } from '../core/save.js';
 import { sfx } from '../core/audio.js';
 import { CARDS } from '../data/cards.js';
 import { CLASSES } from '../data/classes.js';
-import { addClass } from '../systems/classes.js';
+import { addClass } from '../systems/player/classes.js';
 import {
   weaponUpgrades,
   freeLevel,
   isMax,
   levelOf,
-} from '../systems/upgrades.js';
+} from '../systems/player/upgrades.js';
 import { stepAt } from '../data/upgrades.js';
-import { xpNeed } from '../systems/rewards.js';
+import { xpNeed } from '../systems/run/rewards.js';
 import { burst, ring } from '../systems/fx.js';
 import { showOverlay, hideOverlay, btn, overlayKind } from './overlay.js';
 import { setTip } from './tooltip.js';
 import { previewParts, cardGlyph } from './icons.js';
 import { LABELS, fmtStat } from '../core/labels.js';
-import { powerRating, fmtPower } from '../systems/progress.js';
+import { powerRating, fmtPower } from '../systems/meta/progress.js';
 import {
   SYN,
   synPreview,
   evoHint,
   recount,
   tierFor,
-} from '../systems/synergy.js';
+} from '../systems/player/synergy.js';
 export const picked = state.picked;
 
 // ——— Kart bileşeni: nadirliğe göre çerçeve, büyük simge, stat farkı (önce → sonra), güç artışı, bağ (sinerji) kademesi, evrim ilerlemesi ———

@@ -1,7 +1,7 @@
 import { state } from '../core/state.js';
 import { ABILITIES } from './abilities.js';
 import { PETS } from './pets.js';
-import { addPet } from '../systems/pets.js';
+import { addPet } from '../systems/player/pets.js';
 const m = (stat, value, op = 'add', tag) => ({ stat, op, value, tag });
 // requires: o kart bu oyunda alınmadan çıkmaz · repeat: tekrar çıkabilir (sıradanlar) · cond: ek koşul · codex: başarılar sekmesinde listelenir
 const C = (name, rarity, desc, mods, o = {}) => ({

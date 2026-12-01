@@ -2,7 +2,7 @@ import { state, toast } from '../../core/state.js';
 import { meta } from '../../core/save.js';
 import { sfx } from '../../core/audio.js';
 import { questList, setWaypoint } from '../quests.js';
-import { objectiveInfo } from '../../systems/objectives.js';
+import { objectiveInfo } from '../../systems/run/objectives.js';
 import { $ } from './dom.js';
 import { hudState } from './hudState.js';
 

@@ -3,7 +3,7 @@ import { meta } from '../core/save.js';
 import { ABILITIES } from '../data/abilities.js';
 import { CHARS, xpFor, MAX_CHAR_LEVEL } from '../data/characters.js';
 import { REWARDS, accNeed, titleOf, MAX_ACC, rwText } from '../data/account.js';
-import { acc, fmtPower } from '../systems/progress.js';
+import { acc, fmtPower } from '../systems/meta/progress.js';
 import { tipOf } from '../data/tips.js';
 // Koşu sonu / zafer ekranı: rekorlar, hedefler, animasyonlu kalıcı ilerleme (Ruh, karakter XP, hesap rütbesi, yeni ödüller)
 const fmtTime = (s) =>

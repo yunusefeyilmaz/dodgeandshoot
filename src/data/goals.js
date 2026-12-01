@@ -1,5 +1,5 @@
 import { meta } from '../core/save.js';
-import { SYN_MAXTIER } from '../systems/synergy.js';
+import { SYN_MAXTIER } from '../systems/player/synergy.js';
 // KOŞU HEDEFLERİ: her koşuda 3 mini hedef (kolay/orta/zor). Bitirince anında Ruh + Hesap XP. Kısa vadeli "bir tur daha" kancası.
 const base = (s) => s.goalBase || { dodges: 0, evos: 0 };
 export const GOALS = [

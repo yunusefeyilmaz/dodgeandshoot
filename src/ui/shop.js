@@ -10,13 +10,13 @@ import {
   levelOf,
   isMax,
   weaponUpgrades,
-} from '../systems/upgrades.js';
-import { petNodes } from '../systems/pets.js';
+} from '../systems/player/upgrades.js';
+import { petNodes } from '../systems/player/pets.js';
 import { sfx } from '../core/audio.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
 import { renderTree } from './tree.js';
 import { previewParts, statGlyph } from './icons.js';
-import { powerRating, fmtPower } from '../systems/progress.js';
+import { powerRating, fmtPower } from '../systems/meta/progress.js';
 // Yükseltmeler ekranı (ağaç). Tooltip: ne artıyor, şu anki -> sonraki değer, örnek hasar, maliyet.
 const owner = (u) =>
   u.pet

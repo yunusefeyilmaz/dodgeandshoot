@@ -2,7 +2,7 @@ import { state } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { foes } from '../../core/entity.js';
 import { burst } from '../fx.js';
-import { pillarBlocks } from '../arena.js';
+import { pillarBlocks } from '../boss/arena.js';
 import { dealDamage } from './damage.js';
 import { EFFECTS } from './effects.js';
 import { reach } from './helpers.js';

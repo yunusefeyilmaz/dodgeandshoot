@@ -1,8 +1,8 @@
 import { state } from '../core/state.js';
 import { meta } from '../core/save.js';
-import { tryDash } from '../systems/dash.js';
-import { interact } from '../systems/pois.js';
-import { calcZoom } from '../systems/render.js';
+import { tryDash } from '../systems/player/dash.js';
+import { interact } from '../systems/run/pois.js';
+import { calcZoom } from '../render/canvas.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
 // ——— MOBİL / TABLET: dokunmatik kontroller + ekran sınıfları ———
 // Sol yarıda herhangi bir yere dokun-sürükle: yüzen joystick (analog). Sağ altta DASH, yanında bağlamsal ETKİLEŞİM düğmesi.

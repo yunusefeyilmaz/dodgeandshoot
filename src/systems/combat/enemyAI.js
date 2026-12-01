@@ -2,7 +2,7 @@ import { state, dist } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { foes } from '../../core/entity.js';
 import { burst, shake } from '../fx.js';
-import { addTele } from '../telegraph.js';
+import { addTele } from './telegraph.js';
 import { sfx } from '../../core/audio.js';
 import { dealDamage } from './damage.js';
 import { EFFECTS } from './effects.js';

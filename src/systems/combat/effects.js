@@ -2,8 +2,8 @@ import { state, dist, rnd } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { foes, nearest } from '../../core/entity.js';
 import { burst, shake } from '../fx.js';
-import { addTele } from '../telegraph.js';
-import { addBuff } from '../buffs.js';
+import { addTele } from './telegraph.js';
+import { addBuff } from './buffs.js';
 import { dealDamage } from './damage.js';
 import { clampX, clampY, reach, power, fxStyle } from './helpers.js';
 

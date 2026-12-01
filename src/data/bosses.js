@@ -1,7 +1,7 @@
 import { defineBoss } from './enemyFactories.js';
 
 // Her 5 turda bir boss. Liste bitince başa döner, her döngüde %75 güçlenir. Özel: Hulud, Nel·Don·Peshce, Itsugo. Kendi tasarımlarım: Kaboom, Rüzgar Efendisi, Vesper, Kronos, Raiden. Sondaki 11 boss anime esinli (kendi skilleri, fazları (SCRIPTS) ve arena mekaniği var).
-// arena: boss arena mekaniği (systems/arena.js MECH tablosu). Demir Titan'ın kalkan kristalleri: bossScripts.js 'titan'
+// arena: boss arena mekaniği (systems/boss/arena.js MECH tablosu). Demir Titan'ın kalkan kristalleri: systems/boss/bossScripts.js 'titan'
 // absorb: bu etiketli hasar bossu iyileştirir (oyuncu o skili kapatmalı)
 export const BOSSES = [
   defineBoss(

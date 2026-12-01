@@ -3,7 +3,7 @@ import { stat } from '../../core/stats.js';
 import { RARITIES } from '../../core/rarity.js';
 import { WEAPONS } from '../../data/weapons.js';
 import { CARDS } from '../../data/cards.js';
-import { dashState, dashRecharge } from '../../systems/dash.js';
+import { dashState, dashRecharge } from '../../systems/player/dash.js';
 import { syncIcons, glyphOf, abTip, cardTip, cardGlyph } from '../icons.js';
 import { $ } from './dom.js';
 

@@ -1,5 +1,5 @@
 import { state } from '../core/state.js';
-import { passiveInfo } from '../systems/characters.js';
+import { passiveInfo } from '../systems/player/characters.js';
 import { CHARS } from '../data/characters.js';
 import { setTip } from './tooltip.js';
 // Karakter pasif çubuğu (sol üst): Öfke / Nişan / Gölge / Arkana / Ruh sayacı
