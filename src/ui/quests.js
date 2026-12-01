@@ -1,6 +1,6 @@
 import { state } from '../core/state.js';
 import { objectiveInfo } from '../systems/run/objectives.js';
-// Sol taraftaki GÖREVLER listesi (MMO tarzı): tur hedefi, boss, mini boss, elit kampı, haritadaki olaylar. at: konumu olan (tıklanabilir) girdiler.
+// Sol taraftaki GÖREVLER listesi (MMO tarzı): tur hedefi, boss, mini boss, elit kampı. at: konumu olan (tıklanabilir) girdiler.
 const m = (a, p) => Math.round(Math.hypot(a.x - p.x, a.y - p.y) / 10);
 let seq = 0;
 export function questList() {
@@ -52,33 +52,24 @@ export function questList() {
       status: 'run',
       at: { x: mi.x, y: mi.y },
     });
-  for (const q of state.pois.slice(0, 5)) {
+  // Haritadaki keşif noktaları (sandık, sunak, tüccar…) görev DEĞİL: haritada ve ekran kenarı oklarında
+  // görünürler. Listede yalnız savaş görevi olan elit kampları kalır.
+  for (const q of state.pois) {
+    if (q.type !== 'camp') continue;
     q.id = q.id || 'p' + ++seq;
-    if (q.type === 'camp') {
-      const alive = q.members.filter(
-        (e) => e.hp > 0 && state.ents.includes(e),
-      ).length;
-      L.push({
-        id: q.id,
-        head: 'KAMP',
-        icon: q.glyph,
-        title: 'Elit Kampı',
-        sub: alive + '/' + q.members.length + ' elit · ' + m(q, p) + ' m',
-        frac: 1 - alive / q.members.length,
-        status: 'run',
-        at: q,
-      });
-    } else
-      L.push({
-        id: q.id,
-        head: 'KEŞİF',
-        icon: q.glyph,
-        title: q.name,
-        sub: m(q, p) + ' m',
-        frac: null,
-        status: 'run',
-        at: q,
-      });
+    const alive = q.members.filter(
+      (e) => e.hp > 0 && state.ents.includes(e),
+    ).length;
+    L.push({
+      id: q.id,
+      head: 'KAMP',
+      icon: q.glyph,
+      title: 'Elit Kampı',
+      sub: alive + '/' + q.members.length + ' elit · ' + m(q, p) + ' m',
+      frac: 1 - alive / q.members.length,
+      status: 'run',
+      at: q,
+    });
   }
   return L;
 }

@@ -27,6 +27,10 @@ export function loadTiles() {
     i.src = src;
   }
 }
+// Tek karo kaynağı (harita objeleri için): {img, sx, sy} ya da null.
+export const sheetTile = (sheet, i) =>
+  img[sheet] ? { img: img[sheet], sx: (i % COLS[sheet]) * 16, sy: Math.floor(i / COLS[sheet]) * 16 } : null;
+
 // Zemin çizilebilir mi? (dekor önbelleği bu değişince yeniden kurulur)
 export const tilesReady = () => loaded === 3 && !!atlasImage();
 

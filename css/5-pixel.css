@@ -157,3 +157,265 @@ h4,
   letter-spacing: 0.06em;
   text-shadow: 2px 2px 0 #000;
 }
+
+/* =====================================================================
+   HUD v3 — sol üst karakter çerçevesi, görev takipçisi, sağ üst menü, alt yetenek çubuğu.
+   Tek dil: koyu panel + bronz çerçeve, kare kutular, 2x piksel ikonlar.
+   ===================================================================== */
+:root {
+  --panel: #120d19f0;
+  --panel2: #0b0910f0;
+}
+
+/* ---------- Sol üst: karakter çerçevesi (portre + can + XP + altın/güç) ---------- */
+#tl {
+  width: 268px;
+  gap: 6px;
+}
+#hero {
+  gap: 10px;
+  padding: 0 2px 0 0; /* çerçeve kalınlığı (16px) iç boşluğu da sağlar */
+  background: var(--panel);
+  border: 16px solid;
+  border-image: url('../assets/ui/frame-bronze.png') 16 / 16px / 0 stretch;
+  box-shadow: 4px 4px 0 #000a;
+}
+#badge {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 0 !important;
+  background: #0b0910;
+  box-shadow:
+    inset 0 0 0 2px #000,
+    0 0 0 2px var(--gold2);
+}
+#badge::before {
+  display: none;
+}
+#bPort {
+  position: absolute;
+  inset: 4px;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  display: none;
+}
+#badge.port #bPort {
+  display: block;
+}
+#badge.port #bIco {
+  display: none;
+}
+#bLv {
+  right: -8px;
+  bottom: -8px;
+  min-width: 24px;
+  height: 22px;
+  border-radius: 0 !important;
+  font: 700 13px/22px var(--pixel);
+  box-shadow:
+    0 0 0 2px #000,
+    2px 2px 0 #000a;
+}
+#vit {
+  gap: 5px;
+}
+.bar.hp {
+  height: 20px;
+}
+.bar.hp span {
+  font: 700 12px/20px var(--pixel);
+  text-shadow: 1px 1px 0 #000;
+}
+.bar.xp {
+  height: 8px;
+}
+.bar.xp span {
+  display: none; /* sayı ipucunda */
+}
+#chips {
+  gap: 4px;
+  margin-top: -2px;
+}
+#tl .chip {
+  padding: 3px 9px;
+  font: 700 13px var(--pixel);
+  background: var(--panel2);
+  border: 2px solid #3a2e22;
+  box-shadow: 2px 2px 0 #000a;
+}
+
+/* sınıf kaynağı (öfke, ruh vb.): ince başlık + ince çubuk, ayrı kalın panel değil */
+#cpass {
+  padding: 5px 8px 6px;
+  background: var(--panel2);
+  border: 2px solid #3a2e22;
+  border-image: none;
+  box-shadow: 2px 2px 0 #000a;
+}
+#cpass .cn {
+  font: 700 10px var(--pixel);
+  letter-spacing: 0.12em;
+  margin-bottom: 3px;
+}
+#cpass .bar {
+  height: 10px;
+}
+#cpass .bar span {
+  font: 700 9px/10px var(--pixel);
+}
+
+/* ---------- Görev takipçisi: HEDEFLER ve GÖREVLER aynı kart dili ---------- */
+#goals:not(:empty),
+#quests {
+  padding: 8px 10px 9px;
+  background: var(--panel);
+  border: 2px solid #3a2e22;
+  border-image: none;
+  box-shadow: 3px 3px 0 #000a;
+}
+#goals h6,
+.qtitle {
+  margin: 0 0 6px;
+  padding: 0 0 4px;
+  font: 700 11px var(--pixel) !important;
+  letter-spacing: 0.16em !important;
+  color: var(--gold) !important;
+  border-bottom: 2px solid #3a2e22 !important;
+}
+#quests {
+  width: 268px;
+}
+.goal {
+  font-size: 12px;
+}
+.goal i {
+  height: 4px;
+}
+.q {
+  margin: 0 0 4px;
+  padding: 5px 8px 6px;
+  background: #0b091099;
+  border: 0;
+  border-left: 3px solid var(--bronze);
+  animation: none;
+}
+.q:last-child {
+  margin-bottom: 0;
+}
+.q .qh {
+  font: 700 9px var(--pixel);
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+.q .qt {
+  font: 700 13px var(--pixel);
+}
+.q.go {
+  cursor: pointer;
+}
+.q.go:hover {
+  background: #2a2036cc;
+}
+
+/* ---------- Üst orta: tur kutusu ---------- */
+#tc {
+  padding: 0 6px;
+  background: var(--panel);
+  border: 16px solid;
+  border-top-width: 0;
+  border-image: url('../assets/ui/frame-bronze.png') 0 16 16 / 0 16px 16px / 0 stretch;
+  box-shadow: 4px 4px 0 #000a;
+}
+#wave {
+  font: 700 18px var(--pixel);
+  letter-spacing: 0.1em;
+}
+.pip {
+  width: 22px;
+  height: 22px;
+  font: 700 11px var(--pixel);
+}
+#startBtn {
+  font: 700 14px var(--pixel);
+  padding: 7px 20px;
+  border: 0;
+  border-image: url('../assets/ui/frame-gold.png') 16 / 12px / 0 stretch;
+  animation: none;
+  box-shadow:
+    inset 0 -3px 0 #0004,
+    3px 3px 0 #000a;
+}
+#tc label {
+  font-size: 12px;
+  background: none;
+  color: var(--dim);
+}
+#toast {
+  top: auto;
+  bottom: 110px; /* üst bilgi kutusunun üstüne binmesin: yetenek çubuğunun üstünde */
+}
+
+/* ---------- Sağ üst: menü slotları (büyük 2x ikon, köşede tuş) ---------- */
+#tr {
+  gap: 6px;
+}
+#tr button {
+  width: 48px;
+  height: 48px;
+  background: var(--panel);
+  border: 2px solid var(--bronze);
+}
+#tr button .ic {
+  font-size: 28px; /* 1.15em ≈ 32 px: 16 px ikonun tam 2 katı */
+  line-height: 1;
+  filter: none;
+}
+#tr button .ic .pxi {
+  filter: drop-shadow(2px 2px 0 #000);
+}
+#tr button kbd {
+  right: 1px;
+  bottom: 1px;
+  font: 700 9px var(--pixel);
+  background: #000c;
+}
+#tr button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+/* ---------- Alt: yetenek çubuğu ---------- */
+#skills {
+  padding: 0;
+  background: var(--panel);
+  border: 16px solid;
+  border-image: url('../assets/ui/frame-bronze.png') 16 / 16px / 0 stretch;
+}
+#skills .ico {
+  width: 52px;
+  height: 52px;
+  font-size: 28px;
+  border: 2px solid var(--bronze);
+  background: #0b0910;
+}
+
+/* ---------- Ana menü: sade metin düğmeleri (ikon yığını yok) ---------- */
+.mm-btns button {
+  justify-content: center;
+  text-align: center;
+  font: 700 15px var(--pixel);
+  letter-spacing: 0.06em;
+  padding: 13px 10px;
+}
+.mm-btns button i {
+  color: var(--gold);
+  font-style: normal;
+}
+.rk-act span {
+  font-size: 13px;
+  color: #d8d2c2;
+}
+.tipline {
+  font-size: 13px;
+}

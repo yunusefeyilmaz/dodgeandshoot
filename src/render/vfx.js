@@ -27,7 +27,10 @@ const DEFS = {
   fireball: { seq: FZ + 'Fire_Ball/', n: 10, fps: 14 }, // 0-4 uçuş döngüsü, 5-9 çarpma
   wind: { seq: FZ + 'Wind/', n: 10, fps: 14 },
   water: { seq: FZ + 'Water/', n: 10, fps: 14 },
+  portal: { seq: FZ + 'Portal/', n: 10, fps: 10 }, // harita objesi: Risk Portalı (0-4 döngü)
 };
+// Yüklenmiş efekt kareleri (harita objeleri için): [{img,sx,sy,w,h}] ya da undefined.
+export const vfxFrames = (name) => anims[name];
 // state.fx 's' türü → efekt (slash vektör kalır: kılıç savurması kendi çizimiyle daha okunur)
 const FX_KIND = { fire: 'fire', poison: 'poison', ice: 'ice', dark: 'dark', heal: 'heal', bolt: 'bolt', quake: 'quake' };
 

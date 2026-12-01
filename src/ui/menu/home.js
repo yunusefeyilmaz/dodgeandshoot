@@ -30,30 +30,25 @@ export function mainScreen() {
     pct = al >= MAX_ACC ? 100 : (100 * a.xp) / need,
     nxt = REWARDS[al + 1],
     bn = accountBonus(al);
-  const track = [];
-  for (let lv = Math.max(2, al - 1); lv <= Math.min(MAX_ACC, al + 5); lv++)
-    track.push(
-      `<div class="trk ${lv <= al ? 'got' : lv === al + 1 ? 'next' : ''}" title="Sv ${lv}: ${rwText(REWARDS[lv])}"><em>${REWARDS[lv].icon}</em><small>Sv ${lv}</small></div>`,
-    );
+  // aktif bonuslar: ikon yığını yerine kısa metin
   const act = [
-    bn.gold && '🪙 +' + bn.gold,
-    bn.hp && '❤️ +' + bn.hp,
-    bn.dmg && '💥 +%' + Math.round(bn.dmg * 100),
-    bn.luck && '🍀 +' + bn.luck,
-    bn.reroll && '🔄 +' + bn.reroll,
-    bn.ban && '🚫 +' + bn.ban,
-    bn.card && '🎴 ×' + bn.card,
+    bn.gold && 'Altın +' + bn.gold,
+    bn.hp && 'Can +' + bn.hp,
+    bn.dmg && 'Hasar +%' + Math.round(bn.dmg * 100),
+    bn.luck && 'Şans +' + bn.luck,
+    bn.reroll && 'Yenile +' + bn.reroll,
+    bn.ban && 'Yasakla +' + bn.ban,
+    bn.card && 'Kart ×' + bn.card,
   ].filter(Boolean);
   M.innerHTML = `<div class="mm"><h1>DODGE<br>AND SHOOT</h1>
     <div class="mm-grid"><div class="mm-left"><button class="big go" id="mPlay">▶ OYNA</button>
-      <div class="mm-btns"><button id="mChars"><b>🎭</b>Karakterler</button><button id="mStars"><b>⭐</b>Yıldız Yetenekleri <i>${starPoints() ? '●' : ''}</i></button><button id="mCodex"><b>📖</b>Kodeks</button><button id="mAch"><b>🏆</b>Başarılar</button><button id="mGuide"><b>❓</b>Rehber</button><button id="mStat"><b>📊</b>İstatistikler</button><button id="mSet"><b>⚙️</b>Ayarlar</button></div></div>
+      <div class="mm-btns"><button id="mChars">Karakterler</button><button id="mStars">Yıldız Yetenekleri <i>${starPoints() ? '●' : ''}</i></button><button id="mCodex">Kodeks</button><button id="mAch">Başarılar</button><button id="mGuide">Rehber</button><button id="mStat">İstatistikler</button><button id="mSet">Ayarlar</button></div></div>
       <aside class="rank"><div class="rk-top"><div class="rk-badge" style="--xp:${pct}"><b>${al}</b></div><div><small>HESAP RÜTBESİ</small><h3>${titleOf(al)}</h3><small>${al >= MAX_ACC ? 'MAX' : a.xp + ' / ' + need + ' XP'}</small></div></div>
         <div class="rk-bar"><i style="width:${pct}%"></i></div>
         ${nxt ? `<div class="rk-next"><small>SIRADAKİ ÖDÜL · Sv ${al + 1}</small><b>${nxt.icon} ${rwText(nxt)}</b></div>` : '<div class="rk-next"><b>Tüm ödüller açık!</b></div>'}
-        <div class="rk-track">${track.join('')}</div>
         ${act.length ? '<div class="rk-act"><small>AKTİF BONUSLAR</small><span>' + act.join(' · ') + '</span></div>' : ''}
         <div class="rk-res"><span title="Ruh: karakter açar">👻 <b>${meta.souls || 0}</b></span><span title="Boss Puanı: silah ağacı">🏆 <b>${points()}</b></span><span title="Yıldız Puanı: yıldız yetenekleri">⭐ <b>${starPoints()}</b></span></div></aside></div>
-    <div class="dim tipline">💡 ${tipOf((Math.random() * 99) | 0)}</div>
+    <div class="dim tipline">${tipOf((Math.random() * 99) | 0)}</div>
     <div class="mfoot"><button id="mMute"></button><button id="mWipe">Kaydı sil</button><button id="mLang"></button></div></div>`;
   const mute = () =>
     ($('mMute').textContent =

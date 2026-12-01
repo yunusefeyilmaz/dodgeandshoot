@@ -51,9 +51,32 @@ function silhouette(img, col) {
   return c;
 }
 
+// Atlas animasyon kareleri ('coin_anim', 'chest_full_open_anim' …): [[x,y,w,h], …] ya da null.
+export const atlasAnim = (name) => (atlas && anims[name]) || null;
+
 // Atlas'tan tek kare (silah/eşya gibi statik sprite'lar): [x,y,w,h] ya da null.
 export const atlasFrame = (name) => (atlas && anims[name] ? anims[name][0] : null);
 export const atlasImage = () => atlas;
+
+// HUD portresi: sınıfın kahraman sprite'ının üst gövdesi, bekleme animasyonuyla (kare değişince çizilir).
+// cv: 20x20 piksellik tuval (CSS ile büyütülür). Atlas hazır değilse false.
+export function drawPortrait(cv, charId) {
+  const s = atlas && SPRITE_MAP['hero_' + (charId || 'warrior')],
+    fr = s && pick(s.base, 'idle');
+  if (!cv || !fr) return false;
+  const i = Math.floor(performance.now() / 160) % fr.length,
+    key = s.base + i;
+  if (cv._k === key) return true;
+  cv._k = key;
+  const c = cv.getContext('2d'),
+    [sx, sy, sw, sh] = fr[i];
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.imageSmoothingEnabled = false;
+  // karenin üst kısmı (baş + gövde), ortalanmış
+  const top = Math.max(0, sh - 22);
+  c.drawImage(atlas, sx, sy + top, sw, Math.min(20, sh), (cv.width - sw) / 2, 1, sw, Math.min(20, sh));
+  return true;
+}
 
 // Taban addan animasyon seçer: istenen tür → idle → tek '_anim' şeridi.
 function pick(base, kind) {

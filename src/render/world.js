@@ -5,6 +5,7 @@ import { RARITIES } from '../core/rarity.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawIcon } from '../ui/pixelIcons.js';
+import { drawPoiSprite, drawCoin, drawItemDrop, drawPillar } from './props.js';
 import { decorIsTiled } from './decor.js';
 
 // Zemin ızgarası + harita sınırı
@@ -51,10 +52,12 @@ export function drawPickups() {
     )
       continue; // ekran dışı çizilmez
     if (k.type === 'coin') {
+      if (drawCoin(k)) continue;
       g.fillStyle = '#e0b040';
       circle(k.x, k.y, 4);
       g.fill();
     } else {
+      if (drawItemDrop(k)) continue;
       const c = RARITIES[k.def.rarity].col;
       g.globalAlpha = 0.25;
       g.fillStyle = c;
@@ -94,12 +97,14 @@ export function drawArenaObjects() {
     g.stroke();
   }
   for (const q of state.arena.pillars) {
-    g.fillStyle = '#6a7080';
-    circle(q.x, q.y, q.r);
-    g.fill();
-    g.strokeStyle = '#cfd3dc';
-    g.lineWidth = 3;
-    g.stroke();
+    if (!drawPillar(q)) {
+      g.fillStyle = '#6a7080';
+      circle(q.x, q.y, q.r);
+      g.fill();
+      g.strokeStyle = '#cfd3dc';
+      g.lineWidth = 3;
+      g.stroke();
+    }
     g.fillStyle = '#000a';
     g.fillRect(q.x - 20, q.y - q.r - 12, 40, 5);
     g.fillStyle = '#ffd84f';
@@ -193,8 +198,19 @@ export function drawObjective(ob) {
 
 // Haritadaki olaylar (POI) + etkileşim yazısı
 export function drawPois() {
+  const pr = state.prompt;
   for (const q of state.pois) {
-    // haritadaki olaylar
+    // haritadaki olaylar: sprite (props.js); yoksa renkli halka + ikon
+    const near = !!pr && Math.abs(pr.x - q.x) < 2 && Math.abs(pr.y - q.y) < 2;
+    if (drawPoiSprite(q, near)) {
+      if (q.type === 'camp') {
+        g.strokeStyle = q.col;
+        g.lineWidth = 2;
+        circle(q.x, q.y, 120);
+        g.stroke();
+      }
+      continue;
+    }
     g.globalAlpha = 0.25;
     g.fillStyle = q.col;
     circle(q.x, q.y, 34 * (1 + Math.sin(performance.now() / 300 + q.x) * 0.08));

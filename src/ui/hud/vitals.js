@@ -5,6 +5,7 @@ import { xpNeed } from '../../systems/run/rewards.js';
 import { powerRating, fmtPower } from '../../systems/meta/progress.js';
 import { $ } from './dom.js';
 import { hudState } from './hudState.js';
+import { drawPortrait } from '../../render/sprites.js';
 
 // HP barı, XP barı, seviye rozeti, altın
 export function updateVitals(p) {
@@ -27,8 +28,10 @@ export function updateVitals(p) {
     $('bLv').classList.add('pop');
   }
   const ci = (CHARS[state.charId] || {}).icon || '🛡️';
-  if ($('bIco').textContent !== ci) $('bIco').textContent = ci;
-  $('coins').textContent = '🪙 ' + state.coins;
+  if ($('bIco').textContent !== ci) $('bIco').textContent = ci; // portre çizilemezse yedek
+  $('badge').classList.toggle('port', drawPortrait($('bPort'), state.charId));
+  const coins = '🪙 ' + state.coins; // yalnız değişince yaz (emoji→ikon dönüşümü her karede tetiklenmesin)
+  if ($('coins').textContent !== coins) $('coins').textContent = coins;
 }
 
 // güç puanı (2 karede bir) ve değişim oku

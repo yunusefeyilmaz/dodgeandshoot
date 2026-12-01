@@ -46,7 +46,7 @@ export function renderQuests() {
     (closed ? '▸ ' : '▾ ') + 'GÖREVLER' + (closed ? ' (' + L.length + ')' : '');
   if (box._t !== ttl) {
     box._t = ttl;
-    box.firstChild.textContent = ttl;
+    box.querySelector('.qtitle').textContent = ttl; // (firstChild boşluk metniydi: başlık iki kez görünüyordu)
   }
   const wp = state.waypoint;
   if (wp && wp.qid) {
