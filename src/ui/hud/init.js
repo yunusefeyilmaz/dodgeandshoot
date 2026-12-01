@@ -1,0 +1,147 @@
+import { state, toast } from '../../core/state.js';
+import { meta, save } from '../../core/save.js';
+import { toggleMute, sfx } from '../../core/audio.js';
+import { is, keyOf, keyName } from '../../core/keymap.js';
+import { LABELS, DESCS } from '../../core/labels.js';
+import { startWave } from '../../systems/waves.js';
+import { abandonRun } from '../../systems/tracking.js';
+import { openShop } from '../shop.js';
+import { hideOverlay, overlayKind, confirmBox } from '../overlay.js';
+import { setTip, tipOn } from '../tooltip.js';
+import { $, panels, open, anyOpen } from './dom.js';
+import { hudState } from './hudState.js';
+
+export function toggleQuests() {
+  meta.settings.questsClosed = !meta.settings.questsClosed;
+  save(true);
+  sfx('click');
+}
+export function refreshKbd() {
+  document.querySelectorAll('[data-p]').forEach((b) => {
+    const k = b.querySelector('kbd');
+    if (k) k.textContent = keyName(keyOf(b.dataset.p));
+  });
+  const sk = $('startBtn').querySelector('kbd');
+  if (sk) sk.textContent = keyName(keyOf('wave'));
+}
+function leaveRun() {
+  // oyun içinden ana menüye dönüş (onaylı)
+  if (state.mode !== 'run' || state.over) return;
+  confirmBox(
+    'Emin misin? Turu bitirip ana menüye dönmek istiyor musun?',
+    () => {
+      abandonRun();
+      location.reload();
+    },
+  );
+}
+function toggle(p) {
+  if (p === 'shop') {
+    if (overlayKind() === 'shop') hideOverlay();
+    else if (!overlayKind() && state.weapon) openShop();
+    return;
+  }
+  if (p === 'menu') {
+    if (!overlayKind()) leaveRun();
+    return;
+  }
+  panels[p].style.display = open(p) ? 'none' : 'block';
+}
+export function initHud() {
+  $('startBtn').onclick = startWave;
+  hudState.shopBtn = document.querySelector('[data-p=shop]');
+  $('auto').onchange = (e) => (state.wave.auto = e.target.checked);
+  document
+    .querySelectorAll('[data-p]')
+    .forEach(
+      (b) => (b.onclick = () => state.mode === 'run' && toggle(b.dataset.p)),
+    );
+  const tipHtml = (t, d) => () =>
+    '<b>' + t + '</b><div class="dim">' + d + '</div>';
+  tipOn(
+    $('hpf').parentElement,
+    tipHtml('Can', '0 olursa oyun biter. Tur bitince %25 yenilenir.'),
+  );
+  tipOn(
+    $('xpf').parentElement,
+    tipHtml('Deneyim', 'Dolunca level atlar ve bir kart seçersin.'),
+  );
+  tipOn(
+    $('coins'),
+    tipHtml('Seviye · Altın', 'Altın ile Yükseltmeler (B) ekranından stat alınır.'),
+  );
+  tipOn(
+    $('startBtn'),
+    tipHtml(
+      'Turu başlat',
+      'Sıradaki turu başlatır. Otomatik tur açıksa kendisi başlar.',
+    ),
+  );
+  tipOn(
+    $('auto').parentElement,
+    tipHtml('Otomatik tur', 'Tur bitince 2 sn sonra yeni tur kendiliğinden başlar.'),
+  );
+  const BUTTON_TIPS = {
+    inv: ['Envanter (I)', 'Itemlar burada. Tıklayıp satabilirsin.'],
+    stat: ['Statlar (C)', 'Tüm statlarını ve kartlarını gör.'],
+    cls: ['Sınıflar (K)', 'Sınıf slotların, kombolar. Sınıfı bırakabilirsin.'],
+    pet: ['Petler (P)', 'Petlerini ve skillerini yönet, bırak.'],
+    shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından stat al.'],
+    menu: ['Ana menü (Esc)', 'Turu bitirip ana menüye döner (onay sorar).'],
+  };
+  for (const k in BUTTON_TIPS)
+    tipOn(document.querySelector('[data-p=' + k + ']'), tipHtml(...BUTTON_TIPS[k]));
+  $('statGrid').onmouseover = (e) => {
+    const k = e.target.dataset && e.target.dataset.k;
+    setTip(
+      k
+        ? () =>
+            '<b>' + LABELS[k] + '</b><div class="dim">' + DESCS[k] + '</div>'
+        : null,
+    );
+  };
+  $('statGrid').onmouseleave = () => setTip(null);
+  $('ts').onmouseover = $('statGrid').onmouseover;
+  $('ts').onmouseleave = () => setTip(null);
+  addEventListener('keydown', (e) => {
+    if (is(e, 'mute')) {
+      toggleMute();
+      toast(meta.settings.mute ? 'Ses kapalı' : 'Ses açık');
+    }
+    if (state.mode !== 'run') return;
+    if (is(e, 'inv')) toggle('inv');
+    else if (is(e, 'stat')) toggle('stat');
+    else if (is(e, 'cls')) toggle('cls');
+    else if (is(e, 'pet')) toggle('pet');
+    else if (is(e, 'shop')) toggle('shop');
+    else if (is(e, 'quests')) toggleQuests();
+    else if (is(e, 'wave')) {
+      e.preventDefault();
+      if (!overlayKind()) startWave();
+    } else if (is(e, 'menu')) {
+      if (anyOpen())
+        Object.values(panels).forEach((p) => (p.style.display = 'none'));
+      else if (['shop', 'confirm', 'poi'].includes(overlayKind()))
+        hideOverlay();
+      else if (!overlayKind()) leaveRun();
+    }
+  });
+  document.querySelector('.qtitle').onclick = () => toggleQuests();
+  $('c').addEventListener('mousedown', (ev) => {
+    // düşmana tıkla: hedef kartı
+    if (state.mode !== 'run') return;
+    const x = state.view.x + ev.clientX,
+      y = state.view.y + ev.clientY;
+    let best = null,
+      bd = 1e9;
+    for (const e of state.ents)
+      if (e.team === 'e' && e.hp > 0 && !e.under) {
+        const d = Math.hypot(e.x - x, e.y - y) - e.r;
+        if (d < 14 && d < bd) {
+          bd = d;
+          best = e;
+        }
+      }
+    state.target = best;
+  });
+}
