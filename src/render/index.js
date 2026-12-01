@@ -13,6 +13,7 @@ import {
   drawDamageTexts,
 } from './fx.js';
 import { drawEntities, drawOrbits, drawBossNames } from './entities.js';
+import { loadSprites } from './sprites.js';
 import {
   drawGround,
   drawMagnetRange,
@@ -34,6 +35,7 @@ import {
 } from './overlays.js';
 
 export function render() {
+  loadSprites(); // ilk çağrıda atlası yüklemeye başlar; hazır olana dek şekiller çizilir
   const p = state.player;
   resetTransform();
   updateCamera(p);

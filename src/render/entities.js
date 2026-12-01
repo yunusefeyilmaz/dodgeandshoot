@@ -3,10 +3,10 @@
 import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle } from './canvas.js';
+import { spriteOf, drawSprite } from './sprites.js';
 
-// Gövde çizimi (SPRITE NOKTASI): ileride sprite/animasyon renderer'ı BURAYA takılacak
-// (e.id ile sprite anahtarı seçilip bulunamazsa aşağıdaki şekil çizimi yedek olarak kalacak).
-// Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
+// Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
+// Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
 function drawEntityBody(e) {
   // düşman şekilleri
   const r = e.r,
@@ -102,8 +102,39 @@ function drawHpBar(e, p) {
   }
 }
 
+// Sprite'lı varlık: yön çizgisi, kırmızı daire kızarması ve emoji ikon yerine sprite animasyonu.
+// Ayak altındaki renkli halka, aynı sprite'ı paylaşan farklı düşman türlerini ayırt ettirir.
+function drawSpriteEntity(e, p, s) {
+  const me = e === p;
+  g.fillStyle = '#0008';
+  g.beginPath();
+  g.ellipse(e.x, e.y + e.r * 0.8, e.r * 0.95, e.r * 0.38, 0, 0, 7);
+  g.fill(); // yer gölgesi
+  g.strokeStyle = me ? '#5cc8ff' : e.col;
+  g.globalAlpha = me ? 0.8 : 0.55;
+  g.lineWidth = 2;
+  g.beginPath();
+  g.ellipse(e.x, e.y + e.r * 0.8, e.r * 1.05, e.r * 0.45, 0, 0, 7);
+  g.stroke(); // tür/takım rengi halkası
+  g.globalAlpha = 1;
+  if (e.boss || e.mini) {
+    g.globalAlpha = 0.22 + 0.08 * Math.sin(performance.now() / 220);
+    g.fillStyle = e.col;
+    circle(e.x, e.y, e.r + 8);
+    g.fill();
+    g.globalAlpha = 1;
+  } // boss/elit hâlesi
+  g.globalAlpha = me && p.invuln > 0 ? 0.45 : 1;
+  drawSprite(e, s);
+  g.globalAlpha = 1;
+  drawStatusRings(e);
+  drawHpBar(e, p);
+}
+
 // Tek varlığı çizer (ekran dışı/under kontrolü çağıranda). p: oyuncu.
 export function drawEntity(e, p) {
+  const s = !e.segs && spriteOf(e);
+  if (s) return drawSpriteEntity(e, p, s);
   if (e.segs) {
     g.fillStyle = '#8a7430';
     for (let i = e.segs.length - 1; i >= 0; i--) {
@@ -165,8 +196,11 @@ export function drawEntity(e, p) {
   drawHpBar(e, p);
 }
 
-// Tüm görünür varlıkları çizer (ekran dışı olanlar atlanır).
+// Tüm görünür varlıkları çizer (ekran dışı olanlar atlanır). Ayak hizasına (y) göre sıralı:
+// uzun sprite'lar önde/arkada doğru üst üste biner.
+const visible = [];
 export function drawEntities(p) {
+  visible.length = 0;
   for (const e of state.ents) {
     if (e.under) continue;
     if (
@@ -177,8 +211,10 @@ export function drawEntities(p) {
         e.y > v.y + v.h + 90)
     )
       continue; // ekran dışı düşman çizilmez
-    drawEntity(e, p);
+    visible.push(e);
   }
+  visible.sort((a, b) => a.y + a.r - (b.y + b.r));
+  for (const e of visible) drawEntity(e, p);
 }
 
 export function drawOrbits() {

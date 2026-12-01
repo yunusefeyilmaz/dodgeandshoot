@@ -107,7 +107,15 @@ export function updateCombat(dt) {
   updateProjectiles(dt);
   for (const e of state.ents)
     if (e.hp <= 0 && e !== p) {
-      state.deaths.push({ x: e.x, y: e.y, r: e.r, col: e.col, t: 0.4 });
+      state.deaths.push({
+        x: e.x,
+        y: e.y,
+        r: e.r,
+        col: e.col,
+        t: 0.4,
+        spriteId: e.spriteId,
+        flip: e._flip,
+      });
       burst(e.x, e.y, e.col, e.boss ? 40 : 8, e.boss ? 320 : 160, 0.6);
       sfx('kill');
       if (e.boss) shake(0.8);

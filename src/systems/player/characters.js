@@ -219,6 +219,7 @@ function summon() {
     team: 'p',
     isPet: true,
     soldier: true,
+    spriteId: 'soldier',
     owner: p,
     x: p.x + (Math.random() - 0.5) * 60,
     y: p.y + (Math.random() - 0.5) * 60,

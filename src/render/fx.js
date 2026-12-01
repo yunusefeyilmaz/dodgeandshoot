@@ -2,6 +2,7 @@
 import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle } from './canvas.js';
+import { drawDeathSprite } from './sprites.js';
 
 export function drawFx(f) {
   // alan efektleri: ateş patlaması, buz kristalleri, yıldırım, zehir, kılıç savurması...
@@ -142,6 +143,7 @@ export function drawFx(f) {
 
 export function drawDeaths() {
   for (const d of state.deaths) {
+    if (drawDeathSprite(d)) continue;
     // ölüm: yassılıp yayılarak kaybolur (ezilme)
     const k = 1 - d.t / 0.4;
     g.save();

@@ -212,6 +212,8 @@ Object.assign(ENEMIES, {
     coin: 5,
   }),
 });
+// Harita düşmanlarına da kararlı id (sprite anahtarı = ENEMIES anahtarı)
+for (const [k, d] of Object.entries(ENEMIES)) d.id ??= k;
 export const MAPS = {
   forest: {
     id: 'forest',
