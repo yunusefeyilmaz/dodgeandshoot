@@ -4,6 +4,7 @@ import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle } from './canvas.js';
 import { spriteOf, drawSprite } from './sprites.js';
+import { trackHit } from './vfx.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -133,6 +134,7 @@ function drawSpriteEntity(e, p, s) {
 
 // Tek varlığı çizer (ekran dışı/under kontrolü çağıranda). p: oyuncu.
 export function drawEntity(e, p) {
+  trackHit(e); // yeni vuruşta kıvılcım efekti
   const s = !e.segs && spriteOf(e);
   if (s) return drawSpriteEntity(e, p, s);
   if (e.segs) {

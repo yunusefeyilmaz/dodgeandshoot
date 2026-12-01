@@ -3,9 +3,11 @@ import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle } from './canvas.js';
 import { drawDeathSprite } from './sprites.js';
+import { fxSprite } from './vfx.js';
 
 export function drawFx(f) {
   // alan efektleri: ateş patlaması, buz kristalleri, yıldırım, zehir, kılıç savurması...
+  if (fxSprite(f)) return; // sprite efekti başlatıldı (vfx.js çizer); yoksa aşağıdaki vektör çizim
   const k = 1 - f.t / 0.25,
     a = Math.min(1, f.t * 4),
     r = f.r * (0.5 + 0.5 * k),

@@ -48,6 +48,10 @@ function silhouette(img) {
   return c;
 }
 
+// Atlas'tan tek kare (silah/eşya gibi statik sprite'lar): [x,y,w,h] ya da null.
+export const atlasFrame = (name) => (atlas && anims[name] ? anims[name][0] : null);
+export const atlasImage = () => atlas;
+
 // Taban addan animasyon seçer: istenen tür → idle → tek '_anim' şeridi.
 function pick(base, kind) {
   return anims[`${base}_${kind}_anim`] || anims[`${base}_idle_anim`] || anims[`${base}_anim`];

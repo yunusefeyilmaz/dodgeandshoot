@@ -14,6 +14,7 @@ import {
 } from './fx.js';
 import { drawEntities, drawOrbits, drawBossNames } from './entities.js';
 import { loadSprites } from './sprites.js';
+import { loadVfx, drawVfx, endProjFrame } from './vfx.js';
 import {
   drawGround,
   drawMagnetRange,
@@ -36,6 +37,7 @@ import {
 
 export function render() {
   loadSprites(); // ilk çağrıda atlası yüklemeye başlar; hazır olana dek şekiller çizilir
+  loadVfx();
   const p = state.player;
   resetTransform();
   updateCamera(p);
@@ -55,6 +57,7 @@ export function render() {
   drawGround(th);
   drawMagnetRange(p);
   for (const f of state.fx) drawFx(f);
+  drawVfx('under'); // sprite patlamaları/büyüleri
   drawDeaths();
   drawRings();
   drawParticles();
@@ -65,12 +68,14 @@ export function render() {
   drawObjective(ob);
   drawPois();
   for (const pr of state.projs) drawProj(pr);
+  endProjFrame(); // kaybolan sprite mermiler için çarpma efekti
   drawZones();
   drawTelegraphs();
   drawTargetMark();
   drawBeamLines();
   drawEntities(p);
   drawOrbits();
+  drawVfx('over'); // vuruş kıvılcımları, mermi çarpmaları
   drawBossNames();
   drawDamageTexts();
   g.restore();
