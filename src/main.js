@@ -23,7 +23,7 @@ import { meta } from './core/save.js';
 import { initHud } from './ui/hud/init.js';
 import { updateHud } from './ui/hud/index.js';
 import { openCards, openClassPick } from './ui/cards.js';
-import { openMenu } from './ui/menu.js';
+import { openMenu } from './ui/menu/index.js';
 import { MAPS } from './data/maps.js';
 import './ui/achievements.js';
 import './i18n/index.js';
