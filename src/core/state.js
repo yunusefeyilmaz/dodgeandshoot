@@ -1,6 +1,6 @@
 // Oyunun tek paylaşılan durum nesnesi. Sistemler buradan okur/yazar.
-export const W = 3200,
-  H = 2400; // dünya boyutu (kamera bunun içinde gezer)
+export const W = 2400,
+  H = 1800; // dünya boyutu (oynanabilir alan; kamera oyuncuyu hep ortalar, dışarısı manzara)
 export const state = {
   touch: { x: 0, y: 0, active: false },
   ents: [],
@@ -14,6 +14,7 @@ export const state = {
   abStats: {},
   cardKills: {},
   pois: [],
+  obstacles: [], // haritadaki katı nesneler (taş, yıkıntı, ağaç): systems/run/obstacles.js
   prompt: null,
   curse: null,
   hitstop: 0,
@@ -76,8 +77,8 @@ export const state = {
     phase: 'idle',
     toSpawn: 0,
     timer: 0,
-    cd: 0,
-    auto: false,
+    cd: 4, // ilk tur: koşu başlayınca birkaç saniye hazırlık
+    auto: true, // otomatik tur varsayılan açık; oyuncu HUD'dan kapatabilir
     bossPending: false,
   },
   upgradeLevels: {},

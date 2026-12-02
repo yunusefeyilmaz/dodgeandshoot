@@ -153,7 +153,7 @@ export function trackHit(e) {
 // ---- mermiler
 // Mermi şekli → sprite. seq: Foozle uçuş döngüsü (0-4) + çarpma (5-9); atlas: 0x72 statik sprite (dik çizilmiş).
 const PROJ = {
-  fire: { seq: 'fireball', len: 7 }, // len: görüntü uzunluğu / mermi boyu (size)
+  fire: { seq: 'fireball', len: 4.6 }, // len: görüntü uzunluğu / mermi boyu (size)
   crescent: { seq: 'wind', len: 5 },
   glob: { seq: 'water', len: 5, tint: true },
   arrow: { atlas: 'weapon_arrow', len: 6 },

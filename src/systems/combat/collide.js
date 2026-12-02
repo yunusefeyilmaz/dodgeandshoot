@@ -1,4 +1,5 @@
 import { state, W, H } from '../../core/state.js';
+import { pushOut } from '../run/obstacles.js';
 // ——— ÇARPIŞMA: düşmanlar birbirinin, oyuncunun ve oyuncu düşmanların İÇİNDEN GEÇEMEZ ———
 // Konum düzeltmesi (soft constraint): üst üste binen çiftler kütle oranında ayrılır. Boss ağırdır (itilmez), oyuncu orta ağırlıktadır (düşmanları itebilir
 // ama içlerinden geçemez). Dash (dashV) ve dokunulmazlık sırasında oyuncu içinden geçebilir; atılan düşman da atılışı sırasında engellenmez.
@@ -31,7 +32,14 @@ export function updateCollisions() {
       continue;
     if (e.team === 'e' || e === p) L.push(e);
   }
-  if (L.length < 2) return;
+  if (L.length > 1) separate(L, p);
+  for (const e of L) {
+    pushOut(e, p); // harita engelleri (taş, yıkıntı, ağaç): içinden geçilmez
+    e.x = Math.min(W - e.r, Math.max(e.r, e.x));
+    e.y = Math.min(H - e.r, Math.max(e.r, e.y));
+  }
+}
+function separate(L, p) {
   grid.clear();
   for (let i = 0; i < L.length; i++) {
     const e = L[i],
@@ -79,9 +87,5 @@ export function updateCollisions() {
           b.y += ny * ov * wb;
         }
       }
-  }
-  for (const e of L) {
-    e.x = Math.min(W - e.r, Math.max(e.r, e.x));
-    e.y = Math.min(H - e.r, Math.max(e.r, e.y));
   }
 }

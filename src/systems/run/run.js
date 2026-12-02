@@ -4,6 +4,7 @@ import { WEAPONS } from '../../data/weapons.js';
 import { meta, discover, save } from '../../core/save.js';
 import { treeMods, treeParts } from '../meta/bossTree.js';
 import { initPois } from './pois.js';
+import { initObstacles } from './obstacles.js';
 import { pickMutators, MUTATORS } from '../../data/mutators.js';
 import { MAPS } from '../../data/maps.js';
 import { starPerkMods, hasPerk, STAR_PERKS } from '../meta/campaign.js';
@@ -51,6 +52,7 @@ export function startRun(id, opts = {}) {
     for (const [k, v] of Object.entries(mu.flags))
       state.mut[k] = typeof v === 'boolean' ? v : state.mut[k] * v;
   }
+  initObstacles(); // haritaya göre rastgele engeller (önce: olaylar bunların dışına yerleşir)
   initPois();
   toast('Shift: ATILMA — saldırı değmeden hemen önce atıl!');
   state.mode = 'run';
