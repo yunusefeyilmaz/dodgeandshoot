@@ -46,6 +46,7 @@ export const BAL = {
   bossHpPerWave: 0.1,
   bossHpQuad: 0.008,
   bossDmg: 1.6,
+  bossDmgEarly: [0.6, 0.8], // 1. boss (5. tur) %40, 2. boss (10. tur) %20 daha az vurur: öğrenme payı
   miniHp: 6,
   waveBase: 10,
   wavePerWave: 3.4, // harita %25 küçüldü: tur başına düşman ~%15 az

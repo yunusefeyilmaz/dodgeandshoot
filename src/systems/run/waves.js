@@ -124,7 +124,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
         (1 + 0.1 * state.heat) *
         (1 + (df - 1) * 0.6) *
         power *
-        (boss ? BAL.bossDmg : 1) *
+        (boss ? BAL.bossDmg * (BAL.bossDmgEarly[n / BOSS_EVERY - 1] ?? 1) : 1) *
         (elite ? 1.25 : 1),
     },
   });
