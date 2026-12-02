@@ -6,7 +6,7 @@ import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawIcon } from '../ui/pixelIcons.js';
 import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
-import { drawHeldWeapon } from './weapon.js';
+import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -130,6 +130,7 @@ function drawSpriteEntity(e, p, s) {
   g.globalAlpha = me && p.invuln > 0 ? 0.45 : 1;
   drawSprite(e, s);
   if (me) drawHeldWeapon(p);
+  else if (s.w && !e.under) drawEnemyWeapon(e, s.w, p);
   g.globalAlpha = 1;
   drawStatusRings(e);
   drawHpBar(e, p);

@@ -25,6 +25,79 @@ export function drawVignette(p) {
   }
 }
 
+// Karanlık: yarı saydam gölge (dışarısı seçilebilir ama tehlikeli), ışık çemberleri yumuşak kenarlı delik +
+// altın rün halkası; oyuncunun çevresinde küçük soluk bir ışık. Düşük çözünürlüklü ara tuvalde çizilir.
+let dk = null;
+function drawDarkness(D, p) {
+  const S = 0.5,
+    w = Math.ceil(v.w * S),
+    h = Math.ceil(v.h * S);
+  if (!dk) dk = document.createElement('canvas');
+  if (dk.width !== w || dk.height !== h) {
+    dk.width = w;
+    dk.height = h;
+  }
+  const c = dk.getContext('2d'),
+    now = performance.now(),
+    hole = (x, y, r, a) => {
+      const sx = (x - v.x) * S,
+        sy = (y - v.y) * S,
+        rr = r * S,
+        gr = c.createRadialGradient(sx, sy, rr * 0.55, sx, sy, rr * 1.12);
+      gr.addColorStop(0, 'rgba(0,0,0,' + a + ')');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = gr;
+      c.beginPath();
+      c.arc(sx, sy, rr * 1.12, 0, 6.2832);
+      c.fill();
+    };
+  c.globalCompositeOperation = 'source-over';
+  c.clearRect(0, 0, w, h);
+  // gölge: mor-siyah, nefes alır gibi hafifçe dalgalanır
+  c.fillStyle = 'rgba(8,3,20,' + (0.7 + Math.sin(now / 420) * 0.04) + ')';
+  c.fillRect(0, 0, w, h);
+  c.globalCompositeOperation = 'destination-out';
+  for (const l of D.lights) hole(l.x, l.y, l.r * (1 + Math.sin(now / 160 + l.x) * 0.015), 1);
+  hole(p.x, p.y, 70, 0.55); // oyuncu kendini görür (ama güvende değildir)
+  c.globalCompositeOperation = 'source-over';
+  g.imageSmoothingEnabled = true;
+  g.drawImage(dk, 0, 0, v.w, v.h);
+  // ışık çemberleri: altın kesik halka + iç parıltı + yükselen korlar
+  for (const l of D.lights) {
+    const x = l.x - v.x,
+      y = l.y - v.y;
+    g.strokeStyle = 'rgba(255,200,110,.22)';
+    g.lineWidth = 8;
+    g.beginPath();
+    g.arc(x, y, l.r - 2, 0, 6.2832);
+    g.stroke();
+    g.setLineDash([10, 7]);
+    g.lineDashOffset = -now / 70;
+    g.strokeStyle = '#f0c869';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.arc(x, y, l.r, 0, 6.2832);
+    g.stroke();
+    g.setLineDash([]);
+    for (let i = 0; i < 10; i++) {
+      const an = i * 0.628 + l.x,
+        ph = (now / 1400 + i * 0.137) % 1,
+        rr = l.r * (0.3 + ((i * 7) % 10) / 15);
+      g.fillStyle = 'rgba(255,210,120,' + (1 - ph) * 0.8 + ')';
+      g.fillRect(Math.round(x + Math.cos(an) * rr), Math.round(y + Math.sin(an) * rr * 0.6 - ph * 26), 3, 3);
+    }
+  }
+  // kalan süre: üstte ince çubuk
+  if (D.t > 0) {
+    const bw = 220,
+      k = Math.max(0, Math.min(1, D.t / 6));
+    g.fillStyle = 'rgba(0,0,0,.6)';
+    g.fillRect(v.w / 2 - bw / 2 - 2, 128, bw + 4, 8);
+    g.fillStyle = '#f0c869';
+    g.fillRect(v.w / 2 - bw / 2, 130, bw * k, 4);
+  }
+}
+
 // Ekran katmanları: karanlık, daralan çember, rüzgar
 export function drawArenaScreenLayers(p) {
   const A = state.arena;
@@ -32,32 +105,26 @@ export function drawArenaScreenLayers(p) {
     g.moveTo(x - v.x + rr, y - v.y);
     g.arc(x - v.x, y - v.y, rr, 0, 6.2832);
   };
-  if (A.dark) {
-    g.fillStyle = 'rgba(4,4,14,.82)';
-    g.beginPath();
-    g.rect(0, 0, v.w, v.h);
-    hole(p.x, p.y, 80);
-    for (const l of A.dark.lights) hole(l.x, l.y, l.r);
-    g.fill('evenodd');
-    g.strokeStyle = '#ffd84f';
-    g.lineWidth = 3;
-    for (const l of A.dark.lights) {
-      g.beginPath();
-      g.arc(l.x - v.x, l.y - v.y, l.r, 0, 6.2832);
-      g.stroke();
-    }
-  }
+  if (A.dark) drawDarkness(A.dark, p);
   if (A.ring) {
     g.fillStyle = 'rgba(40,40,140,.38)';
     g.beginPath();
     g.rect(0, 0, v.w, v.h);
     hole(A.ring.x, A.ring.y, A.ring.r);
     g.fill('evenodd');
-    g.strokeStyle = '#8f9bff';
-    g.lineWidth = 4;
+    g.strokeStyle = 'rgba(143,155,255,.25)';
+    g.lineWidth = 10;
+    g.beginPath();
+    g.arc(A.ring.x - v.x, A.ring.y - v.y, A.ring.r - 3, 0, 6.2832);
+    g.stroke();
+    g.setLineDash([12, 8]);
+    g.lineDashOffset = performance.now() / 60;
+    g.strokeStyle = '#aab4ff';
+    g.lineWidth = 3;
     g.beginPath();
     g.arc(A.ring.x - v.x, A.ring.y - v.y, A.ring.r, 0, 6.2832);
     g.stroke();
+    g.setLineDash([]);
   }
   if (A.wind) {
     g.save();

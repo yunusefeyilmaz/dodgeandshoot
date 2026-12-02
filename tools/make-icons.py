@@ -175,7 +175,38 @@ CUSTOM = {
 
 
 P = (176, 112, 230)
-# Eşya id -> (1-Bit karo no, yeniden boyama rengi ya da None). Envanter ve yerdeki düşüşler kullanır.
+DR = (170, 30, 40)
+# Statların kendi ikonları: özel kullanım alanı karakteri (U+E0xx) -> (1-Bit karo no, renk).
+# src/ui/icons.js STAT_ICON aynı karakterleri kullanır; böylece her stat ayırt edilebilir (yedek ✦ yok).
+STATS = {
+    '': (1061, Y),   # attackSpeed: hız çizgili ok
+    '': (616, R),    # critDmg: patlayan vuruş
+    '': (288, L),    # armorPen: kazma (zırh kırar)
+    '': (326, R),    # lethality: hançer
+    '': (228, P),    # magicPen: büyü asası
+    '': (278, P),    # magicFlat: üç dişli asa
+    '': (580, DR),   # omnivamp: kan iksiri
+    '': (233, B),    # mr: haçlı kalkan (büyü direnci)
+    '': (529, G),    # regen: yeşil kalp
+    '': (377, BR),   # backstab: kısa bıçak
+    '': (1048, Y),   # multishot: dört yöne ok
+    '': (1066, P),   # resPen: yasak işareti (direnç kırma)
+    '': (676, R),    # blastRadius: kesik halka
+    '': (617, R),    # blastCount: kıvılcım kümesi
+    '': (1062, G),   # dashCharges: hız oku
+    '': (627, G),    # dashCdMul: kum saati
+    '': (565, R),    # dashBlast: savrulan kesikler
+    '': (504, R),    # dashTrail: alev izi
+    '': (625, B),    # dashIframe: koruma halkası
+    '': (1063, B),   # homing: güdümlü füze
+    '': (628, R),    # rageDur: dolu kum saati
+    '': (1056, Y),   # focus: hedef halkası
+    '': (1074, L),   # stillBonus: duran heykel
+    '': (622, L),    # soldierLife: kafatası
+    '': (620, L),    # soldierMax: kemik
+    '': (88, BR),    # speed: çizme
+}
+# Eşya id ->(1-Bit karo no, yeniden boyama rengi ya da None). Envanter ve yerdeki düşüşler kullanır.
 ITEMS = {
     'boots': ('👟', None),  # 1-Bit'te çizme yok: elle çizilen ikon
     'amulet': (388, None),
@@ -234,6 +265,10 @@ if __name__ == '__main__':
     for e, (rgb, rows) in CUSTOM.items():
         emoji_idx[norm(e)] = len(tiles)
         tiles.append(draw(rgb, rows))
+    for ch, (src, rgb) in STATS.items():
+        x, y = (src % COLS_SRC) * 16, (src // COLS_SRC) * 16
+        emoji_idx[ch] = len(tiles)
+        tiles.append(recolor(sheet.crop((x, y, x + 16, y + 16)), rgb))
     item_idx = {}
     for iid, (src, rgb) in ITEMS.items():
         if isinstance(src, str):  # emoji ikonunu paylaş

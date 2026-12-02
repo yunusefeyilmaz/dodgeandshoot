@@ -4,7 +4,7 @@
 import { state } from '../core/state.js';
 import { stat } from '../core/stats.js';
 import { g } from './canvas.js';
-import { atlasFrame, atlasImage, lastAttack } from './sprites.js';
+import { atlasFrame, atlasImage, frameImage, lastAttack } from './sprites.js';
 import { spawnVfx } from './vfx.js';
 
 // silah → sprite, ölçek, savurma tipi
@@ -112,5 +112,48 @@ function drawSmear(x, y, R, a0, a1, alpha) {
   g.beginPath();
   g.arc(x, y, R, lo, hi, false);
   g.stroke();
+  g.restore();
+}
+
+// Düşmanın elindeki silah: oyuncuya nişan alır; saldırı anında (bekleme süresi yeniden dolunca) yakın dövüş
+// silahı oyuncuya doğru savrulur, yay geri teper, asa ileri itilip ucunda parıldar.
+export function drawEnemyWeapon(e, name, p) {
+  const f = atlasFrame(name);
+  if (!f || !p) return;
+  const kind = name.includes('bow') ? 'bow' : name.includes('staff') ? 'staff' : 'melee',
+    now = performance.now(),
+    [atkAt] = lastAttack(e),
+    t = (now - atkAt) / (kind === 'melee' ? 260 : 180),
+    acting = t >= 0 && t < 1,
+    aim = Math.atan2(p.y - e.y, p.x - e.x),
+    side = Math.cos(aim) < 0 ? -1 : 1,
+    [sx, sy, sw, sh] = f,
+    k = Math.min(2.6, (e.r / 11) * 1.25),
+    hx = e.x + side * e.r * 0.55,
+    hy = e.y + e.r * 0.3;
+  let rot,
+    push = 0;
+  if (kind === 'melee') {
+    // bekleme: kabza elde, bıçak hafif dışa eğik ve nefes alır gibi sallanır; saldırı: 150° savurma
+    rot = side * (0.55 + Math.sin(now / 400 + (e._ph || 0)) * 0.08);
+    if (acting) rot = aim + Math.PI / 2 + side * (-1.3 + 2.6 * ease(t));
+  } else if (kind === 'bow') {
+    rot = aim;
+    if (acting) push = -Math.sin(t * Math.PI) * 4;
+  } else {
+    rot = side * 0.18;
+    if (acting) {
+      rot = rot + (aim + Math.PI / 2 - rot) * Math.sin(t * Math.PI) * 0.6;
+      push = Math.sin(t * Math.PI) * 5;
+    }
+  }
+  const W = sw * k,
+    H = sh * k;
+  g.save();
+  g.imageSmoothingEnabled = false;
+  g.translate(Math.round(hx + Math.cos(aim) * push), Math.round(hy + Math.sin(aim) * push));
+  g.rotate(rot);
+  if (kind === 'bow') g.drawImage(frameImage(f), sx, sy, sw, sh, -W / 2, -H / 2, W, H);
+  else g.drawImage(frameImage(f), sx, sy, sw, sh, -W / 2, -H * 0.85, W, H);
   g.restore();
 }

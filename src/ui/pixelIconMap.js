@@ -1,7 +1,7 @@
 // OTOMATİK ÜRETİLDİ: tools/make-icons.py (elle düzenlemeyin; tools/icon-map.json'u değiştirip yeniden çalıştırın).
 // Emoji (U+FE0F atılmış) -> assets/ui/icons.png içindeki 16 px karo indeksi (16 sütun).
 export const ICON_COLS = 16,
-  ICON_ROWS = 6;
+  ICON_ROWS = 8;
 export const EMOJI_ICON = {
   "🎯": 0,
   "🛡": 1,
@@ -86,6 +86,32 @@ export const EMOJI_ICON = {
   "🌊": 72,
   "🔄": 73,
   "🔁": 74,
+  "": 75,
+  "": 76,
+  "": 77,
+  "": 78,
+  "": 79,
+  "": 80,
+  "": 81,
+  "": 82,
+  "": 83,
+  "": 84,
+  "": 85,
+  "": 86,
+  "": 87,
+  "": 88,
+  "": 89,
+  "": 90,
+  "": 91,
+  "": 92,
+  "": 93,
+  "": 94,
+  "": 95,
+  "": 96,
+  "": 97,
+  "": 98,
+  "": 99,
+  "": 100,
 };
 // Eşya id -> atlas indeksi (data/items.js; eşyaların emoji alanı yok)
-export const ITEM_ICON = {"boots": 70, "amulet": 75, "sword": 76, "rod": 77, "ring": 78, "cloak": 79, "vamp": 80, "guard": 81, "orb": 82, "lens": 83, "piercer": 84, "fang": 85, "storm": 86, "gauntlet": 87, "frostring": 88, "drinker": 89, "windcharm": 90, "stormcrown": 91, "titanplate": 92, "chalice": 93};
+export const ITEM_ICON = {"boots": 70, "amulet": 101, "sword": 102, "rod": 103, "ring": 104, "cloak": 105, "vamp": 106, "guard": 107, "orb": 108, "lens": 109, "piercer": 110, "fang": 111, "storm": 112, "gauntlet": 113, "frostring": 114, "drinker": 115, "windcharm": 116, "stormcrown": 117, "titanplate": 118, "chalice": 119};

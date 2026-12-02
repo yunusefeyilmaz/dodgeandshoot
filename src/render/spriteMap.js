@@ -1,6 +1,7 @@
 // Hangi varlık hangi sprite'ı kullanır. Anahtar: entity.spriteId (= data/enemies.js / data/bosses.js id'si),
 // oyuncu için 'hero_<charId>'. Değer: 0x72 atlasındaki taban ad (…_idle_anim / …_run_anim / …_hit_anim / …_anim).
 // Burada olmayan id'ler eski şekil çizimine düşer. 'x_' önekli tabanlar özgün atlastadır (assets/sprites/custom.png).
+// w: elde tutulan silah (0x72 weapon_* karesi; 0x72 karakterleri silahsız çizilmiş). Tür addan çıkar: bow/staff/yakın dövüş.
 // k: boyut çarpanı (varsayılan 1; sprite genişliği ≈ çarpışma çapı olacak şekilde otomatik ölçeklenir).
 export const SPRITE_MAP = {
   // oyuncu sınıfları
@@ -9,35 +10,35 @@ export const SPRITE_MAP = {
   hero_assassin: { base: 'lizard_m' },
   hero_mage: { base: 'wizzard_m' },
   hero_necro: { base: 'necromancer' },
-  soldier: { base: 'skelet' }, // nekromant iskelet askerleri
+  soldier: { base: 'skelet', w: 'weapon_rusty_sword' }, // nekromant iskelet askerleri
 
   // temel düşmanlar
-  grunt: { base: 'orc_warrior' },
+  grunt: { base: 'orc_warrior', w: 'weapon_machete' },
   spitter: { base: 'swampy' },
-  runner: { base: 'goblin' },
-  archer: { base: 'dwarf_m' },
+  runner: { base: 'goblin', w: 'weapon_knife' },
+  archer: { base: 'dwarf_m', w: 'weapon_bow' },
   bomber: { base: 'imp' },
   kamikaze: { base: 'pumpkin_dude' },
   magmaslime: { base: 'muddy' },
-  tank: { base: 'ogre' },
-  brute: { base: 'big_zombie' },
-  shaman: { base: 'orc_shaman' },
-  mage: { base: 'doc' },
+  tank: { base: 'ogre', w: 'weapon_big_hammer' },
+  brute: { base: 'big_zombie', w: 'weapon_baton_with_spikes' },
+  shaman: { base: 'orc_shaman', w: 'weapon_green_magic_staff' },
+  mage: { base: 'doc', w: 'weapon_red_magic_staff' },
   orbiter: { base: 'wogol' },
-  charger: { base: 'masked_orc' },
+  charger: { base: 'masked_orc', w: 'weapon_axe' },
   swarmer: { base: 'tiny_slug' },
-  swordsman: { base: 'dwarf_f' },
-  skarcher: { base: 'skelet' },
-  venomarcher: { base: 'lizard_f' },
-  firemage: { base: 'chort' },
-  frostknight: { base: 'ice_zombie' },
-  knight: { base: 'knight_f' },
+  swordsman: { base: 'dwarf_f', w: 'weapon_regular_sword' },
+  skarcher: { base: 'skelet', w: 'weapon_bow_2' },
+  venomarcher: { base: 'lizard_f', w: 'weapon_bow' },
+  firemage: { base: 'chort', w: 'weapon_red_magic_staff' },
+  frostknight: { base: 'ice_zombie', w: 'weapon_lavish_sword' },
+  knight: { base: 'knight_f', w: 'weapon_knight_sword' },
 
   // harita düşmanları
   wisp: { base: 'angel' },
   sporeling: { base: 'slug' },
-  mummy: { base: 'zombie' },
-  cultist: { base: 'wizzard_f' },
+  mummy: { base: 'zombie', w: 'weapon_rusty_sword' },
+  cultist: { base: 'wizzard_f', w: 'weapon_green_magic_staff' },
   sentinel: { base: 'big_demon' },
 
   // --- özgün sprite'lar: assets/sprites/custom.png ('x_' önekli; üretici: tools/make-sprites.py) ---

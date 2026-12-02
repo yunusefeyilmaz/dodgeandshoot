@@ -226,27 +226,7 @@ export function drawPois() {
 }
 
 // Yanan iz, hortum
-export function drawZones() {
-  const spin = performance.now() / 180;
-  for (const z of state.zones) {
-    // yanan iz, hortum
-    g.globalAlpha = Math.min(0.45, z.t / 2);
-    g.fillStyle = z.col;
-    circle(z.x, z.y, z.r);
-    g.fill();
-    if (z.tornado) {
-      g.globalAlpha = 0.8;
-      g.strokeStyle = '#fff';
-      g.lineWidth = 2;
-      for (let i = 0; i < 3; i++) {
-        g.beginPath();
-        g.arc(z.x, z.y, z.r * (0.4 + i * 0.25), spin + i, spin + i + 2.2);
-        g.stroke();
-      }
-    }
-  }
-  g.globalAlpha = 1;
-}
+export { drawZones } from './zones.js';
 
 export { drawTelegraphs } from './telegraphs.js';
 

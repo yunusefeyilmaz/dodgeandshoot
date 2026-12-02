@@ -19,6 +19,7 @@ import {
 } from '../../systems/player/characters.js';
 import { renderTree } from '../tree.js';
 import { nodeGlyph } from '../icons.js';
+import { LABELS, fmtMod } from '../../core/labels.js';
 import { mainScreen } from './home.js';
 
 export function charsScreen() {
@@ -34,7 +35,7 @@ export function charsScreen() {
       return `<div class="wcard ${k ? '' : 'lock'} ${id === menuState.viewC ? 'sel' : ''}" data-c="${id}"><div class="ico">${x.icon}</div><b>${x.name}</b><small>${k ? 'Seviye ' + charMeta(id).lvl : x.cost + ' Ruh'}</small></div>`;
     }).join('')}</div>
     <div class="cdet"><div><h3 style="margin:4px 0">${c.icon} ${c.name}</h3><div class="dim">${c.desc}</div><div style="margin-top:6px"><b>${c.passive.name}</b><br><small>${c.passive.text}</small></div>
-      <div style="margin-top:8px"><small>Başlangıç: ${c.mods.map((m) => (m.value > 0 && m.op === 'add' ? '+' : '') + (m.op === 'mul' ? '×' + m.value : m.value) + ' ' + m.stat).join(', ')}</small></div>
+      <div style="margin-top:8px"><small>Başlangıç: ${c.mods.map((m) => fmtMod(m) + ' ' + (LABELS[m.stat] || m.stat)).join(', ')}</small></div>
       ${
         u
           ? `<div style="margin-top:10px">Seviye <b>${cm.lvl}</b>${cm.lvl >= MAX_CHAR_LEVEL ? ' (maks.)' : ` · Deneyim ${cm.xp}/${need}`}</div><div class="xpb"><i style="width:${cm.lvl >= MAX_CHAR_LEVEL ? 100 : (100 * cm.xp) / need}%"></i></div>

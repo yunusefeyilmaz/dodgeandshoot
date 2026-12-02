@@ -118,6 +118,37 @@ const SG = {
   effPower: '✨',
   resPen: '✨',
 };
+// Kendi piksel ikonu olan statlar: özel kullanım alanı karakterleri (tools/make-icons.py STATS ile aynı)
+Object.assign(SG, {
+  attackSpeed: '',
+  critDmg: '',
+  armorPen: '',
+  lethality: '',
+  magicPen: '',
+  magicFlat: '',
+  omnivamp: '',
+  mr: '',
+  regen: '',
+  backstab: '',
+  multishot: '',
+  resPen: '',
+  blastRadius: '',
+  blastCount: '',
+  blastPower: '💣',
+  dashCharges: '',
+  dashCdMul: '',
+  dashBlast: '',
+  dashTrail: '',
+  dashIframe: '',
+  homing: '',
+  rageDur: '',
+  focus: '',
+  stillBonus: '',
+  soldierLife: '',
+  soldierMax: '',
+  speed: '',
+  magnet: '🧲',
+});
 export function cardGlyph(c) {
   if (!c) return '🃏';
   if (c.kind === 'Pet') {
