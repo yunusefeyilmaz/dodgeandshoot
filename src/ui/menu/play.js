@@ -17,6 +17,7 @@ import { charMeta, isCharUnlocked } from '../../systems/player/characters.js';
 import { setTip } from '../tooltip.js';
 import { mainScreen } from './home.js';
 import { treeScreen } from './weaponTree.js';
+import { clearRun } from '../../systems/run/runSave.js';
 
 export function weaponScreen() {
   menuState.selM = meta.settings.map || menuState.selM;
@@ -151,6 +152,7 @@ export function weaponScreen() {
   $('mGo').onclick = () => {
     setTip(null);
     M.style.display = 'none';
+    clearRun(); // yeni koşu: yarıda kalan kayıt silinir
     startRun(menuState.selW, { map: menuState.selM, char: menuState.selC });
   };
 }

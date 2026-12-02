@@ -11,7 +11,7 @@ export const levelOf = (id) => state.upgradeLevels[id] || 0;
 export const costOf = (u) =>
   Math.ceil(u.base * BAL.shopCostMul * Math.pow(u.grow, levelOf(u.id)));
 export const isMax = (u) => u.max && levelOf(u.id) >= u.max;
-function rebuild() {
+export function rebuildUpgrades() {
   rebuildPets();
   upgradePart.mods = UPGRADES.concat(weaponUpgrades())
     .filter((u) => levelOf(u.id))
@@ -24,7 +24,7 @@ function rebuild() {
 }
 export function freeLevel(u) {
   state.upgradeLevels[u.id] = levelOf(u.id) + 1;
-  rebuild();
+  rebuildUpgrades();
 } // kartla bedava seviye
 export function buy(u) {
   const c = costOf(u);

@@ -123,6 +123,9 @@ export const WEAPONS = {
   'Karşı Duruş': 'Counter Stance',
   'ÖZELLİK: Kılıçla öldürünce 1 atılma hakkı geri gelir':
     'FEATURE: Killing with the sword refunds 1 dash charge',
+  'Atılma Kesiği': 'Dash Slash',
+  'ÖZELLİK: Atılırken içinden geçtiğin düşmanları keser (%60 kılıç hasarı), sonunda kesik dalgası':
+    'FEATURE: Slash every enemy you dash through (60% sword damage), with a slash wave at the end',
   'Kılıç Ustası': 'Sword Master',
   'Hasar +%25; hilal dalgası %50 güçlenir':
     'Damage +25%; crescent wave 50% stronger',

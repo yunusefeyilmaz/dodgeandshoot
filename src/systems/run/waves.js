@@ -200,8 +200,9 @@ state.spawnAt = (id, x, y, elite) =>
     !!elite,
   );
 
-// UYARLANABİLİR ZORLUK (kapalı döngü): sıradan bir tur hedef süreden belirgin hızlı temizlenirse düşmanlar güçlenir, çok yavaşsa biraz rahatlar.
-// Her kart/eşya kombinasyonuna tek tek denge yapmadan "oyuncu güçlendikçe oyun kolaylaşıyor" sorununu her yapıda çözer. Boss turları ve ilk turlar sayılmaz.
+// UYARLANABİLİR ZORLUK — yalnız YARDIM: tur çok uzun sürerse / oyuncu çok hasar alırsa düşmanlar biraz zayıflar;
+// oyuncu toparlanınca (hızlı tur, az hasar) çarpanlar 1'e geri döner. Üst sınır 1 (BAL.adaptMax/adaptDmgMax):
+// güçlü dizilim cezalandırılmaz, oyuncu güçlendiğini hisseder. Boss turları ve ilk turlar sayılmaz.
 export const adaptTarget = (n) =>
   Math.min(BAL.adaptTargetMax, BAL.adaptTarget0 + n * BAL.adaptTargetPerWave);
 export function adaptWave(w) {
