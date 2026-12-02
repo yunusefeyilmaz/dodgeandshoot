@@ -40,13 +40,13 @@ export function updateTarget() {
   const html =
     '<div class="sg">' +
     rows +
-    '</div>Hasar azaltma %' +
+    '</div>Hasar Azaltma %' +
     pc(t.dr) +
-    '<br>Direnç: yavaşlatma %' +
+    '<br>Efekt Direnci: yavaşlatma %' +
     pc(R.slow) +
     ' · zehir %' +
     pc(R.poison) +
-    ' · void %' +
+    ' · boşluk %' +
     pc(R.void) +
     ' · zincir %' +
     pc(R.chain) +

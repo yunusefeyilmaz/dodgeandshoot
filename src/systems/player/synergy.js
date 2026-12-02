@@ -70,7 +70,11 @@ export const SYN = {
       [M('voidShred', 'add', 0.08), M('magicPen', 'add', 0.06)],
       [M('voidShred', 'add', 0.1), M('ap', 'add', 8)],
     ],
-    txt: ['Void aşındırma +%6', 'Void +%8, büyü delme +%6', 'Void +%10, +8 AP'],
+    txt: [
+      'Boşluk aşındırma +%6',
+      'Boşluk aşındırma +%8, büyü delme +%6',
+      'Boşluk aşındırma +%10, +8 Büyü Gücü',
+    ],
   },
   shot: {
     name: 'Mermi',

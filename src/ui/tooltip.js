@@ -28,10 +28,29 @@ export function refreshTip() {
     tip.style.display = 'none';
     return;
   }
-  tip.innerHTML = fn();
+  const html = fn();
+  if (!html) {
+    tip.style.display = 'none'; // içerik yoksa boş kutu açma
+    return;
+  }
+  tip.innerHTML = html;
   tip.style.display = 'block';
   place();
 }
+
+// Modifier etiketi (yalnızca bu tür vuruşlarda geçerli): İngilizce tag yerine Türkçe ad
+const TAG_NAMES = {
+  Weapon: 'yalnızca silah',
+  Sword: 'yalnızca kılıç',
+  Bow: 'yalnızca yay',
+  Staff: 'yalnızca asa',
+  Projectile: 'yalnızca mermiler',
+  Area: 'yalnızca alan hasarı',
+  Fire: 'yalnızca ateş',
+  Ice: 'yalnızca buz',
+};
+const tagName = (t) =>
+  TAG_NAMES[t] || (t.startsWith('ab_') ? 'yalnızca bu skill' : t);
 
 // Dinamik (getter'lı) modifier'lar "şu an" etiketiyle gösterilir: öldürmeye bağlı kazanç anlık görünür
 export const partLines = (part) =>
@@ -42,8 +61,8 @@ export const partLines = (part) =>
         '<div>' +
         fmtMod(m) +
         ' ' +
-        LABELS[m.stat] +
-        (m.tag ? ' (' + m.tag + ')' : '') +
+        (LABELS[m.stat] || m.stat) +
+        (m.tag ? ' (' + tagName(m.tag) + ')' : '') +
         (dyn ? ' <small style="color:#e0b040">(şu an)</small>' : '') +
         '</div>'
       );

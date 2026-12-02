@@ -1,9 +1,8 @@
 // İngilizce sözlük: statlar, stat etiketleri ve açıklamaları.
+import { LABELS, DESCS } from '../../core/labels.js';
 
 export const STATS = {
   // statlar
-  'Saldırı gücü (AD)': 'Attack damage (AD)',
-  'Büyü gücü (AP)': 'Ability power (AP)',
   'Saldırı hızı': 'Attack speed',
   'Yetenek hızlandırma': 'Ability haste',
   'Kritik şansı': 'Crit chance',
@@ -195,6 +194,9 @@ export const STAT_FRAGMENTS = {
   'ile güçlenir; bu stat silahını değil diğer skillerini etkiler.':
     'scales with it; this stat affects your other skills, not your weapon.',
   'vuruşu:': 'hit:',
+  ' şansı': ' chance',
+  'Boşluk Aşındırma': 'Void Shred',
+  'büyü delme +%6': 'magic penetration +6%',
   Sadece: 'Only valid for',
   'için geçerli': '',
   'Skill slotu': 'Skill slots',
@@ -207,3 +209,189 @@ export const STAT_FRAGMENTS = {
 };
 // Hesap bonusu satırı ("Hasar +%12") koddan üretilir; yüzde işareti İngilizcede sayıdan sonra gelir.
 for (let n = 1; n <= 100; n++) STATS['Hasar +%' + n] = 'Damage +' + n + '%';
+
+// — Stat adları ve açıklamaları: anahtarlar labels.js'ten okunur, Türkçe metin değişince eşleşme kendiliğinden korunur —
+const LABEL_EN = {
+  ad: 'Attack Power',
+  ap: 'Ability Power',
+  attackSpeed: 'Attack Speed',
+  haste: 'Ability Haste',
+  critChance: 'Crit Chance',
+  critDmg: 'Crit Damage',
+  armor: 'Armor',
+  mr: 'Magic Resist',
+  armorPen: 'Armor Penetration',
+  lethality: 'Flat Armor Penetration',
+  magicPen: 'Magic Penetration',
+  magicFlat: 'Flat Magic Penetration',
+  maxHp: 'Max Health',
+  regen: 'Health Regen/s',
+  lifesteal: 'Lifesteal',
+  omnivamp: 'Omnivamp',
+  speed: 'Move Speed',
+  magnet: 'Magnet Range',
+  luck: 'Luck',
+  backstab: 'Backstab',
+  area: 'Area Size',
+  pierce: 'Pierce',
+  multishot: 'Extra Projectiles',
+  damage: 'Damage Multiplier',
+  poison: 'Poison',
+  chain: 'Chain Lightning',
+  slow: 'Slow',
+  voidShred: 'Void Shred',
+  knockback: 'Knockback',
+  effPower: 'Effect Power',
+  resPen: 'Effect Resist Penetration',
+  blast: 'Blast Chance',
+  blastPower: 'Blast Damage',
+  blastRadius: 'Blast Radius',
+  blastCount: 'Extra Blasts',
+  dashCharges: 'Dash Charges',
+  dashCdMul: 'Dash Cooldown Multiplier',
+  dashBlast: 'Dash Blast',
+  dashTrail: 'Dash Trail',
+  dashIframe: 'Dash Invulnerability (s)',
+  crescent: 'Crescent Wave',
+  surge: 'Triple Strike',
+  volley: 'Arrow Rain',
+  pull: 'Pull',
+  refreshDash: 'Dash Refresh',
+  ricochet: 'Ricochet',
+  focus: 'Focus',
+  homing: 'Homing',
+  projSpeed: 'Projectile Speed',
+  killNova: 'Death Blast',
+  rageGain: 'Rage Gain',
+  rageDur: 'Rage Duration (s)',
+  stillBonus: 'Aim Power',
+  shadowDmg: 'Shadow Damage',
+  arcanaEvery: 'Arcana Interval',
+  soulEvery: 'Soul Harvest Interval',
+  soldierMax: 'Soldier Limit',
+  soldierLife: 'Soldier Lifetime (s)',
+};
+const DESC_EN = {
+  ad: 'Added to every hit of physical skills and physical weapons (times the skill ratio, ×1 for most), then the Damage Multiplier applies.',
+  ap: 'Added to every hit of magic skills and magic weapons (times the skill ratio, ×1 for most), then the Damage Multiplier applies.',
+  damage:
+    'Multiplies all your damage: hit = (base + Attack/Ability Power) × this value. Only 40% of the part above ×3 counts.',
+  attackSpeed:
+    'Weapon only: the weapon cooldown is divided by this value (max ×3, shortest 0.16 s).',
+  haste:
+    'Shortens weapon, skill and dash cooldowns: time × 100/(100+value). 100 = half the time.',
+  critChance:
+    'Chance for each hit to crit (max 80%). Extra damage such as poison, chain and blasts never crits.',
+  critDmg: 'A crit multiplies the hit by this value (starts at ×1.5, max ×4).',
+  backstab:
+    'Hitting an enemy from behind multiplies the damage by this value (starts at ×1).',
+  armorPen:
+    "Ignores this percentage of the target's armor (max 60%). Applied before Flat Armor Penetration.",
+  lethality:
+    "After percentage penetration, subtracts this much from the target's armor (armor can't go below 0).",
+  magicPen:
+    "Ignores this percentage of the target's magic resist (max 60%). Applied before Flat Magic Penetration.",
+  magicFlat:
+    "After percentage penetration, subtracts this much from the target's magic resist (can't go below 0).",
+  maxHp:
+    'Maximum health. A single enemy hit can take at most 35% of it (50% for bosses).',
+  armor:
+    'Reduces incoming physical damage: damage taken × 100/(100+armor). 100 armor = 50% less damage.',
+  mr: 'Reduces incoming magic damage: damage taken × 100/(100+resist). 100 resist = 50% less damage.',
+  regen: 'Health regenerated per second (max 12/s).',
+  lifesteal:
+    'Weapon hits only: you heal this percentage of the damage dealt (after reductions), max 25%.',
+  omnivamp:
+    'Heal this percentage of all damage you deal, including weapon, skills, poison and blasts (max 25%). Stacks with Lifesteal.',
+  speed: 'Distance moved per second (max 380).',
+  magnet: 'Distance at which gold and items are pulled toward you.',
+  luck: 'Raises card/item/class rarity; each point adds +1% gold value and slightly raises item drop chance.',
+  knockback:
+    'Force that pushes enemies on hit (strong enemies and bosses partly resist).',
+  area: 'Multiplier for skill radius, range and orbiting weapon size.',
+  pierce:
+    'Extra enemies a projectile can pass through before it is destroyed (max 5).',
+  multishot:
+    'Extra projectiles on projectile skills, extra strikes on rain skills (max 4).',
+  projSpeed: 'Projectile flight speed multiplier.',
+  poison:
+    'X% of each hit (after reductions) as poison over 3 seconds; ignores armor and magic resist. E.g. 35%: a 100-damage hit → 35 poison.',
+  chain:
+    'Each hit arcs magic damage (lightning) equal to X% of the hit to 2 nearby enemies. E.g. 50%: a 100-damage hit → 50 to each.',
+  slow: 'The hit enemy is slowed by X% for 1.5 seconds (max 70%).',
+  voidShred:
+    "The hit enemy's armor and magic resist drop by X% for 4 seconds (max 60%); it also takes void damage that ignores defenses, equal to half of X% of the hit.",
+  effPower:
+    'Multiplies Poison, Chain Lightning, Slow and Void Shred (does not affect blasts).',
+  resPen:
+    "Subtracts this much from enemy poison/slow/void/chain resistances. Doesn't affect Magic Resist.",
+  blast:
+    'Chance for each hit to explode; the blast hits nearby enemies for the Blast Damage share of the hit.',
+  blastPower:
+    "What percentage of the hit's damage the blast deals (starts at 80%).",
+  blastRadius: 'Blast radius multiplier (base 70).',
+  blastCount: 'Number of extra blasts that land nearby when a blast triggers.',
+  killNova:
+    "Enemies you kill explode: dealing X% of the killing hit's damage as magic damage around them.",
+  dashCharges: 'Number of dashes you can use back to back.',
+  dashCdMul:
+    'Dash recharge time multiplier (lower = faster). Ability Haste also shortens the dash recharge.',
+  dashBlast:
+    'Blast where the dash ends: (20 + Attack Power + Ability Power) × this value × Damage Multiplier as magic damage.',
+  dashTrail:
+    'Leaves a trail that burns for 2.5 s: (20 + Attack Power + Ability Power) × this value damage per second.',
+  dashIframe: 'How long you take no damage during a dash (seconds).',
+  refreshDash: 'Killing an enemy with the sword refunds 1 dash charge.',
+  crescent:
+    "Every 3rd attack also fires a piercing crescent wave (damage: 60% of the weapon's base damage × value, plus Attack/Ability Power).",
+  surge:
+    'Every 3rd attack hits with +50% damage and +35% area (projectiles +1 pierce, larger).',
+  volley: 'Every 5th shot rains 5 arrows around the target.',
+  pull: 'Hits pull enemies toward you (value = pull strength).',
+  ricochet:
+    'After hitting, the projectile bounces on to another nearby enemy (that many times).',
+  focus:
+    'Consecutive hits on the same target each deal +X% more damage (max 5 stacks). Resets when the target changes.',
+  homing: 'Projectiles curve toward nearby enemies (value = turn speed).',
+  rageGain: 'Multiplier for how fast Rage fills as you hit and take damage.',
+  rageDur: 'How long the Rage boost lasts once full (seconds).',
+  stillBonus:
+    'Multiplier for the attack speed and crit chance bonus you get after standing still for half a second.',
+  shadowDmg:
+    'Extra damage on your first weapon hit after a dash (+80% = ×1.8 damage).',
+  arcanaEvery: 'Skill casts needed for a free Arcana burst.',
+  soulEvery: 'Kills needed for a Soul Harvest.',
+  soldierMax: 'Maximum number of soldiers you can have at once.',
+  soldierLife: 'How long a summoned soldier lives (seconds).',
+};
+for (const k in LABEL_EN) if (LABELS[k]) STAT_LABELS[LABELS[k]] = LABEL_EN[k];
+for (const k in DESC_EN) if (DESCS[k]) STAT_DESCS[DESCS[k]] = DESC_EN[k];
+Object.assign(STAT_FRAGMENTS, {
+  // kart/sınıf/item açıklamalarındaki stat adları ve ipucu etiketleri
+  'Saldırı Gücü': 'Attack Power',
+  'Büyü Gücü': 'Ability Power',
+  '+2 Saldırı Gücü': '+2 Attack Power',
+  '+2 Büyü Gücü': '+2 Ability Power',
+  '+4 Saldırı Gücü': '+4 Attack Power',
+  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 max can':
+    '+14 Attack Power, +14 Ability Power, +70 max health',
+  'genel can çalma': 'omnivamp',
+  'sabit zırh delme': 'flat armor penetration',
+  'boşluk aşındırma': 'void shred',
+  'Boşluk aşındırma': 'Void shred',
+  'boşluk hasarı': 'void damage',
+  boşluk: 'void',
+  yavaşlatma: 'slow',
+  'Hasar Azaltma': 'Damage Reduction',
+  'Efekt Direnci': 'Effect Resist',
+  'Can Çalma (silah)': 'Lifesteal (weapon)',
+  'yalnızca silah': 'weapon only',
+  'yalnızca kılıç': 'sword only',
+  'yalnızca yay': 'bow only',
+  'yalnızca asa': 'staff only',
+  'yalnızca mermiler': 'projectiles only',
+  'yalnızca alan hasarı': 'area damage only',
+  'yalnızca ateş': 'fire only',
+  'yalnızca buz': 'ice only',
+  'yalnızca bu skill': 'this skill only',
+});

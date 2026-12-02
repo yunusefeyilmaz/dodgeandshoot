@@ -106,7 +106,7 @@ export const GUIDE = [
   {
     t: 'Silahlar',
     b: () =>
-      '<p><b>Kılıç</b>: yakın alan. Hilal Dalgası (her 3. vuruşta dalga), Üçleme (güçlü 3. vuruş), Girdap (çekim), Karşı Duruş (öldürünce dash yenile).</p><p><b>Yay</b>: uzak, hızlı ok. Sekme, Ok Yağmuru (her 5. atış), Odak (aynı hedefe art arda +hasar), Hayalet Ok (güdüm).</p><p><b>Asa</b>: büyü (AP ile güçlenir). Küre Dönüşü, Aşırı Yükleme, Kıvılcım (sekme), Ruh Peşinde (güdüm), Yıldız Patlaması.</p><p>Silah ağaçları <b>Boss Puanı</b> ile açılır; altınla alınan koşu içi yükseltmeler ise statları artırır.</p>',
+      '<p><b>Kılıç</b>: yakın alan. Hilal Dalgası (her 3. vuruşta dalga), Üçleme (güçlü 3. vuruş), Girdap (çekim), Karşı Duruş (öldürünce dash yenile).</p><p><b>Yay</b>: uzak, hızlı ok. Sekme, Ok Yağmuru (her 5. atış), Odak (aynı hedefe art arda +hasar), Hayalet Ok (güdüm).</p><p><b>Asa</b>: büyü (Büyü Gücü ile güçlenir). Küre Dönüşü, Aşırı Yükleme, Kıvılcım (sekme), Ruh Peşinde (güdüm), Yıldız Patlaması.</p><p>Silah ağaçları <b>Boss Puanı</b> ile açılır; altınla alınan koşu içi yükseltmeler ise statları artırır.</p>',
   },
   {
     t: 'Karakterler ve Ruh',
@@ -218,7 +218,7 @@ const GUIDE_EN = [
   {
     t: 'Weapons',
     b: () =>
-      '<p><b>Sword</b>: close-range area. Crescent Wave (a wave every 3rd hit), Triple Strike (strong 3rd hit), Whirlpool (pull), Counter Stance (refund dash on kill).</p><p><b>Bow</b>: fast arrows from range. Ricochet, Arrow Rain (every 5th shot), Focus (stacking damage on the same target), Ghost Arrow (homing).</p><p><b>Staff</b>: magic (scales with AP). Orb Orbit, Overload, Spark (ricochet), Soul Chaser (homing), Starburst.</p><p>Weapon trees are unlocked with <b>Boss Points</b>; in-run upgrades bought with gold raise stats.</p>',
+      '<p><b>Sword</b>: close-range area. Crescent Wave (a wave every 3rd hit), Triple Strike (strong 3rd hit), Whirlpool (pull), Counter Stance (refund dash on kill).</p><p><b>Bow</b>: fast arrows from range. Ricochet, Arrow Rain (every 5th shot), Focus (stacking damage on the same target), Ghost Arrow (homing).</p><p><b>Staff</b>: magic (scales with Ability Power). Orb Orbit, Overload, Spark (ricochet), Soul Chaser (homing), Starburst.</p><p>Weapon trees are unlocked with <b>Boss Points</b>; in-run upgrades bought with gold raise stats.</p>',
   },
   {
     t: 'Characters and Souls',

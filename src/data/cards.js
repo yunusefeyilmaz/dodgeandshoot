@@ -36,8 +36,8 @@ const scythe = (n, r, speed, dmg, size) => ({
 });
 export const CARDS = [
   // Yaygın
-  C('Keskin', 'common', '+2 AD', [m('ad', 2)]),
-  C('Büyücü', 'common', '+2 AP', [m('ap', 2)]),
+  C('Keskin', 'common', '+2 Saldırı Gücü', [m('ad', 2)]),
+  C('Büyücü', 'common', '+2 Büyü Gücü', [m('ap', 2)]),
   C('Sağlam', 'common', '+15 max can', [m('maxHp', 15)]),
   C('Çevik', 'common', '+8 hareket hızı', [m('speed', 8)]),
   C('Hassas', 'common', '+%2 kritik şansı', [m('critChance', 0.02)]),
@@ -46,13 +46,13 @@ export const CARDS = [
   S(
     'Ateş Topu',
     'uncommon',
-    'Yeni skill: Ateş Topu (AP ile güçlenir)',
+    'Yeni skill: Ateş Topu (Büyü Gücü ile güçlenir)',
     ABILITIES.fireball,
   ),
   S(
     'Buz Patlaması',
     'uncommon',
-    'Yeni skill: Buz Patlaması, yavaşlatır (AP)',
+    'Yeni skill: Buz Patlaması, yavaşlatır (Büyü Gücü)',
     ABILITIES.nova,
   ),
   {
@@ -114,15 +114,15 @@ export const CARDS = [
   S(
     'Zehir Dikeni',
     'veryrare',
-    'Yeni skill: zehirleyen diken (AP)',
+    'Yeni skill: zehirleyen diken (Büyü Gücü)',
     ABILITIES.venom,
   ),
-  C('Kan Susuzluğu', 'veryrare', '%4 tam can çalma', [m('omnivamp', 0.04)]),
+  C('Kan Susuzluğu', 'veryrare', '%4 genel can çalma', [m('omnivamp', 0.04)]),
   // Aşırı Nadir
   C(
     'Void Dokunuşu',
     'ultrarare',
-    "Hedefin zırh/MR'sini %30 aşındırır + void hasarı",
+    'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı',
     [m('voidShred', 0.3)],
   ),
   C('Çift Atış', 'ultrarare', 'Tüm mermi skillerine +1 mermi', [
@@ -139,7 +139,7 @@ export const CARDS = [
   S(
     'Gök Gürültüsü',
     'ultrarare',
-    'Yeni skill: rastgele alanlara zincirli yıldırım (AP)',
+    'Yeni skill: rastgele alanlara zincirli yıldırım (Büyü Gücü)',
     ABILITIES.thunder,
   ),
   // Destansı
@@ -153,14 +153,14 @@ export const CARDS = [
   C(
     'Yıldırım Çarpması',
     'epic',
-    'Zincir +%60, +8 AP',
+    'Zincir +%60, +8 Büyü Gücü',
     [m('chain', 0.6), m('ap', 8)],
     { requires: 'Fırtına' },
   ),
   C(
     'Boşluk Çağrısı',
     'epic',
-    'Void aşındırma +%30, +10 ölümcüllük',
+    'Boşluk aşındırma +%30, +10 sabit zırh delme',
     [m('voidShred', 0.3), m('lethality', 10)],
     { requires: 'Void Dokunuşu' },
   ),
@@ -173,11 +173,11 @@ export const CARDS = [
     requires: 'Dönen Tırpanlar',
     part: scythe(4, 135, -2.2, 22, 13),
   },
-  S('Meteor', 'epic', 'Yeni skill: Meteor (büyük alan, AP)', ABILITIES.meteor),
+  S('Meteor', 'epic', 'Yeni skill: Meteor (büyük alan, Büyü Gücü)', ABILITIES.meteor),
   S(
     'Bıçak Halkası',
     'epic',
-    'Yeni skill: etrafa 12 bıçak (AD)',
+    'Yeni skill: etrafa 12 bıçak (Saldırı Gücü)',
     ABILITIES.blades,
   ),
   {
@@ -192,7 +192,7 @@ export const CARDS = [
   S(
     'Meteor Yağmuru',
     'mythic',
-    'Yeni skill: rastgele alanlara meteor yağdırır (AP)',
+    'Yeni skill: rastgele alanlara meteor yağdırır (Büyü Gücü)',
     ABILITIES.rainp,
   ),
   C('Kaos Fırtınası', 'mythic', 'Zincir +%40, +1 mermi, hasar +%10', [
@@ -200,7 +200,7 @@ export const CARDS = [
     m('multishot', 1, 'add', 'Projectile'),
     m('damage', 1.1, 'mul'),
   ]),
-  C('Ölümsüz', 'legendary', '+80 can, +1 can/sn, %5 tam can çalma', [
+  C('Ölümsüz', 'legendary', '+80 can, +1 can/sn, %5 genel can çalma', [
     m('maxHp', 80),
     m('regen', 1),
     m('omnivamp', 0.05),
@@ -462,7 +462,7 @@ EVO(
 EVO(
   'Void Fırtınası',
   'mythic',
-  'Zincir +%40, void aşındırma +%20',
+  'Zincir +%40, boşluk aşındırma +%20',
   ['Void Dokunuşu', 'Fırtına'],
   [m('chain', 0.4), m('voidShred', 0.2)],
 );
@@ -479,19 +479,19 @@ CARDS.push(
   S(
     'Buz Mızrağı',
     'rare',
-    'Yeni skill: delici, yavaşlatan buz mızrağı (AP)',
+    'Yeni skill: delici, yavaşlatan buz mızrağı (Büyü Gücü)',
     ABILITIES.icelance,
   ),
   S(
     'Gölge Hançerleri',
     'uncommon',
-    'Yeni skill: 3 hançer fırlatır (AD)',
+    'Yeni skill: 3 hançer fırlatır (Saldırı Gücü)',
     ABILITIES.knives,
   ),
   S(
     'Şifa Çiçeği',
     'rare',
-    'Yeni skill: canını yeniler + çevreye hasar (AP)',
+    'Yeni skill: canını yeniler + çevreye hasar (Büyü Gücü)',
     ABILITIES.bloom,
   ),
 );
@@ -502,8 +502,8 @@ UP('Şifa Çiçeği', 'ab_bloom', 'rare', 'area');
 // --- Her kademede TEKRAR alınabilen "dolgu" kartlar: kademeler hiç boşalmasın (nadir kartlar bitince oranlar bozulmasın)
 const FILL = (name, rarity, desc, mods, max) =>
   CARDS.push(C(name, rarity, desc, mods, { max, repeat: true }));
-FILL('Güç Antrenmanı', 'uncommon', '+4 AD', [m('ad', 4)], 6);
-FILL('Zihin Antrenmanı', 'uncommon', '+4 AP', [m('ap', 4)], 6);
+FILL('Güç Antrenmanı', 'uncommon', '+4 Saldırı Gücü', [m('ad', 4)], 6);
+FILL('Zihin Antrenmanı', 'uncommon', '+4 Büyü Gücü', [m('ap', 4)], 6);
 FILL(
   'Atik Adımlar',
   'uncommon',
@@ -549,7 +549,7 @@ FILL(
 FILL(
   'Ejder Kanı',
   'mythic',
-  '+14 AD, +14 AP, +70 max can',
+  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 max can',
   [m('ad', 14), m('ap', 14), m('maxHp', 70)],
   3,
 );
@@ -577,7 +577,7 @@ FILL(
 FILL(
   'Kadim Kan',
   'ancient',
-  'Hasar +%12, +25 AD, +25 AP',
+  'Hasar +%12, +25 Saldırı Gücü, +25 Büyü Gücü',
   [m('damage', 1.12, 'mul'), m('ad', 25), m('ap', 25)],
   2,
 );

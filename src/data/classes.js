@@ -34,7 +34,7 @@ export const CLASSES = {
   vampire: {
     name: 'Vampir',
     rarity: 'uncommon',
-    desc: '%10 tam can çalma. Her öldürmede 3 can.',
+    desc: '%10 genel can çalma. Her öldürmede 3 can.',
     part: {
       mods: [{ stat: 'omnivamp', op: 'add', value: 0.1 }],
       triggers: [
@@ -108,7 +108,7 @@ export const CLASSES = {
   berserker: {
     name: 'Çılgın Savaşçı',
     rarity: 'common',
-    desc: '+6 AD. Canın azaldıkça hasarın artar (en fazla +%60).',
+    desc: '+6 Saldırı Gücü. Canın azaldıkça hasarın artar (en fazla +%60).',
     part: {
       mods: [
         { stat: 'ad', op: 'add', value: 6 },
@@ -126,7 +126,7 @@ export const CLASSES = {
   archmage: {
     name: 'Baş Büyücü',
     rarity: 'epic',
-    desc: '+12 AP, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.',
+    desc: '+12 Büyü Gücü, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.',
     part: {
       mods: [
         { stat: 'ap', op: 'add', value: 12 },
@@ -174,7 +174,7 @@ export const SYNERGIES = {
   },
   'sword:vampire': {
     name: 'Kan İçen Kılıç',
-    desc: 'Kılıç lifesteal +%8.',
+    desc: 'Kılıç can çalma +%8.',
     mods: [{ stat: 'lifesteal', op: 'add', value: 0.08, tag: 'Sword' }],
   },
   'bow:assassin': {
@@ -203,7 +203,7 @@ export const SYNERGIES = {
 };
 SYNERGIES['staff:archmage'] = {
   name: 'Büyü Fırtınası',
-  desc: 'Asa %30 zincir, +10 AP.',
+  desc: 'Asa %30 zincir, +10 Büyü Gücü.',
   mods: [
     { stat: 'chain', op: 'add', value: 0.3, tag: 'Staff' },
     { stat: 'ap', op: 'add', value: 10 },
@@ -272,7 +272,7 @@ Object.assign(CLASSES, {
   pyro: {
     name: 'Piroman',
     rarity: 'rare',
-    desc: '+8 AP. Vuruşlar %25 ihtimalle patlar (alan hasarı).',
+    desc: '+8 Büyü Gücü. Vuruşlar %25 ihtimalle patlar (alan hasarı).',
     part: {
       mods: [
         { stat: 'ap', op: 'add', value: 8 },
@@ -296,7 +296,7 @@ Object.assign(CLASSES, {
   voidwalker: {
     name: 'Boşluk Yürüyücüsü',
     rarity: 'legendary',
-    desc: 'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 tam can çalma, %15 büyü delme.',
+    desc: 'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 genel can çalma, %15 büyü delme.',
     part: {
       mods: [
         { stat: 'voidShred', op: 'add', value: 0.25 },
@@ -317,7 +317,7 @@ SY('bow', 'paladin', 'Muhafız Oku', 'Ok hasarı +%12, +8 zırh.', [
   T('damage', 'mul', 1.12, 'Bow'),
   T('armor', 'add', 8),
 ]);
-SY('staff', 'paladin', 'Şifa Asası', 'Asa lifesteal +%6, +10 zırh.', [
+SY('staff', 'paladin', 'Şifa Asası', 'Asa can çalma +%6, +10 zırh.', [
   T('lifesteal', 'add', 0.06, 'Staff'),
   T('armor', 'add', 10),
 ]);
@@ -334,7 +334,7 @@ SY('staff', 'ranger', 'Güdümlü Büyü', 'Asa büyüleri hafif güdümlü (+3)
 SY('sword', 'pyro', 'Alev Kılıcı', 'Kılıç %20 patlar.', [
   T('blast', 'add', 0.2, 'Sword'),
 ]);
-SY('bow', 'pyro', 'Ateş Oku', 'Oklar %25 patlar, +6 AP.', [
+SY('bow', 'pyro', 'Ateş Oku', 'Oklar %25 patlar, +6 Büyü Gücü.', [
   T('blast', 'add', 0.25, 'Bow'),
   T('ap', 'add', 6),
 ]);
@@ -353,13 +353,13 @@ SY('staff', 'monk', 'Zihin Akışı', 'Asa hızı +%15, +10 hızlandırma.', [
   T('attackSpeed', 'mul', 1.15, 'Staff'),
   T('haste', 'add', 10),
 ]);
-SY('sword', 'voidwalker', 'Boşluk Kesiği', 'Kılıç %15 void aşındırma.', [
+SY('sword', 'voidwalker', 'Boşluk Kesiği', 'Kılıç %15 boşluk aşındırma.', [
   T('voidShred', 'add', 0.15, 'Sword'),
 ]);
 SY('bow', 'voidwalker', 'Boşluk Oku', 'Oklar %15 zırh deler.', [
   T('armorPen', 'add', 0.15, 'Bow'),
 ]);
-SY('staff', 'voidwalker', 'Karanlık Büyü', 'Asa %15 büyü deler, +8 AP.', [
+SY('staff', 'voidwalker', 'Karanlık Büyü', 'Asa %15 büyü deler, +8 Büyü Gücü.', [
   T('magicPen', 'add', 0.15, 'Staff'),
   T('ap', 'add', 8),
 ]);

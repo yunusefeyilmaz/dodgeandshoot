@@ -4,6 +4,7 @@ import { RARITIES } from '../core/rarity.js';
 import { CARDS } from '../data/cards.js';
 import { PETS } from '../data/pets.js';
 import { setTip, partLines } from './tooltip.js';
+import { LABELS } from '../core/labels.js';
 // LoL tarzı küçük kare ikonlar: glyph + renkli çerçeve + dönen cooldown/süre taraması + sayı. Elemanlar anahtarla korunur (hover bozulmaz).
 export function syncIcons(box, items) {
   box._m = box._m || new Map();
@@ -192,7 +193,7 @@ export function abDesc(ab, o) {
     )
       .map(
         ([k, v]) =>
-          '<br><small>+' + k + ' %' + Math.round(v * 100) + '</small>',
+          '<br><small>+%' + Math.round(v * 100) + ' ' + (LABELS[k] || k) + ' şansı</small>',
       )
       .join('')
   );

@@ -1,54 +1,64 @@
+// Stat adları (Başlık Düzeni, kısaltma yok) ve açıklamaları. Açıklamalar oyunun GERÇEK formüllerini anlatır:
+// damage.js (dealDamage), helpers.js (power), update.js (bekleme), dash.js, rewards.js, rarity.js.
 export const LABELS = {
-  ad: 'Saldırı gücü (AD)',
-  ap: 'Büyü gücü (AP)',
-  attackSpeed: 'Saldırı hızı',
-  haste: 'Yetenek hızlandırma',
-  critChance: 'Kritik şansı',
-  critDmg: 'Kritik hasarı',
+  ad: 'Saldırı Gücü',
+  ap: 'Büyü Gücü',
+  attackSpeed: 'Saldırı Hızı',
+  haste: 'Yetenek Hızlandırma',
+  critChance: 'Kritik Şansı',
+  critDmg: 'Kritik Hasarı',
   armor: 'Zırh',
-  mr: 'Büyü direnci',
-  armorPen: 'Zırh delme',
-  lethality: 'Ölümcüllük',
-  magicPen: 'Büyü delme',
-  magicFlat: 'Sabit büyü delme',
-  maxHp: 'Max can',
-  regen: 'Can yenileme/sn',
-  lifesteal: 'Can çalma',
-  omnivamp: 'Tam can çalma',
-  speed: 'Hareket hızı',
-  magnet: 'Mıknatıs alanı',
+  mr: 'Büyü Direnci',
+  armorPen: 'Zırh Delme',
+  lethality: 'Sabit Zırh Delme',
+  magicPen: 'Büyü Delme',
+  magicFlat: 'Sabit Büyü Delme',
+  maxHp: 'Maksimum Can',
+  regen: 'Can Yenileme/sn',
+  lifesteal: 'Can Çalma',
+  omnivamp: 'Genel Can Çalma',
+  speed: 'Hareket Hızı',
+  magnet: 'Mıknatıs Menzili',
   luck: 'Şans',
-  backstab: 'Arka vuruş hasarı',
-  area: 'Alan',
-  pierce: 'Delme',
-  multishot: 'Ek ok',
-  damage: 'Hasar',
-  poison: 'Zehir (süreli hasar)',
-  chain: 'Büyü zinciri',
+  backstab: 'Arkadan Vuruş',
+  area: 'Alan Büyüklüğü',
+  pierce: 'Delip Geçme',
+  multishot: 'Ek Mermi',
+  damage: 'Hasar Çarpanı',
+  poison: 'Zehir',
+  chain: 'Zincir Şimşek',
   slow: 'Yavaşlatma',
-  voidShred: 'Void aşındırma',
-  knockback: 'Geri itme',
-  effPower: 'Efekt gücü',
-  resPen: 'Direnç delme',
-  blast: 'Patlama ihtimali',
-  blastPower: 'Patlama hasarı',
-  blastRadius: 'Patlama alanı',
-  blastCount: 'Ek patlama',
-  dashCharges: 'Dash hakkı',
-  dashCdMul: 'Dash bekleme çarpanı',
-  dashBlast: 'Dash patlaması',
-  dashTrail: 'Dash izi',
-  dashIframe: 'Dash dokunulmazlığı (sn)',
-  crescent: 'Hilal dalgası',
+  voidShred: 'Boşluk Aşındırma',
+  knockback: 'Geri İtme',
+  effPower: 'Efekt Gücü',
+  resPen: 'Efekt Direnci Delme',
+  blast: 'Patlama Şansı',
+  blastPower: 'Patlama Hasarı',
+  blastRadius: 'Patlama Alanı',
+  blastCount: 'Ek Patlama',
+  dashCharges: 'Dash Hakkı',
+  dashCdMul: 'Dash Bekleme Çarpanı',
+  dashBlast: 'Dash Patlaması',
+  dashTrail: 'Dash İzi',
+  dashIframe: 'Dash Koruması (sn)',
+  crescent: 'Hilal Dalgası',
   surge: 'Üçleme',
-  volley: 'Ok yağmuru',
+  volley: 'Ok Yağmuru',
   pull: 'Çekim',
-  refreshDash: 'Dash yenileme',
+  refreshDash: 'Dash Yenileme',
   ricochet: 'Sekme',
   focus: 'Odak',
   homing: 'Güdüm',
-  projSpeed: 'Mermi hızı',
-  killNova: 'Ölüm patlaması',
+  projSpeed: 'Mermi Hızı',
+  killNova: 'Ölüm Patlaması',
+  rageGain: 'Öfke Kazanımı',
+  rageDur: 'Öfke Süresi (sn)',
+  stillBonus: 'Nişan Gücü',
+  shadowDmg: 'Gölge Hasarı',
+  arcanaEvery: 'Arkana Aralığı',
+  soulEvery: 'Ruh Hasadı Aralığı',
+  soldierMax: 'Asker Sınırı',
+  soldierLife: 'Asker Ömrü (sn)',
 };
 const PCT = new Set([
   'critChance',
@@ -76,32 +86,104 @@ const MUL = new Set([
   'projSpeed',
 ]);
 export const DESCS = {
-  ad: 'Fiziksel skillerin taban hasarına eklenir.',
-  ap: 'Büyü skillerinin taban hasarına eklenir.',
-  attackSpeed: 'Silah saldırı hızı çarpanı.',
-  haste: 'Skill bekleme süresini kısaltır (100 hızlandırma = yarı süre).',
-  critChance: 'Vuruşun kritik olma şansı.',
-  critDmg: 'Kritik vuruşun hasar çarpanı.',
-  armor: 'Fiziksel hasarı azaltır: 100/(100+zırh).',
-  mr: 'Büyü hasarını azaltır.',
-  armorPen: 'Hedef zırhının yüzdesini yok sayar.',
-  lethality: 'Hedef zırhından sabit miktar düşer.',
-  magicPen: 'Hedef büyü direncinin yüzdesini yok sayar.',
-  magicFlat: 'Hedef büyü direncinden sabit miktar düşer.',
-  maxHp: 'Maksimum can.',
-  regen: 'Saniyede yenilenen can.',
-  lifesteal: 'Silah hasarının yüzdesi kadar can.',
-  omnivamp: 'Tüm hasarın yüzdesi kadar can.',
-  speed: 'Hareket hızı.',
-  magnet: 'Altın ve itemları çekme menzili.',
-  luck: 'Nadir kart/sınıf/item çıkma şansını ve drop oranını artırır.',
-  backstab: 'Düşmanın arkasından vuruş hasar çarpanı.',
-  damage: 'Tüm hasara uygulanan çarpan.',
-  knockback: 'Vuruşta düşmanı iten güç (güçlü düşmanlar direnir).',
-  poison: 'Vuruşun yüzdesi kadar 3 sn zehir hasarı.',
-  chain: 'Vuruşun yüzdesi kadar yakındaki 2 düşmana şimşek.',
-  slow: 'Vurulan düşmanın yavaşlama oranı.',
-  voidShred: "Hedefin zırh/MR'sini aşındırır + void hasarı.",
+  // — saldırı —
+  ad: 'Fiziksel yeteneklerin ve fiziksel silahın her vuruşuna eklenir (yeteneğin oranıyla çarpılarak, çoğunda ×1); sonra Hasar Çarpanı uygulanır.',
+  ap: 'Büyü yeteneklerinin ve büyü silahının her vuruşuna eklenir (yeteneğin oranıyla çarpılarak, çoğunda ×1); sonra Hasar Çarpanı uygulanır.',
+  damage:
+    'Tüm hasarını çarpar: vuruş = (taban + Saldırı/Büyü Gücü) × bu değer. ×3 üstündeki kısmın yalnızca %40’ı sayılır.',
+  attackSpeed:
+    'Yalnızca silah: silah bekleme süresi bu değere bölünür (en fazla ×3, en kısa 0,16 sn).',
+  haste:
+    'Silah, yetenek ve dash bekleme sürelerini kısaltır: süre × 100/(100+değer). 100 = yarı süre.',
+  critChance:
+    'Her vuruşun kritik olma ihtimali (en fazla %80). Zehir, zincir, patlama gibi ek hasarlar kritik olmaz.',
+  critDmg:
+    'Kritik vuruşun hasarı bu değerle çarpılır (başlangıç ×1,5, en fazla ×4).',
+  backstab:
+    'Düşmana arkasından vurduğunda hasar bu değerle çarpılır (başlangıç ×1).',
+  armorPen:
+    'Hedefin zırhının bu yüzdesini yok sayar (en fazla %60). Sabit Zırh Delme’den önce uygulanır.',
+  lethality:
+    'Yüzde delmeden sonra hedefin zırhından bu kadar düşer (zırh 0’ın altına inmez).',
+  magicPen:
+    'Hedefin büyü direncinin bu yüzdesini yok sayar (en fazla %60). Sabit Büyü Delme’den önce uygulanır.',
+  magicFlat:
+    'Yüzde delmeden sonra hedefin büyü direncinden bu kadar düşer (direnç 0’ın altına inmez).',
+  // — savunma —
+  maxHp:
+    'Maksimum can. Tek bir düşman vuruşu bunun en fazla %35’ini (boss %50’sini) götürebilir.',
+  armor:
+    'Gelen fiziksel hasarı azaltır: alınan hasar × 100/(100+zırh). 100 zırh = %50 az hasar.',
+  mr: 'Gelen büyü hasarını azaltır: alınan hasar × 100/(100+direnç). 100 direnç = %50 az hasar.',
+  regen: 'Saniyede yenilenen can (en fazla 12/sn).',
+  lifesteal:
+    'Yalnızca silah vuruşları: verdiğin (azaltma sonrası) hasarın bu yüzdesi kadar can kazanırsın (en fazla %25).',
+  omnivamp:
+    'Silah, yetenek, zehir, patlama dahil verdiğin tüm hasarın bu yüzdesi kadar can (en fazla %25). Can Çalma ile toplanır.',
+  // — hareket ve şans —
+  speed: 'Saniyedeki hareket mesafesi (en fazla 380).',
+  magnet: 'Altın ve itemların sana doğru çekildiği mesafe.',
+  luck: 'Kart/item/sınıf nadirliğini yükseltir; her puan altın değerini +%1 artırır, item düşme şansını biraz yükseltir.',
+  knockback:
+    'Vuruşta düşmanı iten güç (güçlü düşmanlar ve bosslar kısmen direnir).',
+  area: 'Yetenek yarıçapı, menzil ve dönen silah boyutu çarpanı.',
+  pierce:
+    'Merminin yok olmadan içinden geçebileceği ek düşman sayısı (en fazla 5).',
+  multishot:
+    'Mermili yeteneklerde ek mermi, yağmur yeteneklerinde ek vuruş sayısı (en fazla 4).',
+  projSpeed: 'Mermilerin uçuş hızı çarpanı.',
+  // — on-hit efektler —
+  poison:
+    "Her vuruşun (azaltma sonrası) hasarının %X'i kadar zehir, 3 saniyeye yayılır; zırh ve büyü direncini yok sayar. Örn. %35: 100 hasarlık vuruş → 35 zehir.",
+  chain:
+    "Her vuruş, yakındaki 2 düşmana vuruş hasarının %X'i kadar büyü hasarı (şimşek) atlatır. Örn. %50: 100 hasarlık vuruş → 2 düşmana 50'şer.",
+  slow: 'Vurulan düşman 1,5 saniye boyunca %X yavaşlar (en fazla %70).',
+  voidShred:
+    "Vurulan düşmanın zırhı ve büyü direnci 4 saniye %X azalır (en fazla %60); ayrıca vuruşun %X'inin yarısı kadar savunmayı yok sayan boşluk hasarı alır.",
+  effPower:
+    'Zehir, Zincir Şimşek, Yavaşlatma ve Boşluk Aşındırma değerlerini çarpar (patlamayı etkilemez).',
+  resPen:
+    'Düşmanların zehir/yavaşlatma/boşluk/zincir dirençlerinden bu kadar düşer. Büyü Direncine etki etmez.',
+  blast:
+    'Her vuruşun bu ihtimalle patlaması; patlama çevredeki düşmanlara vuruşun Patlama Hasarı oranında hasar verir.',
+  blastPower: 'Patlamanın, vuruş hasarının yüzde kaçını vurduğu (başlangıç %80).',
+  blastRadius: 'Patlama yarıçapı çarpanı (taban 70).',
+  blastCount: 'Bir patlama tetiklenince çevreye düşen ek patlama sayısı.',
+  killNova:
+    "Öldürdüğün düşman patlar: çevresine, öldüren vuruşun hasarının %X'i kadar büyü hasarı verir.",
+  // — dash —
+  dashCharges: 'Art arda atabileceğin dash sayısı.',
+  dashCdMul:
+    'Dash dolum süresi çarpanı (düşük = hızlı). Yetenek Hızlandırma da dash dolumunu kısaltır.',
+  dashBlast:
+    'Dash bittiği yerde patlama: (20 + Saldırı Gücü + Büyü Gücü) × bu değer × Hasar Çarpanı büyü hasarı.',
+  dashTrail:
+    'Dash yolunda 2,5 sn yanan iz bırakır: saniyede (20 + Saldırı Gücü + Büyü Gücü) × bu değer hasar.',
+  dashIframe: 'Dash sırasında hasar almadığın süre (saniye).',
+  refreshDash: 'Kılıçla bir düşman öldürünce 1 dash hakkın geri gelir.',
+  // — silah ağacı —
+  crescent:
+    "Her 3. saldırıda ek olarak delici bir hilal dalgası fırlatır (hasarı: silahın taban hasarının %60'ı × değer, üstüne Saldırı/Büyü Gücü eklenir).",
+  surge:
+    'Her 3. saldırı +%50 hasar, +%35 alan (mermide +1 delme, daha büyük) ile vurur.',
+  volley: 'Her 5. atışta hedefin çevresine 5 ok yağdırır.',
+  pull: 'Vuruşlar, düşmanları sana doğru çeker (değer = çekim gücü).',
+  ricochet:
+    'Mermi vurduktan sonra yakındaki başka bir düşmana sekerek devam eder (değer kadar kez).',
+  focus:
+    'Aynı hedefe art arda vuruşlarda her seferinde hasar +%X artar (en fazla 5 kez). Hedef değişince sıfırlanır.',
+  homing: 'Mermiler, yakındaki düşmanlara doğru döner (değer = dönüş hızı).',
+  // — karakter pasifleri —
+  rageGain: 'Vurdukça ve hasar aldıkça dolan Öfke’nin kazanım çarpanı.',
+  rageDur: 'Öfke dolunca güçlenmenin süresi (saniye).',
+  stillBonus:
+    'Yarım saniye durunca kazandığın saldırı hızı ve kritik şansı bonusunun çarpanı.',
+  shadowDmg:
+    'Dash sonrası ilk silah vuruşuna eklenen hasar (+%80 = ×1,8 hasar).',
+  arcanaEvery: 'Bedava Arkana patlaması için gereken yetenek kullanımı sayısı.',
+  soulEvery: 'Ruh Hasadı için gereken öldürme sayısı.',
+  soldierMax: 'Aynı anda yanında olabilecek en fazla asker sayısı.',
+  soldierLife: 'Çağrılan bir askerin yaşadığı süre (saniye).',
 };
 export const fmtMod = (m) =>
   m.op === 'mul'
@@ -116,59 +198,3 @@ export const fmtStat = (s, v) =>
     : MUL.has(s)
       ? '×' + v.toFixed(2)
       : String(+v.toFixed(1));
-
-DESCS.effPower = 'Zehir, zincir, yavaşlatma ve void efektlerinin gücü.';
-DESCS.resPen =
-  'Düşmanların efekt dirençlerinden düşer (zehir/yavaşlatma/void/zincir).';
-DESCS.blast = 'Her vuruşun bu ihtimalle patlama yaratması.';
-DESCS.blastPower = 'Patlamanın, vuruş hasarının yüzde kaçını vurduğu.';
-DESCS.blastRadius = 'Patlama alanı çarpanı.';
-DESCS.blastCount = 'Bir patlama tetiklenince oluşan ek patlama sayısı.';
-DESCS.dashCharges = 'Art arda atabileceğin dash sayısı.';
-DESCS.dashCdMul = 'Dash dolum süresi çarpanı (düşük = hızlı).';
-DESCS.dashBlast = 'Dash bittiğinde patlama hasarı çarpanı.';
-DESCS.dashTrail = 'Dash yolunda bırakılan yanan iz gücü.';
-DESCS.dashIframe = 'Dash sırasındaki dokunulmazlık süresi (saniye).';
-Object.assign(DESCS, {
-  // net açıklamalar: ne yapar, nasıl hesaplanır
-  crescent:
-    "Her 3. saldırıda ek olarak delici bir hilal dalgası fırlatır (hasarı: temel hasarın %60'ı × değer).",
-  surge:
-    'Her 3. saldırı +%50 hasar, +%35 alan (mermide +1 delme, daha büyük) ile vurur.',
-  volley: 'Her 5. atışta hedefin çevresine 5 ok yağdırır.',
-  pull: 'Vuruşlar, düşmanları sana doğru çeker (değer = çekim gücü).',
-  refreshDash: 'Kılıçla bir düşman öldürünce 1 dash hakkın geri gelir.',
-  ricochet:
-    'Mermi vurduktan sonra yakındaki başka bir düşmana sekerek devam eder (değer kadar kez).',
-  focus:
-    'Aynı hedefe art arda vuruşlarda her seferinde hasar +%X artar (en fazla 5 kez). Hedef değişince sıfırlanır.',
-  homing: 'Mermiler, yakındaki düşmanlara doğru döner (değer = dönüş hızı).',
-  projSpeed: 'Mermilerin uçuş hızı çarpanı.',
-  killNova:
-    "Öldürdüğün düşman patlar: çevresine, öldüren vuruşun hasarının %X'i kadar büyü hasarı verir.",
-  poison:
-    "Zehir: her vuruşun hasarının %X'i kadar ek hasar, 3 saniyeye yayılarak işler (zırhı ve büyü direncini yok sayar). Örn. %35 zehir: 100 hasarlık vuruş → 35 zehir hasarı.",
-  chain:
-    "Zincir: her vuruş, yakındaki 2 düşmana vuruş hasarının %X'i kadar büyü hasarı (şimşek) atlatır. Örn. %50 zincir: 100 hasarlık vuruş → 2 düşmana 50 büyü hasarı.",
-  slow: 'Yavaşlatma: vurulan düşman 1.5 saniye boyunca %X yavaşlar (en fazla %70).',
-  voidShred:
-    "Void: vurulan düşmanın zırh ve büyü direnci 4 saniye %X azalır, ayrıca vuruşun %X'inin yarısı kadar saf void hasarı verir.",
-  blast:
-    "Patlama: her vuruş bu ihtimalle patlar; patlama çevredeki düşmanlara vuruşun 'Patlama hasarı' oranında hasar verir.",
-  blastPower:
-    'Patlamanın, vuruş hasarının yüzde kaçını vurduğu (başlangıç %80).',
-  critChance:
-    'Her vuruşun kritik olma ihtimali. Kritik vuruş, Kritik hasarı çarpanı kadar vurur.',
-  critDmg: 'Kritik vuruşun hasar çarpanı (başlangıç ×1.5).',
-  luck: 'Şans: kart/item/class nadirliğini yükseltir; item düşme şansına çok az etki eder.',
-});
-Object.assign(LABELS, {
-  rageGain: 'Öfke kazanımı',
-  rageDur: 'Öfke süresi (sn)',
-  stillBonus: 'Nişan gücü',
-  shadowDmg: 'Gölge hasarı',
-  arcanaEvery: 'Arkana aralığı (skill)',
-  soulEvery: 'Ruh hasadı aralığı (öldürme)',
-  soldierMax: 'Asker sınırı',
-  soldierLife: 'Asker ömrü (sn)',
-});

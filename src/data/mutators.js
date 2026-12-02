@@ -40,7 +40,7 @@ export const MUTATORS = [
   {
     id: 'vamp',
     name: 'Vampir Gecesi',
-    desc: '%10 tam can çalma ama max can -%20',
+    desc: '%10 genel can çalma ama max can -%20',
     mods: [add('omnivamp', 0.1), mul('maxHp', 0.8)],
     flags: {},
   },

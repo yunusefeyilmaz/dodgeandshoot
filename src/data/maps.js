@@ -412,7 +412,7 @@ mc('forest', 'Ağaç Ruhu', 'veryrare', '+60 can, +2 yenileme, zehir +%20', [
   m('regen', 2),
   m('poison', 0.2),
 ]);
-mc('desert', 'Çöl Güneşi', 'uncommon', '+4 AD, kritik şansı +%4', [
+mc('desert', 'Çöl Güneşi', 'uncommon', '+4 Saldırı Gücü, kritik şansı +%4', [
   m('ad', 4),
   m('critChance', 0.04),
 ]);
@@ -428,14 +428,14 @@ mc('desert', 'Çöl Fırtınası', 'veryrare', 'Saldırı hızı +%12, alan +%10
   m('attackSpeed', 1.12, 'mul'),
   m('area', 1.1, 'mul'),
 ]);
-mc('void', 'Boşluk Dokunuşu', 'uncommon', 'Void aşındırma +%15', [
+mc('void', 'Boşluk Dokunuşu', 'uncommon', 'Boşluk aşındırma +%15', [
   m('voidShred', 0.15),
 ]);
-mc('void', 'Yıldız Tozu', 'rare', '+8 AP, +10 hızlandırma', [
+mc('void', 'Yıldız Tozu', 'rare', '+8 Büyü Gücü, +10 yetenek hızlandırma', [
   m('ap', 8),
   m('haste', 10),
 ]);
-mc('void', 'Karanlık Pakt', 'veryrare', '%4 can çalma, %3 tam can çalma', [
+mc('void', 'Karanlık Pakt', 'veryrare', '%4 can çalma, %3 genel can çalma', [
   m('lifesteal', 0.04),
   m('omnivamp', 0.03),
 ]);

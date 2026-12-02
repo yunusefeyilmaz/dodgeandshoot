@@ -180,7 +180,7 @@ export const WEAPONS = {
       N(
         'b_pen',
         'Zırh Delici Uç',
-        'Oklar %15 zırh deler, +3 ölümcüllük',
+        'Oklar %15 zırh deler, +3 sabit zırh delme',
         2,
         'b_volley',
         [m('armorPen', 0.15, 'add', 'Bow'), m('lethality', 3, 'add', 'Bow')],
@@ -202,7 +202,7 @@ export const WEAPONS = {
   staff: {
     name: 'Asa',
     icon: '🪄',
-    desc: 'Büyü mermileri atar (AP ile güçlenir). Zincir, delme ve patlama ile büyür.',
+    desc: 'Büyü mermileri atar (Büyü Gücü ile güçlenir). Zincir, delme ve patlama ile büyür.',
     ability: ABILITIES.staff,
     unlock: { boss: 4, text: '4. bossu (tur 20) yen' },
     upgrades: [

@@ -44,7 +44,7 @@ function example(u) {
         '<div class="dim">' +
         w.name +
         ' ' +
-        (type === 'ad' ? 'AD' : 'AP') +
+        (type === 'ad' ? 'Saldırı Gücü' : 'Büyü Gücü') +
         ' ile güçlenir; bu stat silahını değil diğer skillerini etkiler.</div>'
       );
   } else if (u.stat !== 'damage') return '';

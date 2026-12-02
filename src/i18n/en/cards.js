@@ -97,22 +97,20 @@ export const CARD_NAMES = {
   'Hız +%10, saldırı hızı +%8': 'Speed +10%, attack speed +8%',
   '+10 zırh, +10 büyü direnci': '+10 armor, +10 magic resist',
   '+60 can, +2 yenileme, zehir +%20': '+60 health, +2 regen, poison +20%',
-  '+4 AD, kritik şansı +%4': '+4 AD, crit chance +4%',
+  '+4 Saldırı Gücü, kritik şansı +%4': '+4 Attack Power, crit chance +4%',
   '+15 büyü direnci, hız +%6': '+15 magic resist, speed +6%',
   '+3 şans, mıknatıs +40': '+3 luck, magnet +40',
   'Saldırı hızı +%12, alan +%10': 'Attack speed +12%, area +10%',
-  'Void aşındırma +%15': 'Void shred +15%',
-  '+8 AP, +10 hızlandırma': '+8 AP, +10 haste',
-  '%4 can çalma, %3 tam can çalma': '4% lifesteal, 3% omnivamp',
+  'Boşluk aşındırma +%15': 'Void shred +15%',
+  '+8 Büyü Gücü, +10 yetenek hızlandırma': '+8 Ability Power, +10 ability haste',
+  '%4 can çalma, %3 genel can çalma': '4% lifesteal, 3% omnivamp',
   'Hasar +%15, kritik +%6, hızlandırma +12': 'Damage +15%, crit +6%, haste +12',
 };
 
 export const CARD_DESCS = {
   // — kart açıklamaları —
-  'Yeni skill: Ateş Topu (AP ile güçlenir)':
-    'New skill: Fireball (scales with AP)',
-  'Yeni skill: Buz Patlaması, yavaşlatır (AP)':
-    'New skill: Frost Nova, slows (AP)',
+  'Yeni skill: Ateş Topu (Büyü Gücü ile güçlenir)': 'New skill: Fireball (scales with Ability Power)',
+  'Yeni skill: Buz Patlaması, yavaşlatır (Büyü Gücü)': 'New skill: Frost Nova, slows (Ability Power)',
   'Ateş skilleri +%25': 'Fire skills +25%',
   '+3 luck': '+3 luck',
   'Tüm mermiler +1 düşman deler': 'All projectiles pierce +1 enemy',
@@ -128,28 +126,25 @@ export const CARD_DESCS = {
     'Pierces 15% of enemy effect resistance',
   'Zehir gücü +%35': 'Poison power +35%',
   'Zincir hasarı +%40': 'Chain damage +40%',
-  '%4 tam can çalma': '4% omnivamp',
-  "Hedefin zırh/MR'sini %30 aşındırır + void hasarı":
-    "Shreds 30% of the target's armor/MR + void damage",
+  '%4 genel can çalma': '4% omnivamp',
+  'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı':
+    "Shreds 30% of the target's armor and magic resist + void damage",
   'Tüm mermi skillerine +1 mermi': '+1 projectile on all projectile skills',
   'Etrafında dönen 3 tırpan, değdiği düşmanlara hasar verir':
     '3 scythes orbit you and damage enemies they touch',
-  'Yeni skill: rastgele alanlara zincirli yıldırım (AP)':
-    'New skill: chain lightning on random areas (AP)',
+  'Yeni skill: rastgele alanlara zincirli yıldırım (Büyü Gücü)': 'New skill: chain lightning on random areas (Ability Power)',
   'Zehir +%50, zehirli düşmanlar yavaşlar':
     'Poison +50%, poisoned enemies are slowed',
-  'Zincir +%60, +8 AP': 'Chain +60%, +8 AP',
-  'Void aşındırma +%30, +10 ölümcüllük': 'Void shred +30%, +10 lethality',
+  'Zincir +%60, +8 Büyü Gücü': 'Chain +60%, +8 Ability Power',
+  'Boşluk aşındırma +%30, +10 sabit zırh delme': 'Void shred +30%, +10 flat armor penetration',
   'İkinci bir dış halka: 4 büyük tırpan ters yönde döner':
     'A second outer ring: 4 large scythes orbit in the opposite direction',
-  'Yeni skill: Meteor (büyük alan, AP)': 'New skill: Meteor (big area, AP)',
-  'Yeni skill: etrafa 12 bıçak (AD)': 'New skill: 12 blades around you (AD)',
+  'Yeni skill: Meteor (büyük alan, Büyü Gücü)': 'New skill: Meteor (big area, Ability Power)',
+  'Yeni skill: etrafa 12 bıçak (Saldırı Gücü)': 'New skill: 12 blades around you (Attack Power)',
   '+1 sınıf slotu': '+1 class slot',
-  'Yeni skill: rastgele alanlara meteor yağdırır (AP)':
-    'New skill: rains meteors on random areas (AP)',
+  'Yeni skill: rastgele alanlara meteor yağdırır (Büyü Gücü)': 'New skill: rains meteors on random areas (Ability Power)',
   'Zincir +%40, +1 mermi, hasar +%10': 'Chain +40%, +1 projectile, damage +10%',
-  '+80 can, +1 can/sn, %5 tam can çalma':
-    '+80 health, +1 health/s, 5% omnivamp',
+  '+80 can, +1 can/sn, %5 genel can çalma': '+80 health, +1 health/s, 5% omnivamp',
   '+8 luck, +%12 hasar': '+8 luck, +12% damage',
   '+1 pet slotu': '+1 pet slot',
   'Petlerin +1 skill slotu olur (rastgele bir skilline sahip olurlar)':
@@ -176,12 +171,10 @@ export const CARD_DESCS = {
     'Frost Nova: slow +30%, area +25%, haste +20',
   '+1 dash hakkı, +0.1 sn dokunulmazlık, ateş izi':
     '+1 dash charge, +0.1s invulnerability, fire trail',
-  'Zincir +%40, void aşındırma +%20': 'Chain +40%, void shred +20%',
-  'Yeni skill: delici, yavaşlatan buz mızrağı (AP)':
-    'New skill: piercing, slowing ice lance (AP)',
-  'Yeni skill: 3 hançer fırlatır (AD)': 'New skill: throws 3 daggers (AD)',
-  'Yeni skill: canını yeniler + çevreye hasar (AP)':
-    'New skill: heals you + damages surroundings (AP)',
+  'Zincir +%40, boşluk aşındırma +%20': 'Chain +40%, void shred +20%',
+  'Yeni skill: delici, yavaşlatan buz mızrağı (Büyü Gücü)': 'New skill: piercing, slowing ice lance (Ability Power)',
+  'Yeni skill: 3 hançer fırlatır (Saldırı Gücü)': 'New skill: throws 3 daggers (Attack Power)',
+  'Yeni skill: canını yeniler + çevreye hasar (Büyü Gücü)': 'New skill: heals you + damages surroundings (Ability Power)',
   '+%8 zırh delme, +%8 büyü delme': '+8% armor pen, +8% magic pen',
   '+4 şans, kritik hasarı +%25': '+4 luck, crit damage +25%',
   'Hasar +%10, +100 max can, +3 şans': 'Damage +10%, +100 max health, +3 luck',
@@ -190,7 +183,7 @@ export const CARD_DESCS = {
   'Tüm hasar +%10': 'All damage +10%',
   'Silah saldırı hızı +%10': 'Weapon attack speed +10%',
   'Kritik hasarı +%20': 'Crit damage +20%',
-  'Yeni skill: zehirleyen diken (AP)': 'New skill: poison spike (AP)',
+  'Yeni skill: zehirleyen diken (Büyü Gücü)': 'New skill: poison spike (Ability Power)',
   'Patlama ihtimali +%10': 'Blast chance +10%',
   'Patlama hasarı +%30': 'Blast damage +30%',
   'Patlama alanı +%25': 'Blast radius +25%',
@@ -203,7 +196,7 @@ export const CARD_DESCS = {
   'Saldırı hızı +%8, hasar +%6': 'Attack speed +8%, damage +6%',
   'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12':
     'Attack speed +12%, move speed +20, ability haste +12',
-  'Hasar +%12, +25 AD, +25 AP': 'Damage +12%, +25 AD, +25 AP',
+  'Hasar +%12, +25 Saldırı Gücü, +25 Büyü Gücü': 'Damage +12%, +25 Attack Power, +25 Ability Power',
   'Zehir +%30, +4 luck': 'Poison +30%, +4 luck',
   'Fırtına Kalbi': 'Storm Heart',
   'Kadim Kan': 'Ancient Blood',
@@ -225,7 +218,7 @@ export const SYNERGIES = {
   'Kan Çılgınlığı': 'Blood Frenzy',
   'Kılıç hızı +%20.': 'Sword speed +20%.',
   'Kan İçen Kılıç': 'Bloodsipper Sword',
-  'Kılıç lifesteal +%8.': 'Sword lifesteal +8%.',
+  'Kılıç can çalma +%8.': 'Sword lifesteal +8%.',
   'Keskin Nişancı': 'Sharpshooter',
   'Ok kritik hasarı +%40.': 'Arrow crit damage +40%.',
   'Arcane Ok': 'Arcane Arrow',
@@ -235,7 +228,7 @@ export const SYNERGIES = {
   'Çılgın Okçu': 'Frenzied Archer',
   'Yaya +1 ok.': '+1 arrow for the bow.',
   'Büyü Fırtınası': 'Spell Storm',
-  'Asa %30 zincir, +10 AP.': 'Staff 30% chain, +10 AP.',
+  'Asa %30 zincir, +10 Büyü Gücü.': 'Staff 30% chain, +10 Ability Power.',
   'Ruh Emici': 'Soul Leech',
   "Asa hasarının %10'u can olarak döner.":
     '10% of staff damage returns as health.',
@@ -251,7 +244,7 @@ export const SYNERGIES = {
   'Muhafız Oku': 'Guardian Arrow',
   'Ok hasarı +%12, +8 zırh.': 'Arrow damage +12%, +8 armor.',
   'Şifa Asası': 'Healing Staff',
-  'Asa lifesteal +%6, +10 zırh.': 'Staff lifesteal +6%, +10 armor.',
+  'Asa can çalma +%6, +10 zırh.': 'Staff lifesteal +6%, +10 armor.',
   'Fırlatma Kılıcı': 'Throwing Sword',
   'Kılıç kritik şansı +%8.': 'Sword crit chance +8%.',
   'Usta Avcı': 'Master Hunter',
@@ -261,7 +254,7 @@ export const SYNERGIES = {
   'Alev Kılıcı': 'Flame Sword',
   'Kılıç %20 patlar.': 'Sword explodes 20%.',
   'Ateş Oku': 'Fire Arrow',
-  'Oklar %25 patlar, +6 AP.': 'Arrows explode 25%, +6 AP.',
+  'Oklar %25 patlar, +6 Büyü Gücü.': 'Arrows explode 25%, +6 Ability Power.',
   'Cehennem Asası': 'Hellfire Staff',
   'Asa hasarı +%15, %20 patlama.': 'Staff damage +15%, 20% blast.',
   'Rüzgar Oku': 'Wind Arrow',
@@ -269,11 +262,11 @@ export const SYNERGIES = {
   'Zihin Akışı': 'Mind Flow',
   'Asa hızı +%15, +10 hızlandırma.': 'Staff speed +15%, +10 haste.',
   'Boşluk Kesiği': 'Void Cut',
-  'Kılıç %15 void aşındırma.': 'Sword 15% void shred.',
+  'Kılıç %15 boşluk aşındırma.': 'Sword 15% void shred.',
   'Boşluk Oku': 'Void Arrow',
   'Oklar %15 zırh deler.': 'Arrows pierce 15% armor.',
   'Karanlık Büyü': 'Dark Magic',
-  'Asa %15 büyü deler, +8 AP.': 'Staff pierces 15% magic resist, +8 AP.',
+  'Asa %15 büyü deler, +8 Büyü Gücü.': 'Staff pierces 15% magic resist, +8 Ability Power.',
 };
 
 export const BONDS = {

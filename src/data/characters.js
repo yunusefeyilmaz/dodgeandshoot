@@ -19,12 +19,12 @@ export const CHARS = {
     desc: 'Dayanıklı ön saf. Vurdukça ve vuruldukça Öfke birikir.',
     passive: {
       name: 'Öfke Çubuğu',
-      text: 'Vurdukça ve hasar aldıkça Öfke dolar. Dolunca 6 sn Öfke: saldırı hızı +%35, hasar +%25, %8 tam can çalma.',
+      text: 'Vurdukça ve hasar aldıkça Öfke dolar. Dolunca 6 sn Öfke: saldırı hızı +%35, hasar +%25, %8 genel can çalma.',
     },
     mods: [m('maxHp', 30), m('armor', 8), m('ad', 2)],
     tree: [
       N('w1', 'Sert Deri', '+25 maksimum can', 1, null, [m('maxHp', 25)]),
-      N('w2', 'Çelik Kas', '+3 AD', 1, 'w1', [m('ad', 3)]),
+      N('w2', 'Çelik Kas', '+3 Saldırı Gücü', 1, 'w1', [m('ad', 3)]),
       N('w3', 'Kızgın Kan', 'Öfke %30 daha hızlı dolar', 2, 'w1', [
         m('rageGain', 0.3),
       ]),
@@ -33,7 +33,7 @@ export const CHARS = {
         m('mr', 10),
       ]),
       N('w5', 'Uzayan Öfke', 'Öfke +2 sn sürer', 2, 'w3', [m('rageDur', 2)]),
-      N('w6', 'Kan Susuzluğu', '%3 tam can çalma', 3, 'w4', [
+      N('w6', 'Kan Susuzluğu', '%3 genel can çalma', 3, 'w4', [
         m('omnivamp', 0.03),
       ]),
       N('w7', 'Savaş Tanrısı', 'Hasar +%10, +40 can', 4, 'w5', [
@@ -71,7 +71,7 @@ export const CHARS = {
       N('a5', 'Uzun Menzil', 'Alan/menzil +%10', 2, 'a3', [
         m('area', 1.1, 'mul'),
       ]),
-      N('a6', 'Delici Bakış', '%12 zırh delme, +4 ölümcüllük', 3, 'a4', [
+      N('a6', 'Delici Bakış', '%12 zırh delme, +4 sabit zırh delme', 3, 'a4', [
         m('armorPen', 0.12),
         m('lethality', 4),
       ]),
@@ -94,7 +94,7 @@ export const CHARS = {
     mods: [m('speed', 1.1, 'mul'), m('dashCharges', 1), m('critChance', 0.04)],
     tree: [
       N('s1', 'Hafif Adım', 'Hız +%5', 1, null, [m('speed', 1.05, 'mul')]),
-      N('s2', 'Keskin Hançer', '+3 AD', 1, 's1', [m('ad', 3)]),
+      N('s2', 'Keskin Hançer', '+3 Saldırı Gücü', 1, 's1', [m('ad', 3)]),
       N('s3', 'Gölge Darbe', 'Gölge hasarı +%40', 2, 's1', [
         m('shadowDmg', 0.4),
       ]),
@@ -121,11 +121,11 @@ export const CHARS = {
     desc: 'Cam top. Her 8. skill kullanımı bedava bir Arkana patlaması çıkarır.',
     passive: {
       name: 'Arkana Akışı',
-      text: 'Her 8. skill kullanımında etrafında bedava bir Arkana patlaması (AP ile güçlenir, alan hasarı).',
+      text: 'Her 8. skill kullanımında etrafında bedava bir Arkana patlaması (Büyü Gücü ile güçlenir, alan hasarı).',
     },
     mods: [m('ap', 10), m('haste', 15), m('maxHp', -10)],
     tree: [
-      N('m1', 'Keskin Zihin', '+4 AP', 1, null, [m('ap', 4)]),
+      N('m1', 'Keskin Zihin', '+4 Büyü Gücü', 1, null, [m('ap', 4)]),
       N('m2', 'Akıcı Güç', '+10 hızlandırma', 1, 'm1', [m('haste', 10)]),
       N('m3', 'Çifte Akış', 'Arkana 2 skill daha erken', 2, 'm1', [
         m('arcanaEvery', -2),
@@ -135,7 +135,7 @@ export const CHARS = {
         m('maxHp', 15),
       ]),
       N('m5', 'Delici Büyü', '%12 büyü delme', 2, 'm3', [m('magicPen', 0.12)]),
-      N('m6', 'Yıldız Çekirdeği', '+8 AP', 3, 'm4', [m('ap', 8)]),
+      N('m6', 'Yıldız Çekirdeği', '+8 Büyü Gücü', 3, 'm4', [m('ap', 8)]),
       N('m7', 'Arkmaj', 'Hasar +%10, +10 hızlandırma', 4, 'm5', [
         m('damage', 1.1, 'mul'),
         m('haste', 10),
@@ -159,11 +159,11 @@ export const CHARS = {
         m('soulEvery', -1),
       ]),
       N('n3', 'Güçlü Ordu', '+1 asker sınırı', 2, 'n1', [m('soldierMax', 1)]),
-      N('n4', 'Kemik Büyüsü', '+5 AP', 1, 'n2', [m('ap', 5)]),
+      N('n4', 'Kemik Büyüsü', '+5 Büyü Gücü', 1, 'n2', [m('ap', 5)]),
       N('n5', 'Uzun Ömür', 'Askerler +6 sn yaşar', 2, 'n3', [
         m('soldierLife', 6),
       ]),
-      N('n6', 'Karanlık Emilim', '%3 tam can çalma', 3, 'n4', [
+      N('n6', 'Karanlık Emilim', '%3 genel can çalma', 3, 'n4', [
         m('omnivamp', 0.03),
       ]),
       N('n7', 'Ölüm Efendisi', '+2 asker sınırı, hasar +%8', 4, 'n5', [

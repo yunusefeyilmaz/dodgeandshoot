@@ -50,17 +50,15 @@ export const CLASS_NAMES = {
   // — sınıflar —
   'Arkadan vuruş +%40 hasar. Her öldürmede +%0.005 kritik şansı (en fazla +%12).':
     'Backstab +40% damage. Each kill gives +0.005% crit chance (max +12%).',
-  '%10 tam can çalma. Her öldürmede 3 can.': '10% omnivamp. 3 health per kill.',
+  '%10 genel can çalma. Her öldürmede 3 can.': '10% omnivamp. 3 health per kill.',
   '+60 can, +12 zırh, +12 büyü direnci. Her 20 öldürmede +1 zırh.':
     '+60 health, +12 armor, +12 magic resist. +1 armor per 20 kills.',
   'Öldürdüğün düşmanın (güvenli) skilini çalarsın. +10 yetenek hızlandırma.':
     'Steal the (safe) skill of enemies you kill. +10 ability haste.',
   '+5 luck. Her öldürmede +0.015 luck (en fazla +15). Luck: drop, altın ve nadir kart şansı.':
     '+5 luck. Each kill gives +0.015 luck (max +15). Luck: drops, gold and rare card chance.',
-  '+6 AD. Canın azaldıkça hasarın artar (en fazla +%60).':
-    '+6 AD. Damage rises as your health drops (up to +60%).',
-  '+12 AP, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.':
-    '+12 AP, +15 ability haste, hits arc 30% chain lightning.',
+  '+6 Saldırı Gücü. Canın azaldıkça hasarın artar (en fazla +%60).': '+6 Attack Power. Damage rises as your health drops (up to +60%).',
+  '+12 Büyü Gücü, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.': '+12 Ability Power, +15 ability haste, hits arc 30% chain lightning.',
   Paladin: 'Paladin',
   "+50 can, +8 zırh. Canın %50'nin altındayken yenileme +3/sn.":
     '+50 health, +8 armor. Regen +3/s while below 50% health.',
@@ -68,14 +66,12 @@ export const CLASS_NAMES = {
   'Kritik şansı +%8, mermi hızı +%20, mermiler +1 düşmanı deler.':
     'Crit chance +8%, projectile speed +20%, projectiles pierce +1 enemy.',
   Piroman: 'Pyromancer',
-  '+8 AP. Vuruşlar %25 ihtimalle patlar (alan hasarı).':
-    '+8 AP. Hits explode with 25% chance (area damage).',
+  '+8 Büyü Gücü. Vuruşlar %25 ihtimalle patlar (alan hasarı).': '+8 Ability Power. Hits explode with 25% chance (area damage).',
   Keşiş: 'Monk',
   '+1 dash hakkı, dash dolumu %15 hızlı, hareket hızı +%10, +20 yetenek hızlandırma.':
     '+1 dash charge, dash recharge 15% faster, move speed +10%, +20 ability haste.',
   'Boşluk Yürüyücüsü': 'Voidwalker',
-  'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 tam can çalma, %15 büyü delme.':
-    'Hits shred 25% armor and magic resist, 4% omnivamp, 15% magic penetration.',
+  'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 genel can çalma, %15 büyü delme.': 'Hits shred 25% armor and magic resist, 4% omnivamp, 15% magic penetration.',
 };
 // Kombo açıklaması koddan üretilir (systems/player/classes.js): [bonus %, can dönüşü %, zırh etkisi]
 for (const [b, h, a] of [

@@ -187,7 +187,7 @@ cursed(
   'glassorb',
   'Cam Küre',
   'mythic',
-  '+40 AP ama zırh ve büyü direnci -15.',
+  '+40 Büyü Gücü ama zırh ve büyü direnci -15.',
   [mod('ap', 40), mod('armor', -15), mod('mr', -15)],
 );
 cursed(

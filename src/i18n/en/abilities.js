@@ -44,7 +44,7 @@ export const MUTATORS = {
   'Patlayıcı Dünya': 'Explosive World',
   'Tüm düşmanlar ölünce patlar (uyarı halkasıyla)':
     'All enemies explode on death (with a warning ring)',
-  '%10 tam can çalma ama max can -%20': '10% omnivamp but max health -20%',
+  '%10 genel can çalma ama max can -%20': '10% omnivamp but max health -20%',
   'Altın ×1.5, item şansı ×1.5 ama düşman canı +%20':
     'Gold ×1.5, item chance ×1.5 but enemy health +20%',
 };

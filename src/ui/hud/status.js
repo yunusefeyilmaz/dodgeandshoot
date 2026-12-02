@@ -83,7 +83,7 @@ export function statusItems(e) {
       frac: sh.t / 4,
       text: '',
       tip: () =>
-        '<b style="color:#c05bff">Void aşınması</b><div class="dim">Zırh ve büyü direnci %' +
+        '<b style="color:#c05bff">Boşluk Aşındırma</b><div class="dim">Zırh ve büyü direnci %' +
         Math.round(sh.v * 100) +
         ' düştü</div>',
     });
