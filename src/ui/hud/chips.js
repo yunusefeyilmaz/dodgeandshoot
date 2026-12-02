@@ -14,15 +14,15 @@ export function updateAdaptChip() {
   if (ac._v !== th) {
     ac._v = th;
     ac.style.display = th <= 0.95 || th >= 1.05 ? 'inline-flex' : 'none';
-    ac.textContent = th < 1 ? '♥ Yardım ×' + th.toFixed(2) : '☠ Tehdit ×' + th.toFixed(1);
-    ac.className = 'chip' + (th >= 2.5 ? ' hot' : '');
+    ac.textContent = th < 1 ? '♥ Yardım ×' + th.toFixed(2) : '☠ Tehdit ×' + th.toFixed(2);
+    ac.className = 'chip' + (th >= 1.6 ? ' hot' : '');
   }
   if (!ac._b) {
     ac._b = 1;
     ac.onmouseenter = () =>
       setTip(
         () =>
-          '<b>♥ Yardım çarpanı</b><div class="dim">Turlar çok uzun sürer ya da çok hasar alırsan düşmanlar biraz zayıflar. Toparlandıkça normale döner. İyi oynamak hiçbir zaman cezalandırılmaz.</div>',
+          '<b>⚖ Uyarlanabilir zorluk</b><div class="dim">Düşmanların çoğunu tek vuruşta deviriyorsan düşmanlar her tur biraz güçlenir; zorlanırsan biraz zayıflar. Değişim yavaştır, güçlendiğini yine hissedersin. Erken turlarda tek atmak serbest, ilerledikçe tek vuruşta ölen düşman azalır. Boss sonrası 2 tur zorluk artmaz.</div>',
       );
     ac.onmouseleave = () => setTip(null);
   }

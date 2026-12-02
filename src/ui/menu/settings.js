@@ -1,3 +1,4 @@
+import { pageTour, resetTuts } from '../tutorial.js';
 import { M, $, go, back } from './helpers.js';
 import { meta, save } from '../../core/save.js';
 import {
@@ -16,7 +17,7 @@ import { toggleMute } from '../../core/audio.js';
 // onBack: geri düğmesi (ana menüden açılınca ana menüye; oyun içinden açılınca duraklatma menüsüne döner)
 export function settingsScreen(onBack = () => go(mainScreen)) {
   // tuş atama: bir tuşa tıkla, sonra yeni tuşa bas (çakışan tuş yer değiştirir)
-  M.innerHTML = `<div class="mwrap wide"><div class="mhead">${back}<h2>Ayarlar</h2></div><h3>Genel</h3><div class="keys"><div class="krow"><span>Dil</span><button id="sLang"></button></div><div class="krow"><span>Ses</span><button id="sMute"></button></div></div><h3>Performans</h3><div class="keys"><div class="krow"><span>Dokunmatik kontroller</span><button id="sTouch"></button></div><div class="krow"><span>Tam ekran</span><button id="sFull"></button></div><div class="krow"><span>Grafik kalitesi</span><button id="sGfx"></button></div><div class="krow"><span>Yavaşlatma/sersemletme (sana)</span><button id="sCc"></button></div><div class="krow"><span>Ekran sarsıntısı</span><button id="sShk"></button></div><div class="krow"><span>FPS göstergesi</span><button id="sFps"></button></div></div><h3>Ses</h3><div class="keys"><div class="krow"><span>Oyun içi ipuçları</span><button id="sTips"></button></div><div class="krow"><span>Müzik</span><button id="sMusic"></button></div><div class="krow"><span>Müzik seviyesi</span><button id="sMv"></button></div><div class="krow"><span>Efekt seviyesi</span><button id="sSv"></button></div></div><h3>Tuş atamaları</h3><div class="sub">Bir tuşa tıkla, sonra yeni tuşa bas. Ok tuşları her zaman da hareket ettirir. İptal için Esc.</div>
+  M.innerHTML = `<div class="mwrap wide"><div class="mhead">${back}<h2>Ayarlar</h2></div><h3>Genel</h3><div class="keys"><div class="krow"><span>Dil</span><button id="sLang"></button></div><div class="krow"><span>Ses</span><button id="sMute"></button></div><div class="krow"><span>Öğreticiler</span><button id="sTut">Sıfırla</button></div></div><h3>Performans</h3><div class="keys"><div class="krow"><span>Dokunmatik kontroller</span><button id="sTouch"></button></div><div class="krow"><span>Tam ekran</span><button id="sFull"></button></div><div class="krow"><span>Grafik kalitesi</span><button id="sGfx"></button></div><div class="krow"><span>Yavaşlatma/sersemletme (sana)</span><button id="sCc"></button></div><div class="krow"><span>Ekran sarsıntısı</span><button id="sShk"></button></div><div class="krow"><span>FPS göstergesi</span><button id="sFps"></button></div></div><h3>Ses</h3><div class="keys"><div class="krow"><span>Oyun içi ipuçları</span><button id="sTips"></button></div><div class="krow"><span>Müzik</span><button id="sMusic"></button></div><div class="krow"><span>Müzik seviyesi</span><button id="sMv"></button></div><div class="krow"><span>Efekt seviyesi</span><button id="sSv"></button></div></div><h3>Tuş atamaları</h3><div class="sub">Bir tuşa tıkla, sonra yeni tuşa bas. Ok tuşları her zaman da hareket ettirir. İptal için Esc.</div>
     <div class="keys">${ACTIONS.map(([id, name]) => `<div class="krow"><span>${name}</span><button data-a="${id}"></button></div>`).join('')}</div><div class="treehead"><span></span><button id="kReset">Varsayılana dön</button></div></div>`;
   const lv = ['0%', '25%', '50%', '75%', '100%'],
     idx = (v) => Math.round((v ?? 0.5) * 4),
@@ -78,6 +79,11 @@ export function settingsScreen(onBack = () => go(mainScreen)) {
   const tp = () =>
     ($('sTips').textContent = meta.settings.tips === false ? 'Pasif' : 'Aktif');
   tp();
+  $('sTut').onclick = () => {
+    resetTuts();
+    sfx('click');
+    $('sTut').textContent = 'Sıfırlandı ✓';
+  };
   $('sTips').onclick = () => {
     meta.settings.tips = meta.settings.tips === false;
     save(true);
@@ -142,4 +148,5 @@ export function settingsScreen(onBack = () => go(mainScreen)) {
         window.addEventListener('keydown', h, true);
       }),
   );
+  pageTour('p_set');
 }

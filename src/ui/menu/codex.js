@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, go, back } from './helpers.js';
 import { menuState } from './menuState.js';
 import { meta } from '../../core/save.js';
@@ -126,4 +127,5 @@ export function codexScreen() {
         codexScreen();
       }),
   );
+  pageTour('p_codex');
 }

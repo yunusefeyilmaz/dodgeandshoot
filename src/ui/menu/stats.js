@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, go, back, fmtT } from './helpers.js';
 import { meta } from '../../core/save.js';
 import { BOSSES } from '../../data/enemies.js';
@@ -34,4 +35,5 @@ export function statScreen() {
       },
     ).join('')}</div></div>`;
   $('mBack').onclick = () => go(mainScreen);
+  pageTour('p_stat');
 }

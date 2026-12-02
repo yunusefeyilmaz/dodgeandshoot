@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, hov, go, back, stars } from './helpers.js';
 import { menuState } from './menuState.js';
 import { meta, save } from '../../core/save.js';
@@ -19,6 +20,8 @@ import { mainScreen } from './home.js';
 import { treeScreen } from './weaponTree.js';
 import { clearRun } from '../../systems/run/runSave.js';
 
+// kilitli karakterler, oyuncu Karakterler sayfasını bir kez açana kadar ??? görünür (home.js seenFeat)
+const known = () => !!(meta.settings.seenFeat && meta.settings.seenFeat.mChars);
 export function weaponScreen() {
   menuState.selM = meta.settings.map || menuState.selM;
   menuState.selC = meta.settings.char || menuState.selC;
@@ -37,6 +40,8 @@ export function weaponScreen() {
       (id) => {
         const c = CHARS[id],
           u = isCharUnlocked(id);
+        if (!u && !known()) // Karakterler sayfası açılana kadar kilitli karakterler gizemli
+          return `<div class="pick lock myst" data-c="${id}"><div class="pk-ico">❔</div><div class="pk-body"><b>???</b><small>Karakterler sayfasında keşfet</small></div></div>`;
         return `<div class="pick ${u ? '' : 'lock'} ${id === menuState.selC ? 'sel' : ''}" data-c="${id}"><div class="pk-ico">${u ? c.icon : '🔒'}</div><div class="pk-body"><b>${c.name}</b>${u ? `<small>Seviye ${charMeta(id).lvl}</small><small class="ps">${c.passive.name}</small>` : `<small>${c.cost} Ruh</small>`}</div></div>`;
       },
     ).join('')}</div>
@@ -78,6 +83,10 @@ export function weaponScreen() {
         save(true);
         weaponScreen();
       });
+    if (!u && !known()) {
+      hov(c, '<b>???</b><div class="dim">Bu karakteri tanımak için ana menüden Karakterler sayfasını aç.</div>');
+      return;
+    }
     hov(
       c,
       `<b>${ch.icon} ${ch.name}</b><div class="dim">${ch.desc}</div><div><b>${ch.passive.name}:</b> ${ch.passive.text}</div>` +
@@ -155,4 +164,5 @@ export function weaponScreen() {
     clearRun(); // yeni koşu: yarıda kalan kayıt silinir
     startRun(menuState.selW, { map: menuState.selM, char: menuState.selC });
   };
+  pageTour('p_play');
 }

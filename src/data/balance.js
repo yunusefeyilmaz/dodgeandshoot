@@ -1,20 +1,30 @@
 // Tüm denge ayarları tek yerde.
 export const BAL = {
+  // UYARLANABİLİR ZORLUK (waves.js adaptWave): iki yönlü ama YUMUŞAK. Ölçüt "tek atma oranı" (tek vuruşta ölen düşman payı).
+  // Hedef oran ilerledikçe düşer: erken turlarda çoğu düşman tek atılır, geç oyunda daha az. Tur başına can çarpanı en çok
+  // +%5 artar / -%6 azalır; üst sınır da turla birlikte yavaş yükselir (erken oyunda neredeyse hiç zorlaşmaz).
+  adaptOneShot0: 0.9, // adaptFrom turunda hedef tek atma oranı
+  adaptOneShotPerWave: 0.016, // her tur hedef bu kadar düşer
+  adaptOneShotMin: 0.3, // geç oyunda bile düşmanların ~%30'u tek atılabilir
+  adaptGain: 0.25, // (gerçek oran - hedef) bu katsayıyla adım olur
+  adaptStepUp: 0.05,
+  adaptStepDown: 0.06, // yardım, zorlaştırmadan biraz hızlı
+  adaptCapPerWave: 0.035, // can çarpanı tavanı: 1 + 0.035 × (tur - adaptFrom)
+  adaptMax: 2.5,
+  adaptMin: 0.7,
+  adaptHold: 2, // boss yenildikten sonra 2 tur zorluk artmaz: oyuncu yeni gücünü hissetsin
   adaptHurtLow: 1.2,
   adaptHurtHigh: 10,
-  adaptDmgUp: 1.07,
+  adaptDmgUp: 1.04,
   adaptDmgDown: 0.94,
-  adaptDmgMax: 1, // yalnız YARDIM eder: iyi oynayan cezalandırılmaz (eskiden 3)
+  adaptDmgCapPerWave: 0.02, // düşman hasarı tavanı: 1 + 0.02 × (tur - 10), en çok adaptDmgMax
+  adaptDmgMax: 1.6,
   adaptDmgMin: 0.7, // ikinci kontrolcü: tur başına alınan hasar (maks cana oranı) çok düşükse düşman hasarı artar
-  adaptFrom: 8,
-  adaptUp: 1.08,
-  adaptDown: 0.93,
-  adaptMax: 1, // yalnız aşağı: zorlanana düşmanlar zayıflar, iyi oynayınca 1'e geri döner (eskiden 6)
-  adaptMin: 0.7,
+  adaptFrom: 6,
   adaptTarget0: 32,
   adaptTargetPerWave: 0.5,
   adaptTargetMax: 55,
-  adaptDmg: 0.6, // UYARLANABİLİR ZORLUK: sıradan tur hedef süreden hızlı biterse düşmanlar güçlenir
+  adaptDmg: 0.6, // can çarpanının düşman hasarına yansıyan payı
   enemyHpCube: 0.0002,
   enemyPenPerWave: 0.004,
   enemyPenMax: 0.2,

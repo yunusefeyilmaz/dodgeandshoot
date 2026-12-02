@@ -108,6 +108,15 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
   } // boss saniyede en çok %4.5 canını kaybeder: en az ~22 sn sürer, tek vuruşta düşmez
   if (t === state.player) state.waveHurt = (state.waveHurt || 0) + amt; // uyarlanabilir zorluk: tur boyunca alınan hasar
   t.hp -= amt;
+  if (t.team === 'e' && src.team === 'p' && !t.boss) {
+    // uyarlanabilir zorluk: tek vuruşta mı öldü? (waves.js adaptWave)
+    const first = !t.hitN;
+    t.hitN = (t.hitN || 0) + 1;
+    if (t.hp <= 0) {
+      state.waveKillsA = (state.waveKillsA || 0) + 1;
+      if (first) state.waveOne = (state.waveOne || 0) + 1;
+    }
+  }
   t.hurt = 0.12;
   t.barT = 2.5;
   if (o.ab && src.team === 'p')

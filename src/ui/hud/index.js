@@ -22,6 +22,8 @@ import {
   updatePetRow,
 } from './iconRows.js';
 import { updateStatPanel } from './statPanel.js';
+import { tickTut } from '../tutorial.js';
+import { updateReveal, hudRevealed } from '../tutorialHooks.js';
 import {
   updateAdaptChip,
   positionQuests,
@@ -94,7 +96,7 @@ function updateWaveBar(w) {
 
 // mağaza düğmesi vurgusu, altın hatırlatması ve toast metni
 function updateShopAndToast(w) {
-  const aff = state.mode === 'run' && !overlayKind() && affordable();
+  const aff = state.mode === 'run' && !overlayKind() && hudRevealed('shop') && affordable();
   hudState.shopBtn.classList.toggle('pulse', aff); // yükseltme alacak kadar altın varsa buton yanıp söner
   if (
     aff &&
@@ -231,4 +233,6 @@ export function updateHud() {
   updateSynergies();
   maybeShowWaveTip(w);
   updateEndOverlays();
+  updateReveal();
+  tickTut();
 }

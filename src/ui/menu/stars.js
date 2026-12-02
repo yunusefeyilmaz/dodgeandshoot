@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, go, back, stars } from './helpers.js';
 import { sfx } from '../../core/audio.js';
 import { MAP_LIST } from '../../data/maps.js';
@@ -32,4 +33,5 @@ export function starsScreen() {
       }
     };
   });
+  pageTour('p_stars');
 }

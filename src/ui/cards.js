@@ -10,6 +10,7 @@ import { addClass } from '../systems/player/classes.js';
 import { xpNeed } from '../systems/run/rewards.js';
 import { burst, ring } from '../systems/fx.js';
 import { showOverlay, hideOverlay, btn, overlayKind } from './overlay.js';
+import { cardTour } from './tutorialHooks.js';
 import { setTip, tagShort } from './tooltip.js';
 import { previewParts, cardGlyph } from './icons.js';
 import { LABELS, fmtStat } from '../core/labels.js';
@@ -312,6 +313,7 @@ function showCards(ban, fresh) {
       state.picked.length +
       '</b>',
   );
+  if (!ban) cardTour('cards');
 }
 addEventListener('keydown', (e) => {
   if (overlayKind() !== 'cards' && overlayKind() !== 'ban') return;
@@ -354,6 +356,7 @@ export function openClassPick() {
     'class',
     'Kalıcı bir bonus ve silahınla sinerji kazanırsın',
   );
+  cardTour('class');
 }
 
 // ——— Arayüzsüz seviye atlama / sınıf seçimi: denge simülatörü ve testler için (tools/balance, test/) ———

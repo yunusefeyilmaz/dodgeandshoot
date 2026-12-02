@@ -65,6 +65,9 @@ export const THREAT = {
   '☠ Tehdit ×': '☠ Threat ×',
   '♥ Yardım ×': '♥ Assist ×',
   '♥ Yardım çarpanı': '♥ Assist multiplier',
+  '⚖ Uyarlanabilir zorluk': '⚖ Adaptive difficulty',
+  'Düşmanların çoğunu tek vuruşta deviriyorsan düşmanlar her tur biraz güçlenir; zorlanırsan biraz zayıflar. Değişim yavaştır, güçlendiğini yine hissedersin. Erken turlarda tek atmak serbest, ilerledikçe tek vuruşta ölen düşman azalır. Boss sonrası 2 tur zorluk artmaz.':
+    'If you one-shot most enemies, they get a bit tougher each wave; if you struggle, they get a bit weaker. Changes are slow, so you still feel your power grow. One-shots are fine in early waves; later, fewer enemies die in a single hit. Difficulty does not rise for 2 waves after a boss.',
   'Turlar çok uzun sürer ya da çok hasar alırsan düşmanlar biraz zayıflar. Toparlandıkça normale döner. İyi oynamak hiçbir zaman cezalandırılmaz.':
     'If waves drag on or you take heavy damage, enemies get a little weaker. It returns to normal as you recover. Playing well is never punished.',
 };

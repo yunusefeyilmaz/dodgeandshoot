@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, hov, go } from './helpers.js';
 import { meta, wipe, save } from '../../core/save.js';
 import { getLang, applyLang } from '../../i18n/index.js';
@@ -129,4 +130,5 @@ export function mainScreen() {
     $('mCodex'),
     'Keşfettiğin kartlar, sınıflar, eşyalar ve bosslar. Keşfedilmemişler gizemli kalır.',
   );
+  pageTour('p_main');
 }

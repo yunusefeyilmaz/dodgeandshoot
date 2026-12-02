@@ -12,6 +12,7 @@ import { updateWaves } from './systems/run/waves.js';
 import { updatePickups, xpNeed } from './systems/run/rewards.js';
 import { updateTracking } from './systems/run/tracking.js';
 import { tickRunSave } from './systems/run/runSave.js';
+import { dodgeCheck } from './ui/tutorialHooks.js';
 import { updateCharacter } from './systems/player/characters.js';
 import { updateGoals } from './systems/meta/progress.js';
 import { updateCollisions } from './systems/combat/collide.js';
@@ -64,6 +65,7 @@ function step(h) {
   updateObjective(dt);
   updatePets(dt);
   updateCombat(dt);
+  dodgeCheck(); // ilk kez bir mermi çarpmak üzereyken: mükemmel kaçış anlatımı (oyunu durdurur)
   updateCollisions();
   updateCharacter(dt);
   updateArena(dt);

@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, go, back } from './helpers.js';
 import { menuState } from './menuState.js';
 import { meta, save } from '../../core/save.js';
@@ -89,4 +90,5 @@ export function charsScreen() {
         charsScreen();
       });
   }
+  pageTour('p_chars');
 }

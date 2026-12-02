@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, hov, go, back } from './helpers.js';
 import { menuState } from './menuState.js';
 import { sfx } from '../../core/audio.js';
@@ -61,4 +62,5 @@ export function treeScreen() {
     $('mReset'),
     "Harcanan tüm Boss Puanı'larını geri alır, ağacı yeniden kurabilirsin",
   );
+  pageTour('p_tree');
 }
