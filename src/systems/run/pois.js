@@ -6,7 +6,7 @@ import { RARITIES, weightsFor, rarityBoost } from '../../core/rarity.js';
 import { discover, meta } from '../../core/save.js';
 import { addBuff } from '../combat/buffs.js';
 import { sfx } from '../../core/audio.js';
-import { CARDS } from '../../data/cards.js';
+import { CARDS, isSlotSkill, slotsFull } from '../../data/cards.js';
 import { ITEMS } from '../../data/items.js';
 import { rollItem } from './rewards.js';
 import { addItem } from '../player/inventory.js';
@@ -17,7 +17,8 @@ import { revealItem } from '../../ui/reveal.js';
 import { startTrial } from './objectives.js';
 // HARİTA OLAYLARI: gezip bulunur, E ile etkileşilir. Tur bitince yeni olaylar doğar; 2 tur içinde kullanılmazsa kaybolur.
 const pickPool = (minTier) => {
-  const p = state.player;
+  const p = state.player,
+    full = slotsFull();
   return CARDS.filter(
     (c) =>
       RARITIES[c.rarity || 'common'].tier >= minTier &&
@@ -26,7 +27,9 @@ const pickPool = (minTier) => {
         ? state.picked.filter((x) => x === c.name).length >= c.max
         : !c.repeat && state.picked.includes(c.name)) &&
       (!c.requires || state.picked.includes(c.requires)) &&
-      (!c.cond || c.cond()),
+      (!c.cond || c.cond()) &&
+      !c.evo2 && // evrim varyantları yalnız seviye kartı ekranında, ikisi yan yana seçilir
+      !(full && isSlotSkill(c)), // yetenek yuvası doluysa yeni yetenek yok
   );
 };
 function giveCard(minTier) {

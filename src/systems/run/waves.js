@@ -4,7 +4,7 @@ import { SCRIPTS } from '../boss/bossScripts.js';
 import { stat } from '../../core/stats.js';
 import { ENEMIES, BOSSES, SPAWN_TABLE, MINIBOSSES } from '../../data/enemies.js';
 import { ABILITIES } from '../../data/abilities.js';
-import { BAL } from '../../data/balance.js';
+import { BAL, tempoAt } from '../../data/balance.js';
 import { onWaveStart } from './tracking.js';
 import { onWaveEnd } from './pois.js';
 import { startObjective, endObjective } from './objectives.js';
@@ -227,7 +227,7 @@ export function adaptWave(w) {
   }
   if (w.n < BAL.adaptFrom) return;
   const dur = (state.clock || 0) - (w.t0 || 0),
-    tg = adaptTarget(w.n),
+    tg = adaptTarget(w.n) * tempoAt(w.n), // yavaş erken tempo turu uzatır: zorluğu düşürmesin
     mh = Math.max(1, stat(state.player, 'maxHp')),
     hr = (state.waveHurt || 0) / mh,
     kills = state.waveKillsA || 0,

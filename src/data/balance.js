@@ -1,5 +1,9 @@
 // Tüm denge ayarları tek yerde.
 export const BAL = {
+  skillSlots: 4, // kartla alınan yetenek sınırı (data/cards.js slotsFull)
+  weaponEvoLevel: 10, // bu oyuncu seviyesinde silah evrimi kartları gelir
+  tempoStart: 1.3, // başlangıçta saldırı/yetenek bekleme süreleri bu kadar uzun…
+  tempoFadeWave: 12, // …ve bu tura kadar doğrusal olarak normale (×1) iner
   // UYARLANABİLİR ZORLUK (waves.js adaptWave): iki yönlü ama YUMUŞAK. Ölçüt "tek atma oranı" (tek vuruşta ölen düşman payı).
   // Hedef oran ilerledikçe düşer: erken turlarda çoğu düşman tek atılır, geç oyunda daha az. Tur başına can çarpanı en çok
   // +%5 artar / -%6 azalır; üst sınır da turla birlikte yavaş yükselir (erken oyunda neredeyse hiç zorlaşmaz).
@@ -108,3 +112,5 @@ export const CAPS = {
   orbitCount: 4,
   orbitSpeed: 2.2,
 };
+// OYUN TEMPOSU: n. turda tüm saldırı/yetenek bekleme sürelerinin çarpanı (oyuncu + düşman). Başta yavaş, BAL.tempoFadeWave'de ×1.
+export const tempoAt = (n) => 1 + (BAL.tempoStart - 1) * Math.max(0, 1 - n / BAL.tempoFadeWave);

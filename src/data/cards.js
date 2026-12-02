@@ -2,6 +2,7 @@ import { state } from '../core/state.js';
 import { ABILITIES } from './abilities.js';
 import { PETS } from './pets.js';
 import { addPet } from '../systems/player/pets.js';
+import { BAL } from './balance.js';
 const m = (stat, value, op = 'add', tag) => ({ stat, op, value, tag });
 // requires: o kart bu oyunda alınmadan çıkmaz · repeat: tekrar çıkabilir (sıradanlar) · cond: ek koşul · codex: başarılar sekmesinde listelenir
 const C = (name, rarity, desc, mods, o = {}) => ({
@@ -300,72 +301,95 @@ CARDS.push(
     { requires: 'Patlama: Adet' },
   ),
 );
-// --- Her skill kartının yükseltmeleri (o skill alınmadan çıkmaz): hasar, hız, adet/alan
-const UP = (n, tag, rarity, kind) => {
-  CARDS.push(
-    C(
-      n + ': Hasar',
-      rarity,
-      'Bu yeteneğin hasarı +%15',
-      [m('damage', 1.15, 'mul', tag)],
-      { requires: n, repeat: true, max: 4 },
-    ),
+// --- YETENEK SEVİYELERİ ve EVRİMLER (eski küçük "X: Hasar / Hız / Adet / Alan" kartlarının yerine).
+// Her kart-yeteneği Sv 1 ile gelir; "X · Sv 2..5" kartları sırayla açılır ve her biri hissedilir bir adım verir.
+// Sv 5'ten sonra kart ekranı yalnız o yeteneğin İKİ EVRİMİNİ sunar (ui/cards.js drawPicks): birini seçersin,
+// diğeri bir daha gelmez. Evrimler yeteneğin etiketine bağlı mevcut statlarla kurulur (kind: proj/area/rain/orbit).
+export const LV_MAX = 5;
+export const lvName = (n, L) => n + ' · Sv ' + L;
+// yeteneğin bu koşudaki seviyesi (kart seçimlerinden türetilir; kayıttan devamda da doğru kalır)
+export const skillLevel = (n) =>
+  !state.picked.includes(n) ? 0 : 1 + state.picked.filter((x) => x.startsWith(n + ' · Sv ')).length;
+const LV_STEPS = {
+  // [Sv2, Sv3, Sv4, Sv5]: [açıklama parçası, mod] listeleri; her seviyeye ayrıca hasar +%20
+  proj: [
+    [['+1 mermi', 'multishot', 1, 'add']],
+    [['bekleme süresi -%15', 'haste', 18, 'add']],
+    [['+1 mermi', 'multishot', 1, 'add'], ['+1 delme', 'pierce', 1, 'add']],
+    [['hasar +%30', 'damage', 1.3, 'mul']],
+  ],
+  area: [
+    [['alan +%15', 'area', 1.15, 'mul']],
+    [['bekleme süresi -%15', 'haste', 18, 'add']],
+    [['alan +%15', 'area', 1.15, 'mul']],
+    [['hasar +%30', 'damage', 1.3, 'mul']],
+  ],
+  rain: [
+    [['+1 vuruş', 'multishot', 1, 'add']],
+    [['bekleme süresi -%15', 'haste', 18, 'add']],
+    [['+1 vuruş', 'multishot', 1, 'add']],
+    [['hasar +%30', 'damage', 1.3, 'mul']],
+  ],
+  orbit: [
+    [['+1 tırpan', 'orbitCount', 1, 'add']],
+    [['tırpanlar %20 hızlı döner', 'orbitSpeed', 1.2, 'mul']],
+    [['+1 tırpan', 'orbitCount', 1, 'add']],
+    [['hasar +%30', 'damage', 1.3, 'mul']],
+  ],
+};
+// evrim çiftleri: [ad eki, açıklama, modlar]
+const EVO_KIND = {
+  proj: [
+    ['Fırtına', 'Evrim: +3 mermi, +1 sekme. Ekranı doldurur.', [['multishot', 3, 'add'], ['ricochet', 1, 'add']]],
+    ['Keskinlik', 'Evrim: hasar +%80, +3 delme, kritik şansı +%15. Az ama ölümcül.', [['damage', 1.8, 'mul'], ['pierce', 3, 'add'], ['critChance', 0.15, 'add']]],
+  ],
+  area: [
+    ['Genişleme', 'Evrim: alan +%50, düşmanları %30 yavaşlatır.', [['area', 1.5, 'mul'], ['slow', 0.3, 'add']]],
+    ['Yoğunlaşma', 'Evrim: hasar +%70, bekleme süresi -%25.', [['damage', 1.7, 'mul'], ['haste', 33, 'add']]],
+  ],
+  rain: [
+    ['Sağanak', 'Evrim: +3 vuruş. Her yere yağar.', [['multishot', 3, 'add']]],
+    ['Yıkım', 'Evrim: hasar +%80, vuruşlar %35 ihtimalle patlar.', [['damage', 1.8, 'mul'], ['blast', 0.35, 'add']]],
+  ],
+  orbit: [
+    ['Halka', 'Evrim: +3 tırpan, halka genişler.', [['orbitCount', 3, 'add'], ['area', 1.3, 'mul']]],
+    ['Kasırga', 'Evrim: tırpanlar %50 hızlı döner, hasar +%60.', [['orbitSpeed', 1.5, 'mul'], ['damage', 1.6, 'mul']]],
+  ],
+};
+const evoPair = (key, rarity, defs, tag, requires, cond) => {
+  const names = defs.map((d) => d[0]);
+  defs.forEach(([name, desc, mods], i) =>
+    CARDS.push({
+      ...C(name, rarity, desc, mods.map(([st, v, op]) => m(st, v, op, tag))),
+      kind: 'Evrim',
+      evo2: key, // ui/cards.js: bu grup hazırsa ekranda yalnız bu iki kart çıkar
+      requires,
+      repeat: false,
+      cond: () => !state.picked.includes(names[1 - i]) && (!cond || cond()),
+    }),
   );
-  if (kind === 'orbit')
+};
+const UP = (n, tag, rarity, kind) => {
+  LV_STEPS[kind].forEach((steps, i) => {
+    const L = i + 2,
+      parts = [['hasar +%20', 'damage', 1.2, 'mul'], ...steps];
     CARDS.push(
       C(
-        n + ': Adet',
+        lvName(n, L),
         rarity,
-        'Her tırpan halkasına +1 tırpan',
-        [m('orbitCount', 1, 'add', 'Scythe')],
-        { requires: n, repeat: true, max: 4 },
-      ),
-      C(
-        n + ': Hız',
-        rarity,
-        'Tırpanlar %15 daha hızlı döner',
-        [m('orbitSpeed', 1.15, 'mul', 'Scythe')],
-        { requires: n, repeat: true, max: 4 },
+        parts.map((x) => x[0]).join(', '),
+        parts.map(([, st, v, op]) => m(st, v, op, tag)),
+        { requires: L === 2 ? n : lvName(n, L - 1), kind: 'Seviye', lvOf: n, lv: L },
       ),
     );
-  else
-    CARDS.push(
-      C(
-        n + ': Hız',
-        rarity,
-        'Bu yeteneğin bekleme süresi kısalır (+15 hızlandırma)',
-        [m('haste', 15, 'add', tag)],
-        { requires: n, repeat: true, max: 4 },
-      ),
-    );
-  if (kind === 'proj')
-    CARDS.push(
-      C(
-        n + ': Adet',
-        rarity,
-        '+1 mermi ve +1 delme',
-        [m('multishot', 1, 'add', tag), m('pierce', 1, 'add', tag)],
-        { requires: n, repeat: true, max: 4 },
-      ),
-    );
-  else if (kind === 'rain')
-    CARDS.push(
-      C(
-        n + ': Adet',
-        rarity,
-        '+1 yağmur vuruşu',
-        [m('multishot', 1, 'add', tag)],
-        { requires: n, repeat: true, max: 4 },
-      ),
-    );
-  else
-    CARDS.push(
-      C(n + ': Alan', rarity, 'Alan +%10', [m('area', 1.1, 'mul', tag)], {
-        requires: n,
-        repeat: true,
-        max: 4,
-      }),
-    );
+  });
+  evoPair(
+    'sk_' + n,
+    'mythic',
+    EVO_KIND[kind].map(([suf, desc, mods]) => [n + ': ' + suf, desc, mods]),
+    tag,
+    lvName(n, LV_MAX),
+  );
 };
 UP('Ateş Topu', 'ab_fireball', 'uncommon', 'proj');
 UP('Buz Patlaması', 'ab_nova', 'uncommon', 'area');
@@ -374,7 +398,7 @@ UP('Gök Gürültüsü', 'ab_thunder', 'ultrarare', 'rain');
 UP('Meteor', 'ab_meteor', 'epic', 'area');
 UP('Bıçak Halkası', 'ab_blades', 'epic', 'proj');
 UP('Meteor Yağmuru', 'ab_rainp', 'mythic', 'rain');
-UP('Dönen Tırpanlar', 'Orbit', 'ultrarare', 'orbit');
+UP('Dönen Tırpanlar', 'Scythe', 'ultrarare', 'orbit');
 
 // --- DASH kartları (Shift ile dash; dokunulmaz kaçış)
 CARDS.push(
@@ -599,3 +623,28 @@ FILL(
   [m('damage', 1.12, 'mul'), m('ad', 25), m('ap', 25)],
   2,
 );
+
+// --- SİLAH EVRİMLERİ: oyuncu seviyesi BAL.weaponEvoLevel'e ulaşınca kart ekranı silahın iki evrimini sunar (birini seç).
+const WEAPON_EVO = {
+  sword: ['Sword', [
+    ['Kasırga Kılıcı', 'Silah evrimi: kılıç alanı +%40, her savuruş hilal dalgası atar.', [['area', 1.4, 'mul'], ['crescent', 1, 'add']]],
+    ['Kan Kılıcı', 'Silah evrimi: kılıç hasarı +%60, kritik şansı +%15, vuruşlar can çalar (%8).', [['damage', 1.6, 'mul'], ['critChance', 0.15, 'add'], ['lifesteal', 0.08, 'add']]],
+  ]],
+  bow: ['Bow', [
+    ['Yağmur Yayı', 'Silah evrimi: +2 ok, oklar 1 kez seker.', [['multishot', 2, 'add'], ['ricochet', 1, 'add']]],
+    ['Avcı Yayı', 'Silah evrimi: ok hasarı +%80, +3 delme, kritik hasarı +%50.', [['damage', 1.8, 'mul'], ['pierce', 3, 'add'], ['critDmg', 0.5, 'add']]],
+  ]],
+  staff: ['Staff', [
+    ['Fırtına Asası', 'Silah evrimi: büyüler %40 zincirlenir ve %25 ihtimalle patlar.', [['chain', 0.4, 'add'], ['blast', 0.25, 'add']]],
+    ['Kara Asa', 'Silah evrimi: büyü hasarı +%70, alan +%30.', [['damage', 1.7, 'mul'], ['area', 1.3, 'mul']]],
+  ]],
+};
+for (const [id, [tag, defs]] of Object.entries(WEAPON_EVO))
+  evoPair('w_' + id, 'legendary', defs, tag, undefined, () => state.weapon === id && state.level >= BAL.weaponEvoLevel);
+
+// --- YETENEK YUVASI: kartla gelen yetenekler (Yeni yetenek kartları; Tırpan Ustalığı gibi "requires"lı olanlar hariç)
+// en çok BAL.skillSlots tane. Silah, sınıf, karakter ve yoldaş yetenekleri bu sınıra sayılmaz.
+export const isSlotSkill = (c) => c.kind === 'Skill' && !c.requires;
+const SLOT_SKILLS = CARDS.filter(isSlotSkill).map((c) => c.name);
+export const slotsUsed = () => SLOT_SKILLS.filter((n) => state.picked.includes(n)).length;
+export const slotsFull = () => slotsUsed() >= BAL.skillSlots;

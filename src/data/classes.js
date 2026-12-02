@@ -77,9 +77,10 @@ export const CLASSES = {
             for (const a of d.target.abilities)
               if (
                 canSteal(a) &&
-                o.abilities.length < 20 &&
+                (o.stolen || 0) < 2 && // en çok 2 çalıntı yetenek: efekt kalabalığını sınırlar
                 !o.abilities.includes(a)
               ) {
+                o.stolen = (o.stolen || 0) + 1;
                 o.abilities.push(a);
                 toast('Çalındı: ' + a.name);
               }

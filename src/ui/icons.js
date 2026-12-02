@@ -191,7 +191,9 @@ export function cardGlyph(c) {
   if (c.part && c.part.ability) return glyphOf(c.part.ability);
   if (c.part && c.part.orbit) return '🌀';
   const mod = c.part && c.part.mods && c.part.mods[0];
-  const ab = mod && /^ab_/.test(mod.stat) && ABILITIES[mod.stat.slice(3)];
+  const ab =
+    (mod && /^ab_/.test(mod.stat) && ABILITIES[mod.stat.slice(3)]) ||
+    (mod && /^ab_/.test(mod.tag || '') && ABILITIES[mod.tag.slice(3)]); // seviye/evrim kartı: etiketlediği yetenek
   if (ab) return glyphOf(ab); // yetenek yükseltmesi: yeteneğin kendi simgesi
   return (mod && SG[mod.stat]) || '🃏';
 }

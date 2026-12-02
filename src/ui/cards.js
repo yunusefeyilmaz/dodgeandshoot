@@ -4,7 +4,8 @@ import { addPart } from '../core/entity.js';
 import { RARITIES, weightsFor, rarityBoost, tierOdds } from '../core/rarity.js';
 import { discover, meta } from '../core/save.js';
 import { sfx } from '../core/audio.js';
-import { CARDS } from '../data/cards.js';
+import { CARDS, isSlotSkill, slotsFull, slotsUsed } from '../data/cards.js';
+import { BAL } from '../data/balance.js';
 import { CLASSES } from '../data/classes.js';
 import { addClass } from '../systems/player/classes.js';
 import { xpNeed } from '../systems/run/rewards.js';
@@ -60,7 +61,7 @@ function cardEl(c, onPick, idx = 0) {
     d = document.createElement('div'),
     p = state.player,
     part = c.part;
-  d.className = 'card2 t' + r.tier + (c.evo ? ' evo' : '');
+  d.className = 'card2 t' + r.tier + (c.evo || c.evo2 ? ' evo' : '');
   d.style.setProperty('--c', r.col);
   d.style.setProperty('--i', idx);
   const pw =
@@ -131,7 +132,8 @@ function cardEl(c, onPick, idx = 0) {
         '○'.repeat(ev.need - ev.have) +
         '</span></div>'
       : '') +
-    (c.evo ? '<div class="c2-evo ready">★ EVRİM KARTI</div>' : '') +
+    (c.evo || c.evo2 ? '<div class="c2-evo ready">★ EVRİM KARTI' + (c.evo2 ? ' · birini seç' : '') + '</div>' : '') +
+    (c.lv ? '<div class="c2-evo">Seviye ' + c.lv + ' / 5</div>' : '') +
     (pw > 0
       ? '<div class="c2-pwr">⚡ GÜÇ <b>+' + fmtPower(pw) + '</b></div>'
       : '') +
@@ -165,7 +167,8 @@ function pickWeighted(pool, n, luck) {
 export function buildPool() {
   // bu an seçilebilir kartlar (yasaklılar, koşullar, evrim şartları dahil)
   const p = state.player,
-    pool = [];
+    pool = [],
+    full = slotsFull();
   for (const c of CARDS) {
     if (c.part?.ability && p.abilities.includes(c.part.ability)) continue;
     const n = state.picked.filter((x) => x === c.name).length;
@@ -174,6 +177,7 @@ export function buildPool() {
     if (c.needs && !c.needs.every((x) => state.picked.includes(x))) continue; // EVRİM: iki kartın ikisi de gerekir
     if (c.cond && !c.cond()) continue;
     if (state.banned.includes(c.name)) continue;
+    if (full && isSlotSkill(c)) continue; // YETENEK YUVASI dolu: yeni yetenek kartı gelmez, sadece mevcutlar seviye atlar
     pool.push({ ...c, apply: c.apply || (() => addPart(p, c.part)) });
   }
   // Silah yükseltmeleri kart havuzuna GİRMEZ: onlar yalnız Yükseltmeler (B) ekranından altınla alınır.
@@ -197,8 +201,11 @@ export const getCur = () => cur;
 function drawPicks() {
   const boost = rarityBoost(),
     pool = buildPool(),
-    evo = pool.find((c) => c.evo);
-  return evo
+    evo = pool.find((c) => c.evo),
+    evo2 = pool.find((c) => c.evo2);
+  // SEVİYE 5 / SİLAH EVRİMİ: ekranda yalnız o grubun iki varyantı çıkar, biri seçilir, diğeri sonsuza dek kapanır
+  if (evo2) return pool.filter((c) => c.evo2 === evo2.evo2);
+  const out = evo
     ? [
         evo,
         ...pickWeighted(
@@ -208,14 +215,20 @@ function drawPicks() {
         ),
       ]
     : pickWeighted(pool, 3, boost);
+  // SKILL KASMA: seviye kartı varsa ekranda en az biri olsun (yoksa son kartın yerine bir tane gelir)
+  const lvs = pool.filter((c) => c.lv);
+  if (lvs.length && !out.some((c) => c.lv) && out.length && out[out.length - 1] !== evo)
+    out[out.length - 1] = pickWeighted(lvs, 1, boost)[0] || out[out.length - 1];
+  return out;
 }
 export function banPick(i) {
   // seçilen kartı bir daha çıkmayacak şekilde yasakla; sadece onun yerine yenisi gelir
   const c = cur[i];
+  if (c.evo2) return toast('Evrim kartları yasaklanamaz');
   state.banned.push(c.name);
   state.banishes--;
   toast('Yasaklandı: ' + c.name);
-  const rest = buildPool().filter((x) => !cur.some((y) => y.name === x.name)),
+  const rest = buildPool().filter((x) => !x.evo2 && !cur.some((y) => y.name === x.name)),
     [n] = pickWeighted(rest, 1, rarityBoost());
   if (n) cur[i] = n;
   else cur.splice(i, 1);
@@ -239,7 +252,7 @@ function showCards(ban, fresh) {
           state.picked.push(c.name);
           if (c.codex) discover('cards', c.name, c.name, 'Kart');
           recount();
-          if (c.evo) {
+          if (c.evo || c.evo2) {
             meta.stats.evos = (meta.stats.evos || 0) + 1;
             state.bannerQ.push({ text: 'EVRİM!', sub: c.name, kind: 'evo' });
             toast('EVRİM! ' + c.name);
@@ -311,6 +324,10 @@ function showCards(ban, fresh) {
       fmtPower(powerRating()) +
       '</b> · Kart sayısı <b>' +
       state.picked.length +
+      '</b> · Yetenek yuvası <b>' +
+      slotsUsed() +
+      '/' +
+      BAL.skillSlots +
       '</b>',
   );
   if (!ban) cardTour('cards');
@@ -369,7 +386,7 @@ export function autoLevelUp(choose) {
   c.apply();
   state.picked.push(c.name);
   recount();
-  if (c.evo) meta.stats.evos = (meta.stats.evos || 0) + 1;
+  if (c.evo || c.evo2) meta.stats.evos = (meta.stats.evos || 0) + 1;
   return c;
 }
 export function autoClassPick(choose) {

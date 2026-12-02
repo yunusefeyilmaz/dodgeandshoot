@@ -5,7 +5,7 @@ import { burst, shake, updateFx } from '../fx.js';
 import { updateTele, setCaster, charge } from './telegraph.js';
 import { pushDeath, updateDeaths } from '../boss/deathFx.js';
 import { sfx } from '../../core/audio.js';
-import { BAL } from '../../data/balance.js';
+import { BAL, tempoAt } from '../../data/balance.js';
 import { SCRIPTS } from '../boss/bossScripts.js';
 import { updateBuffs } from './buffs.js';
 import { reviveIfPossible } from '../meta/campaign.js';
@@ -109,7 +109,7 @@ export function updateCombat(dt) {
             (ab.cooldown * 100) /
               (100 + stat(e, 'haste', ab.tags)) /
               Math.min(3, as),
-          );
+          ) * tempoAt(state.wave.n); // erken turlarda her şey biraz yavaş (balance.js tempoStart)
           e.cd[ab.id] += cdv;
           e.cdMax[ab.id] = cdv;
           if (ab.suicide) e.hp = 0;
