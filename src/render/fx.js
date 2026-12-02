@@ -7,6 +7,11 @@ import { fxSprite } from './vfx.js';
 
 export function drawFx(f) {
   // alan efektleri: ateş patlaması, buz kristalleri, yıldırım, zehir, kılıç savurması...
+  // oyuncunun kendi kılıç vuruşu: savurma animasyonu (weapon.js) çiziyor, eski vektör yay çizilmez
+  const p = state.player;
+  // (ilk karede karar verilir: oyuncu sonra yürüse de bu efekt "kendi vuruşu" olarak kalır)
+  f._own ??= f.s === 'slash' && !!p && Math.abs(f.x - p.x) < 1 && Math.abs(f.y - p.y) < 1 && state.weapon === 'sword';
+  if (f._own) return;
   if (fxSprite(f)) return; // sprite efekti başlatıldı (vfx.js çizer); yoksa aşağıdaki vektör çizim
   const k = 1 - f.t / 0.25,
     a = Math.min(1, f.t * 4),

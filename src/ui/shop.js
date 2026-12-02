@@ -102,12 +102,39 @@ const tip = (n) => {
     '<div class="dim">Her seviyede kazanç artar (+%8).</div>'
   );
 };
+// Sekmeler: her yükseltme kök düğümüne göre bir sayfaya düşer (kök: parent zincirinin başı)
+const ROOT_TAB = { ad: 'phys', ap: 'magic', hp: 'def', ms: 'util' };
+const TABS = [
+  ['weapon', 'Silah'],
+  ['phys', 'Fiziksel'],
+  ['magic', 'Büyü'],
+  ['def', 'Savunma'],
+  ['util', 'Yardımcı'],
+  ['pet', 'Petler'],
+];
+let curTab = 'weapon';
+function tabOf(n, by, weaponIds) {
+  if (n.pet) return 'pet';
+  if (weaponIds.has(n.id)) return 'weapon';
+  let r = n;
+  while (r.parent && by[r.parent]) r = by[r.parent];
+  return ROOT_TAB[r.id] || 'util';
+}
+
 export function openShop() {
   state.remindT = 40; // hatırlatma sayacı sıfırlanır
   const lay = document.createElement('div'),
     el = document.createElement('div'),
     det = document.createElement('aside'),
-    nodes = weaponUpgrades().concat(UPGRADES, petNodes());
+    wUps = weaponUpgrades(),
+    all = wUps.concat(UPGRADES, petNodes()),
+    by = Object.fromEntries(all.map((n) => [n.id, n])),
+    wIds = new Set(wUps.map((n) => n.id)),
+    groups = {};
+  for (const n of all) (groups[tabOf(n, by, wIds)] ??= []).push(n);
+  const tabs = document.createElement('div');
+  tabs.className = 'wtabs shoptabs';
+  if (!groups[curTab]) curTab = TABS.find(([k]) => groups[k])[0];
   lay.className = 'shoplay';
   el.className = 'treewrap';
   det.className = 'tdetail';
@@ -127,7 +154,24 @@ export function openShop() {
       '</b> altın · ⚡ Güç <b>' +
       fmtPower(powerRating()) +
       '</b>';
-    renderTree(el, nodes, {
+    // sekme başlıkları: alınabilir yükseltme varsa nokta
+    tabs.replaceChildren(
+      ...TABS.filter(([k]) => groups[k]).map(([k, name]) => {
+        const t = document.createElement('button'),
+          canBuy = groups[k].some((n) => !isMax(n) && state.coins >= costOf(n) && (!n.parent || levelOf(n.parent) > 0));
+        t.className = (k === curTab ? 'on' : '') + (canBuy ? ' dot' : '');
+        t.innerHTML = name + (canBuy ? ' <i>●</i>' : '');
+        t.onclick = () => {
+          curTab = k;
+          el.scrollLeft = el.scrollTop = 0;
+          sfx('click');
+          draw();
+        };
+        return t;
+      }),
+    );
+    renderTree(el, groups[curTab], {
+      compact: true,
       icon: (n) => statGlyph(n.stat),
       level: (n) => levelOf(n.id),
       can: (n) => !isMax(n) && state.coins >= costOf(n),
@@ -156,6 +200,6 @@ export function openShop() {
   const ctl = document.createElement('div');
   ctl.className = 'c2-ctl';
   ctl.append(btn('✕ Kapat <kbd>B</kbd>', hideOverlay));
-  showOverlay('YÜKSELTMELER', [lay, ctl], 'shop', '');
+  showOverlay('YÜKSELTMELER', [tabs, lay, ctl], 'shop', '');
   draw();
 }

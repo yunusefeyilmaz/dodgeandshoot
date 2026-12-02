@@ -430,3 +430,293 @@ h4,
 .slot.has .pxi {
   filter: drop-shadow(2px 2px 0 #000);
 }
+
+/* =====================================================================
+   Yükseltmeler: üstte sekmeler (sayfalar), içeride birbirine bağlı küçük kare düğümler
+   (tree.js compact). Ad/açıklama/maliyet ayrıntısı sağdaki detay panelinde.
+   ===================================================================== */
+.shoptabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.shoptabs button {
+  min-width: 96px;
+  padding: 7px 14px;
+  font: 700 14px var(--pixel);
+  text-align: center;
+  background: var(--panel2);
+  color: var(--dim);
+}
+.shoptabs button.on {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #2a2036;
+  box-shadow:
+    inset 0 -3px 0 var(--gold2),
+    3px 3px 0 #000a;
+}
+.shoptabs button i {
+  color: #6fd36f;
+  font-style: normal;
+  font-size: 10px;
+  vertical-align: 2px;
+}
+.treebox.compact .tn {
+  display: block;
+  padding: 0;
+  gap: 0;
+  border-width: 2px;
+  background: #120d19;
+  box-shadow: 3px 3px 0 #000a;
+}
+.treebox.compact .tn-ico {
+  width: 100%;
+  height: 100%;
+  font-size: 28px; /* 2x piksel ikon */
+  box-shadow: none;
+  background: none;
+}
+.treebox.compact .tn-name {
+  display: none; /* ad detay panelinde ve ipucunda */
+}
+.treebox.compact .tn-lv {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  bottom: auto;
+  min-width: 18px;
+  height: 18px;
+  font: 700 11px/18px var(--pixel);
+}
+.treebox.compact .tn-bar {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 4px;
+}
+.treebox.compact .tn-cost {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  font: 700 11px var(--pixel);
+  animation: none;
+  box-shadow: 2px 2px 0 #000a;
+}
+.treebox.compact .tn-cost.ok {
+  box-shadow: 2px 2px 0 #000a;
+}
+.treebox.compact .tn.can {
+  box-shadow:
+    0 0 0 2px #6fd36f55,
+    3px 3px 0 #000a;
+}
+.treebox.compact .tn.can:hover,
+.treebox.compact .tn.sel {
+  transform: translateY(-2px);
+  border-color: #fff;
+}
+.treebox.compact .tn.ghost {
+  opacity: 0.4;
+}
+.treebox.compact .edge {
+  stroke-width: 3;
+}
+
+/* =====================================================================
+   Kart seçimi: nadirliğe göre piksel parıltı (bulanık gölge yok; sert halkalar ve kademeli animasyon)
+   t0 Yaygın · t1 Yaygın Olmayan · t2 Nadir · t3 Destansı · t4 Mitik · t5 Efsanevi · t6+ Kadim/İlahi/Kozmik
+   ===================================================================== */
+.card2 {
+  --g1: color-mix(in srgb, var(--c) 55%, #0000);
+  --g2: color-mix(in srgb, var(--c) 25%, #0000);
+  border-width: 3px;
+  box-shadow:
+    0 0 0 2px #000,
+    6px 6px 0 #000b;
+  animation: c2in 0.35s steps(5) both;
+  animation-delay: calc(var(--i) * 0.08s);
+  transition: transform 0.1s steps(2);
+}
+.card2:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 0 5px var(--g1),
+    6px 14px 0 #000b;
+}
+.card2::before {
+  display: none; /* eski yumuşak parlama süpürmesi */
+}
+.c2-art span {
+  filter: drop-shadow(3px 3px 0 #000);
+}
+/* Yaygın: sade */
+.card2.t0 {
+  filter: none;
+  border-color: #6a6f7a;
+}
+/* Yaygın Olmayan: tek ince renk halkası */
+.card2.t1 {
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 0 4px var(--g2),
+    6px 6px 0 #000b;
+}
+/* Nadir: çift halka, kademeli nabız */
+.card2.t2 {
+  animation:
+    c2in 0.35s steps(5) both,
+    pxPulse 1.6s steps(2) infinite;
+  animation-delay: calc(var(--i) * 0.08s), 0.4s;
+}
+@keyframes pxPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #000,
+      0 0 0 4px var(--g2),
+      6px 6px 0 #000b;
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #000,
+      0 0 0 4px var(--g1),
+      0 0 0 7px var(--g2),
+      6px 6px 0 #000b;
+  }
+}
+/* Destansı ve üstü: piksel ışık şeridi kartın üstünden kademeli geçer */
+.card2.t3 .c2-fx,
+.card2.t4 .c2-fx,
+.card2.t5 .c2-fx,
+.card2.t6 .c2-fx,
+.card2.t7 .c2-fx,
+.card2.t8 .c2-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    115deg,
+    #0000 0 40%,
+    color-mix(in srgb, var(--c) 30%, #fff0) 40% 46%,
+    #ffffff40 46% 49%,
+    #0000 49% 100%
+  );
+  background-size: 300% 100%;
+  animation: pxSheen 2.4s steps(12) infinite;
+  z-index: 0;
+}
+@keyframes pxSheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+.card2.t3 {
+  animation:
+    c2in 0.35s steps(5) both,
+    pxPulse 1.2s steps(2) infinite;
+  animation-delay: calc(var(--i) * 0.08s), 0.4s;
+}
+/* Mitik ve üstü: yükselen piksel kıvılcımlar + kalın renkli çerçeve */
+.card2.t4,
+.card2.t5,
+.card2.t6,
+.card2.t7,
+.card2.t8 {
+  border-width: 4px;
+  animation:
+    c2in 0.35s steps(5) both,
+    pxPulse 0.9s steps(2) infinite;
+  animation-delay: calc(var(--i) * 0.08s), 0.4s;
+}
+.card2.t4::after,
+.card2.t5::after,
+.card2.t6::after,
+.card2.t7::after,
+.card2.t8::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  background: var(--c);
+  box-shadow:
+    30px -10px 0 var(--c),
+    62px -40px 0 #fff,
+    96px -18px 0 var(--c),
+    130px -60px 0 var(--c),
+    170px -25px 0 #fff,
+    206px -48px 0 var(--c),
+    48px -90px 0 var(--c),
+    118px -120px 0 #fff,
+    186px -100px 0 var(--c);
+  animation: pxEmbers 2.2s steps(11) infinite;
+  z-index: 1;
+}
+@keyframes pxEmbers {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+}
+/* Efsanevi ve üstü: altın çentikli çerçeve görseli */
+.card2.t5,
+.card2.t6,
+.card2.t7 {
+  border-image: url('../assets/ui/frame-gold.png') 16 / 16px / 0 stretch;
+}
+.card2 > *:not(.c2-fx) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Oyun içi duraklatma menüsü + ayarlar ---------- */
+#ov[data-kind='pause'] #choices {
+  flex-direction: column;
+  align-items: stretch;
+  width: 280px;
+  gap: 8px;
+}
+#ov[data-kind='pause'] #choices button {
+  text-align: center;
+  font: 700 16px var(--pixel);
+  padding: 12px;
+}
+#menu.ingame {
+  z-index: 50;
+  background: #0b0910f2;
+}
+/* #choices kuralları (1-base: button 200px genişlik, b{display:block}) yükseltme ekranını bozmasın */
+#choices .shoptabs {
+  width: 100%;
+  flex-wrap: nowrap;
+}
+#choices .shoptabs button {
+  width: auto;
+}
+#choices .shoptabs button i {
+  display: inline;
+}
+#choices .treebox.compact .tn-name {
+  display: none;
+}
+#choices .treewrap {
+  padding: 20px 24px 28px;
+}
+#choices .tdetail b {
+  display: inline; /* detaydaki sayılar satır içinde kalsın */
+}

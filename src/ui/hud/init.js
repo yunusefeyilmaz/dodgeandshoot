@@ -6,7 +6,8 @@ import { LABELS, DESCS } from '../../core/labels.js';
 import { startWave } from '../../systems/run/waves.js';
 import { abandonRun } from '../../systems/run/tracking.js';
 import { openShop } from '../shop.js';
-import { hideOverlay, overlayKind, confirmBox } from '../overlay.js';
+import { hideOverlay, overlayKind, confirmBox, showOverlay } from '../overlay.js';
+import { settingsScreen } from '../menu/settings.js';
 import { setTip, tipOn } from '../tooltip.js';
 import { $, panels, open, anyOpen } from './dom.js';
 import { hudState } from './hudState.js';
@@ -35,6 +36,48 @@ function leaveRun() {
     },
   );
 }
+// Oyun içi duraklatma menüsü (Esc / ☰): devam, ayarlar (dil, ses, grafik, tuşlar…), ana menüye dön
+const M = document.getElementById('menu');
+const settingsOpen = () => M.classList.contains('ingame');
+export function openPause() {
+  if (state.mode !== 'run' || state.over) return;
+  const b = (html, f) => {
+    const x = document.createElement('button');
+    x.innerHTML = html;
+    x.onclick = () => {
+      sfx('click');
+      f();
+    };
+    return x;
+  };
+  showOverlay(
+    'Duraklatıldı',
+    [
+      b('▶ Devam', hideOverlay),
+      b('⚙️ Ayarlar', openIngameSettings),
+      b('Ana menüye dön', () => {
+        hideOverlay();
+        leaveRun();
+      }),
+    ],
+    'pause',
+  );
+}
+function openIngameSettings() {
+  hideOverlay();
+  state.paused = true;
+  M.classList.add('ingame');
+  M.style.display = 'flex';
+  settingsScreen(closeIngameSettings);
+}
+function closeIngameSettings() {
+  M.classList.remove('ingame');
+  M.style.display = 'none';
+  M.innerHTML = '';
+  setTip(null);
+  refreshKbd(); // tuşlar değişmiş olabilir
+  openPause();
+}
 function toggle(p) {
   if (p === 'shop') {
     if (overlayKind() === 'shop') hideOverlay();
@@ -42,7 +85,8 @@ function toggle(p) {
     return;
   }
   if (p === 'menu') {
-    if (!overlayKind()) leaveRun();
+    if (overlayKind() === 'pause') hideOverlay();
+    else if (!overlayKind()) openPause();
     return;
   }
   panels[p].style.display = open(p) ? 'none' : 'block';
@@ -87,7 +131,7 @@ export function initHud() {
     cls: ['Sınıflar (K)', 'Sınıf slotların, kombolar. Sınıfı bırakabilirsin.'],
     pet: ['Petler (P)', 'Petlerini ve skillerini yönet, bırak.'],
     shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından stat al.'],
-    menu: ['Ana menü (Esc)', 'Turu bitirip ana menüye döner (onay sorar).'],
+    menu: ['Menü (Esc)', 'Oyunu duraklatır: ayarlar, dil, ses ve ana menüye dönüş.'],
   };
   for (const k in BUTTON_TIPS)
     tipOn(document.querySelector('[data-p=' + k + ']'), tipHtml(...BUTTON_TIPS[k]));
@@ -119,11 +163,12 @@ export function initHud() {
       e.preventDefault();
       if (!overlayKind()) startWave();
     } else if (is(e, 'menu')) {
-      if (anyOpen())
+      if (settingsOpen()) closeIngameSettings();
+      else if (anyOpen())
         Object.values(panels).forEach((p) => (p.style.display = 'none'));
-      else if (['shop', 'confirm', 'poi'].includes(overlayKind()))
+      else if (['shop', 'confirm', 'poi', 'pause'].includes(overlayKind()))
         hideOverlay();
-      else if (!overlayKind()) leaveRun();
+      else if (!overlayKind()) openPause();
     }
   });
   document.querySelector('.qtitle').onclick = () => toggleQuests();

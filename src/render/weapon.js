@@ -2,13 +2,14 @@
 // asa ileri itilip ucunda parıldar. Saldırı anı, silah yeteneğinin bekleme süresinin yeniden dolmasından
 // anlaşılır (sprites.js lastAttack) — oyun mantığına dokunulmaz.
 import { state } from '../core/state.js';
+import { stat } from '../core/stats.js';
 import { g } from './canvas.js';
 import { atlasFrame, atlasImage, lastAttack } from './sprites.js';
 import { spawnVfx } from './vfx.js';
 
 // silah → sprite, ölçek, savurma tipi
 const WEAPON = {
-  sword: { name: 'weapon_knight_sword', k: 1.35, swing: 'slash', ms: 170 },
+  sword: { name: 'weapon_knight_sword', k: 1.35, swing: 'slash', ms: 220 },
   bow: { name: 'weapon_bow', k: 1.4, swing: 'recoil', ms: 140 },
   staff: { name: 'weapon_red_magic_staff', k: 1.3, swing: 'thrust', ms: 160 },
 };
@@ -50,12 +51,26 @@ export function drawHeldWeapon(p) {
   let rot = a + Math.PI / 2, // atlas silahları yukarı bakar → nişana çevir
     push = 0;
   if (w.swing === 'slash') {
-    // bekleme: hafif yukarı kalkık; vuruş: nişanın bir yanından öbür yanına 200° savurma
+    // Kılıç çevresindeki HER yöne vurur (Nova): animasyon da tam 360° döner; iz, gerçek vuruş yarıçapında
+    // çizilir (oyuncu neyin vurulduğunu görür). Bekleme: hafif yukarı kalkık.
     const side = Math.cos(a) < 0 ? -1 : 1;
     if (acting) {
-      const s = ease(t);
-      rot = a + Math.PI / 2 + side * (-1.75 + 3.5 * s);
-      drawSmear(handX, handY, sh * k * 0.95, a - side * 1.75, a - side * 1.75 + side * 3.5 * s, 1 - t);
+      const s = ease(t),
+        start = a - side * 0.6,
+        cur = start + side * Math.PI * 2 * s;
+      rot = cur + Math.PI / 2;
+      const R = 52 * stat(p, 'area', ['Weapon', 'Sword', 'Area']); // ABILITIES.sword Nova yarıçapı × alan
+      drawSmear(p.x, p.y, R, start, cur, 1 - t);
+      g.save();
+      g.translate(p.x, p.y);
+      g.rotate(cur + Math.PI / 2);
+      g.imageSmoothingEnabled = false;
+      // savrulan kılıç: kabza oyuncuda, uç vuruş yarıçapına doğru
+      const L = Math.min(R * 0.95, sh * k * 1.4),
+        kk = L / sh;
+      g.drawImage(atlasImage(), sx, sy, sw, sh, (-sw * kk) / 2, -L, sw * kk, L);
+      g.restore();
+      return;
     } else rot = a + Math.PI / 2 - side * 0.9;
   } else if (w.swing === 'recoil') {
     rot = a; // yayın gövdesi nişana dik
@@ -78,24 +93,24 @@ export function drawHeldWeapon(p) {
   g.restore();
 }
 
-// Kılıç izi: savurma yayı boyunca sönen beyaz/altın şerit
-function drawSmear(x, y, len, a0, a1, alpha) {
+// Kılıç izi: savurma yayı boyunca sönen şerit (R: vuruş yarıçapı). Dış kenar = vuruş sınırı.
+function drawSmear(x, y, R, a0, a1, alpha) {
   const lo = Math.min(a0, a1),
     hi = Math.max(a0, a1);
   if (hi - lo < 0.05) return;
   g.save();
-  g.globalAlpha = 0.55 * alpha;
+  g.globalAlpha = 0.35 * alpha;
   g.strokeStyle = '#fff3c4';
   g.lineCap = 'butt';
-  g.lineWidth = len * 0.45;
+  g.lineWidth = R * 0.5;
   g.beginPath();
-  g.arc(x, y, len * 0.72, lo, hi, false);
+  g.arc(x, y, R * 0.72, lo, hi, false);
   g.stroke();
-  g.globalAlpha = 0.9 * alpha;
-  g.lineWidth = 2;
+  g.globalAlpha = 0.95 * alpha;
+  g.lineWidth = 3;
   g.strokeStyle = '#ffffff';
   g.beginPath();
-  g.arc(x, y, len * 0.95, lo, hi, false);
+  g.arc(x, y, R, lo, hi, false);
   g.stroke();
   g.restore();
 }

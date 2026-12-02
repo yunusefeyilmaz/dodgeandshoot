@@ -7,13 +7,6 @@ import { sfx } from '../core/audio.js';
 import { CARDS } from '../data/cards.js';
 import { CLASSES } from '../data/classes.js';
 import { addClass } from '../systems/player/classes.js';
-import {
-  weaponUpgrades,
-  freeLevel,
-  isMax,
-  levelOf,
-} from '../systems/player/upgrades.js';
-import { stepAt } from '../data/upgrades.js';
 import { xpNeed } from '../systems/run/rewards.js';
 import { burst, ring } from '../systems/fx.js';
 import { showOverlay, hideOverlay, btn, overlayKind } from './overlay.js';
@@ -148,9 +141,9 @@ function cardEl(c, onPick, idx = 0) {
     setTip(null);
     onPick();
   };
-  d.onmouseenter = () => {
-    setTip(() => previewParts(c.part) || null);
-  };
+  // ipucu yalnız gösterilecek bir etki varsa açılır (yoksa boş kutu açılıyordu)
+  const prev = previewParts(c.part);
+  d.onmouseenter = () => setTip(prev ? () => previewParts(c.part) : null);
   d.onmouseleave = () => setTip(null);
   return d;
 }
@@ -181,25 +174,7 @@ export function buildPool() {
     if (state.banned.includes(c.name)) continue;
     pool.push({ ...c, apply: c.apply || (() => addPart(p, c.part)) });
   }
-  for (const u of weaponUpgrades())
-    if (!isMax(u))
-      pool.push({
-        name: 'Silah: ' + u.name,
-        desc: u.desc,
-        rarity: u.rarity,
-        kind: 'Silah',
-        part: {
-          mods: [
-            {
-              stat: u.stat,
-              op: u.op,
-              value: stepAt(u, levelOf(u.id)),
-              tag: u.tag,
-            },
-          ],
-        },
-        apply: () => freeLevel(u),
-      });
+  // Silah yükseltmeleri kart havuzuna GİRMEZ: onlar yalnız Yükseltmeler (B) ekranından altınla alınır.
   return pool;
 }
 export function openCards() {

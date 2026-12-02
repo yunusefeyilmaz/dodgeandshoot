@@ -1,11 +1,10 @@
 import { setTip } from './tooltip.js';
 // Yetenek ağacı (Yükseltmeler, silah ağacı, karakter ağacı ortak bileşeni). Kökler görünür, bir düğüm açılınca çocukları belirir;
 // bir adım ötesi kilitli "???" silüeti olarak görünür (merak). api: {icon, level, can, sub, tip, buy, rerender, max?, cost?, detail?}
-const NW = 214,
-  NH = 80,
-  GX = 256,
-  GY = 98;
+// api.compact: küçük kare düğümler (yalnız ikon + seviye + maliyet; ad ve açıklama detay panelinde)
+const SQ = { NW: 52, NH: 52, GX: 92, GY: 76 };
 export function renderTree(el, nodes, api) {
+  const { NW, NH, GX, GY } = api.compact ? SQ : { NW: 214, NH: 80, GX: 256, GY: 98 };
   const by = {},
     kids = {};
   nodes.forEach((n) => {
@@ -43,7 +42,7 @@ export function renderTree(el, nodes, api) {
       svg += `<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" class="${on ? 'edge on' : 'edge'}"/>`;
     }
   const box = document.createElement('div');
-  box.className = 'treebox';
+  box.className = 'treebox' + (api.compact ? ' compact' : '');
   box.style.cssText = `width:${Wd}px;height:${Ht}px`;
   box.innerHTML = `<svg width="${Wd}" height="${Ht}">${svg}</svg>`;
   for (const n of nodes) {
@@ -62,7 +61,11 @@ export function renderTree(el, nodes, api) {
       (maxed ? ' maxed' : '');
     d.style.cssText = `left:${p.d * GX}px;top:${p.r * GY}px;width:${NW}px;height:${NH}px`;
     const cost = !g && api.cost ? api.cost(n) : '';
-    d.innerHTML = g
+    d.innerHTML = api.compact
+      ? g
+        ? '<div class="tn-ico">🔒</div>'
+        : `<div class="tn-ico">${api.icon ? api.icon(n) : ''}</div>${lv > 0 ? '<i class="tn-lv">' + (maxed ? '✔' : lv) + '</i>' : ''}${mx > 1 ? '<div class="tn-bar"><i style="width:' + Math.min(100, (100 * lv) / mx) + '%"></i></div>' : ''}${cost && !maxed ? '<span class="tn-cost ' + (can ? 'ok' : 'no') + '">' + cost + '</span>' : ''}<b class="tn-name">${n.name}</b>`
+      : g
       ? '<div class="tn-ico">🔒</div><div class="tn-main"><b>???</b><small>Üstteki yeteneği aç</small></div>'
       : `<div class="tn-ico">${api.icon ? api.icon(n) : ''}${lv > 0 ? '<i class="tn-lv">' + (maxed ? '✔' : lv) + '</i>' : ''}</div><div class="tn-main"><b>${n.name}</b>${mx > 1 ? '<div class="tn-bar"><i style="width:' + Math.min(100, (100 * lv) / mx) + '%"></i></div>' : ''}<small>${api.sub(n)}</small></div>${cost && !maxed ? '<span class="tn-cost ' + (can ? 'ok' : 'no') + '">' + cost + '</span>' : ''}`;
     if (!g) {
