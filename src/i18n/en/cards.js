@@ -23,7 +23,7 @@ export const CARDS = {
   'Ölümcül Zehir': 'Deadly Poison',
   Fırtına: 'Storm',
   'Kan Susuzluğu': 'Bloodthirst',
-  'Void Dokunuşu': 'Void Touch',
+  'Boşluğun Dokunuşu': 'Void Touch',
   'Çift Atış': 'Double Shot',
   'Toksik Salgın': 'Toxic Plague',
   'Yıldırım Çarpması': 'Lightning Strike',
@@ -34,21 +34,21 @@ export const CARDS = {
   'Kaos Fırtınası': 'Chaos Storm',
   Ölümsüz: 'Immortal',
   'Altın Çağ': 'Golden Age',
-  'Yoldaş Slotu': 'Pet Slot',
+  'Yoldaş Yuvası': 'Pet Slot',
   'Yoldaş Yeteneği': 'Pet Skill',
   'Patlayıcı Vuruş': 'Explosive Hit',
   'Zincirleme Patlama': 'Chain Explosion',
   'Kader Çarkı': 'Wheel of Fate',
   'Kara Liste': 'Blacklist',
-  'Çift Dash': 'Double Dash',
+  'Çift Atılma': 'Double Dash',
   Tazelik: 'Freshness',
-  'Patlayan Dash': 'Exploding Dash',
+  'Patlayan Atılma': 'Exploding Dash',
   'Ateş İzi': 'Fire Trail',
   'Salgın Fırtınası': 'Plague Storm',
   'Patlayan Oklar': 'Exploding Arrows',
   'Buzul Çağı': 'Ice Age',
   'Gölge Dansı': 'Shadow Dance',
-  'Void Fırtınası': 'Void Storm',
+  'Boşluk Fırtınası': 'Void Storm',
   'Altın Zehir': 'Golden Poison',
   'Kadim Güç': 'Ancient Power',
   'İlahi Kalkan': 'Divine Shield',
@@ -115,9 +115,9 @@ export const CARD_DESCS = {
   '+3 Şans': '+3 luck',
   'Tüm mermiler +1 düşman deler': 'All projectiles pierce +1 enemy',
   'Alan yetenekleri ve kılıç +%10 geniş': 'Area skills and sword +10% wider',
-  'Zehir/zincir/yavaşlatma/void +%10 güçlü':
+  'Zehir/zincir/yavaşlatma/boşluk +%10 güçlü':
     'Poison/chain/slow/void +10% stronger',
-  "Vuruşlar zehirler: hasarın %35'i 3 sn DoT":
+  "Vuruşlar zehirler: hasarın %35'i 3 sn süreli hasar":
     'Hits poison: 35% of damage as a 3s DoT',
   'Vuruşlar yakındaki 2 düşmana %50 büyü hasarı zincirler':
     'Hits chain 50% magic damage to 2 nearby enemies',
@@ -141,13 +141,13 @@ export const CARD_DESCS = {
     'A second outer ring: 4 large scythes orbit in the opposite direction',
   'Yeni yetenek: Meteor (büyük alan, Büyü Gücü)': 'New skill: Meteor (big area, Ability Power)',
   'Yeni yetenek: etrafa 12 bıçak (Saldırı Gücü)': 'New skill: 12 blades around you (Attack Power)',
-  '+1 sınıf slotu': '+1 class slot',
+  '+1 sınıf yuvası': '+1 class slot',
   'Yeni yetenek: rastgele alanlara meteor yağdırır (Büyü Gücü)': 'New skill: rains meteors on random areas (Ability Power)',
   'Zincir +%40, +1 mermi, hasar +%10': 'Chain +40%, +1 projectile, damage +10%',
   '+80 can, +1 can/sn, %5 genel can çalma': '+80 health, +1 health/s, 5% omnivamp',
   '+8 Şans, +%12 hasar': '+8 luck, +12% damage',
-  '+1 yoldaş slotu': '+1 pet slot',
-  'Yoldaşların +1 yetenek slotu olur (rastgele bir yeteneğine sahip olurlar)':
+  '+1 yoldaş yuvası': '+1 pet slot',
+  'Yoldaşların +1 yetenek yuvası olur (rastgele bir yeteneğine sahip olurlar)':
     'Pets get +1 skill slot (a random skill)',
   "Vuruşların %15 ihtimalle patlar: hasarın %80'i alan hasarı":
     'Hits explode with 15% chance: 80% of damage as area damage',
@@ -157,10 +157,10 @@ export const CARD_DESCS = {
     "This skill's cooldown is shorter (+15 haste)",
   '+1 mermi ve +1 delme': '+1 projectile and +1 pierce',
   '+1 yağmur vuruşu': '+1 rain strike',
-  'Dash dolumu %15 hızlanır': 'Dash recharge 15% faster',
-  'Dash bittiği yerde patlama çıkar':
+  'Atılma dolumu %15 hızlanır': 'Dash recharge 15% faster',
+  'Atılma bittiği yerde patlama çıkar':
     'An explosion occurs where your dash ends',
-  'Dash yolunda yanan iz bırakır':
+  'Atılma yolunda yanan iz bırakır':
     'Leaves a burning trail along your dash path',
   'İz hasarı +%60': 'Trail damage +60%',
   'Zehir +%30, zincir +%30, efekt gücü +%15':
@@ -169,7 +169,7 @@ export const CARD_DESCS = {
     'Projectiles: blast +15%, +1 extra explosion',
   'Buz Patlaması: yavaşlatma +%30, alan +%25, hızlandırma +20':
     'Frost Nova: slow +30%, area +25%, haste +20',
-  '+1 dash hakkı, +0.1 sn dokunulmazlık, ateş izi':
+  '+1 atılma hakkı, +0.1 sn dokunulmazlık, ateş izi':
     '+1 dash charge, +0.1s invulnerability, fire trail',
   'Zincir +%40, boşluk aşındırma +%20': 'Chain +40%, void shred +20%',
   'Yeni yetenek: delici, yavaşlatan buz mızrağı (Büyü Gücü)': 'New skill: piercing, slowing ice lance (Ability Power)',
@@ -177,7 +177,7 @@ export const CARD_DESCS = {
   'Yeni yetenek: canını yeniler + çevreye hasar (Büyü Gücü)': 'New skill: heals you + damages surroundings (Ability Power)',
   '+%8 zırh delme, +%8 büyü delme': '+8% armor pen, +8% magic pen',
   '+4 şans, kritik hasarı +%25': '+4 luck, crit damage +25%',
-  'Hasar +%10, +100 max can, +3 şans': 'Damage +10%, +100 max health, +3 luck',
+  'Hasar +%10, +100 maksimum can, +3 şans': 'Damage +10%, +100 max health, +3 luck',
   // sabit sayılı kart açıklamaları (yüzde işareti İngilizcede sayının sonuna gelir)
   '+%2 kritik şansı': '+2% crit chance',
   'Tüm hasar +%10': 'All damage +10%',
@@ -189,10 +189,10 @@ export const CARD_DESCS = {
   'Patlama alanı +%25': 'Blast radius +25%',
   'Patlama ihtimali +%15, +1 patlama, hasar +%30':
     'Blast chance +15%, +1 blast, damage +30%',
-  'Dash patlaması +%50': 'Dash blast +50%',
-  'Dash dokunulmazlığı +0.1 sn': 'Dash invulnerability +0.1 s',
+  'Atılma patlaması +%50': 'Dash blast +50%',
+  'Atılma dokunulmazlığı +0.1 sn': 'Dash invulnerability +0.1 s',
   '+%4 kritik şansı, +%10 kritik hasarı': '+4% crit chance, +10% crit damage',
-  '+40 max can, +0.5 can/sn': '+40 max health, +0.5 health/s',
+  '+40 maksimum can, +0.5 can/sn': '+40 max health, +0.5 health/s',
   'Saldırı hızı +%8, hasar +%6': 'Attack speed +8%, damage +6%',
   'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12':
     'Attack speed +12%, move speed +20, ability haste +12',
@@ -221,7 +221,7 @@ export const SYNERGIES = {
   'Kılıç can çalma +%8.': 'Sword lifesteal +8%.',
   'Keskin Nişancı': 'Sharpshooter',
   'Ok kritik hasarı +%40.': 'Arrow crit damage +40%.',
-  'Arcane Ok': 'Arcane Arrow',
+  'Arkana Oku': 'Arcane Arrow',
   'Oklar %35 zincir şimşek atar.': 'Arrows arc 35% chain lightning.',
   'Şanslı Atış': 'Lucky Shot',
   'Ok kritik şansı +%10, +3 Şans.': 'Arrow crit chance +10%, +3 luck.',
@@ -303,7 +303,7 @@ export const BONDS = {
   '+1 ek mermi': '+1 extra projectile',
   'Alan +%6': 'Area +6%',
   'Alan +%10': 'Area +10%',
-  'Dash dolumu %8 hızlı': 'Dash recharge 8% faster',
+  'Atılma dolumu %8 hızlı': 'Dash recharge 8% faster',
   'Hareket hızı +%6': 'Move speed +6%',
   '+6 zırh, +6 büyü direnci': '+6 armor, +6 magic resist',
   '+40 can': '+40 health',

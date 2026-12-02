@@ -177,7 +177,7 @@ export function passiveInfo() {
     return {
       name: c.passive.name,
       frac: cp.shadowT / 2.5,
-      text: cp.shadowT > 0 ? 'GÖLGE HAZIR' : 'dash at',
+      text: cp.shadowT > 0 ? 'GÖLGE HAZIR' : 'atıl',
       col: '#a06aff',
       on: cp.shadowT > 0,
     };

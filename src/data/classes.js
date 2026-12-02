@@ -183,7 +183,7 @@ export const SYNERGIES = {
     mods: [{ stat: 'critDmg', op: 'add', value: 0.4, tag: 'Bow' }],
   },
   'bow:archmage': {
-    name: 'Arcane Ok',
+    name: 'Arkana Oku',
     desc: 'Oklar %35 zincir şimşek atar.',
     mods: [{ stat: 'chain', op: 'add', value: 0.35, tag: 'Bow' }],
   },
@@ -283,7 +283,7 @@ Object.assign(CLASSES, {
   monk: {
     name: 'Keşiş',
     rarity: 'epic',
-    desc: '+1 dash hakkı, dash dolumu %15 hızlı, hareket hızı +%10, +20 yetenek hızlandırma.',
+    desc: '+1 atılma hakkı, atılma dolumu %15 hızlı, hareket hızı +%10, +20 yetenek hızlandırma.',
     part: {
       mods: [
         { stat: 'dashCharges', op: 'add', value: 1 },

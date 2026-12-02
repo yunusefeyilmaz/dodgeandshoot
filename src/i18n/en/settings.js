@@ -9,7 +9,7 @@ export const KEYS = {
   'Etkileşim (E)': 'Interact (E)',
   'Turu başlat': 'Start wave',
   Envanter: 'Inventory',
-  Statlar: 'Stats',
+  Nitelikler: 'Stats',
   Sınıflar: 'Classes',
   Yoldaşlar: 'Pets',
   Yükseltmeler: 'Upgrades',
@@ -52,5 +52,5 @@ export const SETTINGS_TOUCH = {
   'Aç / Kapat': 'On / Off',
   '↻ Daha iyi oynanış için telefonu yatay çevir':
     '↻ Rotate your phone to landscape for a better experience',
-  Dash: 'Dash',
+  Atılma: 'Dash',
 };

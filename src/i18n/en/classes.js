@@ -68,7 +68,7 @@ export const CLASS_NAMES = {
   Piroman: 'Pyromancer',
   '+8 Büyü Gücü. Vuruşlar %25 ihtimalle patlar (alan hasarı).': '+8 Ability Power. Hits explode with 25% chance (area damage).',
   Keşiş: 'Monk',
-  '+1 dash hakkı, dash dolumu %15 hızlı, hareket hızı +%10, +20 yetenek hızlandırma.':
+  '+1 atılma hakkı, atılma dolumu %15 hızlı, hareket hızı +%10, +20 yetenek hızlandırma.':
     '+1 dash charge, dash recharge 15% faster, move speed +10%, +20 ability haste.',
   'Boşluk Yürüyücüsü': 'Voidwalker',
   'Vuruşlar zırh ve büyü direncini %25 aşındırır, %4 genel can çalma, %15 büyü delme.': 'Hits shred 25% armor and magic resist, 4% omnivamp, 15% magic penetration.',

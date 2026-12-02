@@ -6,15 +6,15 @@ export const ARENA = {
     'Darkness falls! Step into a light circle!',
   'Karanlık çökünce ışık çemberine gir!':
     'When darkness falls, step into a light circle!',
-  'Sarsıntı dalgaları! Dalganın içinden dash ile geç!':
+  'Sarsıntı dalgaları! Dalganın içinden atılarak geç!':
     'Shockwaves! Dash through the wave!',
-  'Buz dalgaları yavaşlatır! Dash ile geç!':
+  'Buz dalgaları yavaşlatır! Atılarak geç!':
     'Frost waves slow you! Dash through them!',
   'Lav çatlakları! Kırmızı çizgilerden uzak dur!':
     'Lava cracks! Stay away from the red lines!',
   'Zaman çöküyor! Daralan çemberin içinde kal!':
     'Time is collapsing! Stay inside the shrinking circle!',
-  'Rüzgar sürekli itiyor! Dash ile karşı koy!':
+  'Rüzgar sürekli itiyor! Atılarak karşı koy!':
     'The wind keeps pushing! Dash against it!',
   'Rüzgar yön değiştirdi!': 'The wind changed direction!',
   'Zehir bulutları büyüyor! Hareket halinde kal!':
@@ -64,6 +64,6 @@ export const ARENA = {
 export const THREAT = {
   '☠ Tehdit ×': '☠ Threat ×',
   '☠ Tehdit çarpanı': '☠ Threat multiplier',
-  'Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir build oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.':
+  'Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir dizilim oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.':
     'The faster you clear waves and the less damage you take, the stronger enemies become. A strong build cannot trivialize the game: it gets harder along with you.',
 };

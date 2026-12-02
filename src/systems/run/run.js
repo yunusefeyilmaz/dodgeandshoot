@@ -52,7 +52,7 @@ export function startRun(id, opts = {}) {
       state.mut[k] = typeof v === 'boolean' ? v : state.mut[k] * v;
   }
   initPois();
-  toast('Shift: DASH — saldırı değmeden hemen önce dash at!');
+  toast('Shift: ATILMA — saldırı değmeden hemen önce atıl!');
   state.mode = 'run';
   state.paused = false;
   document.getElementById('menu').style.display = 'none';

@@ -79,15 +79,15 @@ export const BOSS_ARENA = {
   'Karanlık çöküyor!': 'Darkness falls!',
   'Işık çemberine gir!': 'Step into the light circle!',
   'Sarsıntı dalgaları!': 'Tremor waves!',
-  'Dalganın içinden dash ile geç!': 'Dash through the wave!',
+  'Dalganın içinden atılarak geç!': 'Dash through the wave!',
   'Buz dalgaları yavaşlatır!': 'Ice waves slow you!',
-  'Dash ile geç!': 'Dash through!',
+  'Atılarak geç!': 'Dash through!',
   'Lav çatlakları!': 'Lava fissures!',
   'Kırmızı çizgilerden uzak dur!': 'Stay away from the red lines!',
   'Zaman çöküyor!': 'Time is collapsing!',
   'Daralan çemberin içinde kal!': 'Stay inside the shrinking ring!',
   'Rüzgar sürekli itiyor!': 'The wind keeps pushing you!',
-  'Dash ile karşı koy!': 'Resist with dashes!',
+  'Atılarak karşı koy!': 'Resist with dashes!',
   'Zehir bulutları büyüyor!': 'Poison clouds are growing!',
   'Hareket halinde kal!': 'Keep moving!',
   'Kum çukurları çekiyor!': 'Sand pits are pulling you in!',
@@ -101,14 +101,14 @@ export const BOSS_ARENA = {
   'Ay ışığı çizgileri!': 'Moonlight lines!',
   'Işığın geçeceği yerden çekil!': 'Move away from where the light will pass!',
   'Tsukuyomi!': 'Tsukuyomi!',
-  'Kırmızı ekranda kontroller TERS döner (dash bozar)!':
+  'Kırmızı ekranda kontroller TERS döner (atılma bozar)!':
     'On the red screen your controls REVERSE (dashing breaks it)!',
   'Şimşek fırtınası!': 'Lightning storm!',
   'Mavi alanlardan çekil!': 'Move away from the blue areas!',
   'Çekilirsin, sonra patlama: patlamadan uzaklaş!':
     'You get pulled in, then a blast: get away from the blast!',
   'Çekim başladı!': 'The pull has begun!',
-  'Dash ile kurtul': 'Break free with a dash',
+  'Atılarak kurtul': 'Break free with a dash',
   'Ruhani baskı!': 'Spiritual pressure!',
   "Kenpaçi'ye fazla yaklaşma, yakınında can erir!":
     'Do not get too close to Kenpaçi, your health melts nearby!',
@@ -127,7 +127,7 @@ export const BOSS_ARENA = {
   'Kontroller ters!': 'Controls reversed!',
   'Kyoka Suigetsu!': 'Kyoka Suigetsu!',
   'Shinra Tensei!': 'Shinra Tensei!',
-  'Dash ile uzaklaş!': 'Dash away!',
+  'Atılarak uzaklaş!': 'Dash away!',
   'Hulud bitkin düştü!': 'Hulud is exhausted!',
   'Başını vur!': 'Hit its head!',
   '(hasar ×1.6)': '(damage ×1.6)',
@@ -146,7 +146,7 @@ export const BOSS_ARENA = {
   'Garu son hamlesinde!': 'Garu is in his final push!',
   'Karşı duruşlar sıklaşıyor!': 'Counter stances are getting frequent!',
   'Garu karşı duruşta!': 'Garu is in counter stance!',
-  'Saldırma, dash ile uzaklaş!': 'Do not attack, dash away!',
+  'Saldırma, atılarak uzaklaş!': 'Do not attack, dash away!',
   'Kenpaçi gözbağını söktü!': 'Kenpaçi tore off his eyepatch!',
   'Baskı alanı büyüdü!': 'The pressure zone has grown!',
   'Kenpaçi sınırsız güçte!': 'Kenpaçi is at unlimited power!',
@@ -169,7 +169,7 @@ export const BOSS_ARENA = {
   'Sukuno son kozunu oynuyor!': 'Sukuno plays his final card!',
   'Yelpaze kesikleri başladı!': 'Fan slashes have begun!',
   'Ölüm Topu geliyor!': 'The Death Ball is coming!',
-  'Garu karşı duruşta! Saldırma, dash ile uzaklaş!':
+  'Garu karşı duruşta! Saldırma, atılarak uzaklaş!':
     'Garu is in counter stance! Do not attack, dash away!',
   'Haritayı bitir': 'Clear the map',
   'Zorluk 2 veya üstünde bitir': 'Clear at Difficulty 2 or higher',
@@ -183,43 +183,43 @@ export const BOSS_ARENA = {
   'NİŞAN ALINDI': 'AIM LOCKED',
   'GÖLGE HAZIR': 'SHADOW READY',
   'hareketsiz kal': 'stand still',
-  'dash at': 'dash',
+  'atıl': 'dash',
   'Emin misin?': 'Are you sure?',
   'Turu bitirip ana menüye dönmek istiyor musun?':
     'Do you want to end the run and return to the main menu?',
   '0 olursa oyun biter.': 'The game ends if it reaches 0.',
-  'Dolunca level atlar ve bir kart seçersin.':
+  'Dolunca seviye atlarsın ve bir kart seçersin.':
     'When full you level up and pick a card.',
   'Seviye · Altın': 'Level · Gold',
-  'Altın ile Yükseltmeler (B) ekranından stat alınır.':
+  'Altın ile Yükseltmeler (B) ekranından nitelik alınır.':
     'Spend gold in the Upgrades (B) screen to gain stats.',
   'Sıradaki turu başlatır.': 'Starts the next wave.',
   'Otomatik tur açıksa kendisi başlar.': 'Starts by itself if auto wave is on.',
   'Tur bitince 2 sn sonra yeni tur kendiliğinden başlar.':
     'A new wave starts by itself 2s after a wave ends.',
   'Tıklayıp satabilirsin.': 'Click to sell.',
-  'Tüm statlarını ve kartlarını gör.': 'See all your stats and cards.',
-  'Sınıf slotların, kombolar.': 'Your class slots and combos.',
+  'Tüm niteliklerini ve kartlarını gör.': 'See all your stats and cards.',
+  'Sınıf yuvaların, kombolar.': 'Your class slots and combos.',
   'Sınıfı bırakabilirsin.': 'You can drop the class.',
   'Yoldaşlarını ve yeteneklerini yönet, bırak.':
     'Manage and release your pets and skills.',
-  'Altın ile yetenek ağacından stat al.':
+  'Altın ile yetenek ağacından nitelik al.':
     'Buy stats from the skill tree with gold.',
   'Ana menü (Esc)': 'Main menu (Esc)',
   'Turu bitirip ana menüye döner (onay sorar).':
     'Ends the run and returns to the main menu (asks for confirmation).',
   'bırakılsın mı?': 'release it?',
-  "Bonusları ve kombo'ları kalkar, slot boşalır.":
+  "Bonusları ve komboları kalkar, yuva boşalır.":
     'Its bonuses and combos are removed and the slot is freed.',
   'Direnç: yavaşlatma %': 'Resistance: slow %',
-  "Bir saldırı değmeden hemen önce dash atarsan MÜKEMMEL KAÇIŞ : zaman yavaşlar + saldırı hızı güçlendirmesi.":
+  "Bir saldırı değmeden hemen önce atılırsan MÜKEMMEL KAÇIŞ : zaman yavaşlar + saldırı hızı güçlendirmesi.":
     'If you dash right before an attack lands, it is a PERFECT DODGE: attack speed + move speed buff.',
   "saldırı hızı + hareket hızı güçlendirmesi.": 'attack speed + move speed buff.',
   'Yol işareti kaldırıldı': 'Waypoint removed',
   '📍 Yol gösteriliyor:': '📍 Showing path:',
   'KALICI İLERLEME': 'PERMANENT PROGRESS',
   'Kazanılan Ruh': 'Souls earned',
-  'Karakter XP': 'Character XP',
+  'Karakter Deneyimi': 'Character XP',
   'SEVİYE ATLADI': 'LEVEL UP',
   '· BOSS': '· BOSS',
   'sn kaldı': 's left',
@@ -242,7 +242,7 @@ export const BOSS_ARENA = {
   'Tur bitince %25 yenilenir.': 'Restores 25% when a wave ends.',
   'Her seviyede kazanç artar (+%8).': 'Gain increases every level (+8%).',
   'Hareket edemiyor ve yetenek kullanamıyor': 'Cannot move or use skills',
-  'Bir saldırı değmeden hemen önce dash atarsan':
+  'Bir saldırı değmeden hemen önce atılırsan':
     'If you dash right before an attack lands, it is a',
   'MÜKEMMEL KAÇIŞ': 'PERFECT DODGE',
   'Henüz kombo yok. İki sınıf birleşince kombo oluşur.':

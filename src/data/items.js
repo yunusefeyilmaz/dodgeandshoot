@@ -75,7 +75,7 @@ export const ITEMS = [
   })),
   I(
     'voidpen',
-    'Void Kolye',
+    'Boşluk Kolyesi',
     'ultrarare',
     'Hedeflerin zırh ve büyü direncini aşındırır.',
     () => ({ mods: [mod('ap', 10), mod('voidShred', 0.25)] }),
@@ -128,7 +128,7 @@ export const ITEMS = [
 ];
 // Kadim ve üstü kademeler (her kademe için bir saldırı, bir savunma itemi; güç kademeyle büyür)
 [
-  ['ancient', 'Kadim Pençe', 'Kadim Rune'],
+  ['ancient', 'Kadim Pençe', 'Kadim Rün'],
   ['divine', 'İlahi Asa', 'İlahi Kalkan'],
   ['cosmic', 'Kozmik Küre', 'Kozmik Zırh'],
 ].forEach(([r, a, b], i) => {
@@ -179,7 +179,7 @@ const cursed = (id, name, rarity, desc, mods) => {
   it.cursed = true;
   ITEMS.push(it);
 };
-cursed('bloodcrown', 'Kan Tacı', 'epic', 'Hasar +%30 ama max can -%25.', [
+cursed('bloodcrown', 'Kan Tacı', 'epic', 'Hasar +%30 ama maksimum can -%25.', [
   mod('damage', 1.3, 'mul'),
   mod('maxHp', 0.75, 'mul'),
 ]);
@@ -194,6 +194,6 @@ cursed(
   'madheart',
   'Çılgın Kalp',
   'epic',
-  'Saldırı hızı +%25, hız +25 ama max can -30.',
+  'Saldırı hızı +%25, hız +25 ama maksimum can -30.',
   [mod('attackSpeed', 1.25, 'mul'), mod('speed', 25), mod('maxHp', -30)],
 );

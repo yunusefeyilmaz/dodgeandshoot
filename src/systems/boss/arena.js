@@ -78,7 +78,7 @@ const MECH = {
     },
   },
   golem: waveMech(
-    'Sarsıntı dalgaları! Dalganın içinden dash ile geç!',
+    'Sarsıntı dalgaları! Dalganın içinden atılarak geç!',
     4.5,
     300,
     36,
@@ -86,7 +86,7 @@ const MECH = {
     '#ff6a4a',
   ),
   frost: waveMech(
-    'Buz dalgaları yavaşlatır! Dash ile geç!',
+    'Buz dalgaları yavaşlatır! Atılarak geç!',
     5,
     260,
     22,
@@ -172,7 +172,7 @@ const MECH = {
     },
   },
   wind: {
-    hint: 'Rüzgar sürekli itiyor! Dash ile karşı koy!',
+    hint: 'Rüzgar sürekli itiyor! Atılarak karşı koy!',
     tick(e, ar, dt, A) {
       const w = (A.wind ??= { a: rnd(0, 6.28), f: 120 }),
         p = P();
@@ -459,7 +459,7 @@ const cloud = (hint, every, col, dps) => ({
 });
 Object.assign(MECH, {
   shock: waveMech(
-    'Şok dalgaları! Dalganın içinden dash ile geç!',
+    'Şok dalgaları! Dalganın içinden atılarak geç!',
     3.4,
     400,
     26,
@@ -523,7 +523,7 @@ Object.assign(MECH, {
     },
   },
   genjutsu: {
-    hint: 'Tsukuyomi! Kırmızı ekranda kontroller TERS döner (dash bozar)!',
+    hint: 'Tsukuyomi! Kırmızı ekranda kontroller TERS döner (atılma bozar)!',
     tick(e, ar, dt) {
       ar.t = (ar.t ?? 6) - dt;
       if (ar.t > 0 || idle(e)) return;
@@ -611,7 +611,7 @@ Object.assign(MECH, {
       ar.t = 9;
       ar.m = 'pull';
       ar.pt = 2.6;
-      toast('Çekim başladı! Dash ile kurtul');
+      toast('Çekim başladı! Atılarak kurtul');
     },
   },
   aura: {

@@ -36,16 +36,16 @@ export const LABELS = {
   blastPower: 'Patlama Hasarı',
   blastRadius: 'Patlama Alanı',
   blastCount: 'Ek Patlama',
-  dashCharges: 'Dash Hakkı',
-  dashCdMul: 'Dash Bekleme Çarpanı',
-  dashBlast: 'Dash Patlaması',
-  dashTrail: 'Dash İzi',
-  dashIframe: 'Dash Koruması (sn)',
+  dashCharges: 'Atılma Hakkı',
+  dashCdMul: 'Atılma Bekleme Çarpanı',
+  dashBlast: 'Atılma Patlaması',
+  dashTrail: 'Atılma İzi',
+  dashIframe: 'Atılma Koruması (sn)',
   crescent: 'Hilal Dalgası',
   surge: 'Üçleme',
   volley: 'Ok Yağmuru',
   pull: 'Çekim',
-  refreshDash: 'Dash Yenileme',
+  refreshDash: 'Atılma Yenileme',
   ricochet: 'Sekme',
   focus: 'Odak',
   homing: 'Güdüm',
@@ -94,7 +94,7 @@ export const DESCS = {
   attackSpeed:
     'Yalnızca silah: silah bekleme süresi bu değere bölünür (en fazla ×3, en kısa 0,16 sn).',
   haste:
-    'Silah, yetenek ve dash bekleme sürelerini kısaltır: süre × 100/(100+değer). 100 = yarı süre.',
+    'Silah, yetenek ve atılma bekleme sürelerini kısaltır: süre × 100/(100+değer). 100 = yarı süre.',
   critChance:
     'Her vuruşun kritik olma ihtimali (en fazla %80). Zehir, zincir, patlama gibi ek hasarlar kritik olmaz.',
   critDmg:
@@ -152,15 +152,15 @@ export const DESCS = {
   killNova:
     "Öldürdüğün düşman patlar: çevresine, öldüren vuruşun hasarının %X'i kadar büyü hasarı verir.",
   // — dash —
-  dashCharges: 'Art arda atabileceğin dash sayısı.',
+  dashCharges: 'Art arda atabileceğin atılma sayısı.',
   dashCdMul:
-    'Dash dolum süresi çarpanı (düşük = hızlı). Yetenek Hızlandırma da dash dolumunu kısaltır.',
+    'Atılma dolum süresi çarpanı (düşük = hızlı). Yetenek Hızlandırma da atılma dolumunu kısaltır.',
   dashBlast:
-    'Dash bittiği yerde patlama: (20 + Saldırı Gücü + Büyü Gücü) × bu değer × Hasar Çarpanı büyü hasarı.',
+    'Atılma bittiği yerde patlama: (20 + Saldırı Gücü + Büyü Gücü) × bu değer × Hasar Çarpanı büyü hasarı.',
   dashTrail:
-    'Dash yolunda 2,5 sn yanan iz bırakır: saniyede (20 + Saldırı Gücü + Büyü Gücü) × bu değer hasar.',
-  dashIframe: 'Dash sırasında hasar almadığın süre (saniye).',
-  refreshDash: 'Kılıçla bir düşman öldürünce 1 dash hakkın geri gelir.',
+    'Atılma yolunda 2,5 sn yanan iz bırakır: saniyede (20 + Saldırı Gücü + Büyü Gücü) × bu değer hasar.',
+  dashIframe: 'Atılma sırasında hasar almadığın süre (saniye).',
+  refreshDash: 'Kılıçla bir düşman öldürünce 1 atılma hakkın geri gelir.',
   // — silah ağacı —
   crescent:
     "Her 3. saldırıda ek olarak delici bir hilal dalgası fırlatır (hasarı: silahın taban hasarının %60'ı × değer, üstüne Saldırı/Büyü Gücü eklenir).",
@@ -179,7 +179,7 @@ export const DESCS = {
   stillBonus:
     'Yarım saniye durunca kazandığın saldırı hızı ve kritik şansı bonusunun çarpanı.',
   shadowDmg:
-    'Dash sonrası ilk silah vuruşuna eklenen hasar (+%80 = ×1,8 hasar).',
+    'Atılma sonrası ilk silah vuruşuna eklenen hasar (+%80 = ×1,8 hasar).',
   arcanaEvery: 'Bedava Arkana patlaması için gereken yetenek kullanımı sayısı.',
   soulEvery: 'Ruh Hasadı için gereken öldürme sayısı.',
   soldierMax: 'Aynı anda yanında olabilecek en fazla asker sayısı.',

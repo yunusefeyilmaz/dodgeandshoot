@@ -37,7 +37,7 @@ export function charsScreen() {
       <div style="margin-top:8px"><small>Başlangıç: ${c.mods.map((m) => (m.value > 0 && m.op === 'add' ? '+' : '') + (m.op === 'mul' ? '×' + m.value : m.value) + ' ' + m.stat).join(', ')}</small></div>
       ${
         u
-          ? `<div style="margin-top:10px">Seviye <b>${cm.lvl}</b>${cm.lvl >= MAX_CHAR_LEVEL ? ' (MAX)' : ` · XP ${cm.xp}/${need}`}</div><div class="xpb"><i style="width:${cm.lvl >= MAX_CHAR_LEVEL ? 100 : (100 * cm.xp) / need}%"></i></div>
+          ? `<div style="margin-top:10px">Seviye <b>${cm.lvl}</b>${cm.lvl >= MAX_CHAR_LEVEL ? ' (maks.)' : ` · Deneyim ${cm.xp}/${need}`}</div><div class="xpb"><i style="width:${cm.lvl >= MAX_CHAR_LEVEL ? 100 : (100 * cm.xp) / need}%"></i></div>
       <div style="margin-top:6px">Ruh Puanı: <b id="cp">${charPoints(menuState.viewC)}</b> <small>(her seviye 1 puan)</small></div>`
           : `<div style="margin-top:12px"><button class="big" id="cUnlock" ${(meta.souls || 0) >= c.cost ? '' : 'disabled'}>Aç — ${c.cost} Ruh</button></div>`
       }</div>

@@ -166,7 +166,7 @@ export const dashItem = (p) => {
     frac: d.charges < mx ? Math.max(0, d.t) / rt : 0,
     text: d.charges + '/' + mx,
     tip: () =>
-      '<b>Dash</b> <small>Shift</small><div class="dim">Kısa mesafe atılır ve ~' +
+      '<b>Atılma</b> <small>Shift</small><div class="dim">Kısa mesafe atılır ve ~' +
       stat(p, 'dashIframe').toFixed(2) +
       ' sn dokunulmaz olursun.</div><div>Dolum: <b>' +
       rt.toFixed(1) +
@@ -174,6 +174,6 @@ export const dashItem = (p) => {
       d.charges +
       '/' +
       mx +
-      '</b></div><div class="dim">Bir saldırı değmeden hemen önce dash atarsan <b>MÜKEMMEL KAÇIŞ</b>: saldırı hızı + hareket hızı güçlendirme\'ı.</div>',
+      '</b></div><div class="dim">Bir saldırı değmeden hemen önce atılırsan <b>MÜKEMMEL KAÇIŞ</b>: saldırı hızı + hareket hızı güçlendirmesi.</div>',
   };
 };

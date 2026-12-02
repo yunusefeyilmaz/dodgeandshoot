@@ -45,7 +45,7 @@ function example(u) {
         w.name +
         ' ' +
         (type === 'ad' ? 'Saldırı Gücü' : 'Büyü Gücü') +
-        ' ile güçlenir; bu stat silahını değil diğer yeteneklerini etkiler.</div>'
+        ' ile güçlenir; bu nitelik silahını değil diğer yeteneklerini etkiler.</div>'
       );
   } else if (u.stat !== 'damage') return '';
   const [cur, nxt] = nowNext(u),
@@ -184,7 +184,7 @@ export function openShop() {
         (n.max ? '/' + n.max : '') +
         ' · ' +
         (isMax(n)
-          ? 'MAX'
+          ? 'MAKS.'
           : fmtMod({
               stat: n.stat,
               op: n.op,

@@ -33,18 +33,18 @@ export const MUTATORS = {
   Kalabalık: 'Crowded',
   '%40 daha çok düşman, %30 daha çok altın': '40% more enemies, 30% more gold',
   'Cam Top': 'Glass Cannon',
-  'Hasar +%35 ama max can -%40': 'Damage +35% but max health -40%',
+  'Hasar +%35 ama maksimum can -%40': 'Damage +35% but max health -40%',
   'Zehir Ruhu': 'Poison Spirit',
   'Vampir Gecesi': 'Vampire Night',
   'Vuruşların %40 zehirler ama hasar -%15':
     'Hits poison for 40% but damage -15%',
   'Hızlı Dünya': 'Fast World',
-  'Düşmanlar %20 hızlı; sen +20 hız, dash %20 hızlı dolar':
+  'Düşmanlar %20 hızlı; sen +20 hız, atılma %20 hızlı dolar':
     'Enemies 20% faster; you get +20 speed, dash recharges 20% faster',
   'Patlayıcı Dünya': 'Explosive World',
   'Tüm düşmanlar ölünce patlar (uyarı halkasıyla)':
     'All enemies explode on death (with a warning ring)',
-  '%10 genel can çalma ama max can -%20': '10% omnivamp but max health -20%',
+  '%10 genel can çalma ama maksimum can -%20': '10% omnivamp but max health -20%',
   'Altın ×1.5, eşya şansı ×1.5 ama düşman canı +%20':
     'Gold ×1.5, item chance ×1.5 but enemy health +20%',
 };

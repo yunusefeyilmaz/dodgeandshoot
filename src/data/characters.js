@@ -86,10 +86,10 @@ export const CHARS = {
     icon: '🗡️',
     cost: 3000,
     col: '#a06aff',
-    desc: 'Hızlı ve ölümcül. Her dash sonrası ilk vuruş ağır gelir.',
+    desc: 'Hızlı ve ölümcül. Her atılma sonrası ilk vuruş ağır gelir.',
     passive: {
       name: 'Gölge Öldürüşü',
-      text: 'Dash attıktan sonraki 2.5 sn içindeki ilk silah vuruşu +%80 hasar verir. +1 dash hakkı ile başlar.',
+      text: 'Atıldıktan sonraki 2.5 sn içindeki ilk silah vuruşu +%80 hasar verir. +1 atılma hakkı ile başlar.',
     },
     mods: [m('speed', 1.1, 'mul'), m('dashCharges', 1), m('critChance', 0.04)],
     tree: [
@@ -104,7 +104,7 @@ export const CHARS = {
       N('s5', 'Pusu', 'Arkadan vuruş hasarı +0.25', 2, 's3', [
         m('backstab', 0.25),
       ]),
-      N('s6', 'Kaçış Ustası', 'Dash dolumu %15 hızlı', 3, 's4', [
+      N('s6', 'Kaçış Ustası', 'Atılma dolumu %15 hızlı', 3, 's4', [
         m('dashCdMul', 0.85, 'mul'),
       ]),
       N('s7', 'Ölüm Dansı', 'Kritik +%6, kritik hasarı +0.3', 4, 's5', [

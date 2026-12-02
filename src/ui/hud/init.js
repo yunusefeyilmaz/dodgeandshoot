@@ -108,11 +108,11 @@ export function initHud() {
   );
   tipOn(
     $('xpf').parentElement,
-    tipHtml('Deneyim', 'Dolunca level atlar ve bir kart seçersin.'),
+    tipHtml('Deneyim', 'Dolunca seviye atlarsın ve bir kart seçersin.'),
   );
   tipOn(
     $('coins'),
-    tipHtml('Seviye · Altın', 'Altın ile Yükseltmeler (B) ekranından stat alınır.'),
+    tipHtml('Seviye · Altın', 'Altın ile Yükseltmeler (B) ekranından nitelik alınır.'),
   );
   tipOn(
     $('startBtn'),
@@ -127,10 +127,10 @@ export function initHud() {
   );
   const BUTTON_TIPS = {
     inv: ['Envanter (I)', 'Eşyalar burada. Tıklayıp satabilirsin.'],
-    stat: ['Statlar (C)', 'Tüm statlarını ve kartlarını gör.'],
-    cls: ['Sınıflar (K)', 'Sınıf slotların, kombolar. Sınıfı bırakabilirsin.'],
+    stat: ['Nitelikler (C)', 'Tüm niteliklerini ve kartlarını gör.'],
+    cls: ['Sınıflar (K)', 'Sınıf yuvaların, kombolar. Sınıfı bırakabilirsin.'],
     pet: ['Yoldaşlar (P)', 'Yoldaşlarını ve yeteneklerini yönet, bırak.'],
-    shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından stat al.'],
+    shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından nitelik al.'],
     menu: ['Menü (Esc)', 'Oyunu duraklatır: ayarlar, dil, ses ve ana menüye dönüş.'],
   };
   for (const k in BUTTON_TIPS)

@@ -107,7 +107,7 @@ export const SYN = {
       [M('speed', 'mul', 1.06)],
       [M('dashCharges', 'add', 1)],
     ],
-    txt: ['Dash dolumu %8 hızlı', 'Hareket hızı +%6', '+1 dash hakkı'],
+    txt: ['Atılma dolumu %8 hızlı', 'Hareket hızı +%6', '+1 atılma hakkı'],
   },
   guard: {
     name: 'Koruma',

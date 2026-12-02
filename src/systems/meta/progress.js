@@ -134,7 +134,7 @@ export function updateGoals() {
       });
       hooks.popup(
         '🎯 Hedef tamamlandı',
-        '+' + g.reward + ' Ruh · +' + Math.round(g.reward * 0.5) + ' Hesap XP',
+        '+' + g.reward + ' Ruh · +' + Math.round(g.reward * 0.5) + ' Hesap Deneyimi',
         '#ffd84f',
       );
     }

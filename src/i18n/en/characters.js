@@ -41,10 +41,10 @@ export const CHARACTERS = {
   'Gölge Avcı': 'Shadow Hunter',
   'Hasar +%10, saldırı hızı +%8': 'Damage +10%, attack speed +8%',
   Suikastçı: 'Assassin',
-  'Hızlı ve ölümcül. Her dash sonrası ilk vuruş ağır gelir.':
+  'Hızlı ve ölümcül. Her atılma sonrası ilk vuruş ağır gelir.':
     'Fast and deadly. The first hit after each dash lands hard.',
   'Gölge Öldürüşü': 'Shadow Kill',
-  'Dash attıktan sonraki 2.5 sn içindeki ilk silah vuruşu +%80 hasar verir. +1 dash hakkı ile başlar.':
+  'Atıldıktan sonraki 2.5 sn içindeki ilk silah vuruşu +%80 hasar verir. +1 atılma hakkı ile başlar.':
     'The first weapon hit within 2.5s after a dash deals +80% damage. Starts with +1 dash charge.',
   'Hafif Adım': 'Light Step',
   'Hız +%5': 'Speed +5%',
@@ -56,7 +56,7 @@ export const CHARACTERS = {
   Pusu: 'Ambush',
   'Arkadan vuruş hasarı +0.25': 'Backstab damage +0.25',
   'Kaçış Ustası': 'Escape Artist',
-  'Dash dolumu %15 hızlı': 'Dash recharge 15% faster',
+  'Atılma dolumu %15 hızlı': 'Dash recharge 15% faster',
   'Ölüm Dansı': 'Death Dance',
   'Kritik +%6, kritik hasarı +0.3': 'Crit +6%, crit damage +0.3',
   Büyücü: 'Mage',
@@ -121,7 +121,7 @@ export const WEAPONS = {
   'ÖZELLİK: Vuruşlar düşmanları sana doğru çeker':
     'FEATURE: Hits pull enemies toward you',
   'Karşı Duruş': 'Counter Stance',
-  'ÖZELLİK: Kılıçla öldürünce 1 dash hakkı geri gelir':
+  'ÖZELLİK: Kılıçla öldürünce 1 atılma hakkı geri gelir':
     'FEATURE: Killing with the sword refunds 1 dash charge',
   'Kılıç Ustası': 'Sword Master',
   'Hasar +%25; hilal dalgası %50 güçlenir':

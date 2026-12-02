@@ -22,7 +22,7 @@ export function updateAdaptChip() {
     ac.onmouseenter = () =>
       setTip(
         () =>
-          '<b>☠ Tehdit çarpanı</b><div class="dim">Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir build oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.</div>',
+          '<b>☠ Tehdit çarpanı</b><div class="dim">Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir dizilim oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.</div>',
       );
     ac.onmouseleave = () => setTip(null);
   }

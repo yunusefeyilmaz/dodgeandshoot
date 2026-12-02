@@ -63,7 +63,7 @@ function slotEl(on, glyph, label, col, click, tip) {
     d.onclick = click;
     d.onmouseenter = () => setTip(tip);
     d.onmouseleave = () => setTip(null);
-  } else d.textContent = 'Boş slot';
+  } else d.textContent = 'Boş yuva';
   return d;
 }
 export function buildCls() {
@@ -107,7 +107,7 @@ export function buildCls() {
       btn('Bırak: ' + CLASSES[hudState.clsSel].name, () =>
         confirmBox(
           CLASSES[hudState.clsSel].name +
-            " bırakılsın mı? Bonusları ve kombo'ları kalkar, slot boşalır.",
+            " bırakılsın mı? Bonusları ve komboları kalkar, yuva boşalır.",
           () => {
             releaseClass(hudState.clsSel);
             hudState.clsSel = null;
@@ -169,7 +169,7 @@ export function buildPet() {
     s.innerHTML =
       '<div style="margin:8px 0 4px"><b>' +
       d.name +
-      '</b> · Yetenek slotu ' +
+      '</b> · Yetenek yuvası ' +
       pt.abilities.length +
       '/' +
       state.petSkillSlots +

@@ -43,7 +43,7 @@ export function mainScreen() {
   M.innerHTML = `<div class="mm"><h1>DODGE<br>AND SHOOT</h1>
     <div class="mm-grid"><div class="mm-left"><button class="big go" id="mPlay">▶ OYNA</button>
       <div class="mm-btns"><button id="mChars">Karakterler</button><button id="mStars">Yıldız Yetenekleri <i>${starPoints() ? '●' : ''}</i></button><button id="mCodex">Kodeks</button><button id="mAch">Başarılar</button><button id="mGuide">Rehber</button><button id="mStat">İstatistikler</button><button id="mSet">Ayarlar</button></div></div>
-      <aside class="rank"><div class="rk-top"><div class="rk-badge" style="--xp:${pct}"><b>${al}</b></div><div><small>HESAP RÜTBESİ</small><h3>${titleOf(al)}</h3><small>${al >= MAX_ACC ? 'MAX' : a.xp + ' / ' + need + ' XP'}</small></div></div>
+      <aside class="rank"><div class="rk-top"><div class="rk-badge" style="--xp:${pct}"><b>${al}</b></div><div><small>HESAP RÜTBESİ</small><h3>${titleOf(al)}</h3><small>${al >= MAX_ACC ? 'MAKS.' : a.xp + ' / ' + need + ' Deneyim'}</small></div></div>
         <div class="rk-bar"><i style="width:${pct}%"></i></div>
         ${nxt ? `<div class="rk-next"><small>SIRADAKİ ÖDÜL · Sv ${al + 1}</small><b>${nxt.icon} ${rwText(nxt)}</b></div>` : '<div class="rk-next"><b>Tüm ödüller açık!</b></div>'}
         ${act.length ? '<div class="rk-act"><small>AKTİF BONUSLAR</small><span>' + act.join(' · ') + '</span></div>' : ''}

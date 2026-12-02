@@ -33,11 +33,11 @@ export const STATS = {
   'Patlama hasarı': 'Blast damage',
   'Patlama alanı': 'Blast radius',
   'Ek patlama': 'Extra blasts',
-  'Dash hakkı': 'Dash charges',
-  'Dash bekleme çarpanı': 'Dash cooldown multiplier',
-  'Dash patlaması': 'Dash blast',
-  'Dash izi': 'Dash trail',
-  'Dash dokunulmazlığı': 'Dash invulnerability',
+  'Atılma hakkı': 'Dash charges',
+  'Atılma bekleme çarpanı': 'Dash cooldown multiplier',
+  'Atılma patlaması': 'Dash blast',
+  'Atılma izi': 'Dash trail',
+  'Atılma dokunulmazlığı': 'Dash invulnerability',
   Hasar: 'Damage',
   Alan: 'Area',
   Delme: 'Pierce',
@@ -57,7 +57,7 @@ export const STATS = {
   'Void aşınması': 'Void shred',
   'Seri Katil': 'Killing Spree',
   'Can yenileme/sn': 'Health regen/s',
-  'Dash dokunulmazlığı (sn)': 'Dash invulnerability (s)',
+  'Atılma dokunulmazlığı (sn)': 'Dash invulnerability (s)',
 };
 
 export const STAT_LABELS = {
@@ -66,7 +66,7 @@ export const STAT_LABELS = {
   Üçleme: 'Triple Strike',
   'Ok yağmuru': 'Arrow rain',
   Çekim: 'Pull',
-  'Dash yenileme': 'Dash refresh',
+  'Atılma yenileme': 'Dash refresh',
   Sekme: 'Ricochet',
   Odak: 'Focus',
   Güdüm: 'Homing',
@@ -126,14 +126,14 @@ export const STAT_DESCS = {
     'Slow: the hit enemy is slowed by X% for 1.5 seconds (max 70%).',
   'Zehir, zincir, yavaşlatma ve void efektlerinin gücü.':
     'Strength of poison, chain, slow and void effects.',
-  'Düşmanların efekt dirençlerinden düşer (zehir/yavaşlatma/void/zincir).':
+  'Düşmanların efekt dirençlerinden düşer (zehir/yavaşlatma/boşluk/zincir).':
     'Subtracts from enemy effect resistances (poison/slow/void/chain).',
   'Patlamanın, vuruş hasarının yüzde kaçını vurduğu (başlangıç %80).':
     "What percentage of the hit's damage the blast deals (starts at 80%).",
   'Patlama alanı çarpanı.': 'Blast area multiplier.',
   'Bir patlama tetiklenince oluşan ek patlama sayısı.':
     'Number of extra explosions when a blast triggers.',
-  'Art arda atabileceğin dash sayısı.': 'Number of dashes you can use back to back.',
+  'Art arda atabileceğin atılma sayısı.': 'Number of dashes you can use back to back.',
   // labels.js'teki güncel açıklamalar
   'Hareket hızı.': 'Movement speed.',
   'Vuruşun kritik olma şansı.': 'Chance for each hit to be a critical hit.',
@@ -151,13 +151,13 @@ export const STAT_DESCS = {
     'Chance for each hit to cause an explosion.',
   'Patlamanın, vuruş hasarının yüzde kaçını vurduğu.':
     "Percentage of the hit's damage that the blast deals.",
-  'Dash dolum süresi çarpanı (düşük = hızlı).':
+  'Atılma dolum süresi çarpanı (düşük = hızlı).':
     'Dash recharge time multiplier (lower = faster).',
-  'Dash bittiğinde patlama hasarı çarpanı.':
+  'Atılma bittiğinde patlama hasarı çarpanı.':
     'Blast damage multiplier when a dash ends.',
-  'Dash yolunda bırakılan yanan iz gücü.':
+  'Atılma yolunda bırakılan yanan iz gücü.':
     'Strength of the burning trail left along your dash path.',
-  'Dash sırasındaki dokunulmazlık süresi (saniye).':
+  'Atılma sırasındaki dokunulmazlık süresi (saniye).':
     'Invulnerability duration during a dash (seconds).',
   "Her 3. saldırıda ek olarak delici bir hilal dalgası fırlatır (hasarı: temel hasarın %60'ı × değer).":
     'Every 3rd attack also fires a piercing crescent wave (damage: 60% of base × value).',
@@ -167,7 +167,7 @@ export const STAT_DESCS = {
     'Every 5th shot rains 5 arrows around the target.',
   'Vuruşlar, düşmanları sana doğru çeker (değer = çekim gücü).':
     'Hits pull enemies toward you (value = pull strength).',
-  'Kılıçla bir düşman öldürünce 1 dash hakkın geri gelir.':
+  'Kılıçla bir düşman öldürünce 1 atılma hakkın geri gelir.':
     'Killing an enemy with the sword refunds 1 dash charge.',
   'Mermi vurduktan sonra yakındaki başka bir düşmana sekerek devam eder (değer kadar kez).':
     'After hitting, the projectile bounces on to another nearby enemy (that many times).',
@@ -191,7 +191,7 @@ export const STAT_DESCS = {
 export const STAT_FRAGMENTS = {
   'Ejderha Gücü': 'Dragon Might',
   '+%15 hasar': '+15% damage',
-  'ile güçlenir; bu stat silahını değil diğer yeteneklerini etkiler.':
+  'ile güçlenir; bu nitelik silahını değil diğer yeteneklerini etkiler.':
     'scales with it; this stat affects your other skills, not your weapon.',
   'vuruşu:': 'hit:',
   ' şansı': ' chance',
@@ -199,7 +199,7 @@ export const STAT_FRAGMENTS = {
   'büyü delme +%6': 'magic penetration +6%',
   Sadece: 'Only valid for',
   'için geçerli': '',
-  'Yetenek slotu': 'Skill slots',
+  'Yetenek yuvası': 'Skill slots',
   '· BOSS': '· BOSS',
   'Kısa mesafe atılır ve': 'Dashes a short distance, and you are invulnerable for',
   'sn dokunulmaz olursun.': 's.',
@@ -373,7 +373,7 @@ Object.assign(STAT_FRAGMENTS, {
   '+2 Saldırı Gücü': '+2 Attack Power',
   '+2 Büyü Gücü': '+2 Ability Power',
   '+4 Saldırı Gücü': '+4 Attack Power',
-  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 max can':
+  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 maksimum can':
     '+14 Attack Power, +14 Ability Power, +70 max health',
   'genel can çalma': 'omnivamp',
   'sabit zırh delme': 'flat armor penetration',

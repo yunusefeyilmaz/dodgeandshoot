@@ -369,7 +369,7 @@ SCRIPTS.garu = {
     else if (e.stanceT <= 0 && !(e.exposed > 0) && !e.under) {
       e.stanceT = e.stanceEvery || 7;
       e.stance = 2;
-      toast('Garu karşı duruşta! Saldırma, dash ile uzaklaş!');
+      toast('Garu karşı duruşta! Saldırma, atılarak uzaklaş!');
       ring(e.x, e.y, 90, '#ffffff');
     }
     e.col = e.stance > 0 ? '#ffffff' : '#d9a35a';

@@ -38,7 +38,7 @@ export const CARDS = [
   // Yaygın
   C('Keskin', 'common', '+2 Saldırı Gücü', [m('ad', 2)]),
   C('Büyücü', 'common', '+2 Büyü Gücü', [m('ap', 2)]),
-  C('Sağlam', 'common', '+15 max can', [m('maxHp', 15)]),
+  C('Sağlam', 'common', '+15 maksimum can', [m('maxHp', 15)]),
   C('Çevik', 'common', '+8 hareket hızı', [m('speed', 8)]),
   C('Hassas', 'common', '+%2 kritik şansı', [m('critChance', 0.02)]),
   C('Zırhlı', 'common', '+3 zırh', [m('armor', 3)]),
@@ -59,7 +59,7 @@ export const CARDS = [
     name: 'Sırt Çantası',
     rarity: 'epic',
     codex: 1,
-    desc: '+2 envanter slotu',
+    desc: '+2 envanter yuvası',
     max: 3,
     apply: () => {
       state.inventory.push(null, null);
@@ -83,11 +83,11 @@ export const CARDS = [
   C('Geniş Alan', 'uncommon', 'Alan yetenekleri ve kılıç +%10 geniş', [
     m('area', 1.1, 'mul', 'Area'),
   ]),
-  C('Efekt Gücü', 'uncommon', 'Zehir/zincir/yavaşlatma/void +%10 güçlü', [
+  C('Efekt Gücü', 'uncommon', 'Zehir/zincir/yavaşlatma/boşluk +%10 güçlü', [
     m('effPower', 1.1, 'mul'),
   ]),
   // Nadir
-  C('Zehirli Uçlar', 'rare', "Vuruşlar zehirler: hasarın %35'i 3 sn DoT", [
+  C('Zehirli Uçlar', 'rare', "Vuruşlar zehirler: hasarın %35'i 3 sn süreli hasar", [
     m('poison', 0.35),
   ]),
   C(
@@ -120,7 +120,7 @@ export const CARDS = [
   C('Kan Susuzluğu', 'veryrare', '%4 genel can çalma', [m('omnivamp', 0.04)]),
   // Aşırı Nadir
   C(
-    'Void Dokunuşu',
+    'Boşluğun Dokunuşu',
     'ultrarare',
     'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı',
     [m('voidShred', 0.3)],
@@ -162,7 +162,7 @@ export const CARDS = [
     'epic',
     'Boşluk aşındırma +%30, +10 sabit zırh delme',
     [m('voidShred', 0.3), m('lethality', 10)],
-    { requires: 'Void Dokunuşu' },
+    { requires: 'Boşluğun Dokunuşu' },
   ),
   {
     name: 'Tırpan Ustalığı',
@@ -184,7 +184,7 @@ export const CARDS = [
     name: 'Sınıf Yuvası',
     rarity: 'mythic',
     codex: 1,
-    desc: '+1 sınıf slotu',
+    desc: '+1 sınıf yuvası',
     max: 2,
     apply: () => state.classSlots++,
   },
@@ -222,10 +222,10 @@ export const CARDS = [
     apply: () => addPet(id),
   })),
   {
-    name: 'Yoldaş Slotu',
+    name: 'Yoldaş Yuvası',
     rarity: 'ancient',
     codex: 1,
-    desc: '+1 yoldaş slotu',
+    desc: '+1 yoldaş yuvası',
     max: 2,
     apply: () => state.petSlots++,
   },
@@ -233,7 +233,7 @@ export const CARDS = [
     name: 'Yoldaş Yeteneği',
     rarity: 'legendary',
     codex: 1,
-    desc: 'Yoldaşların +1 yetenek slotu olur (rastgele bir yeteneğine sahip olurlar)',
+    desc: 'Yoldaşların +1 yetenek yuvası olur (rastgele bir yeteneğine sahip olurlar)',
     max: 2,
     cond: () => state.pets.length > 0,
     apply: () => state.petSkillSlots++,
@@ -360,32 +360,32 @@ UP('Dönen Tırpanlar', 'Orbit', 'ultrarare', 'orbit');
 
 // --- DASH kartları (Shift ile dash; dokunulmaz kaçış)
 CARDS.push(
-  C('Çift Dash', 'rare', '+1 dash hakkı', [m('dashCharges', 1)], { max: 2 }),
+  C('Çift Atılma', 'rare', '+1 atılma hakkı', [m('dashCharges', 1)], { max: 2 }),
   C(
     'Tazelik',
     'uncommon',
-    'Dash dolumu %15 hızlanır',
+    'Atılma dolumu %15 hızlanır',
     [m('dashCdMul', 0.85, 'mul')],
     { max: 3 },
   ),
   C(
     'Gölge Adımı',
     'rare',
-    'Dash dokunulmazlığı +0.1 sn',
+    'Atılma dokunulmazlığı +0.1 sn',
     [m('dashIframe', 0.1)],
     { max: 2 },
   ),
-  C('Patlayan Dash', 'epic', 'Dash bittiği yerde patlama çıkar', [
+  C('Patlayan Atılma', 'epic', 'Atılma bittiği yerde patlama çıkar', [
     m('dashBlast', 1),
   ]),
   C(
-    'Patlayan Dash: Hasar',
+    'Patlayan Atılma: Hasar',
     'epic',
-    'Dash patlaması +%50',
+    'Atılma patlaması +%50',
     [m('dashBlast', 0.5)],
-    { requires: 'Patlayan Dash', repeat: true, max: 3 },
+    { requires: 'Patlayan Atılma', repeat: true, max: 3 },
   ),
-  C('Ateş İzi', 'epic', 'Dash yolunda yanan iz bırakır', [m('dashTrail', 1)]),
+  C('Ateş İzi', 'epic', 'Atılma yolunda yanan iz bırakır', [m('dashTrail', 1)]),
   C('Ateş İzi: Hasar', 'epic', 'İz hasarı +%60', [m('dashTrail', 0.6)], {
     requires: 'Ateş İzi',
     repeat: true,
@@ -455,15 +455,15 @@ EVO(
 EVO(
   'Gölge Dansı',
   'mythic',
-  '+1 dash hakkı, +0.1 sn dokunulmazlık, ateş izi',
-  ['Çift Dash', 'Gölge Adımı'],
+  '+1 atılma hakkı, +0.1 sn dokunulmazlık, ateş izi',
+  ['Çift Atılma', 'Gölge Adımı'],
   [m('dashCharges', 1), m('dashIframe', 0.1), m('dashTrail', 1)],
 );
 EVO(
-  'Void Fırtınası',
+  'Boşluk Fırtınası',
   'mythic',
   'Zincir +%40, boşluk aşındırma +%20',
-  ['Void Dokunuşu', 'Fırtına'],
+  ['Boşluğun Dokunuşu', 'Fırtına'],
   [m('chain', 0.4), m('voidShred', 0.2)],
 );
 EVO(
@@ -528,7 +528,7 @@ FILL(
 FILL(
   'Yaşam Pınarı',
   'rare',
-  '+40 max can, +0.5 can/sn',
+  '+40 maksimum can, +0.5 can/sn',
   [m('maxHp', 40), m('regen', 0.5)],
   5,
 );
@@ -549,7 +549,7 @@ FILL(
 FILL(
   'Ejder Kanı',
   'mythic',
-  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 max can',
+  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 maksimum can',
   [m('ad', 14), m('ap', 14), m('maxHp', 70)],
   3,
 );
@@ -563,7 +563,7 @@ FILL(
 FILL(
   'Yarı Tanrı',
   'legendary',
-  'Hasar +%10, +100 max can, +3 şans',
+  'Hasar +%10, +100 maksimum can, +3 şans',
   [m('damage', 1.1, 'mul'), m('maxHp', 100), m('luck', 3)],
   3,
 );

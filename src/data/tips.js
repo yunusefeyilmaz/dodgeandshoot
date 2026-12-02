@@ -5,7 +5,7 @@ const isTouch = () =>
   document.body &&
   document.body.classList.contains('touch');
 const TK = {
-  dash: 'DASH',
+  dash: 'ATIL',
   interact: '✋',
   inv: '🎒',
   stat: '📊',
@@ -23,13 +23,13 @@ export const TIPS = [
   () =>
     'Hareket etmeden de hayatta kalabilirsin ama kaçınmak hep daha ucuzdur: ' +
     K('dash') +
-    ' ile dash at, dokunulmazken saldırı değerse MÜKEMMEL KAÇIŞ olur.',
+    ' ile atıl, dokunulmazken saldırı değerse MÜKEMMEL KAÇIŞ olur.',
   () =>
-    'Mükemmel kaçış 4 sn boyunca saldırı ve hareket hızı bonusu verir. Boss saldırısının tam vuracağı anda dash at.',
+    'Mükemmel kaçış 4 sn boyunca saldırı ve hareket hızı bonusu verir. Boss saldırısının tam vuracağı anda atıl.',
   () =>
     'Kırmızı daireler ve çizgiler (uyarılar) dolunca patlar. İçinde durma, dışarı çık.',
   () =>
-    'Kartlarda şansını artırmak için Luck statı kullan; nadirlik oranları kart sayısından bağımsızdır.',
+    'Kartlarda şansını artırmak için Şans niteliğini yükselt; nadirlik oranları kart sayısından bağımsızdır.',
   () =>
     'Yenile ve Yasakla düğmelerini boşa harcama: kötü bir kartı yasaklarsan havuzdan çıkar.',
   () =>
@@ -53,7 +53,7 @@ export const TIPS = [
   () =>
     'Okçu karakterinde yerinde 0.5 sn durmak saldırı hızını ve kritik şansını artırır.',
   () =>
-    'Suikastçıda dash sonrası ilk vuruş +%80 hasar verir: dash at, sonra vur.',
+    'Suikastçıda atılma sonrası ilk vuruş +%80 hasar verir: atıl, sonra vur.',
   () =>
     'Savaşçı dolan Öfke ile 6 sn çok daha güçlüdür. Hem vurmak hem hasar almak Öfke biriktirir.',
   () =>
@@ -61,15 +61,15 @@ export const TIPS = [
   () =>
     'Büyücünün her 8. yeteneği bedava bir Arkana patlaması çıkarır. Yetenek sayını artıran kartlar bunu hızlandırır.',
   () =>
-    'Zorluk (Heat) yükseldikçe düşmanlar güçlenir ama haritada 2 ve 3 yıldız Zorluk 2+ ve 4+ ile bitirmekten gelir.',
+    'Zorluk yükseldikçe düşmanlar güçlenir ama haritada 2 ve 3 yıldız Zorluk 2+ ve 4+ ile bitirmekten gelir.',
   () =>
     'Yıldızlar Yıldız Yetenekleri için harcanır; "İkinci Nefes" yeteneği ölümden bir kez döndürür.',
   () =>
     "Garu karşı duruşa geçince (beyaz) saldırma: hasarın %75'i boşa gider ve karşılık verir. Uzaklaş ve bekle.",
   () =>
-    "Itaçi'nin Tsukuyomi'sinde kontrollerin tersine döner. Dash atmak büyüyü bozar.",
+    "Itaçi'nin Tsukuyomi'sinde kontrollerin tersine döner. Atılmak büyüyü bozar.",
   () =>
-    'Peyn seni çekip sonra patlatır: çekim bitmeden dash at veya patlama alanının dışına kaç.',
+    'Peyn seni çekip sonra patlatır: çekim bitmeden atıl veya patlama alanının dışına kaç.',
   () =>
     "Kenpaçi'nin yakınında ruhani baskı canını eritir. Uzaktan vur, yaklaşırsa kaç.",
   () =>
@@ -83,15 +83,15 @@ export const TIPS = [
   () =>
     'Yükseltmeler ekranında (' +
     K('shop') +
-    ') tooltip, bir yükseltmenin hangi yetenekleri nasıl değiştireceğini önce → sonra olarak gösterir.',
+    ') ipucu kutusu, bir yükseltmenin hangi yetenekleri nasıl değiştireceğini önce → sonra olarak gösterir.',
 ];
 export const GUIDE = [
   {
     t: 'Temel Kontroller',
     b: () =>
       isTouch()
-        ? `<p><b>Hareket:</b> ekranın sol yarısına dokunup sürükle (joystick; ne kadar çok itersen o kadar hızlı). Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p><b>DASH</b> düğmesi (sağ alt): kısa dokunulmazlık. <b>✋</b> düğmesi sandık/sunak gibi nesnelerin yanında belirir. Üstteki simgeler: 🎒 envanter, 📊 statlar, 🎭 sınıflar, 🐾 yoldaşlar, ⚒️ yükseltmeler, ☰ menü. Turu başlatmak için <b>Turu başlat</b> düğmesine dokun.</p><p>Beceri ikonlarına dokunarak açıp kapatabilirsin. Daha iyi oynanış için telefonu yatay tut.</p>`
-        : `<p>Hareket: <b>${keyName(keyOf('up'))}${keyName(keyOf('left'))}${keyName(keyOf('down'))}${keyName(keyOf('right'))}</b> veya ok tuşları. Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p>${K('dash')}: dash (kısa dokunulmazlık). ${K('wave')}: turu başlat. ${K('interact')}: etkileşim. ${K('inv')} envanter, ${K('stat')} statlar, ${K('cls')} sınıflar, ${K('pet')} yoldaşlar, ${K('shop')} yükseltmeler, ${K('quests')} görevler.</p><p>Tuşları Ayarlar'dan değiştirebilirsin.</p>`,
+        ? `<p><b>Hareket:</b> ekranın sol yarısına dokunup sürükle (sanal kol; ne kadar çok itersen o kadar hızlı). Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p><b>ATIL</b> düğmesi (sağ alt): kısa dokunulmazlık. <b>✋</b> düğmesi sandık/sunak gibi nesnelerin yanında belirir. Üstteki simgeler: 🎒 envanter, 📊 nitelikler, 🎭 sınıflar, 🐾 yoldaşlar, ⚒️ yükseltmeler, ☰ menü. Turu başlatmak için <b>Turu başlat</b> düğmesine dokun.</p><p>Beceri ikonlarına dokunarak açıp kapatabilirsin. Daha iyi oynanış için telefonu yatay tut.</p>`
+        : `<p>Hareket: <b>${keyName(keyOf('up'))}${keyName(keyOf('left'))}${keyName(keyOf('down'))}${keyName(keyOf('right'))}</b> veya ok tuşları. Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p>${K('dash')}: atılma (kısa dokunulmazlık). ${K('wave')}: turu başlat. ${K('interact')}: etkileşim. ${K('inv')} envanter, ${K('stat')} nitelikler, ${K('cls')} sınıflar, ${K('pet')} yoldaşlar, ${K('shop')} yükseltmeler, ${K('quests')} görevler.</p><p>Tuşları Ayarlar'dan değiştirebilirsin.</p>`,
   },
   {
     t: 'Turlar ve Haritalar',
@@ -99,19 +99,19 @@ export const GUIDE = [
       '<p>Her harita <b>50 tur</b> sürer; her 5. turda bir boss gelir (haritada 10 boss). 50. turu bitirince haritayı kazanırsın, istersen sonsuz modda devam edersin.</p><p><b>Gölge Ormanı</b> (kolay), <b>Kızıl Çöl</b> (zorluk ×1.18) ve <b>Boşluk Kalesi</b> (×1.4). Çöl ve Boşluk, bir önceki haritayı 1 yıldızla bitirince açılır. Her haritanın kendine özgü düşmanları, kartları ve boss sırası vardır.</p>',
   },
   {
-    t: 'Kartlar, Nadirlik, Luck',
+    t: 'Kartlar, Nadirlik, Şans',
     b: () =>
-      '<p>Seviye atlayınca 3 kart sunulur. Kartların nadirliği 9 kademedir (Yaygın → Kozmik). <b>Luck</b> yüksek nadirlik şansını artırır. <b>Yenile</b> kartları değiştirir, <b>Yasakla</b> bir kartı havuzdan çıkarır.</p><p>Bazı kartlar <b>evrim</b> geçirir: gerekli kartlara sahipsen daha güçlü hâline dönüşür. Kart üstüne gelince yeteneklerinin <b>önce → sonra</b> değerlerini görürsün (ör. Mermi adedi 1 → 2).</p>',
+      '<p>Seviye atlayınca 3 kart sunulur. Kartların nadirliği 9 kademedir (Yaygın → Kozmik). <b>Şans</b> yüksek nadirlik şansını artırır. <b>Yenile</b> kartları değiştirir, <b>Yasakla</b> bir kartı havuzdan çıkarır.</p><p>Bazı kartlar <b>evrim</b> geçirir: gerekli kartlara sahipsen daha güçlü hâline dönüşür. Kart üstüne gelince yeteneklerinin <b>önce → sonra</b> değerlerini görürsün (ör. Mermi adedi 1 → 2).</p>',
   },
   {
     t: 'Silahlar',
     b: () =>
-      '<p><b>Kılıç</b>: yakın alan. Hilal Dalgası (her 3. vuruşta dalga), Üçleme (güçlü 3. vuruş), Girdap (çekim), Karşı Duruş (öldürünce dash yenile).</p><p><b>Yay</b>: uzak, hızlı ok. Sekme, Ok Yağmuru (her 5. atış), Odak (aynı hedefe art arda +hasar), Hayalet Ok (güdüm).</p><p><b>Asa</b>: büyü (Büyü Gücü ile güçlenir). Küre Dönüşü, Aşırı Yükleme, Kıvılcım (sekme), Ruh Peşinde (güdüm), Yıldız Patlaması.</p><p>Silah ağaçları <b>Boss Puanı</b> ile açılır; altınla alınan koşu içi yükseltmeler ise statları artırır.</p>',
+      '<p><b>Kılıç</b>: yakın alan. Hilal Dalgası (her 3. vuruşta dalga), Üçleme (güçlü 3. vuruş), Girdap (çekim), Karşı Duruş (öldürünce atılma yenile).</p><p><b>Yay</b>: uzak, hızlı ok. Sekme, Ok Yağmuru (her 5. atış), Odak (aynı hedefe art arda +hasar), Hayalet Ok (güdüm).</p><p><b>Asa</b>: büyü (Büyü Gücü ile güçlenir). Küre Dönüşü, Aşırı Yükleme, Kıvılcım (sekme), Ruh Peşinde (güdüm), Yıldız Patlaması.</p><p>Silah ağaçları <b>Boss Puanı</b> ile açılır; altınla alınan koşu içi yükseltmeler ise nitelikleri artırır.</p>',
   },
   {
     t: 'Karakterler ve Ruh',
     b: () =>
-      '<p>Beş karakter: <b>Savaşçı</b> (açık), <b>Okçu</b> 1000, <b>Suikastçı</b> 3000, <b>Büyücü</b> 6000, <b>Nekromant</b> 10000 Ruh. Her koşu sonunda Ruh kazanırsın (öldürme, tur ve boss başına; zorluk ve harita çarpanıyla).</p><p>Karakter, koşu sonu XP ile seviye atlar; her seviye <b>1 Ruh Puanı</b> verir ve karakter ağacında harcanır. Her karakterin bir pasifi vardır (Öfke, Av Sabrı, Gölge Öldürüşü, Arkana Akışı, Ruh Hasadı).</p>',
+      '<p>Beş karakter: <b>Savaşçı</b> (açık), <b>Okçu</b> 1000, <b>Suikastçı</b> 3000, <b>Büyücü</b> 6000, <b>Nekromant</b> 10000 Ruh. Her koşu sonunda Ruh kazanırsın (öldürme, tur ve boss başına; zorluk ve harita çarpanıyla).</p><p>Karakter, koşu sonu deneyimle seviye atlar; her seviye <b>1 Ruh Puanı</b> verir ve karakter ağacında harcanır. Her karakterin bir pasifi vardır (Öfke, Av Sabrı, Gölge Öldürüşü, Arkana Akışı, Ruh Hasadı).</p>',
   },
   {
     t: 'Yıldızlar',
@@ -121,7 +121,7 @@ export const GUIDE = [
   {
     t: 'Bossların Arenası',
     b: () =>
-      "<p>Her bossun kendine özgü bir arena mekaniği vardır; uyarı toast'ında yazar. Örnekler: Garu (karşı duruş), Itaçi (kontrol tersi), Kakaşi (şimşek fırtınası), Peyn (çek ve patlat), Kenpaçi (baskı alanı), Byakuro (yaprak spiralleri), Ulkiora (boşluk çukurları), Grimjo (pençe izleri), Ayzen (sahte klonlar), Frizo (4 form + daralan çember), Sukuno (Kutsal Mabet).</p><p>Kırmızı uyarılar dolunca patlar: çık. Dash dokunulmazlık verir ama bekleme süresi vardır.</p>",
+      "<p>Her bossun kendine özgü bir arena mekaniği vardır; uyarı mesajında yazar. Örnekler: Garu (karşı duruş), Itaçi (kontrol tersi), Kakaşi (şimşek fırtınası), Peyn (çek ve patlat), Kenpaçi (baskı alanı), Byakuro (yaprak spiralleri), Ulkiora (boşluk çukurları), Grimjo (pençe izleri), Ayzen (sahte klonlar), Frizo (4 form + daralan çember), Sukuno (Kutsal Mabet).</p><p>Kırmızı uyarılar dolunca patlar: çık. Atılma dokunulmazlık verir ama bekleme süresi vardır.</p>",
   },
   {
     t: 'Sınıflar ve Yoldaşlar',

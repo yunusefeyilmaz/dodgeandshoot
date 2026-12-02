@@ -61,7 +61,7 @@ export function summaryEl() {
     d.innerHTML +=
       '<div class="sh">KALICI İLERLEME</div><div class="sg2"><span>Kazanılan Ruh</span><b>+' +
       state.lastGain.souls +
-      '</b><span>Karakter XP</span><b>+' +
+      '</b><span>Karakter Deneyimi</span><b>+' +
       state.lastGain.xp +
       (state.lastGain.up ? ' · SEVİYE ATLADI ×' + state.lastGain.up : '') +
       '</b></div>';

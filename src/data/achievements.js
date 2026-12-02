@@ -277,7 +277,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'cl30',
     name: 'Efsanevi Kahraman',
-    desc: 'Bir karakteri 30. seviyeye (MAX) çıkar',
+    desc: 'Bir karakteri 30. seviyeye (en yüksek) çıkar',
     test: (m) => Object.values(m.chars || {}).some((c) => c.lvl >= 30),
   },
   {

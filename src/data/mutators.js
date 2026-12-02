@@ -12,7 +12,7 @@ export const MUTATORS = [
   {
     id: 'glass',
     name: 'Cam Top',
-    desc: 'Hasar +%35 ama max can -%40',
+    desc: 'Hasar +%35 ama maksimum can -%40',
     mods: [mul('damage', 1.35), mul('maxHp', 0.6)],
     flags: {},
   },
@@ -26,7 +26,7 @@ export const MUTATORS = [
   {
     id: 'fast',
     name: 'Hızlı Dünya',
-    desc: 'Düşmanlar %20 hızlı; sen +20 hız, dash %20 hızlı dolar',
+    desc: 'Düşmanlar %20 hızlı; sen +20 hız, atılma %20 hızlı dolar',
     mods: [add('speed', 20), mul('dashCdMul', 0.8)],
     flags: { enemySpeed: 1.2 },
   },
@@ -40,7 +40,7 @@ export const MUTATORS = [
   {
     id: 'vamp',
     name: 'Vampir Gecesi',
-    desc: '%10 genel can çalma ama max can -%20',
+    desc: '%10 genel can çalma ama maksimum can -%20',
     mods: [add('omnivamp', 0.1), mul('maxHp', 0.8)],
     flags: {},
   },

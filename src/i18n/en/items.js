@@ -20,7 +20,7 @@ export const ITEMS = {
   'Biçici Kılıç': 'Reaper Blade',
   'Ruh İçen': 'Soul Drinker',
   'Rüzgar Tılsımı': 'Wind Charm',
-  'Void Kolye': 'Void Pendant',
+  'Boşluk Kolyesi': 'Void Pendant',
   'Avcı Pençesi': 'Hunter Claw',
   'Fırtına Tacı': 'Storm Crown',
   'Titan Zırhı': 'Titan Plate',
@@ -57,9 +57,9 @@ export const ITEM_NAMES = {
   'Kozmik Küre': 'Cosmic Orb',
   "Hulud'dan düşer. Vuruşlar %20 ihtimalle patlar, mermiler +2 deler.":
     'Drops from Hulud. Hits explode with 20% chance, projectiles pierce +2.',
-  '☠ LANETLİ: Saldırı hızı +%25, hız +25 ama max can -30.':
+  '☠ LANETLİ: Saldırı hızı +%25, hız +25 ama maksimum can -30.':
     '☠ CURSED: Attack speed +25%, speed +25 but max health -30.',
-  '☠ LANETLİ: Hasar +%30 ama max can -%25.':
+  '☠ LANETLİ: Hasar +%30 ama maksimum can -%25.':
     '☠ CURSED: Damage +30% but max health -25%.',
   '☠ LANETLİ: +40 Büyü Gücü ama zırh ve büyü direnci -15.':
     '☠ CURSED: +40 Ability Power but armor and magic resist -15.',

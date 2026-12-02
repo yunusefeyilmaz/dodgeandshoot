@@ -98,7 +98,7 @@ export const WEAPONS = {
       N(
         's_parry',
         'Karşı Duruş',
-        'ÖZELLİK: Kılıçla öldürünce 1 dash hakkı geri gelir',
+        'ÖZELLİK: Kılıçla öldürünce 1 atılma hakkı geri gelir',
         3,
         's_pull',
         [m('refreshDash', 1, 'add', 'Sword')],
