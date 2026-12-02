@@ -165,6 +165,8 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
   e.dr = Math.min(0.8, (def.dr || 0) + (elite ? 0.1 : 0));
   e.dodge = def.dodge;
   e.pat = def.pat; // saldırı kalıpları (boss/patterns.js)
+  e.react = def.react; // mini boss tepkisi ve imza hamlesi (boss/patterns.js miniTick)
+  e.sig = def.sig;
   e.face = Math.atan2(state.player.y - sp.y, state.player.x - sp.x);
   e.turn = boss ? 1.6 : 3;
   def.abilities.forEach((id) => {

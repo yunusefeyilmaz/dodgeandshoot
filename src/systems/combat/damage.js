@@ -8,6 +8,7 @@ import { addTele } from './telegraph.js';
 import { sfx } from '../../core/audio.js';
 import { BAL } from '../../data/balance.js';
 import { SCRIPTS, checkPhase } from '../boss/bossScripts.js';
+import { miniHit } from '../boss/patterns.js';
 import { perfectDodge } from '../player/dash.js';
 import { ccOn, reach, resistFactor } from './helpers.js';
 
@@ -125,6 +126,7 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
       if (first) state.waveOne = (state.waveOne || 0) + 1;
     }
   }
+  if (t.mini && src.team === 'p') miniHit(t, amt); // mini boss tepkisi
   t.hurt = 0.12;
   t.barT = 2.5;
   if (o.ab && src.team === 'p')

@@ -217,7 +217,7 @@ function charge0(e, t) {
 
 // Faz: can %66 ve %33 altında hamle listesi değişir, kısa açık verir.
 const phaseOf = (e) => (e.hp / e.hpMax < 0.33 ? 2 : e.hp / e.hpMax < 0.66 ? 1 : 0);
-export function runPattern(e, p, dt) {
+export function tickQ(e, dt) {
   if (e.patQ && e.patQ.length) {
     for (const q of e.patQ) q.t -= dt;
     const due = e.patQ.filter((q) => q.t <= 0);
@@ -225,6 +225,9 @@ export function runPattern(e, p, dt) {
     for (const q of due) if (e.hp > 0) q.fn();
   }
   if (e.guard > 0) e.guard -= dt;
+}
+export function runPattern(e, p, dt) {
+  tickQ(e, dt);
   const ph = Math.min(phaseOf(e), e.pat.length - 1);
   if (ph !== (e.patPh || 0)) {
     e.patPh = ph;
@@ -252,4 +255,101 @@ export function runPattern(e, p, dt) {
   e.patI = i + 1;
   e.mvT = MOVES[id](e, p, 1 - 0.13 * ph, o || {});
   e.patGap = 1.1 - 0.25 * ph;
+}
+
+// ——— MİNİ BOSSLAR: dümdüz yürümezler. Her birinin bir İMZA hamlesi (birkaç saniyede bir) ve bir TEPKİSİ var:
+// kısa sürede çok hasar yerlerse (canının %12'si / 1.5 sn) tepki verirler (yana kaçış, karşı darbe, kalkan, arkana ışınlanma).
+// Tepkiler de telegraph'lıdır; sonrasında kısa açık verirler. Canı yarıya inince bir kez öfkelenir (daha hızlı).
+const REACT = {
+  // yana sıçrar ve kaçarken yelpaze mermi atar
+  sidestep(e, p) {
+    const a = ang(e, p) + (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2,
+      sp = 700;
+    charge0(e, 0.3);
+    later(e, 0.3, () => {
+      e.dashV = { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0.25, dmg: 0, tags: ['Area'], hit: true };
+      later(e, 0.28, () => {
+        const b = ang(e, P());
+        for (let i = -2; i <= 2; i++) shot(e, b + i * 0.18, 260, D(e, 8), e.col, { size: 5 });
+        openUp(e, 0.8, 'AÇIK!');
+      });
+    });
+    return 0.8;
+  },
+  // etrafına telegraph'lı karşı darbe; sonra kısa açık
+  counter(e) {
+    const r = 105;
+    setCaster(e);
+    addTele({
+      kind: 'circle', x: e.x, y: e.y, r, t: 0.7, team: 'e', follow: e, anchor: e,
+      onEnd: () => {
+        hitIn(e, e.x, e.y, r, D(e, 22));
+        state.fx.push({ x: e.x, y: e.y, r, t: 0.25, s: 'slash' });
+        shake(0.3);
+        openUp(e, 1.1, 'AÇIK!');
+      },
+    });
+    return 0.8;
+  },
+  // kısa altın kalkan, sonra halka mermi
+  shield(e) {
+    e.guard = 1.4;
+    later(e, 1.4, () => {
+      for (let j = 0; j < 10; j++) shot(e, (j * TAU) / 10, 180, D(e, 8), '#ffd84f', { size: 6 });
+      openUp(e, 1.0, 'AÇIK!');
+    });
+    return 1.5;
+  },
+  // arkana ışınlanır ve keser (yer önce gösterilir)
+  blink(e, p) {
+    const a = rnd(0, TAU),
+      sp = { x: clampX(p.x + Math.cos(a) * 90), y: clampY(p.y + Math.sin(a) * 90) };
+    setCaster(e);
+    addTele({
+      kind: 'circle', x: sp.x, y: sp.y, r: 80, t: 0.75, team: 'e', follow: e,
+      onEnd: () => {
+        burst(e.x, e.y, e.col, 14, 200, 0.4);
+        e.x = sp.x;
+        e.y = sp.y;
+        hitIn(e, sp.x, sp.y, 80, D(e, 18));
+        burst(sp.x, sp.y, e.col, 18, 260, 0.5);
+        openUp(e, 0.9, 'AÇIK!');
+      },
+    });
+    return 0.85;
+  },
+};
+export function miniHit(e, amt) {
+  // dealDamage'den: oyuncu mini bossa vurdu
+  if (!e.react || e.hp <= 0) return;
+  const w = (e.rxW ||= { t: state.clock, d: 0 });
+  if (state.clock - w.t > 1.5) {
+    w.t = state.clock;
+    w.d = 0;
+  }
+  w.d += amt;
+  if (w.d < e.hpMax * 0.12 || e.rxCd > 0 || e.mvT > 0 || e.exposed > 0) return;
+  w.d = 0;
+  e.rxCd = 4;
+  e.mvT = REACT[e.react](e, P());
+}
+export function miniTick(e, p, dt) {
+  tickQ(e, dt);
+  if (e.rxCd > 0) e.rxCd -= dt;
+  if (!e.enraged && e.hp < e.hpMax * 0.5) {
+    e.enraged = true;
+    e.parts.push({ mods: [{ stat: 'speed', op: 'mul', value: 1.25 }, { stat: 'haste', op: 'add', value: 25 }] });
+    state.texts.push({ x: e.x, y: e.y - e.r - 18, vy: -30, t: 1.2, col: '#ff5f5f', text: 'ÖFKELENDİ!' });
+    ring(e.x, e.y, 90, '#ff5f5f');
+  }
+  if (e.mvT > 0) {
+    e.mvT -= dt;
+    e.lock = Math.max(e.lock || 0, 0.05);
+    return;
+  }
+  if (!e.sig || e.exposed > 0 || e.under) return;
+  if ((e.sigT = (e.sigT ?? rnd(2.5, 4)) - dt) > 0) return;
+  const [id, o] = e.sig;
+  e.sigT = (e.enraged ? 4.5 : 6) + rnd(0, 1.5);
+  if (dist(e, p) < 520) e.mvT = MOVES[id](e, p, 1, { ...o, stun: o.stun ?? 1 });
 }

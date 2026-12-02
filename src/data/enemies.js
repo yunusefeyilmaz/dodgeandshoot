@@ -247,12 +247,32 @@ export const SPAWN_TABLE = [
 export const MINIBOSSES = [
   defineMiniboss('boneKnight', 'Kemik Şövalyesi', '#d8d0b8', 60, 70, ['sword', 'dashfast'], {
     shape: 'square',
+    react: 'counter', // vurunca etrafına karşı darbe (dairenin dışına çık)
+    sig: ['charge', { n: 2, len: 380, dmg: 16 }],
   }),
-  defineMiniboss('bombDwarf', 'Bomba Cücesi', '#ff9a4a', 50, 60, ['bombsmall'], { keep: 260 }),
-  defineMiniboss('venomSpider', 'Zehir Örümceği', '#6be04a', 55, 80, ['venom', 'spit'], { keep: 200 }),
-  defineMiniboss('ghost', 'Hayalet', '#cfd8ff', 45, 75, ['fan'], { dodge: true, shape: 'diamond' }),
+  defineMiniboss('bombDwarf', 'Bomba Cücesi', '#ff9a4a', 50, 60, ['bombsmall'], {
+    keep: 260,
+    react: 'sidestep',
+    sig: ['rain', { n: 4, r: 60, dmg: 14 }],
+  }),
+  defineMiniboss('venomSpider', 'Zehir Örümceği', '#6be04a', 55, 80, ['venom'], {
+    keep: 200,
+    react: 'sidestep',
+    sig: ['breath', { col: '#6be04a', r: 300, w: 0.45 }],
+  }),
+  defineMiniboss('ghost', 'Hayalet', '#cfd8ff', 45, 75, [], {
+    shape: 'diamond',
+    react: 'blink', // vurunca arkana ışınlanır
+    sig: ['spiral', { arms: 2, dur: 1.6 }],
+  }),
   defineMiniboss('scytheWitch', 'Tırpan Cadısı', '#c06090', 55, 60, [], {
     orbit: [{ n: 3, r: 60, speed: 3, dmg: 12, size: 9 }],
+    react: 'shield',
+    sig: ['leap', { r: 85, dmg: 18 }],
   }),
-  defineMiniboss('windGenie', 'Rüzgar Cini', '#bfe8ff', 50, 80, ['gustS'], { keep: 150 }),
+  defineMiniboss('windGenie', 'Rüzgar Cini', '#bfe8ff', 50, 80, ['gustS'], {
+    keep: 150,
+    react: 'sidestep',
+    sig: ['spiral', { arms: 3, dur: 1.8 }],
+  }),
 ];
