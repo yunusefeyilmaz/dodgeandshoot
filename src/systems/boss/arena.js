@@ -4,6 +4,7 @@ import { addTele, setCaster, charge } from '../combat/telegraph.js';
 import { burst, ring, shake } from '../fx.js';
 import { dealDamage } from '../combat/damage.js';
 import { updateObstacles, damageObstacle } from '../run/obstacles.js';
+import { inSeal } from './patterns.js';
 // BOSS ARENA MEKANİKLERİ: her mekanik MECH tablosunda; boss tanımındaki `arena` alanıyla eşlenir. Boss ölünce arena temizlenir.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   P = () => state.player;
@@ -19,6 +20,7 @@ export const newArena = () => ({
   ring: null,
   wind: null,
   mines: [],
+  seals: [], // MÜHÜR dilimleri (patterns.js seal)
 });
 const idle = (e) => e.exposed > 0 || e.under;
 const waveMech = (hint, every, speed, dmg, proc, col) => ({
@@ -283,21 +285,25 @@ export function pillarBlocks(pr) {
 export function updateArena(dt) {
   updateObstacles(dt);
   let A = state.arena;
-  const bosses = state.ents.filter(
-    (e) => e.boss && e.arena && e.hp > 0 && MECH[e.arena],
-  );
-  if (!bosses.length) {
+  if (!state.ents.some((e) => e.boss && e.hp > 0)) {
     if (
       A.waves.length ||
       A.pillars.length ||
       A.dark ||
       A.ring ||
       A.wind ||
-      A.mines.length
+      A.mines.length ||
+      (A.seals && A.seals.length)
     )
       state.arena = newArena();
     return;
   }
+  A.seals ||= [];
+  tickSeals(A, dt);
+  tickTempRing(A, dt);
+  const bosses = state.ents.filter(
+    (e) => e.boss && e.arena && e.hp > 0 && MECH[e.arena],
+  );
   for (const e of bosses) {
     const m = MECH[e.arena];
     if (!e.ar) {
@@ -389,6 +395,32 @@ MECH.magma = {
   },
 };
 // ——— F3: yeni boss arena mekanikleri ———
+// MÜHÜR dilimleri: içinde duran oyuncu süreli hasar alır
+function tickSeals(A, dt) {
+  const p = P();
+  for (const s of A.seals) {
+    s.t -= dt;
+    if (s.src.hp <= 0) s.t = 0;
+    if ((s.tk -= dt) > 0) continue;
+    s.tk = 0.4;
+    if (inSeal(s, p)) drain(s.src, 11);
+  }
+  A.seals = A.seals.filter((s) => s.t > 0);
+}
+// geçici daralma (patterns.js shrink): küçülür, bekler, sonra açılıp kaybolur
+function tickTempRing(A, dt) {
+  const R = A.ring;
+  if (!R || !R.temp) return;
+  if (R.src.hp <= 0) return void (A.ring = null);
+  R.temp -= dt;
+  if (R.temp > 0) R.r = Math.max(R.minR, R.r - R.sp * dt);
+  else if ((R.r += 300 * dt) >= R.maxR) return void (A.ring = null);
+  R.tk = (R.tk || 0) - dt;
+  if (R.tk <= 0) {
+    R.tk = 0.5;
+    if (dist(R, P()) > R.r) drain(R.src, 12);
+  }
+}
 const segDist = (p, x1, y1, x2, y2) => {
   const dx = x2 - x1,
     dy = y2 - y1,

@@ -11,6 +11,7 @@ import { dealDamage } from '../combat/damage.js';
 import { clampX, clampY, predict } from '../combat/helpers.js';
 import { sfx } from '../../core/audio.js';
 import { SCRIPTS } from './bossScripts.js';
+import { damageObstacle } from '../run/obstacles.js';
 
 const TAU = Math.PI * 2;
 const D = (e, k) => k * stat(e, 'damage');
@@ -41,6 +42,10 @@ function shot(e, a, sp, dmg, col, o = {}) {
     hit: new Set(),
   });
 }
+// haritayla etkileşim: büyük darbeler yakındaki engelleri (taş, ağaç, sütun) sarsar/kırar
+function smash(x, y, r, n = 2) {
+  for (const o of state.obstacles || []) if (Math.hypot(o.x - x, o.y - y) < r + (o.R || 30)) damageObstacle(o, n);
+}
 // boss "açık veriyor": kıpırdamaz, ağır hasar alır (enemyAI exposed'ı düşürür)
 export function openUp(e, t, text) {
   e.exposed = Math.max(e.exposed || 0, t);
@@ -50,7 +55,8 @@ export function openUp(e, t, text) {
   ring(e.x, e.y, e.r + 40, '#ffd84f');
 }
 
-// ——— HAMLELER: (e, p, k) → süre (sn). k = faz hız çarpanı (faz ilerledikçe telegraph kısalır) ———
+// ——— HAMLELER: (e, p, k, o) → süre (sn). k = faz hız çarpanı (faz ilerledikçe telegraph kısalır).
+// o.ph = faz (0-2): her hamle fazla GÜÇLENİR (daha çok yön, ikinci dalga, iz bırakma...). Faz 3'te nefes 3 yöne birden atılır vb. ———
 export const MOVES = {
   // UÇUP ÇARPMA: havaya kalkar (hedeflenemez), oyuncunun gideceği yere iner. İnişte sersemler → açık.
   leap(e, p, k, o = {}) {
@@ -79,7 +85,11 @@ export const MOVES = {
             state.fx.push({ x: sp.x, y: sp.y, r, t: 0.3 });
             burst(sp.x, sp.y, e.col, 34, 340, 0.8);
             shake(0.7);
-            if (o.ring) for (let j = 0; j < o.ring; j++) shot(e, (j * TAU) / o.ring, 190, D(e, 10), e.col);
+            const ph = o.ph || 0,
+              nr = o.ring || ph * 6; // faz 2+: inişte halka mermi
+            for (let j = 0; j < nr; j++) shot(e, (j * TAU) / nr, 190, D(e, 10), e.col);
+            if (ph >= 2) state.arena.waves.push({ x: sp.x, y: sp.y, r: 20, speed: 330, w: 28, dmg: 24, col: e.col, hit: false, src: e }); // faz 3: şok dalgası (atılarak geç)
+            smash(sp.x, sp.y, r);
             if (i === n - 1) {
               e.under = false;
               openUp(e, o.stun ?? 1.8, 'İNDİ! AÇIK!');
@@ -115,6 +125,17 @@ export const MOVES = {
             e.face = a;
             e.dashV = { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: len / sp, dmg: D(e, o.dmg || 30), tags: ['Area'] };
             burst(e.x, e.y, e.col, 14, 220, 0.4);
+            const ph = o.ph || 0,
+              x0 = e.x,
+              y0 = e.y;
+            later(e, len / sp, () => {
+              if (ph >= 1)
+                // faz 2+: geçtiği yerde yanan iz bırakır
+                for (let d = 40; d < Math.hypot(e.x - x0, e.y - y0); d += 48)
+                  state.zones.push({ x: x0 + Math.cos(a) * d, y: y0 + Math.sin(a) * d, r: 26, t: 2.6 + ph * 0.6, team: 'e', src: e, dps: D(e, 12), col: e.col, tick: 0 });
+              smash(e.x, e.y, 70);
+              if (ph >= 2) for (let j = 0; j < 10; j++) shot(e, (j * TAU) / 10, 200, D(e, 9), e.col); // faz 3: çarpınca halka mermi
+            });
             if (i === n - 1) later(e, len / sp + 0.05, () => { shake(0.5); openUp(e, o.stun ?? 1.6, 'ÇARPTI! AÇIK!'); });
           },
         });
@@ -122,26 +143,37 @@ export const MOVES = {
     return (n - 1) * step + tt + 0.6;
   },
   // NEFES: koni uyarısı, sonra o koniye 1.2 sn ateş/zehir püskürtür. Koninin dışına çık!
+  // Faz 2: önüne + arkasına. Faz 3: DÖRT yönden ÜÇÜNE birden (tek bir çeyrek açık kalır → oraya kaç!).
   breath(e, p, k, o = {}) {
-    const tt = 1.0 * k,
+    const ph = o.ph || 0,
+      nd = o.dirs ?? (ph >= 2 ? 3 : ph >= 1 ? 2 : 1),
+      tt = (1.0 + (nd > 1 ? 0.25 : 0)) * k,
       a = ang(e, P()),
-      w = o.w || 0.5,
       r = o.r || 420,
       col = o.col || '#ff7a2a';
+    let w = o.w || 0.5,
+      dirs = [a];
+    if (nd === 2) dirs = [a, a + Math.PI];
+    else if (nd >= 3) {
+      const skip = 1 + Math.floor(Math.random() * 3); // oyuncuya bakan koni hep var; diğer üç çeyrekten biri açık
+      dirs = [0, 1, 2, 3].filter((j) => j !== skip).map((j) => a + (j * TAU) / 4);
+      w = Math.max(w, TAU / 8);
+    }
     setCaster(e);
-    addTele({ kind: 'cone', x: e.x, y: e.y, r, a, w, t: tt, team: 'e', follow: e, anchor: e });
+    for (const d of dirs) addTele({ kind: 'cone', x: e.x, y: e.y, r, a: d, w, t: tt, team: 'e', follow: e, anchor: e });
+    if (nd >= 3) toast(e.name + ' her yöne püskürtüyor! Açık kalan tarafa kaç!');
     e.face = a;
-    const dur = 1.2;
-    for (let s = 0; s < dur; s += 0.05)
+    const dur = 1.2,
+      step = nd > 1 ? 0.07 : 0.05;
+    for (let s = 0; s < dur; s += step)
       later(e, tt + s, () => {
-        const aa = a + rnd(-w, w);
-        shot(e, aa, rnd(330, 420), D(e, 5), col, { life: r / 360, size: 7, shape: 'petal' });
+        for (const d of dirs) shot(e, d + rnd(-w, w), rnd(330, 420), D(e, 5), col, { life: r / 360, size: 7, shape: 'petal' });
       });
     return tt + dur + 0.2;
   },
   // KALKAN: sarı kalkanla dokunulmaz olur, mermi dalgaları yollar; kalkan çökünce uzun açık verir.
   guard(e, p, k, o = {}) {
-    const waves = o.waves || 3,
+    const waves = (o.waves || 3) + (o.ph || 0),
       gap = 0.8 * k,
       dur = waves * gap + 0.4;
     e.guard = dur;
@@ -162,7 +194,7 @@ export const MOVES = {
   },
   // YAĞMUR: oyuncunun çevresine sırayla düşen daireler (zehir havuzu bırakabilir).
   rain(e, p, k, o = {}) {
-    const n = o.n || 5,
+    const n = (o.n || 5) + 2 * (o.ph || 0),
       r = o.r || 70;
     for (let i = 0; i < n; i++)
       later(e, i * 0.22, () => {
@@ -190,7 +222,7 @@ export const MOVES = {
   // SARMAL: dönen mermi kolları; aralarındaki boşluktan geç.
   spiral(e, p, k, o = {}) {
     const dur = o.dur || 2.6,
-      arms = o.arms || 3,
+      arms = (o.arms || 3) + (o.ph || 0),
       base = rnd(0, TAU);
     charge0(e, 0.5);
     for (let s = 0; s < dur; s += 0.12)
@@ -203,7 +235,7 @@ export const MOVES = {
   summon(e, p, k, o = {}) {
     charge0(e, 0.6);
     later(e, 0.6, () => {
-      for (let i = 0; i < (o.n || 3); i++)
+      for (let i = 0; i < (o.n || 3) + (o.ph || 0); i++)
         state.spawnAt && state.spawnAt(o.kind || 'swarmer', e.x + rnd(-70, 70), e.y + rnd(-70, 70));
       ring(e.x, e.y, 120, e.col);
     });
@@ -233,7 +265,8 @@ export const MOVES = {
         hitIn(e, sp.x, sp.y, 85, D(e, o.dmg || 24));
         state.fx.push({ x: sp.x, y: sp.y, r: 85, t: 0.25, s: 'slash' });
       }
-      if (o.nova) for (let j = 0; j < o.nova; j++) shot(e, (j * TAU) / o.nova, 200, D(e, 9), col, { size: 6 });
+      const nn = o.nova || (o.ph || 0) * 6; // faz 2+: varınca halka mermi
+      for (let j = 0; j < nn; j++) shot(e, (j * TAU) / nn, 200, D(e, 9), col, { size: 6 });
       if (!o.away) openUp(e, o.stun ?? 0.9, 'AÇIK!');
     });
     return tt + 0.25;
@@ -251,8 +284,15 @@ export const MOVES = {
         state.fx.push({ x: e.x, y: e.y, r, t: 0.3 });
         burst(e.x, e.y, col, 40, 380, 0.7);
         shake(0.5);
-        const n = o.n || 16;
+        const ph = o.ph || 0,
+          n = Math.round((o.n || 16) * (1 + 0.25 * ph));
         for (let j = 0; j < n; j++) shot(e, (j * TAU) / n, 210, D(e, 9), col, { size: 6 });
+        if (ph >= 1)
+          // faz 2+: ikinci (kaydırılmış) halka
+          later(e, 0.35, () => {
+            for (let j = 0; j < n; j++) shot(e, ((j + 0.5) * TAU) / n, 180, D(e, 9), col, { size: 6 });
+          });
+        smash(e.x, e.y, r * 0.7, 1);
         if (o.pool) state.zones.push({ x: e.x, y: e.y, r: r * 0.6, t: 4, team: 'e', src: e, dps: D(e, 12), col, tick: 0 });
       },
     });
@@ -262,7 +302,7 @@ export const MOVES = {
   // KAN BAĞI: boss menzildeyken oyuncuya bağ kurar, canını emip kendini iyileştirir. Kırmızı çemberden ÇIK.
   siphon(e, p, k, o = {}) {
     const dur = o.dur || 2.6,
-      R = o.range || 340,
+      R = (o.range || 340) + (o.ph || 0) * 40,
       col = o.col || '#ff2a4a';
     setCaster(e);
     addTele({ kind: 'circle', x: e.x, y: e.y, r: R, t: dur, team: 'e', follow: e, anchor: e });
@@ -288,7 +328,7 @@ export const MOVES = {
         const q = P(),
           base = rnd(0, Math.PI);
         setCaster(e);
-        for (const off of [0, Math.PI / 2]) {
+        for (const off of (o.ph || 0) >= 2 ? [0, Math.PI / 3, (2 * Math.PI) / 3] : [0, Math.PI / 2]) {
           const a = base + off,
             L = 520;
           addTele({
@@ -316,9 +356,15 @@ export const MOVES = {
       a0 = ang(e, P()),
       dir = Math.random() < 0.5 ? 1 : -1,
       col = o.col || e.col;
+    const ph = o.ph || 0,
+      mir = ph >= 1 && !o.noMir ? [0, Math.PI] : [0]; // faz 2+: arkasına da süpürür
     setCaster(e);
+    if (ph >= 2 && !o.second)
+      // faz 3: ters yönde ikinci süpürme
+      later(e, tt + n * 0.12 + 0.15, () => MOVES.sweep(e, P(), k, { ...o, ph: 1, second: true, noMir: true }));
+    for (const m of mir)
     for (let i = 0; i < n; i++) {
-      const a = a0 + dir * (-spread / 2 + (spread * i) / (n - 1)),
+      const a = m + a0 + dir * (o.second ? -1 : 1) * (-spread / 2 + (spread * i) / (n - 1)),
         L = o.len || 900;
       addTele({
         kind: 'line', x1: e.x, y1: e.y, x2: e.x + Math.cos(a) * L, y2: e.y + Math.sin(a) * L, w: o.w || 40,
@@ -334,7 +380,7 @@ export const MOVES = {
         },
       });
     }
-    return tt + n * 0.12 + 0.3;
+    return tt + n * 0.12 + 0.3 + (ph >= 2 && !o.second ? tt + n * 0.12 : 0);
   },
   // GİRDAP: oyuncuyu bossa doğru çeker (atılarak kurtul), sonunda patlama halkası
   vortex(e, p, k, o = {}) {
@@ -345,12 +391,70 @@ export const MOVES = {
         const q = P(),
           d = Math.hypot(e.x - q.x, e.y - q.y) || 1;
         if (q.dashV || d < 40) return;
-        q.x = clampX(q.x + ((e.x - q.x) / d) * (o.force || 150) / 30);
-        q.y = clampY(q.y + ((e.y - q.y) / d) * (o.force || 150) / 30);
+        const f = (o.force || 150) * (1 + 0.15 * (o.ph || 0));
+        q.x = clampX(q.x + ((e.x - q.x) / d) * f / 30);
+        q.y = clampY(q.y + ((e.y - q.y) / d) * f / 30);
       });
-    later(e, dur * 0.45, () => (e.mvT = Math.max(e.mvT || 0, MOVES.nova(e, p, k, { r: o.r || 170, col: o.col, n: o.n || 12, t: dur * 0.55 }))));
+    later(e, dur * 0.45, () => (e.mvT = Math.max(e.mvT || 0, MOVES.nova(e, p, k, { r: (o.r || 170) + (o.ph || 0) * 30, col: o.col, n: o.n || 12, t: dur * 0.55, ph: o.ph }))));
     return dur + 0.4;
   },
+  // MÜHÜR (bölge kapatma): boss çevresindeki alanı 6 dilime böler; bazı dilimler uyarıdan sonra birkaç saniye
+  // kapanır (içinde duran can kaybeder). Faz 1: 2 dilim, faz 2: 3 dilim, faz 3: 6'dan 5'i kapanır, TEK açık dilim kalır.
+  seal(e, p, k, o = {}) {
+    const ph = o.ph || 0,
+      N = 6,
+      sw = TAU / N,
+      cx = e.x,
+      cy = e.y,
+      R = o.r || 1400,
+      a0 = rnd(0, TAU),
+      pa = ang({ x: cx, y: cy }, P()),
+      pi = Math.floor(((((pa - a0) % TAU) + TAU) % TAU) / sw),
+      col = o.col || e.col,
+      tt = ph >= 2 ? 2.3 : 1.7;
+    let shut;
+    if (ph >= 2) {
+      const open = (pi + (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 2)) + N) % N; // 1-2 dilim ötede
+      shut = [...Array(N).keys()].filter((i) => i !== open);
+    } else if (ph >= 1) shut = [0, 2, 4].map((j) => (pi + j) % N);
+    else shut = [pi, (pi + 3) % N];
+    setCaster(e);
+    charge0(e, tt);
+    for (const i of shut) addTele({ kind: 'cone', x: cx, y: cy, r: R, a: a0 + (i + 0.5) * sw, w: sw / 2, t: tt, team: 'e', follow: e });
+    toast(ph >= 2 ? e.name + ' alanı mühürlüyor! TEK açık bölgeye koş!' : e.name + ' bölgeleri mühürlüyor! Kızaran dilimlerden çık!');
+    later(e, tt, () => {
+      const dur = o.dur || 5 - ph * 0.5;
+      for (const i of shut) {
+        const s = { x: cx, y: cy, a: a0 + (i + 0.5) * sw, w: sw / 2, r: R, t: dur, max: dur, col, src: e, tk: 0 };
+        state.arena.seals.push(s);
+        if (inSeal(s, P())) dealDamage(e, P(), D(e, 22), ['Area'], { type: 'magic' });
+      }
+      shake(0.5);
+      ring(cx, cy, 140, col);
+    });
+    return tt + 0.3;
+  },
+  // DARALMA: arena boss ile oyuncunun ortasında bir çembere küçülür; dışarıda kalan can kaybeder. Bir süre sonra açılır.
+  shrink(e, p, k, o = {}) {
+    const A = state.arena;
+    if (A.ring) return 0.1; // zaten daralmış (Kronos vb.)
+    const ph = o.ph || 0,
+      q = P(),
+      r0 = Math.max(720, Math.hypot(e.x - q.x, e.y - q.y) / 2 + 420);
+    A.ring = { x: clampX((e.x + q.x) / 2), y: clampY((e.y + q.y) / 2), r: r0, maxR: r0, minR: (o.minR || 330) - ph * 40, ph: 'shrink', t: 0, temp: o.dur || 11 + ph * 2, sp: 70 + ph * 20, src: e };
+    toast(e.name + ' arenayı daraltıyor! Çemberin içinde kal!');
+    charge0(e, 0.8);
+    shake(0.4);
+    return 0.9;
+  },
+};
+// oyuncu mühürlü dilimin içinde mi?
+export const inSeal = (s, q) => {
+  const d = Math.hypot(q.x - s.x, q.y - s.y);
+  if (d > s.r) return false;
+  if (d < 24) return true;
+  const da = Math.abs(((Math.atan2(q.y - s.y, q.x - s.x) - s.a + Math.PI * 3) % TAU) - Math.PI);
+  return da <= s.w;
 };
 function charge0(e, t) {
   setCaster(e);
@@ -403,7 +507,7 @@ export function runPattern(e, p, dt) {
   }
   const [id, o] = Array.isArray(list[i]) ? list[i] : [list[i]];
   e.patI = i + 1;
-  e.mvT = MOVES[id](e, p, 1 - 0.13 * ph, o || {});
+  e.mvT = MOVES[id](e, p, 1 - 0.13 * ph, { ...(o || {}), ph: (o && o.ph) ?? ph });
   // kendi yetenekleri de olan bosslarda hamleler arası daha uzun (yetenekler bu arada atılır)
   e.patGap = (e.abilities.length ? 2.2 : 1.1) - 0.25 * ph;
 }

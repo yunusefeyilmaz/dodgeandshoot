@@ -428,3 +428,27 @@ export const BOSSES = [
 for (const b of BOSSES)
   for (const d of b.group || [b]) if (!d.pat && BOSS_PATTERNS[d.id]) d.pat = BOSS_PATTERNS[d.id];
 BOSSES.find((b) => b.id === 'itsugo').patCrimson = ITSUGO_CRIMSON;
+
+// HARİTA MEKANİKLERİ (tüm bosslar): faz 2'de bölgeleri MÜHÜRLER (dilimler kapanır), faz 3'te arenayı DARALTIR ve
+// 6 dilimden 5'ini kapatır (tek açık dilim). Kendi daralan çemberi olan bosslarda (Kronos/Gezegen) daralma eklenmez.
+const withArena = (pat, o = {}) =>
+  pat.map((L, i) => {
+    const l = [...L];
+    if (i === 1 && !o.noSeal1) l.splice(1, 0, ['seal', {}]);
+    if (i === 2) {
+      l.splice(2, 0, ['seal', {}]);
+      if (o.shrink) l.unshift(['shrink', {}]);
+    }
+    return l;
+  });
+for (const b of BOSSES) {
+  const shrink = !['ring', 'planet'].includes(b.arena);
+  if (b.group) {
+    // grup bossu (Nel-Don-Peshce): sadece lider son fazda mühürler
+    const lead = b.group[0];
+    if (lead.pat) lead.pat = lead.pat.map((L, i) => (i === lead.pat.length - 1 ? [...L, ['seal', {}]] : L));
+    continue;
+  }
+  if (b.pat) b.pat = withArena(b.pat, { shrink, noSeal1: b.id === 'shadowWarden' });
+  if (b.patCrimson) b.patCrimson = withArena(b.patCrimson, { shrink });
+}

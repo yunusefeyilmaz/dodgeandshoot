@@ -1,4 +1,5 @@
 import { state } from '../../core/state.js';
+import { inSeal } from '../../systems/boss/patterns.js';
 import { stat } from '../../core/stats.js';
 import { RARITIES } from '../../core/rarity.js';
 import { WEAPONS } from '../../data/weapons.js';
@@ -198,6 +199,8 @@ export function bossEffectItems(p) {
   }
   if (A.ring && Math.hypot(A.ring.x - p.x, A.ring.y - p.y) > A.ring.r)
     L.push(bad('ring', '⏱️', 'Çöken Zaman', 'Çemberin dışındasın: can eriyor! Çemberin içine dön.'));
+  const sl = (A.seals || []).find((s) => inSeal(s, p));
+  if (sl) L.push(bad('seal', '🔒', 'Mühürlü Bölge', 'Kapatılmış bir dilimdesin: can eriyor! Renkli dilimin dışına çık.', sl.t / sl.max, Math.ceil(sl.t)));
   if (A.wind) L.push(bad('wind', '🌪️', 'Rüzgar', 'Rüzgar seni sürekli itiyor. Atılarak karşı koy.'));
   for (const e of state.ents) {
     if (!e.boss || e.hp <= 0 || !e.ar) continue;

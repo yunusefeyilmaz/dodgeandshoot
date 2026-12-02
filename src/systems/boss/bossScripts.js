@@ -86,7 +86,15 @@ const wormLater = (e, t, fn) => (e.patQ ||= []).push({ t, fn });
 const WORM_ACTS = {
   // kum püskürtme: koni uyarısı, sonra kum mermisi yağmuru
   spit(e, p) {
-    return MOVES.breath(e, p, 1, { col: W_SAND, w: 0.45, r: 460 });
+    return MOVES.breath(e, p, 1, { col: W_SAND, w: 0.45, r: 460, ph: e.phaseIdx || 0 });
+  },
+  // kum mühürü: çevresindeki dilimler kum fırtınasıyla kapanır (faz 3'te tek açık dilim)
+  seal(e, p) {
+    return MOVES.seal(e, p, 1, { col: W_SAND, ph: e.phaseIdx || 0 });
+  },
+  // kum duvarı: arena daralır
+  shrink(e, p) {
+    return MOVES.shrink(e, p, 1, { ph: e.phaseIdx || 0 });
   },
   // kuyruk savurma: kuyruğun çevresi kızarır, sonra yere vurur
   tail(e) {
@@ -131,7 +139,7 @@ const WORM_ACTS = {
     return 0;
   },
 };
-const WORM_LIST = [['spit', 'tail'], ['spit', 'lunge', 'tail', 'hunt'], ['lunge', 'hunt', 'spit', 'tail']];
+const WORM_LIST = [['spit', 'tail'], ['spit', 'lunge', 'seal', 'tail', 'hunt'], ['lunge', 'seal', 'hunt', 'spit', 'shrink', 'tail']];
 // Faz sistemi (tüm bosslar için ortak): script.phases = [{at: can oranı, text, enter(e)}]
 export function checkPhase(e) {
   const S = SCRIPTS[e.script],

@@ -126,6 +126,29 @@ export function drawArenaScreenLayers(p) {
     g.stroke();
     g.setLineDash([]);
   }
+  // MÜHÜRLÜ dilimler (boss bölge kapatma): renkli yelpaze + kayan kesik kenar
+  for (const sl of A.seals || []) {
+    const now = performance.now(),
+      k = Math.max(0, Math.min(1, sl.t / 0.4)),
+      x = sl.x - v.x,
+      y = sl.y - v.y;
+    g.save();
+    g.fillStyle = sl.col;
+    g.globalAlpha = (0.22 + 0.06 * Math.sin(now / 120)) * k;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.arc(x, y, sl.r, sl.a - sl.w, sl.a + sl.w);
+    g.closePath();
+    g.fill();
+    g.globalAlpha = 0.85 * k;
+    g.strokeStyle = sl.col;
+    g.lineWidth = 3;
+    g.setLineDash([14, 8]);
+    g.lineDashOffset = -now / 40;
+    g.stroke();
+    g.setLineDash([]);
+    g.restore();
+  }
   if (A.wind) {
     g.save();
     g.translate(v.w / 2, v.h * 0.24);
