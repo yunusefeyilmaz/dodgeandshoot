@@ -46,7 +46,7 @@ export const ABILITIES = {
     dmgType: 'phys',
     cooldown: 0.6,
     range: 64,
-    effects: [{ type: 'Nova', damage: 30, radius: 52 }],
+    effects: [{ type: 'Nova', damage: 30, radius: 64 }],
   }, // kılıç: simülasyonda yay/asaya göre çok geride kalıyordu (menzil ve hasar artırıldı)
   // --- oyuncu skilleri
   fireball: {
