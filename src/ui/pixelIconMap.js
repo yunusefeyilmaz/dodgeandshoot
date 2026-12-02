@@ -12,8 +12,6 @@ export const EMOJI_ICON = {
   "⚔": 5,
   "🪙": 6,
   "🐾": 7,
-  "🐺": 7,
-  "🦊": 7,
   "💨": 8,
   "🔥": 9,
   "☠": 10,
@@ -39,7 +37,6 @@ export const EMOJI_ICON = {
   "⚒": 27,
   "⏱": 28,
   "👻": 29,
-  "🐉": 30,
   "🎴": 31,
   "🪄": 32,
   "⭕": 33,
@@ -49,8 +46,6 @@ export const EMOJI_ICON = {
   "📖": 37,
   "🌲": 38,
   "🏜": 39,
-  "🐈‍⬛": 40,
-  "🦅": 41,
   "🎁": 42,
   "🗿": 43,
   "⛲": 44,
@@ -112,6 +107,12 @@ export const EMOJI_ICON = {
   "": 98,
   "": 99,
   "": 100,
+  "": 101,
+  "🦊": 102,
+  "🐺": 103,
+  "🐈‍⬛": 104,
+  "🦅": 105,
+  "🐉": 106,
 };
 // Eşya id -> atlas indeksi (data/items.js; eşyaların emoji alanı yok)
-export const ITEM_ICON = {"boots": 70, "amulet": 101, "sword": 102, "rod": 103, "ring": 104, "cloak": 105, "vamp": 106, "guard": 107, "orb": 108, "lens": 109, "piercer": 110, "fang": 111, "storm": 112, "gauntlet": 113, "frostring": 114, "drinker": 115, "windcharm": 116, "stormcrown": 117, "titanplate": 118, "chalice": 119};
+export const ITEM_ICON = {"boots": 70, "amulet": 107, "sword": 108, "rod": 109, "ring": 110, "cloak": 111, "vamp": 112, "guard": 113, "orb": 114, "lens": 115, "piercer": 116, "fang": 117, "storm": 118, "gauntlet": 119, "frostring": 120, "drinker": 121, "windcharm": 122, "stormcrown": 123, "titanplate": 124, "chalice": 125};

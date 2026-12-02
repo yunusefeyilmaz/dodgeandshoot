@@ -60,6 +60,7 @@ export function addPet(id) {
     col: d.col,
     icon: d.icon,
     petId: id,
+    spriteId: 'pet_' + id, // render/spriteMap.js
     base: { damage: 1 },
   });
   addPart(ent, {

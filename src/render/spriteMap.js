@@ -54,6 +54,13 @@ export const SPRITE_MAP = {
   shade: { base: 'x_shade' },
   shadowclone: { base: 'x_shadowclone' }, // Kakaşi'nin çağırdığı klonlar
 
+  // yoldaşlar (petler)
+  pet_fox: { base: 'x_petFox' },
+  pet_wolf: { base: 'x_petWolf' },
+  pet_cat: { base: 'x_petCat' },
+  pet_eagle: { base: 'x_petEagle' },
+  pet_dragon: { base: 'x_petDragon', k: 1.25 },
+
   // mini bosslar
   boneKnight: { base: 'x_boneKnight' },
   bombDwarf: { base: 'x_bombDwarf' },

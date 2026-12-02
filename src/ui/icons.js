@@ -148,6 +148,8 @@ Object.assign(SG, {
   soldierMax: '',
   speed: '',
   magnet: '🧲',
+  orbitCount: '',
+  orbitSpeed: '🔄',
 });
 export function cardGlyph(c) {
   if (!c) return '🃏';
