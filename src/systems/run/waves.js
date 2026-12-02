@@ -51,7 +51,7 @@ function spawnPos(boss, ang) {
 }
 const pickType = (n) => {
   const L = ((state.map && state.map.spawn) || SPAWN_TABLE).filter(
-    (r) => n >= r[1],
+    (r) => n >= r[1] && !(r[3] && n > r[3]), // [tür, ilk tur, ağırlık, (son tur)]
   );
   let x = Math.random() * L.reduce((s, r) => s + r[2], 0);
   for (const r of L) if ((x -= r[2]) <= 0) return ENEMIES[r[0]];

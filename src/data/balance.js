@@ -37,8 +37,8 @@ export const BAL = {
   bossHpQuad: 0.008,
   bossDmg: 1.6,
   miniHp: 6,
-  waveBase: 12,
-  wavePerWave: 4,
+  waveBase: 10,
+  wavePerWave: 3.4, // harita %25 küçüldü: tur başına düşman ~%15 az
   groupEvery: 3,
   spawnBase: 0.7,
   spawnDecay: 0.012,

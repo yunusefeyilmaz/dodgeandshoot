@@ -1,5 +1,6 @@
 // Harita engelleri: haritaya göre taş, yıkık duvar, ağaç kümesi, kaktüs, kristal. Her koşuda yerleri rastgele.
-// Katıdırlar: oyuncu ve düşmanlar içinden geçemez (mermiler geçer, boss saldırıları engellenmez).
+// Katıdırlar: oyuncu ve düşmanlar içinden geçemez. Sıradan düşman mermileri çarpıp söner (siper);
+// oyuncu mermileri ve boss saldırıları geçer.
 // Çarpışma şekli: nesnenin ayak noktasına göre 1-3 daire (c: [dx, dy, r]). Çizim: src/render/obstacles.js.
 import { state, W, H, rnd } from '../../core/state.js';
 
@@ -47,7 +48,7 @@ function fits(o, gap) {
 export function initObstacles() {
   state.obstacles = [];
   const list = KINDS[state.map && state.map.id] || KINDS.forest,
-    n = 22 + Math.floor(Math.random() * 7);
+    n = 16 + Math.floor(Math.random() * 7);
   for (let i = 0; i < n; i++) {
     const kind = pick(list);
     let o = null;
@@ -58,8 +59,8 @@ export function initObstacles() {
     if (!o) continue;
     state.obstacles.push(o);
     // ağaçlar küme halinde (küçük korular): yanına 1-3 ağaç daha, aralarında geçit yok
-    if (kind === 'tree' && Math.random() < 0.7)
-      for (let k = 0, m = 1 + Math.floor(Math.random() * 3); k < m; k++) {
+    if (kind === 'tree' && Math.random() < 0.5)
+      for (let k = 0, m = 1 + Math.floor(Math.random() * 2); k < m; k++) {
         const a = rnd(0, 6.28),
           d = rnd(34, 48) * o.s,
           t2 = make('tree', o.x + Math.cos(a) * d, o.y + Math.sin(a) * d * 0.7, rnd(0.8, 1.15));
