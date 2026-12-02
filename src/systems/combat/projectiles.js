@@ -3,6 +3,7 @@ import { stat } from '../../core/stats.js';
 import { foes } from '../../core/entity.js';
 import { burst } from '../fx.js';
 import { pillarBlocks } from '../boss/arena.js';
+import { blocked } from '../run/obstacles.js';
 import { dealDamage } from './damage.js';
 import { EFFECTS } from './effects.js';
 import { reach } from './helpers.js';
@@ -133,6 +134,12 @@ export function updateProjectiles(dt) {
       burst(pr.x, pr.y, pr.tcol || pr.col || '#fff', 1, 10, 0.25);
     if (pr.team !== 'p') {
       if (pillarBlocks(pr)) continue;
+      if (!(pr.src && pr.src.boss) && blocked(pr.x, pr.y, 2)) {
+        // harita engelleri siper olur: sıradan düşman mermisi taşa/ağaca çarpıp söner (boss saldırıları geçer)
+        burst(pr.x, pr.y, pr.col || '#9aa3b5', 4, 120, 0.25);
+        pr.life = 0;
+        continue;
+      }
       for (const e of foes({ team: pr.team })) if (tryHit(pr, e)) break;
       continue;
     }

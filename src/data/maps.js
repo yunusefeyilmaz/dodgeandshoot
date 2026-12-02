@@ -16,7 +16,7 @@ Object.assign(ENEMIES, {
   wolf: E({
     name: 'Gölge Kurdu',
     hp: 20,
-    speed: 150,
+    speed: 120,
     r: 8,
     col: '#6a7a8a',
     shape: 'tri',
@@ -120,7 +120,7 @@ Object.assign(ENEMIES, {
   scarab: E({
     name: 'Kutsal Böcek',
     hp: 18,
-    speed: 125,
+    speed: 110,
     r: 8,
     col: '#3ad0a0',
     shape: 'diamond',
@@ -145,7 +145,7 @@ Object.assign(ENEMIES, {
   voidling: E({
     name: 'Boşluk Yavrusu',
     hp: 18,
-    speed: 115,
+    speed: 105,
     r: 7,
     col: '#a06aff',
     shape: 'tri',
@@ -234,8 +234,12 @@ export const MAPS = {
     // ilk turlardan itibaren haritanın kendi canavarları gelir (her harita farklı başlar); piyade azınlıkta
     spawn: [
       ['grunt', 1, 3],
-      ['wolf', 1, 5],
-      ['sporeling', 1, 3],
+      ['grunt', 1, 7, 3], // ilk turlarda ağırlık Piyade'de (4. değer: son tur)
+      ['grunt', 4, 3, 6],
+      ['wolf', 1, 2],
+      ['wolf', 5, 3],
+      ['sporeling', 1, 1],
+      ['sporeling', 3, 2],
       ['wisp', 2, 3],
       ['spitter', 3, 2],
       ['runner', 5, 3],
@@ -292,9 +296,12 @@ export const MAPS = {
     },
     spawn: [
       ['grunt', 1, 2],
-      ['scarab', 1, 5],
-      ['scorpion', 2, 3],
-      ['sandwraith', 2, 3],
+      ['grunt', 1, 7, 3],
+      ['grunt', 4, 3, 6],
+      ['scarab', 1, 2],
+      ['scarab', 5, 3],
+      ['scorpion', 3, 3],
+      ['sandwraith', 2, 2],
       ['runner', 3, 3],
       ['archer', 5, 3],
       ['kamikaze', 7, 3],
@@ -346,7 +353,10 @@ export const MAPS = {
     },
     spawn: [
       ['grunt', 1, 2],
-      ['voidling', 1, 6],
+      ['grunt', 1, 7, 3],
+      ['grunt', 4, 3, 6],
+      ['voidling', 1, 2],
+      ['voidling', 5, 4],
       ['shade', 2, 2],
       ['runner', 3, 2],
       ['spitter', 4, 2],
