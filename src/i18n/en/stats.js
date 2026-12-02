@@ -263,6 +263,7 @@ const LABEL_EN = {
   homing: 'Homing',
   projSpeed: 'Projectile Speed',
   killNova: 'Death Blast',
+  fifthBlast: '5th Hit Blast',
   rageGain: 'Rage Gain',
   rageDur: 'Rage Duration (s)',
   stillBonus: 'Aim Power',
@@ -336,6 +337,8 @@ const DESC_EN = {
   blastCount: 'Number of extra blasts that land nearby when a blast triggers.',
   killNova:
     "Enemies you kill explode: dealing X% of the killing hit's damage as magic damage around them.",
+  fifthBlast:
+    'Every 5th weapon attack explodes around the nearest enemy for this multiple of weapon damage.',
   dashCharges: 'Number of dashes you can use back to back.',
   dashCdMul:
     'Dash recharge time multiplier (lower = faster). Ability Haste also shortens the dash recharge.',

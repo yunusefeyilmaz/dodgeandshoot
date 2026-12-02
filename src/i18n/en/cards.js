@@ -204,6 +204,26 @@ export const CARD_DESCS = {
   'Kadim Kan': 'Ancient Blood',
   'Zırh Delici': 'Armor Piercer',
   'Hız +%10, saldırı hızı +%8': 'Speed +10%, attack speed +8%',
+  // kart nadirlik yeniden düzenlemesi
+  '+3 Saldırı Gücü': '+3 Attack Power',
+  '+3 Büyü Gücü': '+3 Ability Power',
+  '+20 maksimum can, +0.2 can/sn': '+20 max health, +0.2 health/s',
+  '+%3 kritik şansı, +%5 kritik hasarı': '+3% crit chance, +5% crit damage',
+  '+4 zırh, +4 büyü direnci': '+4 armor, +4 magic resist',
+  'Zincir +%60, +1 mermi, hasar +%20': 'Chain +60%, +1 projectile, damage +20%',
+  'YAŞAM MAKİNESİ: +150 can, +3 can/sn, %10 genel can çalma': 'LIFE ENGINE: +150 health, +3 health/s, 10% omnivamp',
+  "HER 5. SALDIRI PATLAR: silah hasarının ×1.5'i kadar alan patlaması, +5 Şans": 'EVERY 5TH ATTACK EXPLODES: area blast for ×1.5 weapon damage, +5 luck',
+  'CAM TOP: hasar ×1.6, ama maksimum can -%30': 'GLASS CANNON: damage ×1.6, but max health -30%',
+  'DOKUNULMAZ DANS: +2 atılma, atılma dokunulmazlığı +0.3 sn, atılmalar patlar, hasar +%30': 'UNTOUCHABLE DANCE: +2 dashes, dash invulnerability +0.3 s, dashes explode, damage +30%',
+  'KOZMİK: hasar ×1.8, +2 mermi, her 5. saldırı patlar': 'COSMIC: damage ×1.8, +2 projectiles, every 5th attack explodes',
+  'Patlama ihtimali +%10, hasarı +%30, alanı +%15': 'Blast chance +10%, blast damage +30%, blast radius +15%',
+  'Saldırı hızı +%12, hasar +%8': 'Attack speed +12%, damage +8%',
+  '+%10 zırh delme, +%10 büyü delme': '+10% armor pen, +10% magic pen',
+  '+20 Saldırı Gücü, +20 Büyü Gücü, +100 maksimum can': '+20 Attack Power, +20 Ability Power, +100 max health',
+  '+5 şans, kritik hasarı +%40': '+5 luck, crit damage +40%',
+  "ÖLÜM ZİNCİRİ: öldürdüğün düşmanlar patlar (hasarın %60'ı çevreye), +60 can": 'DEATH CHAIN: enemies you kill explode (60% of the damage around them), +60 health',
+  'GÜDÜMLÜ FIRTINA: mermiler düşmanı takip eder ve 2 kez seker, saldırı hızı +%15': 'HOMING STORM: projectiles track enemies and bounce twice, attack speed +15%',
+  'ODAK: aynı hedefe her silah vuruşu +%12 hasar (5 kata kadar), kritik hasarı +%50, hasar +%15': 'FOCUS: each weapon hit on the same target +12% damage (up to 5 stacks), crit damage +50%, damage +15%',
 };
 
 // Kadim / İlahi / Kozmik kartların açıklaması koddan üretilir (data/cards.js): k = 1..3

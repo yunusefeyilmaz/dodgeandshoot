@@ -38,12 +38,12 @@ const scythe = (n, r, speed, dmg, size) => ({
 });
 export const CARDS = [
   // Yaygın
-  C('Keskin', 'common', '+2 Saldırı Gücü', [m('ad', 2)]),
-  C('Büyücü', 'common', '+2 Büyü Gücü', [m('ap', 2)]),
-  C('Sağlam', 'common', '+15 maksimum can', [m('maxHp', 15)]),
+  C('Keskin', 'common', '+3 Saldırı Gücü', [m('ad', 3)]),
+  C('Büyücü', 'common', '+3 Büyü Gücü', [m('ap', 3)]),
+  C('Sağlam', 'common', '+20 maksimum can, +0.2 can/sn', [m('maxHp', 20), m('regen', 0.2)]),
   C('Çevik', 'common', '+8 hareket hızı', [m('speed', 8)]),
-  C('Hassas', 'common', '+%2 kritik şansı', [m('critChance', 0.02)]),
-  C('Zırhlı', 'common', '+3 zırh', [m('armor', 3)]),
+  C('Hassas', 'common', '+%3 kritik şansı, +%5 kritik hasarı', [m('critChance', 0.03), m('critDmg', 0.05)]),
+  C('Zırhlı', 'common', '+4 zırh, +4 büyü direnci', [m('armor', 4), m('mr', 4)]),
   C('Zihin', 'common', '+3 yetenek hızlandırma', [m('haste', 3)]),
   S(
     'Ateş Topu',
@@ -197,19 +197,20 @@ export const CARDS = [
     'Yeni yetenek: rastgele alanlara meteor yağdırır (Büyü Gücü)',
     ABILITIES.rainp,
   ),
-  C('Kaos Fırtınası', 'mythic', 'Zincir +%40, +1 mermi, hasar +%10', [
-    m('chain', 0.4),
+  // NADİRLİK = GÜÇ: Mitik ve üstü kartlar oyun tarzını değiştirir (yeni mekanik ya da büyük takas); sıradanlar küçük kalır.
+  C('Kaos Fırtınası', 'mythic', 'Zincir +%60, +1 mermi, hasar +%20', [
+    m('chain', 0.6),
     m('multishot', 1, 'add', 'Projectile'),
-    m('damage', 1.1, 'mul'),
+    m('damage', 1.2, 'mul'),
   ]),
-  C('Ölümsüz', 'legendary', '+80 can, +1 can/sn, %5 genel can çalma', [
-    m('maxHp', 80),
-    m('regen', 1),
-    m('omnivamp', 0.05),
+  C('Ölümsüz', 'legendary', 'YAŞAM MAKİNESİ: +150 can, +3 can/sn, %10 genel can çalma', [
+    m('maxHp', 150),
+    m('regen', 3),
+    m('omnivamp', 0.1),
   ]),
-  C('Altın Çağ', 'legendary', '+8 Şans, +%12 hasar', [
-    m('luck', 8),
-    m('damage', 1.12, 'mul'),
+  C('Altın Çağ', 'legendary', "HER 5. SALDIRI PATLAR: silah hasarının ×1.5'i kadar alan patlaması, +5 Şans", [
+    m('fifthBlast', 1.5),
+    m('luck', 5),
   ]),
   // Petler (sadece kartlardan; en düşük nadirlik Efsanevi) ve pet slotu/yeteneği
   ...Object.entries(PETS).map(([id, d]) => ({
@@ -241,21 +242,24 @@ export const CARDS = [
     apply: () => state.petSkillSlots++,
   },
 ];
-// Kadim ve üstü kademeler: her kademe için güçlü bir kart
-[
-  ['ancient', 'Kadim Güç'],
-  ['divine', 'İlahi Kalkan'],
-  ['cosmic', 'Kozmik Güç'],
-].forEach(([r, n], i) => {
-  const k = i + 1;
-  CARDS.push(
-    C(n, r, `Hasar +%${4 + k * 4}, +${40 * k} can, +${2 * k} Şans`, [
-      m('damage', 1 + 0.04 + k * 0.04, 'mul'),
-      m('maxHp', 40 * k),
-      m('luck', 2 * k),
-    ]),
-  );
-});
+// Kadim ve üstü kademeler: oyunu değiştiren büyük kartlar
+CARDS.push(
+  C('Kadim Güç', 'ancient', 'CAM TOP: hasar ×1.6, ama maksimum can -%30', [
+    m('damage', 1.6, 'mul'),
+    m('maxHp', 0.7, 'mul'),
+  ]),
+  C('İlahi Kalkan', 'divine', 'DOKUNULMAZ DANS: +2 atılma, atılma dokunulmazlığı +0.3 sn, atılmalar patlar, hasar +%30', [
+    m('dashCharges', 2),
+    m('dashIframe', 0.3),
+    m('dashBlast', 1),
+    m('damage', 1.3, 'mul'),
+  ]),
+  C('Kozmik Güç', 'cosmic', 'KOZMİK: hasar ×1.8, +2 mermi, her 5. saldırı patlar', [
+    m('damage', 1.8, 'mul'),
+    m('multishot', 2, 'add', 'Projectile'),
+    m('fifthBlast', 1),
+  ]),
+);
 
 // --- PATLAMA (exploit): vuruşlar ihtimalle patlar. Yükseltmeleri de kartlardan gelir (ihtimal, hasar, alan, adet)
 CARDS.push(
@@ -266,24 +270,10 @@ CARDS.push(
     [m('blast', 0.15)],
   ),
   C(
-    'Patlama: İhtimal',
+    'Patlama: İhtimal', // eski İhtimal/Hasar/Alan kartları tek kartta birleşti
     'veryrare',
-    'Patlama ihtimali +%10',
-    [m('blast', 0.1)],
-    { requires: 'Patlayıcı Vuruş', repeat: true, max: 4 },
-  ),
-  C(
-    'Patlama: Hasar',
-    'veryrare',
-    'Patlama hasarı +%30',
-    [m('blastPower', 0.3)],
-    { requires: 'Patlayıcı Vuruş', repeat: true, max: 4 },
-  ),
-  C(
-    'Patlama: Alan',
-    'veryrare',
-    'Patlama alanı +%25',
-    [m('blastRadius', 1.25, 'mul')],
+    'Patlama ihtimali +%10, hasarı +%30, alanı +%15',
+    [m('blast', 0.1), m('blastPower', 0.3), m('blastRadius', 1.15, 'mul')],
     { requires: 'Patlayıcı Vuruş', repeat: true, max: 4 },
   ),
   C(
@@ -544,83 +534,54 @@ UP('Şifa Çiçeği', 'ab_bloom', 'rare', 'area');
 // --- Her kademede TEKRAR alınabilen "dolgu" kartlar: kademeler hiç boşalmasın (nadir kartlar bitince oranlar bozulmasın)
 const FILL = (name, rarity, desc, mods, max) =>
   CARDS.push(C(name, rarity, desc, mods, { max, repeat: true }));
-FILL('Güç Antrenmanı', 'uncommon', '+4 Saldırı Gücü', [m('ad', 4)], 6);
-FILL('Zihin Antrenmanı', 'uncommon', '+4 Büyü Gücü', [m('ap', 4)], 6);
-FILL(
-  'Atik Adımlar',
-  'uncommon',
-  '+12 hareket hızı, +6 yetenek hızlandırma',
-  [m('speed', 12), m('haste', 6)],
-  4,
-);
-FILL(
-  'Demir Deri',
-  'rare',
-  '+8 zırh, +8 büyü direnci',
-  [m('armor', 8), m('mr', 8)],
-  5,
-);
-FILL(
-  'Kanlı Keskinlik',
-  'rare',
-  '+%4 kritik şansı, +%10 kritik hasarı',
-  [m('critChance', 0.04), m('critDmg', 0.1)],
-  5,
-);
-FILL(
-  'Yaşam Pınarı',
-  'rare',
-  '+40 maksimum can, +0.5 can/sn',
-  [m('maxHp', 40), m('regen', 0.5)],
-  5,
-);
+// (Güç/Zihin Antrenmanı, Atik Adımlar, Demir Deri, Kanlı Keskinlik, Yaşam Pınarı Yaygın kartlarla aynı statı veriyordu: kaldırıldı)
 FILL(
   'Savaş Çılgınlığı',
   'epic',
-  'Saldırı hızı +%8, hasar +%6',
-  [m('attackSpeed', 1.08, 'mul'), m('damage', 1.06, 'mul')],
+  'Saldırı hızı +%12, hasar +%8',
+  [m('attackSpeed', 1.12, 'mul'), m('damage', 1.08, 'mul')],
   4,
 );
 FILL(
   'Zırh Delici',
   'epic',
-  '+%8 zırh delme, +%8 büyü delme',
-  [m('armorPen', 0.08), m('magicPen', 0.08)],
+  '+%10 zırh delme, +%10 büyü delme',
+  [m('armorPen', 0.1), m('magicPen', 0.1)],
   4,
 );
 FILL(
   'Ejder Kanı',
   'mythic',
-  '+14 Saldırı Gücü, +14 Büyü Gücü, +70 maksimum can',
-  [m('ad', 14), m('ap', 14), m('maxHp', 70)],
+  '+20 Saldırı Gücü, +20 Büyü Gücü, +100 maksimum can',
+  [m('ad', 20), m('ap', 20), m('maxHp', 100)],
   3,
 );
 FILL(
   'Kader Dokunuşu',
   'mythic',
-  '+4 şans, kritik hasarı +%25',
-  [m('luck', 4), m('critDmg', 0.25)],
+  '+5 şans, kritik hasarı +%40',
+  [m('luck', 5), m('critDmg', 0.4)],
   3,
 );
 FILL(
   'Yarı Tanrı',
   'legendary',
-  'Hasar +%10, +100 maksimum can, +3 şans',
-  [m('damage', 1.1, 'mul'), m('maxHp', 100), m('luck', 3)],
+  "ÖLÜM ZİNCİRİ: öldürdüğün düşmanlar patlar (hasarın %60'ı çevreye), +60 can",
+  [m('killNova', 0.6), m('maxHp', 60)],
   3,
 );
 FILL(
   'Fırtına Kalbi',
   'legendary',
-  'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12',
-  [m('attackSpeed', 1.12, 'mul'), m('speed', 20), m('haste', 12)],
-  3,
+  'GÜDÜMLÜ FIRTINA: mermiler düşmanı takip eder ve 2 kez seker, saldırı hızı +%15',
+  [m('homing', 4, 'add', 'Projectile'), m('ricochet', 2, 'add', 'Projectile'), m('attackSpeed', 1.15, 'mul')],
+  1,
 );
 FILL(
   'Kadim Kan',
   'ancient',
-  'Hasar +%12, +25 Saldırı Gücü, +25 Büyü Gücü',
-  [m('damage', 1.12, 'mul'), m('ad', 25), m('ap', 25)],
+  'ODAK: aynı hedefe her silah vuruşu +%12 hasar (5 kata kadar), kritik hasarı +%50, hasar +%15',
+  [m('focus', 0.12), m('critDmg', 0.5), m('damage', 1.15, 'mul')],
   2,
 );
 

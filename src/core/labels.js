@@ -52,6 +52,7 @@ export const LABELS = {
   homing: 'Güdüm',
   projSpeed: 'Mermi Hızı',
   killNova: 'Ölüm Patlaması',
+  fifthBlast: '5. Vuruş Patlaması',
   rageGain: 'Öfke Kazanımı',
   rageDur: 'Öfke Süresi (sn)',
   stillBonus: 'Nişan Gücü',
@@ -155,6 +156,8 @@ export const DESCS = {
   blastCount: 'Bir patlama tetiklenince çevreye düşen ek patlama sayısı.',
   killNova:
     "Öldürdüğün düşman patlar: çevresine, öldüren vuruşun hasarının %X'i kadar büyü hasarı verir.",
+  fifthBlast:
+    "Her 5. silah saldırısında en yakın düşmanın çevresinde, silah hasarının bu katı kadar alan patlaması.",
   // — dash —
   dashCharges: 'Art arda atabileceğin atılma sayısı.',
   dashCdMul:

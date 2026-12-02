@@ -109,6 +109,7 @@ export const CAPS = {
   volley: 3,
   pull: 120,
   killNova: 1.5,
+  fifthBlast: 3,
   orbitCount: 4,
   orbitSpeed: 2.2,
 };

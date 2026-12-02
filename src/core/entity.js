@@ -52,6 +52,7 @@ export const BASE = {
   homing: 0,
   projSpeed: 1,
   killNova: 0,
+  fifthBlast: 0,
   rageGain: 1,
   rageDur: 6,
   stillBonus: 1,

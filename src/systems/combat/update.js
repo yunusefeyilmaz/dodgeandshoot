@@ -16,7 +16,8 @@ import { dealDamage } from './damage.js';
 import { tryDodge, enemyAI, updateOrbits, deathBlast, trackPlayer } from './enemyAI.js';
 import { weaponExtras, updateProjectiles } from './projectiles.js';
 import { updateZones } from './zones.js';
-import { clampX, clampY } from './helpers.js';
+import { clampX, clampY, power } from './helpers.js';
+import { foes } from '../../core/entity.js';
 
 export function updateCombat(dt) {
   state.fc = {
@@ -102,6 +103,7 @@ export function updateCombat(dt) {
           e.surging = sg > 0 && n % 3 === 0 ? sg : 0; // üçleme: her 3. saldırı güçlü
           for (const fx of ab.effects) EFFECTS[fx.type](e, fx, ab);
           weaponExtras(e, ab, n);
+          if (ab.tags.includes('Weapon') && n % 5 === 0) fifthBlast(e, ab, t);
           e.surging = 0;
           if (e === state.player) charCast(e);
           const as = ab.tags.includes('Weapon')
@@ -151,4 +153,18 @@ export function updateCombat(dt) {
   updateFx(dt);
   state.fc = null;
   if (p.hp <= 0 && !reviveIfPossible(p, stat(p, 'maxHp'))) state.over = true;
+}
+
+// HER 5. SALDIRI PATLAR (Altın Çağ / Kozmik Güç kartları): hedefin çevresinde silah hasarı × fifthBlast alan patlaması
+function fifthBlast(e, ab, t) {
+  const fb = stat(e, 'fifthBlast', ab.tags);
+  if (!(fb > 0) || !t || !ab.effects[0]) return;
+  const r = 120,
+    d = power(e, ab.effects[0], ab) * fb;
+  for (const f of foes(e))
+    if (dist(f, t) < r + (f.r || 0))
+      dealDamage(e, f, d, ['Area', 'Status', 'Blast'], { type: ab.dmgType === 'magic' ? 'magic' : 'phys', ab });
+  state.fx.push({ x: t.x, y: t.y, r, t: 0.3 });
+  burst(t.x, t.y, '#ffd060', 22, 320, 0.6);
+  shake(0.15);
 }
