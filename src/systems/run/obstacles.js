@@ -89,9 +89,19 @@ export function freeSpot(x, y, r = 40) {
 }
 
 // Varlığı engellerin dışına iter. Düşmanlar takılmasın diye oyuncu yönüne doğru yana da kayar.
+// Kayma yönü (sağ/sol) engele değdiği sürece sabit kalır: ağaç kümelerinde iki daire arasında gidip gelmez.
+// Yine de takılırsa (1.2 sn boyunca oyuncuya yaklaşamazsa) kısa süre engellerin içinden geçer (e.ghostT).
+const DT = 1 / 60;
 export function pushOut(e, p) {
   const obs = state.obstacles;
   if (!obs.length) return;
+  const foe = e !== p && p;
+  if (foe && e.ghostT > 0) {
+    e.ghostT -= DT;
+    if (e.ghostT <= 0 && blocked(e.x, e.y, e.r)) e.ghostT = 0.2; // içindeyken bitmesin; dışarı çıkınca biter
+    return;
+  }
+  let touched = false;
   for (const o of obs) {
     if (Math.abs(e.x - o.x) > o.R + e.r || Math.abs(e.y - o.y) > o.R + e.r) continue;
     for (const [dx, dy, cr] of o.c) {
@@ -113,14 +123,40 @@ export function pushOut(e, p) {
       const ov = min - d;
       e.x += nx * ov;
       e.y += ny * ov;
-      if (e !== p && p) {
+      touched = true;
+      if (foe) {
         // yana kayma: engelin etrafından dolanıp oyuncuya ulaşsın
         const tx = -ny,
-          ty = nx,
-          side = Math.sign(tx * (p.x - e.x) + ty * (p.y - e.y)) || 1;
-        e.x += tx * side * Math.min(ov, 3) * 0.9;
-        e.y += ty * side * Math.min(ov, 3) * 0.9;
+          ty = nx;
+        if (!e._side) e._side = Math.sign(tx * (p.x - e.x) + ty * (p.y - e.y)) || 1;
+        const s = Math.min(ov + 1.5, 4);
+        e.x += tx * e._side * s;
+        e.y += ty * e._side * s;
       }
     }
+  }
+  if (!foe) return;
+  if (!touched) {
+    if ((e._free = (e._free || 0) + DT) > 0.5) e._side = 0; // engelden uzaklaştı: yön seçimi sıfırlanır
+    e._obT = 0;
+    return;
+  }
+  e._free = 0;
+  const d = Math.hypot(p.x - e.x, p.y - e.y);
+  if (!e._obT) e._obD = d;
+  e._obT = (e._obT || 0) + DT;
+  if (d < e._obD - 25) {
+    e._obT = DT; // ilerliyor
+    e._obD = d;
+    e._flipped = false;
+  } else if (e._obT > 0.6 && !e._flipped) {
+    e._side = -e._side; // bu yön işe yaramadı: öbür taraftan dene
+    e._flipped = true;
+  }
+  if (e._obT > 1.2) {
+    e.ghostT = 2.5; // hâlâ takılı: engelin içinden geçer
+    e._obT = 0;
+    e._side = 0;
+    e._flipped = false;
   }
 }

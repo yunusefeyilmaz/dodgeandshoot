@@ -28,6 +28,19 @@ export function questList() {
             ? { x: ob.target.x, y: ob.target.y }
             : null,
     });
+  for (const q of state.quests) {
+    if (!q.active) continue;
+    L.push({
+      id: q.id,
+      head: q.kind === 'sword' ? 'ÖZEL GÖREV' : 'GÖREV',
+      icon: q.icon,
+      title: q.title,
+      sub: (q.t > 0 ? Math.floor((q.t / q.need) * 100) + '% · ' : 'Yanında dur · ') + m({ x: q.x, y: q.cy }, p) + ' m · Ödül: ' + q.reward,
+      frac: q.t / q.need,
+      status: 'run',
+      at: { x: q.x, y: q.cy },
+    });
+  }
   const b = state.ents.find((e) => e.boss && e.hp > 0);
   if (b)
     L.push({

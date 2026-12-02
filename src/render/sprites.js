@@ -189,8 +189,12 @@ export function drawSprite(e, s) {
   // saldırırken ezilip genişler; koşarken hafif zıplar
   const atk = attackPulse(e, now),
     bob = moving ? Math.abs(Math.sin((now / 1000) * 12 + e._ph)) * 0.06 : 0,
-    qx = 1 + atk * 0.16,
-    qy = 1 - atk * 0.12 + bob;
+    // hazırlanma (boss yetenek öncesi): çömelir, sonra fırlamadan önce titrer
+    ch = e.chg ? Math.min(1, 1 - e.chg.t / e.chg.max) : 0,
+    tr = ch > 0.7 ? Math.sin(now / 18) * 0.04 : 0;
+  let qx = 1 + atk * 0.16 + ch * 0.1 + tr,
+    qy = 1 - atk * 0.12 + bob - ch * 0.16;
+  if (e._deathQ) [qx, qy] = e._deathQ; // ölüm animasyonu ezilmeyi kendisi verir
   // dash: hayalet bırak (+ başlangıçta toz)
   if (e.dashV) {
     if (!e._dashing) spawnVfx('hitFrost', e.x, footY - 4, e.r * 1.3, {});
@@ -201,6 +205,13 @@ export function drawSprite(e, s) {
   }
   e._dashing = !!e.dashV;
   blit('img', f, e.x, footY, k, e._flip, qx, qy);
+  if (ch > 0.55 && Math.sin(now / 35) > 0) {
+    // hazırlanmanın sonunda beyaz yanıp söner: "şimdi geliyor"
+    const a = g.globalAlpha;
+    g.globalAlpha = a * 0.45 * ch;
+    blit('white', f, e.x, footY, k, e._flip, qx, qy);
+    g.globalAlpha = a;
+  }
   if (hurt) {
     // vuruş: beyaz siluet parlaması
     const a = g.globalAlpha;
@@ -218,7 +229,7 @@ export function drawDeathSprite(d) {
   if (!frames) return false;
   const f = frames[0],
     sc = scaleFor(d, s, f),
-    k = 1 - d.t / 0.4; // 0 → 1
+    k = 1 - d.t / (d.dur || 0.4); // 0 → 1
   g.save();
   g.translate(Math.round(d.x), Math.round(d.y + d.r * 0.9));
   g.scale(1 + k * 0.8, 1 - k * 0.85);

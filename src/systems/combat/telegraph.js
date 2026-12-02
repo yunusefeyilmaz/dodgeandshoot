@@ -2,8 +2,18 @@ import { state } from '../../core/state.js';
 // Uyarı alanları: boss/düşman saldırıları önce kırmızı alan/çizgi olarak görünür, süre dolunca onEnd çalışır.
 // anchor: uyarı, sahibinin konumuna bağlıdır (saldırı bittiğinde sahibin O ANKİ yerinden çıkar) →
 // sahibi itilir/kayarsa uyarı da onunla taşınır; eski yerinde kalmaz.
+// Şu an saldırı üreten varlık (update.js / arena.js ayarlar). Boss/mini boss bir uyarı alanı açınca
+// uyarı süresi boyunca "hazırlanır" (render/bossFx.js drawCharge + sprites.js çömelme).
+let caster = null;
+export const setCaster = (e) => (caster = e);
+export function charge(e, d, col) {
+  if (!e || !(e.boss || e.mini) || !(d > 0.12)) return;
+  d = Math.min(d, 1.6);
+  if (!e.chg || e.chg.t < d) e.chg = { t: d, max: d, col: col || e.col };
+}
 export const addTele = (t) => {
   t.max = t.t;
+  if (caster && t.team !== 'p') charge(caster, t.t);
   if (t.anchor) {
     t._ax = t.anchor.x;
     t._ay = t.anchor.y;

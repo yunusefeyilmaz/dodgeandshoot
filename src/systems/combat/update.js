@@ -2,7 +2,8 @@ import { state, dist } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { nearest } from '../../core/entity.js';
 import { burst, shake, updateFx } from '../fx.js';
-import { updateTele } from './telegraph.js';
+import { updateTele, setCaster, charge } from './telegraph.js';
+import { pushDeath, updateDeaths } from '../boss/deathFx.js';
 import { sfx } from '../../core/audio.js';
 import { BAL } from '../../data/balance.js';
 import { SCRIPTS } from '../boss/bossScripts.js';
@@ -25,6 +26,7 @@ export function updateCombat(dt) {
   for (const e of state.ents) {
     if (e.crystal && e.owner.hp <= 0) e.hp = 0; // kristaller boss ile birlikte yok olur
     e.hurt = Math.max(0, (e.hurt || 0) - dt);
+    if (e.chg && (e.chg.t -= dt) <= 0) e.chg = null;
     e.barT = Math.max(0, (e.barT || 0) - dt);
     if (e.slow && (e.slow.t -= dt) <= 0) e.slow = null;
     if (e.shred && (e.shred.t -= dt) <= 0) e.shred = null;
@@ -65,6 +67,7 @@ export function updateCombat(dt) {
     } // elit kampı: oyuncu yaklaşana kadar uyur
     const S = e.script && SCRIPTS[e.script];
     if (e.dodge) tryDodge(e, dt);
+    setCaster(e);
     if (e.team === 'e') {
       if (S && S.custom) S.update(e, p, dt);
       else enemyAI(e, p, dt);
@@ -75,6 +78,16 @@ export function updateCombat(dt) {
         if (e.off && e.off[ab.id]) continue; // oyuncu bu skili kapattı
         e.cd[ab.id] = Math.max(-dt, (e.cd[ab.id] || 0) - dt);
         const t = nearest(e);
+        if (
+          (e.boss || e.mini) &&
+          !e.chg &&
+          e.cd[ab.id] > 0 &&
+          e.cd[ab.id] < 0.5 &&
+          !ab.tags.includes('Weapon') &&
+          t &&
+          dist(e, t) < (ab.range || 340) * stat(e, 'area', ab.tags)
+        )
+          charge(e, e.cd[ab.id]); // özel yetenek gelmek üzere: kısa hazırlanma
         if (
           e.cd[ab.id] <= 0 &&
           t &&
@@ -104,21 +117,13 @@ export function updateCombat(dt) {
       }
     if (e.orbits.length) updateOrbits(e, dt);
   }
+  setCaster(null);
   updateProjectiles(dt);
   for (const e of state.ents)
     if (e.hp <= 0 && e !== p) {
-      state.deaths.push({
-        x: e.x,
-        y: e.y,
-        r: e.r,
-        col: e.col,
-        t: 0.4,
-        spriteId: e.spriteId,
-        flip: e._flip,
-      });
-      burst(e.x, e.y, e.col, e.boss ? 40 : 8, e.boss ? 320 : 160, 0.6);
+      pushDeath(e);
+      if (!e.boss && !e.mini) burst(e.x, e.y, e.col, 8, 160, 0.6);
       sfx('kill');
-      if (e.boss) shake(0.8);
       if (e.deathBlast) deathBlast(e);
       else if (state.mut.explode && e.team === 'e' && !e.boss) {
         e.deathBlast = { radius: 70, damage: 18 };
@@ -128,7 +133,7 @@ export function updateCombat(dt) {
   state.projs = state.projs.filter((x) => x.life > 0);
   state.ents = state.ents.filter((e) => e === p || e.hp > 0);
   state.fx = state.fx.filter((f) => (f.t -= dt) > 0);
-  state.deaths = state.deaths.filter((d) => (d.t -= dt) > 0);
+  updateDeaths(dt);
   state.lines = state.lines.filter((l) => (l.t -= dt) > 0);
   for (const x of state.texts) {
     x.t -= dt;

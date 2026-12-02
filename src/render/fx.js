@@ -3,6 +3,7 @@ import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawDeathSprite } from './sprites.js';
+import { drawBigDeath } from './bossFx.js';
 import { fxSprite } from './vfx.js';
 
 export function drawFx(f) {
@@ -150,9 +151,13 @@ export function drawFx(f) {
 
 export function drawDeaths() {
   for (const d of state.deaths) {
+    if (d.kind) {
+      drawBigDeath(d); // boss / mini boss / Itsugo
+      continue;
+    }
     if (drawDeathSprite(d)) continue;
     // ölüm: yassılıp yayılarak kaybolur (ezilme)
-    const k = 1 - d.t / 0.4;
+    const k = 1 - d.t / (d.dur || 0.4);
     g.save();
     g.translate(d.x, d.y + d.r * k * 0.7);
     g.scale(1 + k * 0.9, 1 - k * 0.8);

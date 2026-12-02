@@ -44,7 +44,9 @@ function updateWaveBar(w) {
         '/' +
         state.map.rounds +
         (w.phase === 'active' ? ' · kalan ' + left : ' · bitti');
-  $('startBtn').style.display = w.phase === 'active' ? 'none' : 'block';
+  // telefonda otomatik tur açıkken düğme gizlenir (tur kendisi başlar, üst kutu küçük kalır)
+  const smAuto = w.auto && document.body.classList.contains('sm');
+  $('startBtn').style.display = w.phase === 'active' || smAuto ? 'none' : 'block';
   $('startBtn').disabled = state.over || !state.weapon;
   const done = w.phase === 'active' ? w.n - 1 : w.n,
     blk = Math.floor(done / 5),
@@ -111,7 +113,9 @@ function updateShopAndToast(w) {
 // envanter / sınıf / pet slotları: imza değişince yeniden kurulur
 function updateSlots(p) {
   const sig =
-    state.inventory.map((i) => (i ? i.def.id : '-')).join() + hudState.sel;
+    state.inventory.map((i) => (i ? i.def.id : '-')).join() +
+    hudState.sel +
+    (state.relic ? state.relic.def.id : '');
   if (sig !== hudState.invSig) {
     hudState.invSig = sig;
     buildInv();

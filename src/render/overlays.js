@@ -151,7 +151,46 @@ export function drawDamageFlash() {
   }
 }
 
+// Turun sonunda az düşman kaldıysa (≤ 6) ekran dışındakileri kenarda küçük kırmızı oklarla gösterir:
+// ağaç arkasında/uzakta kalan son düşmanlar kolay bulunur.
+function drawStragglerArrows(p) {
+  if (state.wave.phase !== 'active') return;
+  const left = state.ents.filter((e) => e.team === 'e' && e.hp > 0 && !e.boss && !e.isPet && !e.crystal && !e.dormant);
+  if (!left.length || left.length > 6) return;
+  const cx = v.w / 2,
+    cy = v.h / 2,
+    pulse = 0.65 + 0.35 * Math.sin(performance.now() / 180);
+  for (const e of left) {
+    const sx = e.x - v.x,
+      sy = e.y - v.y;
+    if (sx > 0 && sx < v.w && sy > 0 && sy < v.h) continue;
+    const dx = sx - cx,
+      dy = sy - cy,
+      ang = Math.atan2(dy, dx),
+      k = Math.min((cx - 34) / (Math.abs(dx) || 1e-6), (cy - 34) / (Math.abs(dy) || 1e-6));
+    g.save();
+    g.translate(cx + dx * k, cy + dy * k);
+    g.rotate(ang);
+    g.globalAlpha = pulse;
+    g.fillStyle = '#000a';
+    g.beginPath();
+    g.moveTo(13, 0);
+    g.lineTo(-8, -10);
+    g.lineTo(-8, 10);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#ff5a4a';
+    g.beginPath();
+    g.moveTo(10, 0);
+    g.lineTo(-6, -7);
+    g.lineTo(-6, 7);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+}
 export function drawBossArrows(p) {
+  drawStragglerArrows(p);
   for (const e of state.ents) {
     // ekran dışı boss oku
     if (!e.boss) continue;

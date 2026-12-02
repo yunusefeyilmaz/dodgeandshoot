@@ -295,7 +295,11 @@ button,
   width: auto;
 }
 .touch #toast {
-  top: 58px;
+  top: auto; /* yalnız alttan konumlanır (iki uç birden verilince kutu ekran boyunca uzuyordu) */
+  bottom: 78px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 13px;
   padding: 6px 16px;
   max-width: 90vw;

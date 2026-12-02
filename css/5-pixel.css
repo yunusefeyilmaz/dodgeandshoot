@@ -1186,7 +1186,7 @@ h4,
 
 /* ---------- Yükseltmeler ekranı: dikeyde ortalı, ekranı daha çok kaplar (büyük ekranlarda) ---------- */
 #ov[data-kind='shop'] {
-  justify-content: center;
+  justify-content: safe center;
   padding-top: 14px;
   padding-bottom: 14px;
 }
@@ -1199,4 +1199,73 @@ body:not(.sm) #ov[data-kind='shop'] .treewrap {
 body:not(.sm) #ov[data-kind='shop'] .tdetail {
   flex-basis: 340px;
   font-size: 15px;
+}
+
+/* ---------- Mobil uyum ---------- */
+/* Taşan içerik ortalanınca üst/sol kısım ekran dışında kalıp ulaşılamıyordu: "safe" hizalama taşarsa başa yaslar */
+#ov {
+  align-items: safe center;
+}
+/* küçük ekran: ekran ortası yazıları (GÜÇ 250, TUR TAMAMLANDI) ekranı kaplamasın */
+.sm #banners {
+  top: 30%;
+}
+.sm .bn b {
+  font-size: 30px;
+  letter-spacing: 0.12em;
+}
+.sm .bn span {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+.short .bn b {
+  font-size: 24px;
+}
+/* dokunmatik düğmeler: telefonda daha küçük */
+.sm #tDash {
+  width: 68px;
+  height: 68px;
+  font-size: 24px;
+}
+.sm #tAct {
+  width: 54px;
+  height: 54px;
+  font-size: 20px;
+  bottom: calc(max(26px, env(safe-area-inset-bottom)) + 84px);
+}
+
+/* Özel eşya yuvası (envanterden ayrı, satılamaz) */
+#relicRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #ffffff22;
+}
+#relicRow small {
+  color: #e0b040;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#relicRow .slot.relic {
+  width: 44px;
+  flex: none;
+  border: 2px dashed #e0b04066;
+}
+#relicRow .slot.relic.has {
+  border: 2px solid #ffb020;
+  box-shadow: 0 0 10px #ffb02066 inset;
+  color: #ffd0a0;
+}
+#relicRow .rgl {
+  font-size: 22px;
+}
+#relicRow .rnm {
+  color: #ffb020;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.sm #relicRow .slot.relic {
+  width: 34px;
 }

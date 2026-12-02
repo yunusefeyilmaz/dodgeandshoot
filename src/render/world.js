@@ -8,6 +8,7 @@ import { drawIcon } from '../ui/pixelIcons.js';
 import { drawPoiSprite, drawCoin, drawItemDrop, drawPillar } from './props.js';
 import { decorIsTiled } from './decor.js';
 import { drawZoneObjective } from './telegraphs.js';
+import { drawShockwave } from './bossFx.js';
 
 // Zemin ızgarası + harita sınırı
 export function drawGround(th) {
@@ -72,18 +73,7 @@ export function drawPickups() {
 
 // Arena: şok dalgaları, mayınlar, sütunlar
 export function drawArenaObjects() {
-  for (const w of state.arena.waves) {
-    g.globalAlpha = 0.55;
-    g.strokeStyle = w.col;
-    g.lineWidth = w.w;
-    circle(w.x, w.y, w.r);
-    g.stroke();
-    g.globalAlpha = 1;
-    g.strokeStyle = '#fff8';
-    g.lineWidth = 3;
-    circle(w.x, w.y, w.r);
-    g.stroke();
-  }
+  for (const w of state.arena.waves) drawShockwave(w);
   for (const m of state.arena.mines || []) {
     const bl = Math.sin(performance.now() / 160 + m.x) > 0;
     g.fillStyle = '#2a1010';
