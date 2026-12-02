@@ -8,6 +8,8 @@ import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
 import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
 import { drawScythe, drawOrb, scytheKind } from './pixelArt.js';
+import { drawObstacle, obstacleTop } from './obstacles.js';
+import { meta } from '../core/save.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -218,10 +220,72 @@ export function drawEntities(p) {
         e.y > v.y + v.h + 90)
     )
       continue; // ekran dışı düşman çizilmez
-    visible.push(e);
+    if (e !== p) visible.push(e); // oyuncu en son çizilir (kalabalıkta kaybolmasın)
   }
+  for (const o of state.obstacles) {
+    if (o.x < v.x - 120 || o.x > v.x + v.w + 120 || o.y < v.y - 30 || o.y - obstacleTop(o) > v.y + v.h) continue;
+    o.obst = true;
+    o.r = 0;
+    visible.push(o);
+  } // engeller varlıklarla y'ye göre sıralanır (ağacın arkasındaki düşman ağacın arkasında kalır)
   visible.sort((a, b) => a.y + a.r - (b.y + b.r));
-  for (const e of visible) drawEntity(e, p);
+  if (p && !p.under && p.hp > 0) drawPlayerMark(p);
+  for (const e of visible) e.obst ? drawObstacle(e, p) : drawEntity(e, p);
+  if (p && !p.under) drawEntity(p, p);
+}
+
+// Oyuncu işareti: ayak altında dönen parlak halka + yönü gösteren çentikler. Kalabalıkta oyuncu hemen bulunur.
+function drawPlayerMark(p) {
+  const now = performance.now() / 1000,
+    rx = p.r * 2.2,
+    ry = p.r * 0.95,
+    cy = p.y + p.r * 0.8;
+  g.save();
+  g.globalAlpha = 0.9;
+  g.strokeStyle = '#000';
+  g.lineWidth = 5.5;
+  g.beginPath();
+  g.ellipse(p.x, cy, rx, ry, 0, 0, 7);
+  g.stroke(); // koyu alt çizgi: kalabalıkta da halka seçilir
+  g.strokeStyle = '#5ff2ff';
+  g.lineWidth = 2.5;
+  g.setLineDash([7, 5]);
+  g.lineDashOffset = -now * 18;
+  g.beginPath();
+  g.ellipse(p.x, cy, rx, ry, 0, 0, 7);
+  g.stroke();
+  g.setLineDash([]);
+  g.globalAlpha = 0.18 + 0.08 * Math.sin(now * 4);
+  g.fillStyle = '#5ff2ff';
+  g.beginPath();
+  g.ellipse(p.x, cy, rx, ry, 0, 0, 7);
+  g.fill();
+  g.restore();
+}
+
+// Oyuncunun adı (başının üstünde). Boss isimleriyle aynı katmanda, varlıkların üstünde çizilir.
+export function drawPlayerName() {
+  const p = state.player,
+    name = meta.name;
+  if (!p || !name || p.under || p.hp <= 0) return;
+  const y = p.y - p.r - 30;
+  g.textAlign = 'center';
+  g.font = 'bold 14px ' + UI_FONT;
+  const tw = g.measureText(name).width;
+  g.fillStyle = '#000a';
+  g.fillRect(p.x - tw / 2 - 5, y - 13, tw + 10, 17); // koyu zemin: hasar yazıları arasında okunur
+  g.lineWidth = 4;
+  g.strokeStyle = '#000c';
+  g.strokeText(name, p.x, y);
+  g.fillStyle = '#5ff2ff';
+  g.fillText(name, p.x, y);
+  g.fillStyle = '#5ff2ff';
+  g.beginPath();
+  g.moveTo(p.x - 5, y + 5);
+  g.lineTo(p.x + 5, y + 5);
+  g.lineTo(p.x, y + 10);
+  g.fill(); // küçük aşağı ok
+  g.textAlign = 'left';
 }
 
 // Dönen silahlar: büyü yörüngesi (asa ağacı, type 'magic') küre, diğerleri tırpan olarak çizilir.

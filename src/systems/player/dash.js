@@ -1,5 +1,5 @@
 import { charDash } from './characters.js';
-import { state } from '../../core/state.js';
+import { state, W, H } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { meta } from '../../core/save.js';
 import { sfx } from '../../core/audio.js';
@@ -62,8 +62,8 @@ export function updateDash(dt) {
     p.dashV = null;
     return;
   } // bozuk dash verisi (NaN) koruması
-  p.x = Math.min(3200, Math.max(0, p.x + v.dx * 900 * dt));
-  p.y = Math.min(2400, Math.max(0, p.y + v.dy * 900 * dt));
+  p.x = Math.min(W, Math.max(0, p.x + v.dx * 900 * dt));
+  p.y = Math.min(H, Math.max(0, p.y + v.dy * 900 * dt));
   v.t -= dt;
   if (Math.random() < 0.8 * (state.dt || 1 / 60) * 60)
     burst(p.x, p.y, '#5cc8ff', 1, 20, 0.25);

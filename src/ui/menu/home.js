@@ -22,6 +22,7 @@ import { guideScreen } from './guide.js';
 import { achScreen } from './achievements.js';
 import { statScreen } from './stats.js';
 import { settingsScreen } from './settings.js';
+import { nameScreen } from './name.js';
 
 export function mainScreen() {
   const a = acc(),
@@ -49,11 +50,14 @@ export function mainScreen() {
         ${act.length ? '<div class="rk-act"><small>AKTİF BONUSLAR</small><span>' + act.join(' · ') + '</span></div>' : ''}
         <div class="rk-res"><span title="Ruh: karakter açar">👻 <b>${meta.souls || 0}</b></span><span title="Boss Puanı: silah ağacı">🏆 <b>${points()}</b></span><span title="Yıldız Puanı: yıldız yetenekleri">⭐ <b>${starPoints()}</b></span></div></aside></div>
     <div class="dim tipline">${tipOf((Math.random() * 99) | 0)}</div>
-    <div class="mfoot"><button id="mMute"></button><button id="mWipe">Kaydı sil</button><button id="mLang"></button></div></div>`;
+    <div class="mfoot"><button id="mName">👤 <span class="nmv"></span></button><button id="mMute"></button><button id="mWipe">Kaydı sil</button><button id="mLang"></button></div></div>`;
   const mute = () =>
     ($('mMute').textContent =
       'Ses: ' + (meta.settings.mute ? 'kapalı' : 'açık') + ' (M)');
   mute();
+  M.querySelector('.nmv').textContent = meta.name || '';
+  $('mName').onclick = () => go(() => nameScreen(mainScreen));
+  hov($('mName'), 'Adını değiştir (oyunda karakterinin üstünde görünür)');
   $('mPlay').onclick = () => go(weaponScreen);
   $('mChars').onclick = () => go(charsScreen);
   $('mStars').onclick = () => go(starsScreen);

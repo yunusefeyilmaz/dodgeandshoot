@@ -1,4 +1,5 @@
 import { state, toast, rnd, W, H } from '../../core/state.js';
+import { freeSpot } from './obstacles.js';
 import { stat } from '../../core/stats.js';
 import { addPart } from '../../core/entity.js';
 import { RARITIES, weightsFor, rarityBoost } from '../../core/rarity.js';
@@ -324,10 +325,11 @@ export function spawnPoi(type, at) {
       y = p.y + Math.sin(a) * r;
       if (x > 120 && x < W - 120 && y > 120 && y < H - 120) break;
     }
+  const spot = freeSpot(Math.min(W - 100, Math.max(100, x)), Math.min(H - 100, Math.max(100, y)), 50); // engelin üstüne düşmesin
   const q = {
     type,
-    x: Math.min(W - 100, Math.max(100, x)),
-    y: Math.min(H - 100, Math.max(100, y)),
+    x: Math.min(W - 100, Math.max(100, spot.x)),
+    y: Math.min(H - 100, Math.max(100, spot.y)),
     wave: state.wave.n,
     glyph: d.glyph,
     col: d.col,

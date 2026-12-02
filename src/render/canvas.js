@@ -1,5 +1,5 @@
 // Tuval/context kurulumu, yeniden boyutlandırma, ölçek, yakınlaştırma ve kamera.
-import { state, W, H } from '../core/state.js';
+import { state } from '../core/state.js';
 
 export const cv = document.getElementById('c');
 export const v = state.view;
@@ -32,10 +32,10 @@ export function resetTransform() {
   g.setTransform(k, 0, 0, k, 0, 0);
 }
 
-// Kamera: oyuncuyu ortalar, harita sınırlarında durur.
+// Kamera: oyuncuyu HER ZAMAN ortalar (harita köşesinde de). Sınırın dışı haritaya özel manzarayla dolar (decor.js).
 export function updateCamera(p) {
-  v.x = Math.max(0, Math.min(W - v.w, p.x - v.w / 2));
-  v.y = Math.max(0, Math.min(H - v.h, p.y - v.h / 2));
+  v.x = p.x - v.w / 2;
+  v.y = p.y - v.h / 2;
 }
 
 // Tuvale yazılan metinler (hasar sayıları, isimler) arayüzle aynı piksel fontu kullanır (index.html yükler).

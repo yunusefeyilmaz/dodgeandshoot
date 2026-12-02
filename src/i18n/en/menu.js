@@ -6,6 +6,14 @@ export const MENU = {
   Başarılar: 'Achievements',
   İstatistikler: 'Statistics',
   'Kaydı sil': 'Delete save',
+  // oyuncu adı ekranı
+  'Hoş geldin, savaşçı!': 'Welcome, warrior!',
+  'Adını değiştir (oyunda karakterinin üstünde görünür)': 'Change your name (shown above your character in game)',
+  'Adını değiştir': 'Change your name',
+  'Başlamadan önce adını yaz. Oyunda karakterinin üstünde görünecek.': 'Enter your name before you start. It will be shown above your character in game.',
+  'Yeni adın oyunda karakterinin üstünde görünecek.': 'Your new name will be shown above your character in game.',
+  'Bir ad yazmalısın.': 'You need to enter a name.',
+  'Devam ▶': 'Continue ▶',
   Ses: 'Sound',
   açık: 'unlocked', // "12 / 40 açık" (başarım sayacı); ses durumu aşağıdaki tam anahtarlarla çevrilir
   kapalı: 'off',

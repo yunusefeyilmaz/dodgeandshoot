@@ -12,7 +12,7 @@ import {
   drawBeamLines,
   drawDamageTexts,
 } from './fx.js';
-import { drawEntities, drawOrbits, drawBossNames } from './entities.js';
+import { drawEntities, drawOrbits, drawBossNames, drawPlayerName } from './entities.js';
 import { loadSprites, drawGhosts } from './sprites.js';
 import { loadVfx, drawVfx, endProjFrame } from './vfx.js';
 import {
@@ -79,6 +79,7 @@ export function render() {
   drawVfx('over'); // vuruş kıvılcımları, mermi çarpmaları
   drawBossNames();
   drawDamageTexts();
+  drawPlayerName(); // en üstte: hasar yazıları oyuncunun adını örtmesin
   g.restore();
 
   drawVignette(p);

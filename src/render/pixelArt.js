@@ -17,7 +17,7 @@ export function tones(col) {
 }
 
 // w x h piksel; fn(x, y) → renk [r,g,b] ya da null. Ardından boş piksellere 4-komşu kontur eklenir.
-function bake(w, h, fn, outline = true) {
+export function bake(w, h, fn, outline = true) {
   const c = document.createElement('canvas');
   c.width = w + 2;
   c.height = h + 2;
