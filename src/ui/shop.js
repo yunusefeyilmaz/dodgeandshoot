@@ -14,6 +14,7 @@ import {
 import { petNodes } from '../systems/player/pets.js';
 import { sfx } from '../core/audio.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
+import { helpBtn } from './tutorial.js';
 import { renderTree } from './tree.js';
 import { previewParts, statGlyph } from './icons.js';
 import { powerRating, fmtPower } from '../systems/meta/progress.js';
@@ -199,7 +200,7 @@ export function openShop() {
   };
   const ctl = document.createElement('div');
   ctl.className = 'c2-ctl';
-  ctl.append(btn('✕ Kapat <kbd>B</kbd>', hideOverlay));
+  ctl.append(btn('✕ Kapat <kbd>B</kbd>', hideOverlay), helpBtn('shop', 'tutq inl'));
   showOverlay('YÜKSELTMELER', [tabs, lay, ctl], 'shop', '');
   draw();
 }

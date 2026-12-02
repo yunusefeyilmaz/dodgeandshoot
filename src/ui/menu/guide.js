@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, go, back } from './helpers.js';
 import { menuState } from './menuState.js';
 import { guideList, tipOf } from '../../data/tips.js';
@@ -17,4 +18,5 @@ export function guideScreen() {
           guideScreen();
         })),
   );
+  pageTour('p_guide');
 }

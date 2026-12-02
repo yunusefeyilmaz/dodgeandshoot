@@ -200,30 +200,53 @@ state.spawnAt = (id, x, y, elite) =>
     !!elite,
   );
 
-// UYARLANABİLİR ZORLUK — yalnız YARDIM: tur çok uzun sürerse / oyuncu çok hasar alırsa düşmanlar biraz zayıflar;
-// oyuncu toparlanınca (hızlı tur, az hasar) çarpanlar 1'e geri döner. Üst sınır 1 (BAL.adaptMax/adaptDmgMax):
-// güçlü dizilim cezalandırılmaz, oyuncu güçlendiğini hisseder. Boss turları ve ilk turlar sayılmaz.
+// UYARLANABİLİR ZORLUK — iki yönlü, yumuşak (ayarlar: data/balance.js adapt*).
+// Ölçüt: TEK ATMA ORANI (tek hasar anında ölen sıradan düşmanların payı). Hedef ilerledikçe düşer:
+// erken turlarda çoğu düşmanı tek atmak normal, geç oyunda daha az. Oran hedefin üstündeyse düşman canı
+// tur başına en çok %5 artar, altındaysa en çok %6 azalır; oran turlar arası yumuşatılır (EMA), tavan turla yavaş yükselir.
+// Tur çok uzun sürerse ya da oyuncu çok hasar alırsa zorluk ASLA artmaz (yardım önceliklidir).
+// Boss yenilince 2 tur zorluk artmaz: oyuncu boss sonrası güçlenmesini hisseder. Sürü turlarında tek atma oranı sayılmaz.
 export const adaptTarget = (n) =>
   Math.min(BAL.adaptTargetMax, BAL.adaptTarget0 + n * BAL.adaptTargetPerWave);
+export const oneShotTarget = (n) =>
+  Math.max(BAL.adaptOneShotMin, BAL.adaptOneShot0 - BAL.adaptOneShotPerWave * Math.max(0, n - BAL.adaptFrom));
+export const adaptCap = (n) => Math.min(BAL.adaptMax, 1 + BAL.adaptCapPerWave * Math.max(0, n - BAL.adaptFrom));
+export const adaptDmgCap = (n) => Math.min(BAL.adaptDmgMax, 1 + BAL.adaptDmgCapPerWave * Math.max(0, n - 10));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export function adaptWave(w) {
-  if (isBossWave(w.n) || w.n < BAL.adaptFrom || state.mode !== 'run') return;
+  if (state.mode !== 'run') return;
+  if (isBossWave(w.n)) {
+    state.adaptHold = BAL.adaptHold; // boss sonrası nefes
+    return;
+  }
+  if (w.n < BAL.adaptFrom) return;
   const dur = (state.clock || 0) - (w.t0 || 0),
     tg = adaptTarget(w.n),
-    a = state.adapt || 1;
-  if (dur < tg * 0.55)
-    state.adapt = Math.min(BAL.adaptMax, a * BAL.adaptUp * BAL.adaptUp);
-  else if (dur < tg * 0.8)
-    state.adapt = Math.min(BAL.adaptMax, a * BAL.adaptUp);
-  else if (dur > tg * 1.5)
-    state.adapt = Math.max(BAL.adaptMin, a * BAL.adaptDown); // çok hızlı bitiş: iki kat hızlı tırman
-  const mh = Math.max(1, stat(state.player, 'maxHp')),
+    mh = Math.max(1, stat(state.player, 'maxHp')),
     hr = (state.waveHurt || 0) / mh,
-    d = state.adaptD || 1; // 2. kontrolcü: oyuncu neredeyse hasar almıyorsa düşman hasarı artar, aşırı hasar alıyorsa azalır
-  if (hr < BAL.adaptHurtLow && dur < tg * 1.3)
-    state.adaptD = Math.min(BAL.adaptDmgMax, d * BAL.adaptDmgUp);
-  else if (hr > BAL.adaptHurtHigh)
-    state.adaptD = Math.max(BAL.adaptDmgMin, d * BAL.adaptDmgDown);
-  state.adaptLast = { n: w.n, dur, tg, hr };
+    kills = state.waveKillsA || 0,
+    hold = (state.adaptHold || 0) > 0;
+  // 1) tek atma oranı (sürü turları ve az öldürmeli turlar ölçülmez)
+  let step = 0,
+    r = null;
+  if (!isSwarmWave(w.n) && kills >= 8) {
+    r = (state.waveOne || 0) / kills;
+    state.adaptR = state.adaptR == null ? r : state.adaptR * 0.6 + r * 0.4;
+    step = clamp((state.adaptR - oneShotTarget(w.n)) * BAL.adaptGain, -BAL.adaptStepDown, BAL.adaptStepUp);
+  }
+  // 2) yardım önceliği: uzun tur / ağır hasar → artmaz, gerekirse azalır
+  if (dur > tg * 1.5) step = Math.min(step, -BAL.adaptStepDown);
+  else if (dur > tg * 1.2) step = Math.min(step, 0);
+  if (hr > BAL.adaptHurtHigh) step = Math.min(step, -0.03);
+  if (hold) step = Math.min(step, 0);
+  state.adapt = clamp((state.adapt || 1) * (1 + step), BAL.adaptMin, Math.max(1, adaptCap(w.n)));
+  // 3) düşman hasarı: neredeyse hiç hasar almıyorsan yavaşça artar, çok alıyorsan azalır
+  const d = state.adaptD || 1;
+  if (hr < BAL.adaptHurtLow && dur < tg * 1.3 && !hold)
+    state.adaptD = Math.min(Math.max(1, adaptDmgCap(w.n)), d * BAL.adaptDmgUp);
+  else if (hr > BAL.adaptHurtHigh) state.adaptD = Math.max(BAL.adaptDmgMin, d * BAL.adaptDmgDown);
+  if (hold) state.adaptHold--;
+  state.adaptLast = { n: w.n, dur, tg, hr, r, ema: state.adaptR, target: oneShotTarget(w.n), step };
 }
 export function startWave() {
   const w = state.wave;
@@ -233,6 +256,8 @@ export function startWave() {
   w.timer = 0;
   w.t0 = state.clock || 0;
   state.waveHurt = 0;
+  state.waveKillsA = 0; // uyarlanabilir zorluk: bu turda ölen sıradan düşman / tek vuruşta ölen
+  state.waveOne = 0;
   w.bossPending = isBossWave(w.n);
   w.swarmPending = isSwarmWave(w.n);
   w.miniPending =

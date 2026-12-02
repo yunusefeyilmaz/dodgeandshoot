@@ -11,6 +11,8 @@ import { settingsScreen } from '../menu/settings.js';
 import { setTip, tipOn } from '../tooltip.js';
 import { $, panels, open, anyOpen } from './dom.js';
 import { hudState } from './hudState.js';
+import { runTour, helpBtn } from '../tutorial.js';
+import { hudRevealed, featureTour } from '../tutorialHooks.js';
 
 export function toggleQuests() {
   meta.settings.questsClosed = !meta.settings.questsClosed;
@@ -55,6 +57,10 @@ export function openPause() {
     [
       b('▶ Devam', hideOverlay),
       b('⚙️ Ayarlar', openIngameSettings),
+      b('📖 Öğretici', () => {
+        hideOverlay();
+        runTour('run', { force: true });
+      }),
       b('Ana menüye dön', () => {
         hideOverlay();
         leaveRun();
@@ -79,9 +85,13 @@ function closeIngameSettings() {
   openPause();
 }
 function toggle(p) {
+  if (!hudRevealed(p)) return; // kademeli açılış: henüz belirmemiş menü
   if (p === 'shop') {
     if (overlayKind() === 'shop') hideOverlay();
-    else if (!overlayKind() && state.weapon) openShop();
+    else if (!overlayKind() && state.weapon) {
+      openShop();
+      featureTour('shop');
+    }
     return;
   }
   if (p === 'menu') {
@@ -90,9 +100,12 @@ function toggle(p) {
     return;
   }
   panels[p].style.display = open(p) ? 'none' : 'block';
+  if (open(p)) featureTour(p);
 }
 export function initHud() {
   $('startBtn').onclick = startWave;
+  $('hHelp').onclick = () => state.mode === 'run' && runTour('run', { force: true, now: !overlayKind() });
+  for (const [pid, id] of [['invP', 'inv'], ['clsP', 'cls'], ['petP', 'pet']]) $(pid).querySelector('h4').appendChild(helpBtn(id));
   hudState.shopBtn = document.querySelector('[data-p=shop]');
   $('auto').onchange = (e) => (state.wave.auto = e.target.checked);
   document
@@ -131,10 +144,11 @@ export function initHud() {
     cls: ['Sınıflar (K)', 'Sınıf yuvaların, kombolar. Sınıfı bırakabilirsin.'],
     pet: ['Yoldaşlar (P)', 'Yoldaşlarını ve yeteneklerini yönet, bırak.'],
     shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından nitelik al.'],
+    hHelp: ['Öğretici', 'Arayüz anlatımını yeniden göster.'],
     menu: ['Menü (Esc)', 'Oyunu duraklatır: ayarlar, dil, ses ve ana menüye dönüş.'],
   };
   for (const k in BUTTON_TIPS)
-    tipOn(document.querySelector('[data-p=' + k + ']'), tipHtml(...BUTTON_TIPS[k]));
+    tipOn(document.querySelector(k === 'hHelp' ? '#hHelp' : '[data-p=' + k + ']'), tipHtml(...BUTTON_TIPS[k]));
   $('statGrid').onmouseover = (e) => {
     const k = e.target.dataset && e.target.dataset.k;
     setTip(

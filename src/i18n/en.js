@@ -34,6 +34,7 @@ import {
 } from './en/settings.js';
 import { STATS, STAT_LABELS, STAT_DESCS, STAT_FRAGMENTS } from './en/stats.js';
 import { UI, RARITY, SUMMARY } from './en/ui.js';
+import { TUTORIAL } from './en/tutorial.js';
 
 export const EN = {};
 Object.assign(
@@ -83,4 +84,5 @@ Object.assign(
   PAUSE,
   PICKUPS,
   THREAT,
+  TUTORIAL,
 );

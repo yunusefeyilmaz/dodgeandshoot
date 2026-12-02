@@ -27,6 +27,10 @@ export function startRun(id, opts = {}) {
   state.adapt = 1;
   state.adaptD = 1;
   state.adaptLast = null;
+  state.adaptR = null;
+  state.adaptHold = 0;
+  state.waveKillsA = 0;
+  state.waveOne = 0;
   state.waveHurt = 0;
   state.charId = isCharUnlocked(opts.char) ? opts.char : 'warrior';
   applyChar(state.player, state.charId);

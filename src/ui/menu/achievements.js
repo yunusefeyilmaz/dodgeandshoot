@@ -1,3 +1,4 @@
+import { pageTour } from '../tutorial.js';
 import { M, $, hov, go, back } from './helpers.js';
 import { menuState } from './menuState.js';
 import { meta } from '../../core/save.js';
@@ -120,4 +121,5 @@ export function achScreen() {
           : '<b>Kilitli</b><div class="dim">Oyun içinde keşfet</div>',
     );
   });
+  pageTour('p_ach');
 }

@@ -65,7 +65,7 @@ export function saveRun() {
     auto: state.wave.auto,
     s: {
       coins: state.coins, xp: state.xp, level: state.level, kills: state.kills, rerolls: state.rerolls,
-      banishes: state.banishes, adapt: state.adapt, adaptD: state.adaptD, revive: state.revive, paid: state.paid,
+      banishes: state.banishes, adapt: state.adapt, adaptD: state.adaptD, adaptR: state.adaptR, adaptHold: state.adaptHold, revive: state.revive, paid: state.paid,
       runTime: state.runTime, bossKillsRun: state.bossKillsRun, hitsTaken: state.hitsTaken, won: state.won,
       petSlots: state.petSlots, petSkillSlots: state.petSkillSlots, classSlots: state.classSlots,
       bestPower: state.bestPower, goalSouls: state.goalSouls, goalXp: state.goalXp, bestStreakRun: state.bestStreakRun,

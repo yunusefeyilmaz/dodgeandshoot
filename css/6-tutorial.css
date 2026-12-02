@@ -1,0 +1,434 @@
+/* =====================================================================
+   ÖĞRETİCİ (src/ui/tutorial.js): karartma + hedefe ışık + konuşma kutusu,
+   kademeli HUD düğmeleri, "?" düğmeleri, animasyonlu demo sahnesi.
+   ===================================================================== */
+#tut {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* #ov, .ovopen #toast (60) ve menünün üstünde */
+  display: none;
+  pointer-events: auto; /* anlatım açıkken arkaya tıklanmaz */
+}
+#tut.dim {
+  background: #05030ab8;
+}
+.tut-hole {
+  position: absolute;
+  border: 2px solid var(--gold, #f0c869);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 9999px #05030ab8,
+    0 0 18px #f0c869aa,
+    inset 0 0 12px #f0c86955;
+  pointer-events: none;
+  transition:
+    left 0.25s,
+    top 0.25s,
+    width 0.25s,
+    height 0.25s;
+  animation: tutGlow 1.4s ease-in-out infinite;
+}
+@keyframes tutGlow {
+  50% {
+    border-color: #fff4c8;
+    box-shadow:
+      0 0 0 9999px #05030ab8,
+      0 0 28px #f0c869,
+      inset 0 0 16px #f0c86988;
+  }
+}
+.tut-box {
+  position: absolute;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 12px 14px 10px;
+  background: linear-gradient(#1d1628f5, #100c16f5);
+  border: 2px solid var(--gold, #f0c869);
+  border-radius: 10px;
+  box-shadow:
+    0 8px 28px #000c,
+    inset 0 1px 0 #ffffff1a;
+  color: #eee6d4;
+  text-shadow: none;
+  animation: tutIn 0.2s ease-out;
+}
+.tut-box.wide {
+  width: 372px;
+}
+@keyframes tutIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.tut-n {
+  float: right;
+  font-size: 11px;
+  color: var(--dim, #9a90a8);
+  letter-spacing: 0.1em;
+}
+.tut-box h5 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--gold, #f0c869);
+  letter-spacing: 0.04em;
+}
+.tut-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tut-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 9px;
+  font-size: 12px;
+}
+.tut-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tut-keys kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--gold, #f0c869);
+  border-radius: 4px;
+  background: #000a;
+  color: var(--gold, #f0c869);
+  font-size: 11px;
+}
+.tut-keys i {
+  font-style: normal;
+  color: var(--dim, #9a90a8);
+}
+.tut-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+}
+.tut-btns span {
+  flex: 1;
+}
+.tut-btns button {
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.tut-btns .tut-skip {
+  background: none;
+  border-color: transparent;
+  color: var(--dim, #9a90a8);
+  padding-left: 2px;
+}
+.tut-btns .tut-skip:hover {
+  color: #fff;
+}
+
+/* ——— "?" düğmeleri: menü başlıkları, oyun içi paneller, mağaza ——— */
+.tutq {
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  flex: none;
+}
+.mhead .tutq {
+  margin-left: 8px;
+}
+.mhead .sub + .tutq,
+.mhead .rchips + .tutq {
+  margin-left: 4px;
+}
+.mfoot .tutq {
+  vertical-align: middle;
+}
+.panel h4 .tutq {
+  float: right;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  margin: -2px 0 0 6px;
+}
+.c2-ctl button.tutq.inl {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* ——— kademeli HUD: henüz açılmamış menü gizli, yeni açılan parlar ——— */
+#tr button.tut-hide {
+  display: none;
+}
+#tr button.tut-new {
+  border-color: #fff4c8;
+  animation: tutNew 0.9s ease-in-out infinite;
+}
+#tr button.tut-new::after {
+  content: '!';
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff5a3a;
+  color: #fff;
+  font: 700 11px/16px var(--pixel, sans-serif);
+  text-align: center;
+  box-shadow: 0 0 6px #ff5a3a;
+}
+@keyframes tutNew {
+  50% {
+    box-shadow:
+      0 0 0 2px #f0c869,
+      0 0 22px 6px #f0c869cc;
+    transform: translateY(-2px);
+  }
+}
+
+/* ——— Sefere Çık: henüz keşfedilmemiş karakter ——— */
+.pick.myst {
+  filter: grayscale(1) brightness(0.75);
+  cursor: help;
+}
+
+/* ——— animasyonlu demo sahnesi (tutorialDemo.js): 6 sn döngü ——— */
+.tdemo {
+  position: relative;
+  height: 128px;
+  margin: 10px 0 2px;
+  background:
+    radial-gradient(circle at 20% 20%, #ffffff08, transparent 60%),
+    #0b0912;
+  border: 1px solid #3a2f4a;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.ds-row {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  gap: 6px;
+}
+.ds {
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  border: 2px solid #3a2f4a;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-style: normal;
+  background: #15111d;
+}
+.ds .pxi {
+  font-size: 24px;
+}
+.ds.t {
+  border-color: var(--c);
+  animation: dsSel 6s infinite;
+}
+@keyframes dsSel {
+  0%,
+  19% {
+    box-shadow: none;
+    opacity: 1;
+  }
+  22%,
+  66% {
+    box-shadow: 0 0 12px var(--c);
+    background: #2a2236;
+    opacity: 1;
+  }
+  72%,
+  94% {
+    opacity: 0.12;
+    box-shadow: none;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.tdemo.shop .ds.t {
+  animation-name: dsBuy;
+}
+@keyframes dsBuy {
+  0%,
+  63% {
+    box-shadow: none;
+  }
+  66%,
+  94% {
+    box-shadow: 0 0 16px var(--c);
+    background: #3a3010;
+  }
+}
+.dtip {
+  position: absolute;
+  left: 12px;
+  top: 56px;
+  max-width: 190px;
+  padding: 5px 8px;
+  border: 1px solid var(--c);
+  border-radius: 6px;
+  background: #000d;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  opacity: 0;
+  animation: dtip 6s infinite;
+}
+.dtip b {
+  color: var(--c);
+}
+.dtip small {
+  color: var(--dim, #9a90a8);
+  font-size: 11px;
+}
+@keyframes dtip {
+  0%,
+  13% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  17%,
+  52% {
+    opacity: 1;
+    transform: none;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+.dbtn {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  padding: 4px 10px;
+  border: 2px solid var(--c);
+  border-radius: 6px;
+  background: #1d1628;
+  white-space: nowrap;
+  opacity: 0;
+  animation: dbtn 6s infinite;
+}
+@keyframes dbtn {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  26%,
+  62% {
+    opacity: 1;
+    transform: none;
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.9);
+    filter: brightness(1.8);
+  }
+  69%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+.dres {
+  position: absolute;
+  right: 16px;
+  bottom: 46px;
+  font-weight: 700;
+  color: var(--gold, #f0c869);
+  text-shadow: 0 1px 0 #000;
+  opacity: 0;
+  animation: dres 6s infinite;
+}
+@keyframes dres {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  71% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+/* imleç: ok ucu (left/top) hedefe gelir */
+.tcur {
+  position: absolute;
+  width: 14px;
+  height: 20px;
+  background: #fff;
+  clip-path: polygon(0 0, 0 100%, 30% 74%, 52% 100%, 68% 92%, 46% 66%, 84% 66%);
+  filter: drop-shadow(1px 1px 0 #000);
+  transform-origin: 0 0;
+  animation: tcur 6s infinite;
+}
+@keyframes tcur {
+  0% {
+    left: 88%;
+    top: 112px;
+  }
+  15% {
+    left: 30px;
+    top: 30px;
+    transform: none;
+  }
+  19% {
+    transform: scale(0.75);
+  }
+  22% {
+    left: 30px;
+    top: 30px;
+    transform: none;
+  }
+  46% {
+    left: 30px;
+    top: 30px;
+  }
+  60% {
+    left: calc(100% - 46px);
+    top: 102px;
+    transform: none;
+  }
+  64% {
+    transform: scale(0.75);
+  }
+  67%,
+  100% {
+    left: calc(100% - 46px);
+    top: 102px;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdemo *,
+  .tut-hole,
+  #tr button.tut-new {
+    animation-duration: 12s;
+  }
+}
