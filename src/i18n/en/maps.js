@@ -24,9 +24,31 @@ export const MAPS = {
 export const MAP_OBJECTS = {
   // — harita nesneleri / hedefler —
   'Sunak sessiz kaldı...': 'The altar stayed silent...',
-  "Canının %30'unu feda et → rastgele Nadir+ kart":
-    'Sacrifice 30% of your health → a random Rare+ card',
-  "Altınlarının %40'ını feda et → +3 luck":
+  // sunak anlaşmaları: kartta bedel ve ödül ayrı satırlarda gösterilir
+  "Canının %30'unu feda et": 'Sacrifice 30% of your health',
+  'Rastgele Nadir+ kart': 'A random Rare+ card',
+  "Altınlarının %40'ını feda et": 'Sacrifice 40% of your gold',
+  'Sonraki 3 tur düşman canı +%25': 'Enemy health +25% for the next 3 waves',
+  'Kalıcı +%15 hasar': 'Permanent +15% damage',
+  'Maksimum can -%20': 'Max health -20%',
+  'Saldırı hızı +%12, hareket hızı +%10': 'Attack speed +12%, move speed +10%',
+  'Kanla mühürlenen bir anlaşma seç — ya da hiçbir şey vermeden git.':
+    'Choose a pact sealed in blood — or walk away with nothing.',
+  Bedel: 'Cost',
+  Ödül: 'Reward',
+  Reddet: 'Refuse',
+  Satıldı: 'Sold',
+  'Can iksiri': 'Health potion',
+  "Canın %50'si yenilenir": 'Restores 50% of your health',
+  'Stoğu yenile': 'Refresh stock',
+  'Yeni eşyalar getirir': 'Brings new items',
+  'Lanetli sandık': 'Cursed chest',
+  'Ödül sandığı': 'Reward chest',
+  'Portal ödülü': 'Portal reward',
+  'Sandık açılıyor…': 'Opening the chest…',
+  'Bölge savunuldu!': 'Zone defended!',
+  'Lanetli eşya!': 'Cursed item!',
+  "Altınlarının %40'ını feda et → +3 Şans":
     'Sacrifice 40% of your gold → +3 luck',
   'Sonraki 3 tur düşman canı +%25 → kalıcı +%15 hasar':
     'Next 3 waves enemy health +25% → permanent +15% damage',

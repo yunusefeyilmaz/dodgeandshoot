@@ -10,8 +10,8 @@ export function addItem(def) {
   inst.part = def.build(inst);
   state.inventory[i] = inst;
   addPart(state.player, inst.part);
-  toast('Item: ' + def.name);
-  discover('items', def.id, def.name, 'Item');
+  toast('Eşya: ' + def.name);
+  discover('items', def.id, def.name, 'Eşya');
   return true;
 }
 export function sellItem(i) {

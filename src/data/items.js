@@ -97,7 +97,7 @@ export const ITEMS = [
     'crown',
     'Kumarbaz Tacı',
     'mythic',
-    'Aldıktan sonra her öldürme +0.015 luck artırır (en fazla +15).',
+    'Aldıktan sonra her öldürme +0.015 Şans artırır (en fazla +15).',
     (i) => ({
       mods: [mod('luck', 6), dyn('luck', () => Math.min(15, i.kills * 0.015))],
       triggers: [track(i)],

@@ -68,6 +68,6 @@ export const ITEM_NAMES = {
 export const PICKUPS = {
   'Aldıktan sonra her öldürme kritik şansını +%0.02 artırır (en fazla +%12).':
     'After pickup, every kill increases crit chance by +0.02% (max +12%).',
-  'Aldıktan sonra her öldürme +0.015 luck artırır (en fazla +15).':
+  'Aldıktan sonra her öldürme +0.015 Şans artırır (en fazla +15).':
     'After pickup, every kill increases luck by +0.015 (max +15).',
 };

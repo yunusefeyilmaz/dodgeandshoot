@@ -112,7 +112,7 @@ export const CARD_DESCS = {
   'Yeni skill: Ateş Topu (Büyü Gücü ile güçlenir)': 'New skill: Fireball (scales with Ability Power)',
   'Yeni skill: Buz Patlaması, yavaşlatır (Büyü Gücü)': 'New skill: Frost Nova, slows (Ability Power)',
   'Ateş skilleri +%25': 'Fire skills +25%',
-  '+3 luck': '+3 luck',
+  '+3 Şans': '+3 luck',
   'Tüm mermiler +1 düşman deler': 'All projectiles pierce +1 enemy',
   'Alan skilleri ve kılıç +%10 geniş': 'Area skills and sword +10% wider',
   'Zehir/zincir/yavaşlatma/void +%10 güçlü':
@@ -145,7 +145,7 @@ export const CARD_DESCS = {
   'Yeni skill: rastgele alanlara meteor yağdırır (Büyü Gücü)': 'New skill: rains meteors on random areas (Ability Power)',
   'Zincir +%40, +1 mermi, hasar +%10': 'Chain +40%, +1 projectile, damage +10%',
   '+80 can, +1 can/sn, %5 genel can çalma': '+80 health, +1 health/s, 5% omnivamp',
-  '+8 luck, +%12 hasar': '+8 luck, +12% damage',
+  '+8 Şans, +%12 hasar': '+8 luck, +12% damage',
   '+1 pet slotu': '+1 pet slot',
   'Petlerin +1 skill slotu olur (rastgele bir skilline sahip olurlar)':
     'Pets get +1 skill slot (a random skill)',
@@ -197,7 +197,7 @@ export const CARD_DESCS = {
   'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12':
     'Attack speed +12%, move speed +20, ability haste +12',
   'Hasar +%12, +25 Saldırı Gücü, +25 Büyü Gücü': 'Damage +12%, +25 Attack Power, +25 Ability Power',
-  'Zehir +%30, +4 luck': 'Poison +30%, +4 luck',
+  'Zehir +%30, +4 Şans': 'Poison +30%, +4 luck',
   'Fırtına Kalbi': 'Storm Heart',
   'Kadim Kan': 'Ancient Blood',
   'Zırh Delici': 'Armor Piercer',
@@ -206,7 +206,7 @@ export const CARD_DESCS = {
 
 // Kadim / İlahi / Kozmik kartların açıklaması koddan üretilir (data/cards.js): k = 1..3
 for (let k = 1; k <= 3; k++)
-  CARD_DESCS['Hasar +%' + (4 + k * 4) + ', +' + 40 * k + ' can, +' + 2 * k + ' luck'] =
+  CARD_DESCS['Hasar +%' + (4 + k * 4) + ', +' + 40 * k + ' can, +' + 2 * k + ' Şans'] =
     'Damage +' + (4 + k * 4) + '%, +' + 40 * k + ' health, +' + 2 * k + ' luck';
 
 export const SYNERGIES = {
@@ -224,7 +224,7 @@ export const SYNERGIES = {
   'Arcane Ok': 'Arcane Arrow',
   'Oklar %35 zincir şimşek atar.': 'Arrows arc 35% chain lightning.',
   'Şanslı Atış': 'Lucky Shot',
-  'Ok kritik şansı +%10, +3 luck.': 'Arrow crit chance +10%, +3 luck.',
+  'Ok kritik şansı +%10, +3 Şans.': 'Arrow crit chance +10%, +3 luck.',
   'Çılgın Okçu': 'Frenzied Archer',
   'Yaya +1 ok.': '+1 arrow for the bow.',
   'Büyü Fırtınası': 'Spell Storm',
@@ -235,7 +235,7 @@ export const SYNERGIES = {
   'Sessiz Büyü': 'Silent Spell',
   'Asa kritik hasarı +%40.': 'Staff crit damage +40%.',
   'Kader Büyüsü': 'Fate Spell',
-  'Asa kritik şansı +%10, +3 luck.': 'Staff crit chance +10%, +3 luck.',
+  'Asa kritik şansı +%10, +3 Şans.': 'Staff crit chance +10%, +3 luck.',
   'Kalkan Büyüsü': 'Shield Spell',
   '+10 zırh, +10 büyü direnci, asa hızı +%10.':
     '+10 armor, +10 magic resist, staff speed +10%.',

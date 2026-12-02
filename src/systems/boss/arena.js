@@ -113,6 +113,7 @@ const MECH = {
           t: 1.2,
           team: 'e',
           follow: e,
+          anchor: e,
           onEnd: () => {
             for (let d = 60; d < 1400; d += 45)
               state.zones.push({

@@ -39,7 +39,7 @@ export function updateCamera(p) {
 }
 
 // Tuvale yazılan metinler (hasar sayıları, isimler) arayüzle aynı piksel fontu kullanır (index.html yükler).
-export const UI_FONT = '"Pixelify Sans", system-ui, sans-serif';
+export const UI_FONT = 'PxDigits, "Pixelify Sans", system-ui, sans-serif'; // PxDigits (5-pixel.css) yalnız rakamlar
 
 export const circle = (x, y, r) => {
   g.beginPath();

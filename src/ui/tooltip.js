@@ -49,6 +49,19 @@ const TAG_NAMES = {
   Fire: 'yalnızca ateş',
   Ice: 'yalnızca buz',
 };
+// kart çiplerinde kısa ad (· Silah)
+const TAG_SHORT = {
+  Weapon: 'Silah',
+  Sword: 'Kılıç',
+  Bow: 'Yay',
+  Staff: 'Asa',
+  Projectile: 'Mermi',
+  Area: 'Alan',
+  Fire: 'Ateş',
+  Ice: 'Buz',
+  Pet: 'Pet',
+};
+export const tagShort = (t) => TAG_SHORT[t] || (t.startsWith('ab_') ? 'Skill' : t);
 const tagName = (t) =>
   TAG_NAMES[t] || (t.startsWith('ab_') ? 'yalnızca bu skill' : t);
 

@@ -91,7 +91,7 @@ export const CLASSES = {
   gambler: {
     name: 'Kumarbaz',
     rarity: 'mythic',
-    desc: '+5 luck. Her öldürmede +0.015 luck (en fazla +15). Luck: drop, altın ve nadir kart şansı.',
+    desc: '+5 Şans. Her öldürmede +0.015 Şans (en fazla +15). Şans: drop, altın ve nadir kart şansı.',
     part: {
       mods: [
         { stat: 'luck', op: 'add', value: 5 },
@@ -189,7 +189,7 @@ export const SYNERGIES = {
   },
   'bow:gambler': {
     name: 'Şanslı Atış',
-    desc: 'Ok kritik şansı +%10, +3 luck.',
+    desc: 'Ok kritik şansı +%10, +3 Şans.',
     mods: [
       { stat: 'critChance', op: 'add', value: 0.1, tag: 'Bow' },
       { stat: 'luck', op: 'add', value: 3 },
@@ -221,7 +221,7 @@ SYNERGIES['staff:assassin'] = {
 };
 SYNERGIES['staff:gambler'] = {
   name: 'Kader Büyüsü',
-  desc: 'Asa kritik şansı +%10, +3 luck.',
+  desc: 'Asa kritik şansı +%10, +3 Şans.',
   mods: [
     { stat: 'critChance', op: 'add', value: 0.1, tag: 'Staff' },
     { stat: 'luck', op: 'add', value: 3 },

@@ -10,7 +10,7 @@ import { addClass } from '../systems/player/classes.js';
 import { xpNeed } from '../systems/run/rewards.js';
 import { burst, ring } from '../systems/fx.js';
 import { showOverlay, hideOverlay, btn, overlayKind } from './overlay.js';
-import { setTip } from './tooltip.js';
+import { setTip, tagShort } from './tooltip.js';
 import { previewParts, cardGlyph } from './icons.js';
 import { LABELS, fmtStat } from '../core/labels.js';
 import { powerRating, fmtPower } from '../systems/meta/progress.js';
@@ -25,6 +25,7 @@ export const picked = state.picked;
 
 // ——— Kart bileşeni: nadirliğe göre çerçeve, büyük simge, stat farkı (önce → sonra), güç artışı, bağ (sinerji) kademesi, evrim ilerlemesi ———
 const GOOD_LOW = new Set(['dashCdMul']);
+const KIND_TR = { Skill: 'Yetenek' }; // veri anahtarı İngilizce kalır, ekranda Türkçe
 function statChips(part) {
   if (!part || !part.mods || !part.mods.length) return '';
   const p = state.player,
@@ -44,7 +45,7 @@ function statChips(part) {
       (good ? 'up' : 'down') +
       '"><i>' +
       (LABELS[m.stat] || m.stat) +
-      (m.tag ? ' · ' + m.tag : '') +
+      (m.tag ? ' · ' + tagShort(m.tag) : '') +
       '</i><b>' +
       fmtStat(m.stat, a) +
       ' → ' +
@@ -104,7 +105,7 @@ function cardEl(c, onPick, idx = 0) {
     '<div class="c2-fx"></div><div class="c2-top"><span class="c2-rar">' +
     r.name +
     '</span>' +
-    (c.kind ? '<span class="c2-kind">' + c.kind + '</span>' : '') +
+    (c.kind ? '<span class="c2-kind">' + (KIND_TR[c.kind] || c.kind) + '</span>' : '') +
     (isNew ? '<span class="c2-new">YENİ</span>' : '') +
     '<kbd>' +
     (idx + 1) +
@@ -275,7 +276,7 @@ function showCards(ban, fresh) {
       () =>
         '<b>Çıkma olasılıkları</b> <small>(şans bonusu ' +
         boost.toFixed(1) +
-        ' = luck + tur + boss)</small><br>' +
+        ' = Şans + tur + boss)</small><br>' +
         tierOdds(buildPool(), boost)
           .map((t) =>
             t.n

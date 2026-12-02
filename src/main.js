@@ -100,8 +100,8 @@ function loop(now) {
       if (state.paused || state.over) break;
     }
   }
-  // Çizim: simülasyon ilerlediyse her ekran karesinde (maksimum akıcılık); duraklatılmış/menüde 10 Hz yeter
-  if (did || now - lastR > 100) {
+  // Çizim: simülasyon ilerlediyse her ekran karesinde (maksimum akıcılık); duraklatılmışken 30 Hz (kart/menü arkasındaki animasyonlar takılmasın), ana menüde 10 Hz
+  if (did || now - lastR > (state.mode === 'run' ? 33 : 100)) {
     if (did && state.mode === 'run' && prevR)
       sampleQuality(now, now - prevR, setScale);
     prevR = did ? now : 0;

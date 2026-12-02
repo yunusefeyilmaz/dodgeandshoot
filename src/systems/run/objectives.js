@@ -94,9 +94,8 @@ function reward(o, x, y) {
   }
   if (o.type === 'zone') {
     const def = rollItem(3, 1);
-    state.pickups.push({ type: 'item', def, x, y });
-    revealItem(def);
-    toast('Bölge savunuldu! Ödül item');
+    toast('Bölge savunuldu!');
+    revealItem(def, () => state.pickups.push({ type: 'item', def, x, y }), { title: 'Ödül sandığı' });
   }
   if (o.type === 'hunt') {
     const c = spawnPoi('chest', { x, y });
@@ -147,8 +146,7 @@ export function updateObjective(dt) {
     if (tr.t <= 0) {
       state.trial = null;
       const rd = rollItem(5, 2);
-      state.pickups.push({ type: 'item', def: rd, x: p.x, y: p.y });
-      revealItem(rd);
+      revealItem(rd, () => state.pickups.push({ type: 'item', def: rd, x: p.x, y: p.y }), { title: 'Portal ödülü' });
       for (let i = 0; i < 10; i++)
         state.pickups.push({
           type: 'coin',

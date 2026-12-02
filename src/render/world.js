@@ -7,6 +7,7 @@ import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawIcon } from '../ui/pixelIcons.js';
 import { drawPoiSprite, drawCoin, drawItemDrop, drawPillar } from './props.js';
 import { decorIsTiled } from './decor.js';
+import { drawZoneObjective } from './telegraphs.js';
 
 // Zemin ızgarası + harita sınırı
 export function drawGround(th) {
@@ -173,27 +174,9 @@ export function drawWaypoint(p) {
 
 // Görev hedefi: bölge ve av işaretleri
 export function drawObjective(ob) {
-  if (ob && ob.type === 'zone' && !ob.done && !ob.failed) {
-    g.strokeStyle = '#5cc8ff';
-    g.fillStyle = '#5cc8ff22';
-    g.lineWidth = 3;
-    circle(ob.x, ob.y, ob.r);
-    g.fill();
-    g.stroke();
-    g.fillStyle = '#5cc8ff55';
-    circle(ob.x, ob.y, ob.r * Math.min(1, ob.t / ob.need));
-    g.fill();
-  }
-  if (ob && ob.type === 'hunt' && !ob.done && ob.target.hp > 0) {
-    g.strokeStyle = '#ffd84f';
-    g.lineWidth = 3;
-    circle(
-      ob.target.x,
-      ob.target.y,
-      ob.target.r + 12 + Math.sin(performance.now() / 120) * 3,
-    );
-    g.stroke();
-  }
+  if (ob && ob.type === 'zone' && !ob.done && !ob.failed) drawZoneObjective(ob);
+  if (ob && ob.type === 'hunt' && !ob.done && ob.target.hp > 0)
+    markRing(ob.target.x, ob.target.y, ob.target.r + 14 + Math.sin(performance.now() / 120) * 3, '#ffd84f', true);
 }
 
 // Haritadaki olaylar (POI) + etkileşim yazısı
@@ -221,10 +204,13 @@ export function drawPois() {
     g.fillStyle = '#fff';
     drawIcon(g, q.glyph, q.x, q.y + 9, 32);
     if (q.type === 'camp') {
+      g.setLineDash([12, 8]);
+      g.lineDashOffset = performance.now() / 80;
       g.strokeStyle = q.col;
       g.lineWidth = 2;
       circle(q.x, q.y, 120);
       g.stroke();
+      g.setLineDash([]);
     }
   }
   if (state.prompt) {
@@ -262,43 +248,46 @@ export function drawZones() {
   g.globalAlpha = 1;
 }
 
-export function drawTelegraphs() {
-  for (const t of state.teles) {
-    if (t.quiet) continue; // uyarı alanları: kırmızı = düşman saldırısı, mavi = senin
-    const k = 1 - t.t / t.max,
-      col = t.team === 'e' ? '255,60,40' : '90,200,255';
-    if (t.kind === 'circle') {
-      g.fillStyle = `rgba(${col},${0.08 + 0.12 * k})`;
-      circle(t.x, t.y, t.r);
-      g.fill();
-      g.fillStyle = `rgba(${col},${0.25 + 0.3 * k})`;
-      circle(t.x, t.y, t.r * k);
-      g.fill();
-      g.strokeStyle = `rgba(${col},.85)`;
-      g.lineWidth = 2;
-      circle(t.x, t.y, t.r);
-      g.stroke();
-    } else {
-      g.lineCap = 'round';
-      g.strokeStyle = `rgba(${col},${0.12 + 0.25 * k})`;
-      g.lineWidth = t.w;
-      g.beginPath();
-      g.moveTo(t.x1, t.y1);
-      g.lineTo(t.x2, t.y2);
-      g.stroke();
-      g.strokeStyle = `rgba(${col},.85)`;
-      g.lineWidth = 2;
-      g.stroke();
-      g.lineCap = 'butt';
-    }
+export { drawTelegraphs } from './telegraphs.js';
+
+// Hedef işareti: dönen kesik halka + 4 köşe çentiği (av hedefinde aşağı bakan ok da var)
+function markRing(x, y, r, col, arrow) {
+  const now = performance.now();
+  g.strokeStyle = col;
+  g.lineWidth = 2;
+  g.setLineDash([6, 5]);
+  g.lineDashOffset = -now / 50;
+  circle(x, y, r);
+  g.stroke();
+  g.setLineDash([]);
+  g.fillStyle = col;
+  const rot = now / 700;
+  for (let i = 0; i < 4; i++) {
+    const a = rot + (i * Math.PI) / 2;
+    g.save();
+    g.translate(x + Math.cos(a) * (r + 5), y + Math.sin(a) * (r + 5));
+    g.rotate(a);
+    g.fillRect(-2, -4, 4, 8);
+    g.restore();
+  }
+  if (arrow) {
+    const by = y - r - 14 + Math.sin(now / 160) * 3;
+    g.fillStyle = '#000';
+    g.beginPath();
+    g.moveTo(x - 9, by - 9);
+    g.lineTo(x + 9, by - 9);
+    g.lineTo(x, by + 3);
+    g.fill();
+    g.fillStyle = col;
+    g.beginPath();
+    g.moveTo(x - 6, by - 7);
+    g.lineTo(x + 6, by - 7);
+    g.lineTo(x, by);
+    g.fill();
   }
 }
 
 export function drawTargetMark() {
-  if (state.target && state.target.hp > 0 && !state.target.under) {
-    g.strokeStyle = '#ffd84f';
-    g.lineWidth = 2;
-    circle(state.target.x, state.target.y, state.target.r + 8);
-    g.stroke();
-  }
+  if (state.target && state.target.hp > 0 && !state.target.under)
+    markRing(state.target.x, state.target.y, state.target.r + 8, '#ffd84f', false);
 }

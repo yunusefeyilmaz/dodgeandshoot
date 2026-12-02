@@ -1,76 +1,105 @@
 import { RARITIES } from '../core/rarity.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
 import { itemIconHtml } from './pixelIcons.js';
-// Sunak: anlaşma seç
+import { partLines } from './tooltip.js';
+
+const el = (tag, cls, html) => {
+  const d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (html != null) d.innerHTML = html;
+  return d;
+};
+
+// Sunak: iki anlaşma kartı (bedel → ödül) + reddet
 export function openAltar(deals, pick) {
+  const row = el('div', 'poiRow');
+  deals.forEach((d, i) => {
+    const [cost, gain] = d.desc.split('→').map((s) => s.trim());
+    const c = el(
+      'button',
+      'dealCard',
+      '<span class="dc-ico">' + (d.icon || '🔮') + '</span>' +
+        '<b class="dc-name">' + d.name + '</b>' +
+        '<div class="dc-row dc-cost"><small>Bedel</small>' + cost + '</div>' +
+        '<div class="dc-row dc-gain"><small>Ödül</small>' + (gain || '') + '</div>',
+    );
+    c.style.setProperty('--i', i);
+    c.disabled = !!d.disabled;
+    c.onclick = () => {
+      hideOverlay();
+      pick(d);
+    };
+    row.appendChild(c);
+  });
+  const no = btn('Reddet', hideOverlay);
+  no.className = 'poiLeave';
   showOverlay(
-    'Sunak — bir anlaşma seç',
-    [
-      ...deals.map((d) =>
-        btn(
-          '<b>' + d.name + '</b>' + d.desc,
-          () => {
-            hideOverlay();
-            pick(d);
-          },
-          d.disabled,
-          '#c05bff',
-        ),
-      ),
-      btn('Reddet', hideOverlay),
-    ],
-    'poi',
+    'Sunak',
+    [row, no],
+    'altar',
+    'Kanla mühürlenen bir anlaşma seç — ya da hiçbir şey vermeden git.',
   );
 }
+
 // Gezgin tüccar: api = {coins, buy(i), heal(), reroll(), healPrice, rerollPrice}
 export function openMerchant(q, api) {
   const draw = () => {
-    const nodes = q.stock.map((s, i) => {
-      const r = RARITIES[s.def.rarity];
-      return btn(
-        itemIconHtml(s.def) +
-          ' <b style="color:' +
-          r.col +
-          '">' +
-          s.def.name +
-          '</b><small style="color:' +
-          r.col +
-          '">' +
-          r.name +
-          '</small><br>' +
-          (s.sold ? 'SATILDI' : s.price + ' altın'),
+    const coins = api.coins(),
+      row = el('div', 'poiRow');
+    q.stock.forEach((s, i) => {
+      const r = RARITIES[s.def.rarity],
+        can = !s.sold && coins >= s.price;
+      let stats = '';
+      try {
+        stats = partLines(s.def.build({ def: s.def, kills: 0 }));
+      } catch (e) {}
+      const c = el(
+        'div',
+        'shopCard t' + r.tier + (s.sold ? ' sold' : ''),
+        '<span class="sc-ico">' + itemIconHtml(s.def) + '</span>' +
+          '<small class="sc-rar">' + r.name + '</small>' +
+          '<b class="sc-name">' + s.def.name + '</b>' +
+          '<div class="sc-stats">' + stats + '</div>' +
+          (s.def.desc ? '<div class="sc-desc dim">' + s.def.desc + '</div>' : ''),
+      );
+      c.style.setProperty('--c', r.col);
+      c.style.setProperty('--i', i);
+      const buy = btn(
+        s.sold ? 'Satıldı' : '🪙 ' + s.price,
         () => {
           api.buy(i);
           draw();
         },
-        s.sold || api.coins() < s.price,
-        r.col,
+        !can,
       );
+      buy.className = 'sc-buy' + (!s.sold && !can ? ' poor' : '');
+      c.appendChild(buy);
+      row.appendChild(c);
     });
-    nodes.push(
-      btn(
-        "<b>Can iksiri</b>Canın %50'si yenilenir<br>" +
-          api.healPrice() +
-          ' altın',
+    const svc = el('div', 'poiSvc');
+    const service = (icon, name, desc, price, fn) => {
+      const b = btn(
+        '<span class="sv-ico">' + icon + '</span><span><b>' + name + '</b><small>' + desc + '</small></span><em>🪙 ' + price + '</em>',
         () => {
-          api.heal();
+          fn();
           draw();
         },
-        api.coins() < api.healPrice(),
-      ),
+        coins < price,
+      );
+      b.className = 'svcBtn' + (coins < price ? ' poor' : '');
+      return b;
+    };
+    svc.append(
+      service('❤️', 'Can iksiri', "Canın %50'si yenilenir", api.healPrice(), api.heal),
+      service('🔄', 'Stoğu yenile', 'Yeni eşyalar getirir', api.rerollPrice(), api.reroll),
     );
-    nodes.push(
-      btn(
-        '<b>Stoğu yenile</b>Yeni eşyalar<br>' + api.rerollPrice() + ' altın',
-        () => {
-          api.reroll();
-          draw();
-        },
-        api.coins() < api.rerollPrice(),
-      ),
+    const close = btn('Kapat', hideOverlay);
+    close.className = 'poiLeave';
+    showOverlay(
+      'Gezgin Tüccar',
+      [el('div', 'poiPurse', '🪙 <b>' + coins + '</b> altın'), row, svc, close],
+      'merchant',
     );
-    nodes.push(btn('Kapat', hideOverlay));
-    showOverlay('Gezgin Tüccar — ' + api.coins() + ' altın', nodes, 'poi');
   };
   draw();
 }

@@ -152,6 +152,7 @@ export const EFFECTS = {
       t: fx.windup,
       team: c.team,
       follow: c,
+      anchor: c,
       onEnd: () => {
         c.dashV = {
           vx: Math.cos(a) * fx.speed,
@@ -210,6 +211,7 @@ export const EFFECTS = {
         t: fx.windup,
         team: c.team,
         follow: c,
+        anchor: c,
         onEnd: () => {
           state.projs.push({
             x: c.x,
@@ -245,6 +247,7 @@ export const EFFECTS = {
       t: fx.delay,
       team,
       follow: c,
+      anchor: c,
       onEnd: () => {
         for (const e of foes({ team }))
           if (dist(c, e) < r + e.r) {

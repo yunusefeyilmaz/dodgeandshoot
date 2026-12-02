@@ -166,7 +166,7 @@ export function initHud() {
       if (settingsOpen()) closeIngameSettings();
       else if (anyOpen())
         Object.values(panels).forEach((p) => (p.style.display = 'none'));
-      else if (['shop', 'confirm', 'poi', 'pause'].includes(overlayKind()))
+      else if (['shop', 'confirm', 'poi', 'pause', 'altar', 'merchant', 'chest'].includes(overlayKind()))
         hideOverlay();
       else if (!overlayKind()) openPause();
     }

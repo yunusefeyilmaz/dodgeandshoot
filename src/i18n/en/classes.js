@@ -55,7 +55,7 @@ export const CLASS_NAMES = {
     '+60 health, +12 armor, +12 magic resist. +1 armor per 20 kills.',
   'Öldürdüğün düşmanın (güvenli) skilini çalarsın. +10 yetenek hızlandırma.':
     'Steal the (safe) skill of enemies you kill. +10 ability haste.',
-  '+5 luck. Her öldürmede +0.015 luck (en fazla +15). Luck: drop, altın ve nadir kart şansı.':
+  '+5 Şans. Her öldürmede +0.015 Şans (en fazla +15). Şans: drop, altın ve nadir kart şansı.':
     '+5 luck. Each kill gives +0.015 luck (max +15). Luck: drops, gold and rare card chance.',
   '+6 Saldırı Gücü. Canın azaldıkça hasarın artar (en fazla +%60).': '+6 Attack Power. Damage rises as your health drops (up to +60%).',
   '+12 Büyü Gücü, +15 yetenek hızlandırma, vuruşlar %30 zincir şimşek atar.': '+12 Ability Power, +15 ability haste, hits arc 30% chain lightning.',

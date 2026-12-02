@@ -70,7 +70,7 @@ export const CARDS = [
     m('damage', 1.25, 'mul', 'Fire'),
   ]),
   C('Aşırı Yük', 'uncommon', 'Tüm hasar +%10', [m('damage', 1.1, 'mul')]),
-  C('Şanslı Tılsım', 'rare', '+3 luck', [m('luck', 3)], {
+  C('Şanslı Tılsım', 'rare', '+3 Şans', [m('luck', 3)], {
     repeat: true,
     max: 6,
   }),
@@ -205,7 +205,7 @@ export const CARDS = [
     m('regen', 1),
     m('omnivamp', 0.05),
   ]),
-  C('Altın Çağ', 'legendary', '+8 luck, +%12 hasar', [
+  C('Altın Çağ', 'legendary', '+8 Şans, +%12 hasar', [
     m('luck', 8),
     m('damage', 1.12, 'mul'),
   ]),
@@ -247,7 +247,7 @@ export const CARDS = [
 ].forEach(([r, n], i) => {
   const k = i + 1;
   CARDS.push(
-    C(n, r, `Hasar +%${4 + k * 4}, +${40 * k} can, +${2 * k} luck`, [
+    C(n, r, `Hasar +%${4 + k * 4}, +${40 * k} can, +${2 * k} Şans`, [
       m('damage', 1 + 0.04 + k * 0.04, 'mul'),
       m('maxHp', 40 * k),
       m('luck', 2 * k),
@@ -469,7 +469,7 @@ EVO(
 EVO(
   'Altın Zehir',
   'epic',
-  'Zehir +%30, +4 luck',
+  'Zehir +%30, +4 Şans',
   ['Zehirli Uçlar', 'Şanslı Tılsım'],
   [m('poison', 0.3), m('luck', 4)],
 );

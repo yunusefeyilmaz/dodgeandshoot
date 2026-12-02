@@ -26,3 +26,7 @@ Hepsi **CC0** (kamu malı): ticari kullanım ve dağıtım serbest, atıf zorunl
 
 Yeni paket eklerken: yalnızca CC0 / OFL gibi yeniden dağıtıma izin veren lisanslar (repo herkese açık).
 "No redistribution" lisanslı paketler (BDragon, Pimen, CraftPix, Unity Asset Store, Fab) repoya konmaz.
+
+## Yazı tipi
+
+- **Silkscreen** (The Silkscreen Project Authors), SIL Open Font License 1.1: `assets/fonts/` (lisans: `assets/fonts/OFL.txt`). Yalnız rakamlar için kullanılır (`PxDigits`).

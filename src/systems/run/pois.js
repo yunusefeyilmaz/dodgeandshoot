@@ -47,7 +47,8 @@ function giveCard(minTier) {
 export const DEALS = [
   {
     name: 'Kan Anlaşması',
-    desc: "Canının %30'unu feda et → rastgele Nadir+ kart",
+    icon: '🩸',
+    desc: "Canının %30'unu feda et → Rastgele Nadir+ kart",
     ok: (p) => p.hp > stat(p, 'maxHp') * 0.4,
     apply: (p) => {
       p.hp -= p.hp * 0.3;
@@ -56,17 +57,19 @@ export const DEALS = [
   },
   {
     name: 'Altın Anlaşma',
-    desc: "Altınlarının %40'ını feda et → +3 luck",
+    icon: '💰',
+    desc: "Altınlarının %40'ını feda et → +3 Şans",
     ok: () => state.coins >= 20,
     apply: (p) => {
       state.coins = Math.floor(state.coins * 0.6);
       addPart(p, { mods: [{ stat: 'luck', op: 'add', value: 3 }] });
-      toast('+3 luck');
+      toast('+3 Şans');
     },
   },
   {
     name: 'Lanetli Güç',
-    desc: 'Sonraki 3 tur düşman canı +%25 → kalıcı +%15 hasar',
+    icon: '😈',
+    desc: 'Sonraki 3 tur düşman canı +%25 → Kalıcı +%15 hasar',
     ok: () => !(state.curse && state.curse.waves > 0),
     apply: (p) => {
       state.curse = { waves: 3 };
@@ -76,7 +79,8 @@ export const DEALS = [
   },
   {
     name: 'Ateşli Anlaşma',
-    desc: 'Max can -%20 → saldırı hızı +%12, hız +%10',
+    icon: '🔥',
+    desc: 'Maksimum can -%20 → Saldırı hızı +%12, hareket hızı +%10',
     ok: () => true,
     apply: (p) => {
       addPart(p, {
@@ -116,19 +120,25 @@ function openChest(q) {
     return toast('Sandıktan altın saçıldı!');
   }
   const def = rollItem(q.good ? 6 : 3, q.good ? 2 : 0);
-  state.pickups.push({ type: 'item', def, x: q.x, y: q.y });
-  toast('Sandıktan çıktı: ' + def.name);
-  revealItem(def);
+  // sonuç açılış animasyonu bitene kadar gizli: eşya yere ve bildirim, açılıştan sonra gelir
+  revealItem(def, () => {
+    state.pickups.push({ type: 'item', def, x: q.x, y: q.y });
+    toast('Sandıktan çıktı: ' + def.name);
+  });
 }
-const stockOf = (n) =>
-  Array.from({ length: 3 }, () => {
-    const def = rollItem(2);
+const stockOf = (n) => {
+  const seen = new Set();
+  return Array.from({ length: 3 }, () => {
+    let def = rollItem(2);
+    for (let k = 0; k < 6 && seen.has(def.id); k++) def = rollItem(2); // aynı eşya iki kez satılmasın
+    seen.add(def.id);
     return {
       def,
       price: Math.round(RARITIES[def.rarity].sell * 5 + n * 6),
       sold: false,
     };
   });
+};
 export const merchantApi = (q) => ({
   coins: () => state.coins,
   healPrice: () => 30 + state.wave.n * 3,
@@ -221,10 +231,15 @@ export const TYPES = {
         def = list[Math.floor(Math.random() * list.length)];
       q.done = true;
       meta.stats.cursed = (meta.stats.cursed || 0) + 1;
-      state.pickups.push({ type: 'item', def, x: q.x, y: q.y });
       ring(q.x, q.y, 80, q.col);
-      toast('Lanetli eşya: ' + def.name);
-      revealItem(def);
+      revealItem(
+        def,
+        () => {
+          state.pickups.push({ type: 'item', def, x: q.x, y: q.y });
+          toast('Lanetli eşya: ' + def.name);
+        },
+        { cursed: true },
+      );
     },
   },
   fountain: {
