@@ -108,6 +108,7 @@ aside.tdetail,
 }
 /* ana "Oyna" ve "Başla" düğmeleri: altın çentikli çerçeve */
 #mPlay,
+#mResume,
 #mGo {
   border-image: url('../assets/ui/frame-gold.png') 16 / 16px / 0 stretch;
 }
@@ -1282,4 +1283,51 @@ body:not(.sm) #ov[data-kind='shop'] .tdetail {
 .sm .rk-badge b {
   font-size: 24px;
   text-shadow: 2px 2px 0 #000;
+}
+
+/* Ana menü: yarıda kalan koşu varsa "Devam et" + küçük "Yeni oyun" */
+#mResume small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+#mResume {
+  width: 100%;
+  padding: 14px 18px;
+  font: 700 24px var(--serif);
+  letter-spacing: 0.3em;
+}
+.sm #mResume {
+  padding: 10px;
+  font-size: 19px;
+}
+.mm-left .newrun {
+  width: 100%;
+  padding: 9px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Kademeli açılış: yeni açılan menü bölümü etiketi + kilitli bölüm notu */
+.mm-btns .newtag {
+  margin-left: auto;
+  padding: 1px 5px;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #1a1020;
+  background: #ffd84f;
+  box-shadow: 2px 2px 0 #000;
+  animation: newtag 1.2s steps(2) infinite;
+}
+@keyframes newtag {
+  50% {
+    background: #fff0a0;
+  }
+}
+.mm-more {
+  font-size: 12px;
+  text-align: center;
 }

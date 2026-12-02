@@ -11,6 +11,7 @@ import { updateCombat } from './systems/combat/update.js';
 import { updateWaves } from './systems/run/waves.js';
 import { updatePickups, xpNeed } from './systems/run/rewards.js';
 import { updateTracking } from './systems/run/tracking.js';
+import { tickRunSave } from './systems/run/runSave.js';
 import { updateCharacter } from './systems/player/characters.js';
 import { updateGoals } from './systems/meta/progress.js';
 import { updateCollisions } from './systems/combat/collide.js';
@@ -79,6 +80,7 @@ function step(h) {
   } // rütbe ödülü: koşuya ücretsiz kartla başla
   if (state.xp >= xpNeed()) openCards();
   else if (state.pendingClass) openClassPick();
+  else tickRunSave(dt); // tur arası otomatik koşu kaydı
 }
 let lastR = 0,
   prevR = 0,

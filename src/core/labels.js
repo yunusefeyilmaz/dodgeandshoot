@@ -46,6 +46,7 @@ export const LABELS = {
   volley: 'Ok Yağmuru',
   pull: 'Çekim',
   refreshDash: 'Atılma Yenileme',
+  dashSlash: 'Atılma Kesiği',
   ricochet: 'Sekme',
   focus: 'Odak',
   homing: 'Güdüm',
@@ -164,6 +165,7 @@ export const DESCS = {
     'Atılma yolunda 2,5 sn yanan iz bırakır: saniyede (20 + Saldırı Gücü + Büyü Gücü) × bu değer hasar.',
   dashIframe: 'Atılma sırasında hasar almadığın süre (saniye).',
   refreshDash: 'Kılıçla bir düşman öldürünce 1 atılma hakkın geri gelir.',
+  dashSlash: 'Atılırken içinden geçtiğin her düşmana kılıç hasarının %60 × bu değer kadarıyla vurursun; atılma bitince kısa bir kesik dalgası çıkar.',
   // — silah ağacı —
   crescent:
     "Her 3. saldırıda ek olarak delici bir hilal dalgası fırlatır (hasarı: silahın taban hasarının %60'ı × değer, üstüne Saldırı/Büyü Gücü eklenir).",

@@ -257,6 +257,7 @@ const LABEL_EN = {
   volley: 'Arrow Rain',
   pull: 'Pull',
   refreshDash: 'Dash Refresh',
+  dashSlash: 'Dash Slash',
   ricochet: 'Ricochet',
   focus: 'Focus',
   homing: 'Homing',
@@ -344,6 +345,7 @@ const DESC_EN = {
     'Leaves a trail that burns for 2.5 s: (20 + Attack Power + Ability Power) × this value damage per second.',
   dashIframe: 'How long you take no damage during a dash (seconds).',
   refreshDash: 'Killing an enemy with the sword refunds 1 dash charge.',
+  dashSlash: 'While dashing, every enemy you pass through takes 60% × this of your sword damage; a short slash wave fires when the dash ends.',
   crescent:
     "Every 3rd attack also fires a piercing crescent wave (damage: 60% of the weapon's base damage × value, plus Attack/Ability Power).",
   surge:

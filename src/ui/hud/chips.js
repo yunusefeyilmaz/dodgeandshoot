@@ -13,8 +13,8 @@ export function updateAdaptChip() {
       ) / 100;
   if (ac._v !== th) {
     ac._v = th;
-    ac.style.display = th >= 1.05 ? 'inline-flex' : 'none';
-    ac.textContent = '☠ Tehdit ×' + th.toFixed(1);
+    ac.style.display = th <= 0.95 || th >= 1.05 ? 'inline-flex' : 'none';
+    ac.textContent = th < 1 ? '♥ Yardım ×' + th.toFixed(2) : '☠ Tehdit ×' + th.toFixed(1);
     ac.className = 'chip' + (th >= 2.5 ? ' hot' : '');
   }
   if (!ac._b) {
@@ -22,7 +22,7 @@ export function updateAdaptChip() {
     ac.onmouseenter = () =>
       setTip(
         () =>
-          '<b>☠ Tehdit çarpanı</b><div class="dim">Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir dizilim oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.</div>',
+          '<b>♥ Yardım çarpanı</b><div class="dim">Turlar çok uzun sürer ya da çok hasar alırsan düşmanlar biraz zayıflar. Toparlandıkça normale döner. İyi oynamak hiçbir zaman cezalandırılmaz.</div>',
       );
     ac.onmouseleave = () => setTip(null);
   }

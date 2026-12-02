@@ -7,6 +7,7 @@ import { WEAPONS } from '../../data/weapons.js';
 import { ACHIEVEMENTS } from '../../data/achievements.js';
 import { burst, shake } from '../fx.js';
 import { addBuff } from '../combat/buffs.js';
+import { clearRun } from './runSave.js';
 
 on('DamageDealt', (d) => {
   if (d.source === state.player) meta.stats.damage += d.amount;
@@ -98,6 +99,7 @@ export function onWaveStart(n, boss) {
   save();
 }
 export function finishRun() {
+  clearRun(); // ölünce koşu kaydı silinir
   meta.stats.deaths++;
   state.lastGain = settleRun();
   save(true);
@@ -128,6 +130,7 @@ export function updateTracking(dt) {
 }
 
 export function abandonRun() {
+  clearRun();
   state.lastGain = settleRun();
   save(true);
 }

@@ -4,12 +4,12 @@ export const BAL = {
   adaptHurtHigh: 10,
   adaptDmgUp: 1.07,
   adaptDmgDown: 0.94,
-  adaptDmgMax: 3,
+  adaptDmgMax: 1, // yalnız YARDIM eder: iyi oynayan cezalandırılmaz (eskiden 3)
   adaptDmgMin: 0.7, // ikinci kontrolcü: tur başına alınan hasar (maks cana oranı) çok düşükse düşman hasarı artar
   adaptFrom: 8,
   adaptUp: 1.08,
   adaptDown: 0.93,
-  adaptMax: 6,
+  adaptMax: 1, // yalnız aşağı: zorlanana düşmanlar zayıflar, iyi oynayınca 1'e geri döner (eskiden 6)
   adaptMin: 0.7,
   adaptTarget0: 32,
   adaptTargetPerWave: 0.5,

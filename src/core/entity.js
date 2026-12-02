@@ -46,6 +46,7 @@ export const BASE = {
   volley: 0,
   pull: 0,
   refreshDash: 0,
+  dashSlash: 0,
   ricochet: 0,
   focus: 0,
   homing: 0,

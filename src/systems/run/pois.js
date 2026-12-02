@@ -63,7 +63,8 @@ export const DEALS = [
     ok: () => state.coins >= 20,
     apply: (p) => {
       state.coins = Math.floor(state.coins * 0.6);
-      addPart(p, { mods: [{ stat: 'luck', op: 'add', value: 3 }] });
+      addPart(p, { mods: [{ stat: 'luck', op: 'add', value: 3 }] }); // runLog: koşu kaydında yeniden uygulanır
+      state.runLog?.push(p.parts[p.parts.length - 1]);
       toast('+3 Şans');
     },
   },
@@ -74,7 +75,8 @@ export const DEALS = [
     ok: () => !(state.curse && state.curse.waves > 0),
     apply: (p) => {
       state.curse = { waves: 3 };
-      addPart(p, { mods: [{ stat: 'damage', op: 'mul', value: 1.15 }] });
+      addPart(p, { mods: [{ stat: 'damage', op: 'mul', value: 1.15 }] }); // runLog: koşu kaydında yeniden uygulanır
+      state.runLog?.push(p.parts[p.parts.length - 1]);
       toast('Lanetlendin: +%15 hasar');
     },
   },
@@ -91,6 +93,7 @@ export const DEALS = [
           { stat: 'speed', op: 'mul', value: 1.1 },
         ],
       });
+      state.runLog?.push(p.parts[p.parts.length - 1]);
       toast('Ateşli anlaşma yapıldı');
     },
   },

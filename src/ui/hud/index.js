@@ -1,7 +1,7 @@
 import { state, toast } from '../../core/state.js';
 import { meta } from '../../core/save.js';
 import { affordable } from '../../systems/player/upgrades.js';
-import { finishRun } from '../../systems/run/tracking.js';
+import { finishRun, abandonRun } from '../../systems/run/tracking.js';
 import { tipOf } from '../../data/tips.js';
 import { updateCharHud } from '../charhud.js';
 import { buildSummary } from '../summary.js';
@@ -169,7 +169,10 @@ function updateEndOverlays() {
           c.className = 'c2-ctl';
           c.append(
             btn('Sonsuz modda devam et', () => hideOverlay()),
-            btn('Menüye dön', () => location.reload()),
+            btn('Menüye dön', () => {
+              abandonRun(); // zaferden sonra çıkış: kayıt silinir, kazanç hesaplanır
+              location.reload();
+            }),
           );
           return c;
         })(),

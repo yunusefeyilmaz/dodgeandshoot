@@ -63,7 +63,8 @@ export const ARENA = {
 
 export const THREAT = {
   '☠ Tehdit ×': '☠ Threat ×',
-  '☠ Tehdit çarpanı': '☠ Threat multiplier',
-  'Turları çok hızlı geçtikçe ve az hasar aldıkça düşmanlar güçlenir. Güçlü bir dizilim oyunu kolaylaştıramaz: oyun seninle birlikte zorlaşır.':
-    'The faster you clear waves and the less damage you take, the stronger enemies become. A strong build cannot trivialize the game: it gets harder along with you.',
+  '♥ Yardım ×': '♥ Assist ×',
+  '♥ Yardım çarpanı': '♥ Assist multiplier',
+  'Turlar çok uzun sürer ya da çok hasar alırsan düşmanlar biraz zayıflar. Toparlandıkça normale döner. İyi oynamak hiçbir zaman cezalandırılmaz.':
+    'If waves drag on or you take heavy damage, enemies get a little weaker. It returns to normal as you recover. Playing well is never punished.',
 };

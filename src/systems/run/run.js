@@ -16,6 +16,9 @@ export function startRun(id, opts = {}) {
   const w = WEAPONS[id];
   state.weapon = id;
   state.map = MAPS[opts.map] || MAPS.forest;
+  state.mapId = MAPS[opts.map] ? opts.map : 'forest';
+  state.runCleared = false; // yeni koşu: otomatik kayıt yeniden açık (runSave.js)
+  state.runLog = []; // sunak anlaşması gibi tek seferlik kalıcı modlar (koşu kaydı için: runSave.js)
   state.won = false;
   state.victory = null;
   addPart(state.player, { mods: starPerkMods() });
@@ -40,7 +43,7 @@ export function startRun(id, opts = {}) {
   for (const pt of treeParts(id))
     addPart(state.player, { orbit: { ...pt.orbit } });
   discover('weapons', id, w.name, 'Silah');
-  meta.stats.runs++;
+  if (!opts.resume) meta.stats.runs++; // kayıttan devam yeni koşu sayılmaz
   save(true);
   state.heat = meta.settings.heat || 0;
   state.mutators = opts.mutators

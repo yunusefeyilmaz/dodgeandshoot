@@ -104,6 +104,14 @@ export const WEAPONS = {
         [m('refreshDash', 1, 'add', 'Sword')],
       ),
       N(
+        's_dslash',
+        'Atılma Kesiği',
+        'ÖZELLİK: Atılırken içinden geçtiğin düşmanları keser (%60 kılıç hasarı), sonunda kesik dalgası',
+        3,
+        's_parry',
+        [m('dashSlash', 1, 'add', 'Sword')],
+      ),
+      N(
         's_ult',
         'Kılıç Ustası',
         'Hasar +%25; hilal dalgası %50 güçlenir',
