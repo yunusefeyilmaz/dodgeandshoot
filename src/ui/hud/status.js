@@ -95,7 +95,7 @@ export function statusItems(e) {
       frac: Math.min(1, e.stun),
       text: '',
       tip: () =>
-        '<b style="color:#ffd84f">Sersemletme</b><div class="dim">Hareket edemiyor ve skill kullanamıyor</div>',
+        '<b style="color:#ffd84f">Sersemletme</b><div class="dim">Hareket edemiyor ve yetenek kullanamıyor</div>',
     });
   return L;
 }
@@ -174,6 +174,6 @@ export const dashItem = (p) => {
       d.charges +
       '/' +
       mx +
-      '</b></div><div class="dim">Bir saldırı değmeden hemen önce dash atarsan <b>MÜKEMMEL KAÇIŞ</b>: saldırı hızı + hareket hızı buff\'ı.</div>',
+      '</b></div><div class="dim">Bir saldırı değmeden hemen önce dash atarsan <b>MÜKEMMEL KAÇIŞ</b>: saldırı hızı + hareket hızı güçlendirme\'ı.</div>',
   };
 };

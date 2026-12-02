@@ -169,7 +169,7 @@ export function buildPet() {
     s.innerHTML =
       '<div style="margin:8px 0 4px"><b>' +
       d.name +
-      '</b> · Skill slotu ' +
+      '</b> · Yetenek slotu ' +
       pt.abilities.length +
       '/' +
       state.petSkillSlots +

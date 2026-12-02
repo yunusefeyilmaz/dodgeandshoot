@@ -52,7 +52,7 @@ export const ARENA = {
   Düştün: 'You fell',
   'Ulaşılan tur': 'Wave reached',
   'Yenilen boss': 'Bosses defeated',
-  'Sınıf / Pet': 'Class / Pet',
+  'Sınıf / Yoldaş': 'Class / Pet',
   Süre: 'Time',
   İşaretlendi: 'Marked',
   KEŞİF: 'DISCOVERY',

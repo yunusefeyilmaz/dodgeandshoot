@@ -152,7 +152,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
               })[x] || x,
           )
           .join(', ') +
-        ' emer (can yeniler)! O skilleri kapat (skill ikonuna tıkla).',
+        ' emer (can yeniler)! O yetenekleri kapat (yetenek ikonuna tıkla).',
     );
   e.deathBlast = def.deathBlast;
   e.dr = Math.min(0.8, (def.dr || 0) + (elite ? 0.1 : 0));

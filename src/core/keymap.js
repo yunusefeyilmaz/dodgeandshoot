@@ -11,7 +11,7 @@ export const ACTIONS = [
   ['inv', 'Envanter', 'KeyI'],
   ['stat', 'Statlar', 'KeyC'],
   ['cls', 'Sınıflar', 'KeyK'],
-  ['pet', 'Petler', 'KeyP'],
+  ['pet', 'Yoldaşlar', 'KeyP'],
   ['shop', 'Yükseltmeler', 'KeyB'],
   ['quests', 'Görev listesi', 'KeyJ'],
   ['mute', 'Sesi aç/kapa', 'KeyM'],

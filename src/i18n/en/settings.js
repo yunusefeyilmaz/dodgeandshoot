@@ -11,7 +11,7 @@ export const KEYS = {
   Envanter: 'Inventory',
   Statlar: 'Stats',
   Sınıflar: 'Classes',
-  Petler: 'Pets',
+  Yoldaşlar: 'Pets',
   Yükseltmeler: 'Upgrades',
   'Görev listesi': 'Quest list',
   'Sesi aç/kapa': 'Toggle sound',

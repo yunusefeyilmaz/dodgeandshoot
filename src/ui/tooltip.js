@@ -59,11 +59,11 @@ const TAG_SHORT = {
   Area: 'Alan',
   Fire: 'Ateş',
   Ice: 'Buz',
-  Pet: 'Pet',
+  Pet: 'Yoldaş',
 };
-export const tagShort = (t) => TAG_SHORT[t] || (t.startsWith('ab_') ? 'Skill' : t);
+export const tagShort = (t) => TAG_SHORT[t] || (t.startsWith('ab_') ? 'Yetenek' : t);
 const tagName = (t) =>
-  TAG_NAMES[t] || (t.startsWith('ab_') ? 'yalnızca bu skill' : t);
+  TAG_NAMES[t] || (t.startsWith('ab_') ? 'yalnızca bu yetenek' : t);
 
 // Dinamik (getter'lı) modifier'lar "şu an" etiketiyle gösterilir: öldürmeye bağlı kazanç anlık görünür
 export const partLines = (part) =>

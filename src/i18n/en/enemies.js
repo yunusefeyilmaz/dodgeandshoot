@@ -66,11 +66,11 @@ export const ENEMY_NAMES = {
 export const PET_NAMES = {
   // — petler —
   'Çevresine ateş dalgaları saçar.': 'Spreads waves of fire around it.',
-  "Düşmanları yavaşlatan buz kükremesi, sahibine saldırı hızı buff'ı verir.":
+  "Düşmanları yavaşlatan buz kükremesi, sahibine saldırı hızı güçlendirmesi verir.":
     'A frost roar that slows enemies and gives its owner an attack speed buff.',
   'Düşmanların üstüne pençe yağmuru yağdırır.': 'Rains claws down on enemies.',
   'Zincirleme yıldırımlar düşürür.': 'Calls down chain lightning.',
-  "Delici ejder nefesi atar, sahibine hasar buff'ı verir.":
+  "Delici ejder nefesi atar, sahibine hasar güçlendirmesi verir.":
     'Breathes piercing dragon fire and gives its owner a damage buff.',
 };
 
@@ -201,7 +201,7 @@ export const BOSS_ARENA = {
   'Tüm statlarını ve kartlarını gör.': 'See all your stats and cards.',
   'Sınıf slotların, kombolar.': 'Your class slots and combos.',
   'Sınıfı bırakabilirsin.': 'You can drop the class.',
-  'Petlerini ve skillerini yönet, bırak.':
+  'Yoldaşlarını ve yeteneklerini yönet, bırak.':
     'Manage and release your pets and skills.',
   'Altın ile yetenek ağacından stat al.':
     'Buy stats from the skill tree with gold.',
@@ -212,9 +212,9 @@ export const BOSS_ARENA = {
   "Bonusları ve kombo'ları kalkar, slot boşalır.":
     'Its bonuses and combos are removed and the slot is freed.',
   'Direnç: yavaşlatma %': 'Resistance: slow %',
-  "Bir saldırı değmeden hemen önce dash atarsan MÜKEMMEL KAÇIŞ : zaman yavaşlar + saldırı hızı buff'ı.":
+  "Bir saldırı değmeden hemen önce dash atarsan MÜKEMMEL KAÇIŞ : zaman yavaşlar + saldırı hızı güçlendirmesi.":
     'If you dash right before an attack lands, it is a PERFECT DODGE: attack speed + move speed buff.',
-  "saldırı hızı + hareket hızı buff'ı.": 'attack speed + move speed buff.',
+  "saldırı hızı + hareket hızı güçlendirmesi.": 'attack speed + move speed buff.',
   'Yol işareti kaldırıldı': 'Waypoint removed',
   '📍 Yol gösteriliyor:': '📍 Showing path:',
   'KALICI İLERLEME': 'PERMANENT PROGRESS',
@@ -241,7 +241,7 @@ export const BOSS_ARENA = {
   // HUD ipuçları (ui/hud)
   'Tur bitince %25 yenilenir.': 'Restores 25% when a wave ends.',
   'Her seviyede kazanç artar (+%8).': 'Gain increases every level (+8%).',
-  'Hareket edemiyor ve skill kullanamıyor': 'Cannot move or use skills',
+  'Hareket edemiyor ve yetenek kullanamıyor': 'Cannot move or use skills',
   'Bir saldırı değmeden hemen önce dash atarsan':
     'If you dash right before an attack lands, it is a',
   'MÜKEMMEL KAÇIŞ': 'PERFECT DODGE',

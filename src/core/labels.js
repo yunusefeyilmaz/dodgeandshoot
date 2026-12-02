@@ -122,8 +122,8 @@ export const DESCS = {
     'Silah, yetenek, zehir, patlama dahil verdiğin tüm hasarın bu yüzdesi kadar can (en fazla %25). Can Çalma ile toplanır.',
   // — hareket ve şans —
   speed: 'Saniyedeki hareket mesafesi (en fazla 380).',
-  magnet: 'Altın ve itemların sana doğru çekildiği mesafe.',
-  luck: 'Kart/item/sınıf nadirliğini yükseltir; her puan altın değerini +%1 artırır, item düşme şansını biraz yükseltir.',
+  magnet: 'Altın ve eşyaların sana doğru çekildiği mesafe.',
+  luck: 'Kart/eşya/sınıf nadirliğini yükseltir; her puan altın değerini +%1 artırır, eşya düşme şansını biraz yükseltir.',
   knockback:
     'Vuruşta düşmanı iten güç (güçlü düşmanlar ve bosslar kısmen direnir).',
   area: 'Yetenek yarıçapı, menzil ve dönen silah boyutu çarpanı.',

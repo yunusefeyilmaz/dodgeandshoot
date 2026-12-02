@@ -39,9 +39,9 @@ export const TIPS = [
   () =>
     'Her 5. tur bir BOSS gelir. Boss öldürmek kalıcı Boss Puanı kazandırır (silah ağacı için).',
   () =>
-    'Bazı bosslar belirli büyü türünü emer (can yeniler). Uyarıyı okuyup o skili kapat: skil ikonuna tıkla.',
+    'Bazı bosslar belirli büyü türünü emer (can yeniler). Uyarıyı okuyup o yeteneği kapat: yetenek ikonuna tıkla.',
   () =>
-    'Her 3. tur SÜRÜ turu: çok sayıda zayıf düşman gelir. Alan hasarı olan skiller burada parlar.',
+    'Her 3. tur SÜRÜ turu: çok sayıda zayıf düşman gelir. Alan hasarı olan yetenekler burada parlar.',
   () =>
     'Sandık, sunak, tüccar gibi harita nesnelerine yaklaşıp ' +
     K('interact') +
@@ -59,7 +59,7 @@ export const TIPS = [
   () =>
     'Nekromant her 6 öldürmede bir iskelet asker çağırır; ordu büyüdükçe sen geride kalabilirsin.',
   () =>
-    'Büyücünün her 8. skili bedava bir Arkana patlaması çıkarır. Skill sayını artıran kartlar bunu hızlandırır.',
+    'Büyücünün her 8. yeteneği bedava bir Arkana patlaması çıkarır. Yetenek sayını artıran kartlar bunu hızlandırır.',
   () =>
     'Zorluk (Heat) yükseldikçe düşmanlar güçlenir ama haritada 2 ve 3 yıldız Zorluk 2+ ve 4+ ile bitirmekten gelir.',
   () =>
@@ -75,7 +75,7 @@ export const TIPS = [
   () =>
     'Ayzen sahte klonlar çağırır. Gerçeğin can çubuğu olur ve klonlar tek vuruşta patlar: mesafeni koru.',
   () =>
-    "Frizo yarı canında dönüşür ve yeni skiller kazanır. Ölüm Topu'nun alanı çok büyüktür: erken kaç.",
+    "Frizo yarı canında dönüşür ve yeni yetenekler kazanır. Ölüm Topu'nun alanı çok büyüktür: erken kaç.",
   () =>
     "Kaboom'un mayınlarına basma; ateşle patlatabilirsin. Mayının yanında düşmanlar da hasar alır.",
   () =>
@@ -83,15 +83,15 @@ export const TIPS = [
   () =>
     'Yükseltmeler ekranında (' +
     K('shop') +
-    ') tooltip, bir yükseltmenin hangi skilleri nasıl değiştireceğini önce → sonra olarak gösterir.',
+    ') tooltip, bir yükseltmenin hangi yetenekleri nasıl değiştireceğini önce → sonra olarak gösterir.',
 ];
 export const GUIDE = [
   {
     t: 'Temel Kontroller',
     b: () =>
       isTouch()
-        ? `<p><b>Hareket:</b> ekranın sol yarısına dokunup sürükle (joystick; ne kadar çok itersen o kadar hızlı). Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p><b>DASH</b> düğmesi (sağ alt): kısa dokunulmazlık. <b>✋</b> düğmesi sandık/sunak gibi nesnelerin yanında belirir. Üstteki simgeler: 🎒 envanter, 📊 statlar, 🎭 sınıflar, 🐾 petler, ⚒️ yükseltmeler, ☰ menü. Turu başlatmak için <b>Turu başlat</b> düğmesine dokun.</p><p>Beceri ikonlarına dokunarak açıp kapatabilirsin. Daha iyi oynanış için telefonu yatay tut.</p>`
-        : `<p>Hareket: <b>${keyName(keyOf('up'))}${keyName(keyOf('left'))}${keyName(keyOf('down'))}${keyName(keyOf('right'))}</b> veya ok tuşları. Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p>${K('dash')}: dash (kısa dokunulmazlık). ${K('wave')}: turu başlat. ${K('interact')}: etkileşim. ${K('inv')} envanter, ${K('stat')} statlar, ${K('cls')} sınıflar, ${K('pet')} petler, ${K('shop')} yükseltmeler, ${K('quests')} görevler.</p><p>Tuşları Ayarlar'dan değiştirebilirsin.</p>`,
+        ? `<p><b>Hareket:</b> ekranın sol yarısına dokunup sürükle (joystick; ne kadar çok itersen o kadar hızlı). Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p><b>DASH</b> düğmesi (sağ alt): kısa dokunulmazlık. <b>✋</b> düğmesi sandık/sunak gibi nesnelerin yanında belirir. Üstteki simgeler: 🎒 envanter, 📊 statlar, 🎭 sınıflar, 🐾 yoldaşlar, ⚒️ yükseltmeler, ☰ menü. Turu başlatmak için <b>Turu başlat</b> düğmesine dokun.</p><p>Beceri ikonlarına dokunarak açıp kapatabilirsin. Daha iyi oynanış için telefonu yatay tut.</p>`
+        : `<p>Hareket: <b>${keyName(keyOf('up'))}${keyName(keyOf('left'))}${keyName(keyOf('down'))}${keyName(keyOf('right'))}</b> veya ok tuşları. Karakterin yakındaki düşmanlara <b>otomatik</b> saldırır.</p><p>${K('dash')}: dash (kısa dokunulmazlık). ${K('wave')}: turu başlat. ${K('interact')}: etkileşim. ${K('inv')} envanter, ${K('stat')} statlar, ${K('cls')} sınıflar, ${K('pet')} yoldaşlar, ${K('shop')} yükseltmeler, ${K('quests')} görevler.</p><p>Tuşları Ayarlar'dan değiştirebilirsin.</p>`,
   },
   {
     t: 'Turlar ve Haritalar',
@@ -101,7 +101,7 @@ export const GUIDE = [
   {
     t: 'Kartlar, Nadirlik, Luck',
     b: () =>
-      '<p>Seviye atlayınca 3 kart sunulur. Kartların nadirliği 9 kademedir (Yaygın → Kozmik). <b>Luck</b> yüksek nadirlik şansını artırır. <b>Yenile</b> kartları değiştirir, <b>Yasakla</b> bir kartı havuzdan çıkarır.</p><p>Bazı kartlar <b>evrim</b> geçirir: gerekli kartlara sahipsen daha güçlü hâline dönüşür. Kart üstüne gelince skillerinin <b>önce → sonra</b> değerlerini görürsün (ör. Mermi adedi 1 → 2).</p>',
+      '<p>Seviye atlayınca 3 kart sunulur. Kartların nadirliği 9 kademedir (Yaygın → Kozmik). <b>Luck</b> yüksek nadirlik şansını artırır. <b>Yenile</b> kartları değiştirir, <b>Yasakla</b> bir kartı havuzdan çıkarır.</p><p>Bazı kartlar <b>evrim</b> geçirir: gerekli kartlara sahipsen daha güçlü hâline dönüşür. Kart üstüne gelince yeteneklerinin <b>önce → sonra</b> değerlerini görürsün (ör. Mermi adedi 1 → 2).</p>',
   },
   {
     t: 'Silahlar',
@@ -124,9 +124,9 @@ export const GUIDE = [
       "<p>Her bossun kendine özgü bir arena mekaniği vardır; uyarı toast'ında yazar. Örnekler: Garu (karşı duruş), Itaçi (kontrol tersi), Kakaşi (şimşek fırtınası), Peyn (çek ve patlat), Kenpaçi (baskı alanı), Byakuro (yaprak spiralleri), Ulkiora (boşluk çukurları), Grimjo (pençe izleri), Ayzen (sahte klonlar), Frizo (4 form + daralan çember), Sukuno (Kutsal Mabet).</p><p>Kırmızı uyarılar dolunca patlar: çık. Dash dokunulmazlık verir ama bekleme süresi vardır.</p>",
   },
   {
-    t: 'Sınıflar ve Pet',
+    t: 'Sınıflar ve Yoldaşlar',
     b: () =>
-      '<p>Sınıf kartları (12 sınıf) kalıcı bonuslar ve silahla <b>sinerji</b> verir. İki sınıf bir araya gelince <b>kombo</b> açılır. Petler seninle savaşır; zehir/ateş emen bosslarda o tür skillerini kapatmayı unutma.</p>',
+      '<p>Sınıf kartları (12 sınıf) kalıcı bonuslar ve silahla <b>sinerji</b> verir. İki sınıf bir araya gelince <b>kombo</b> açılır. Yoldaşlar seninle savaşır; zehir/ateş emen bosslarda o tür yeteneklerini kapatmayı unutma.</p>',
   },
 ];
 const TIPS_EN = [

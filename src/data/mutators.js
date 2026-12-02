@@ -47,7 +47,7 @@ export const MUTATORS = [
   {
     id: 'gold',
     name: 'Altın Çağ',
-    desc: 'Altın ×1.5, item şansı ×1.5 ama düşman canı +%20',
+    desc: 'Altın ×1.5, eşya şansı ×1.5 ama düşman canı +%20',
     mods: [],
     flags: { coinMul: 1.5, itemMul: 1.5, enemyHp: 1.2 },
   },

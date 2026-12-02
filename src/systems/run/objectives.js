@@ -179,7 +179,7 @@ export function startTrial() {
 const REWARD = {
   time: 'bonus altın',
   nohit: '+1 kart yenileme',
-  zone: 'nadir item',
+  zone: 'nadir eşya',
   hunt: 'ödül sandığı',
 };
 export function objectiveInfo() {
@@ -189,7 +189,7 @@ export function objectiveInfo() {
       icon: '🌀',
       label: 'RİSK PORTALI',
       title: 'Hayatta kal!',
-      detail: Math.ceil(tr.t) + ' sn kaldı · Ödül: nadir item',
+      detail: Math.ceil(tr.t) + ' sn kaldı · Ödül: nadir eşya',
       frac: 1 - tr.t / 20,
       status: 'run',
       flash: 0,

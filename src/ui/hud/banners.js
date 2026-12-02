@@ -36,7 +36,7 @@ export function summaryEl() {
       ['Süre', fmtTime(state.runTime || 0)],
       ['Kart', state.picked.length],
       ['Yenilen boss', state.bossKillsRun || 0],
-      ['Sınıf / Pet', p.classes.length + ' / ' + state.pets.length],
+      ['Sınıf / Yoldaş', p.classes.length + ' / ' + state.pets.length],
     ]
       .map(([k, v]) => '<span>' + k + '</span><b>' + v + '</b>')
       .join('') +

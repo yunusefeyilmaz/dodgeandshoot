@@ -77,7 +77,7 @@ export const MAP_OBJECTS = {
   'Portal denemesi tamam!': 'Portal trial complete!',
   'Ödül düştü': 'Reward dropped',
   'Hedef kaçırıldı': 'Objective missed',
-  'sn kaldı · Ödül: nadir item': 's left · Reward: rare item',
+  'sn kaldı · Ödül: nadir eşya': 's left · Reward: rare item',
   'sn kaldı': 's left',
   'Hasar alırsan hedef başarısız olur': 'Taking damage fails the objective',
   'Sarı halkalı hedefi bul': 'Find the yellow-ringed target',
@@ -96,7 +96,7 @@ export const MAP_OBJECTS = {
   'Emer:': 'Absorbs:',
   '(can yeniler)': '(heals)',
   Yıldırım: 'Lightning',
-  'O skilleri kapat (skill ikonuna tıkla).':
+  'O yetenekleri kapat (yetenek ikonuna tıkla).':
     'Switch those skills off (click the skill icon).',
   'Bağlı kart:': 'Linked card:',
   '— (kart kalmadı)': '— (no cards left)',

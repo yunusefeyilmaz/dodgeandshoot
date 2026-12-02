@@ -76,7 +76,7 @@ export const STAT_LABELS = {
   'Öfke süresi (sn)': 'Rage duration (s)',
   'Nişan gücü': 'Aim power',
   'Gölge hasarı': 'Shadow damage',
-  'Arkana aralığı (skill)': 'Arcana interval (skills)',
+  'Arkana aralığı (yetenek)': 'Arcana interval (skills)',
   'Ruh hasadı aralığı (öldürme)': 'Soul harvest interval (kills)',
   'Asker sınırı': 'Soldier limit',
   'Asker ömrü (sn)': 'Soldier lifetime (s)',
@@ -85,12 +85,12 @@ export const STAT_LABELS = {
 
 export const STAT_DESCS = {
   // — stat açıklamaları —
-  'Fiziksel skillerin taban hasarına eklenir.':
+  'Fiziksel yeteneklerin taban hasarına eklenir.':
     'Adds to the base damage of physical skills.',
-  'Büyü skillerinin taban hasarına eklenir.':
+  'Büyü yeteneklerinin taban hasarına eklenir.':
     'Adds to the base damage of magic skills.',
   'Silah saldırı hızı çarpanı.': 'Weapon attack speed multiplier.',
-  'Skill bekleme süresini kısaltır (100 hızlandırma = yarı süre).':
+  'Yetenek bekleme süresini kısaltır (100 hızlandırma = yarı süre).':
     'Shortens skill cooldowns (100 haste = half the time).',
   'Her vuruşun kritik olma ihtimali. Kritik vuruş, Kritik hasarı çarpanı kadar vurur.':
     'Chance for each hit to crit. A crit hits for the Crit damage multiplier.',
@@ -113,9 +113,9 @@ export const STAT_DESCS = {
     'Health equal to a percentage of weapon damage.',
   'Tüm hasarın yüzdesi kadar can.':
     'Health equal to a percentage of all damage.',
-  'Altın ve itemları çekme menzili.':
+  'Altın ve eşyaları çekme menzili.':
     'Range at which gold and items are pulled to you.',
-  'Şans: kart/item/class nadirliğini yükseltir; item düşme şansına çok az etki eder.':
+  'Şans: kart/eşya/class nadirliğini yükseltir; eşya düşme şansına çok az etki eder.':
     'Luck: raises card/item/class rarity; barely affects item drop chance.',
   'Düşmanın arkasından vuruş hasar çarpanı.':
     'Damage multiplier for hitting an enemy from behind.',
@@ -138,7 +138,7 @@ export const STAT_DESCS = {
   'Hareket hızı.': 'Movement speed.',
   'Vuruşun kritik olma şansı.': 'Chance for each hit to be a critical hit.',
   'Kritik vuruşun hasar çarpanı.': 'Damage multiplier of a critical hit.',
-  'Nadir kart/sınıf/item çıkma şansını ve drop oranını artırır.':
+  'Nadir kart/sınıf/eşya çıkma şansını ve eşya düşme oranını artırır.':
     'Raises the chance of rare cards, classes and items, and the drop rate.',
   'Vuruşun yüzdesi kadar 3 sn zehir hasarı.':
     'Poison damage over 3 s, equal to a percentage of the hit.',
@@ -191,7 +191,7 @@ export const STAT_DESCS = {
 export const STAT_FRAGMENTS = {
   'Ejderha Gücü': 'Dragon Might',
   '+%15 hasar': '+15% damage',
-  'ile güçlenir; bu stat silahını değil diğer skillerini etkiler.':
+  'ile güçlenir; bu stat silahını değil diğer yeteneklerini etkiler.':
     'scales with it; this stat affects your other skills, not your weapon.',
   'vuruşu:': 'hit:',
   ' şansı': ' chance',
@@ -199,7 +199,7 @@ export const STAT_FRAGMENTS = {
   'büyü delme +%6': 'magic penetration +6%',
   Sadece: 'Only valid for',
   'için geçerli': '',
-  'Skill slotu': 'Skill slots',
+  'Yetenek slotu': 'Skill slots',
   '· BOSS': '· BOSS',
   'Kısa mesafe atılır ve': 'Dashes a short distance, and you are invulnerable for',
   'sn dokunulmaz olursun.': 's.',
@@ -393,5 +393,5 @@ Object.assign(STAT_FRAGMENTS, {
   'yalnızca alan hasarı': 'area damage only',
   'yalnızca ateş': 'fire only',
   'yalnızca buz': 'ice only',
-  'yalnızca bu skill': 'this skill only',
+  'yalnızca bu yetenek': 'this skill only',
 });

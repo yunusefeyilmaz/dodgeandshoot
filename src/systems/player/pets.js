@@ -91,8 +91,8 @@ export function addPet(id) {
   state.ents.push(ent);
   fillSkills(ent);
   rebuildPets();
-  discover('pets', id, d.name, 'Pet');
-  toast('Pet: ' + d.name);
+  discover('pets', id, d.name, 'Yoldaş');
+  toast('Yoldaş: ' + d.name);
 }
 export function removePet(ent) {
   state.pets = state.pets.filter((x) => x !== ent);

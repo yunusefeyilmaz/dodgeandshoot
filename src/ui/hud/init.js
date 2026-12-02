@@ -126,10 +126,10 @@ export function initHud() {
     tipHtml('Otomatik tur', 'Tur bitince 2 sn sonra yeni tur kendiliğinden başlar.'),
   );
   const BUTTON_TIPS = {
-    inv: ['Envanter (I)', 'Itemlar burada. Tıklayıp satabilirsin.'],
+    inv: ['Envanter (I)', 'Eşyalar burada. Tıklayıp satabilirsin.'],
     stat: ['Statlar (C)', 'Tüm statlarını ve kartlarını gör.'],
     cls: ['Sınıflar (K)', 'Sınıf slotların, kombolar. Sınıfı bırakabilirsin.'],
-    pet: ['Petler (P)', 'Petlerini ve skillerini yönet, bırak.'],
+    pet: ['Yoldaşlar (P)', 'Yoldaşlarını ve yeteneklerini yönet, bırak.'],
     shop: ['Yükseltmeler (B)', 'Altın ile yetenek ağacından stat al.'],
     menu: ['Menü (Esc)', 'Oyunu duraklatır: ayarlar, dil, ses ve ana menüye dönüş.'],
   };

@@ -176,7 +176,7 @@ export function abDesc(ab, o) {
       ': <b>' +
       dmg(f) +
       '</b> hasar',
-    Buff: (f) => 'Buff: ' + f.name + ' (' + f.desc + ')',
+    Buff: (f) => 'Güçlendirme: ' + f.name + ' (' + f.desc + ')',
     Cero: (f) => 'Delici ışın: <b>' + dmg(f) + '</b> hasar',
     Gust: () => 'Rüzgarla iter',
     Tornado: () => 'Kovalayan hortumlar',

@@ -55,6 +55,15 @@ export const meta = (() => {
     return def();
   }
 })();
+// Yeniden adlandırılan kart adları (kayıt anahtarı): eski kayıtlar yeni adlara taşınır
+const RENAMED_CARDS = { 'Pet Slotu': 'Yoldaş Slotu', 'Pet Yeteneği': 'Yoldaş Yeteneği' };
+for (const [a, b] of Object.entries(RENAMED_CARDS)) {
+  for (const box of [meta.found.cards, meta.cardKills])
+    if (box && a in box) {
+      box[b] = Math.max(box[b] || 0, box[a]);
+      delete box[a];
+    }
+}
 let dirty = false,
   last = 0,
   wiped = false;

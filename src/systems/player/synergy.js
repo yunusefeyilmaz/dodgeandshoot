@@ -16,8 +16,8 @@ export const SYN = {
     ],
     txt: [
       'Patlama şansı +%6',
-      'Patlama +%6, Ateş skilleri +%8 hasar',
-      'Patlama gücü +%25, Ateş skilleri +%12 hasar',
+      'Patlama +%6, Ateş yetenekleri +%8 hasar',
+      'Patlama gücü +%25, Ateş yetenekleri +%12 hasar',
     ],
   },
   ice: {
@@ -31,8 +31,8 @@ export const SYN = {
     ],
     txt: [
       'Yavaşlatma +%12',
-      'Yavaşlatma +%12, Buz skilleri +%8 hasar',
-      'Efekt gücü +%15, Buz skilleri +%12 hasar',
+      'Yavaşlatma +%12, Buz yetenekleri +%8 hasar',
+      'Efekt gücü +%15, Buz yetenekleri +%12 hasar',
     ],
   },
   poison: {

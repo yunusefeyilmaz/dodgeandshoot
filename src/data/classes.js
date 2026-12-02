@@ -67,7 +67,7 @@ export const CLASSES = {
   sylas: {
     name: 'Sylas',
     rarity: 'ultrarare',
-    desc: 'Öldürdüğün düşmanın (güvenli) skilini çalarsın. +10 yetenek hızlandırma.',
+    desc: 'Öldürdüğün düşmanın (güvenli) yeteneğini çalarsın. +10 yetenek hızlandırma.',
     part: {
       mods: [{ stat: 'haste', op: 'add', value: 10 }],
       triggers: [
@@ -91,7 +91,7 @@ export const CLASSES = {
   gambler: {
     name: 'Kumarbaz',
     rarity: 'mythic',
-    desc: '+5 Şans. Her öldürmede +0.015 Şans (en fazla +15). Şans: drop, altın ve nadir kart şansı.',
+    desc: '+5 Şans. Her öldürmede +0.015 Şans (en fazla +15). Şans: eşya düşme, altın ve nadir kart şansı.',
     part: {
       mods: [
         { stat: 'luck', op: 'add', value: 5 },

@@ -14,7 +14,7 @@ export const PETS = {
     rarity: 'legendary',
     col: '#8fd8ff',
     skill: 'p_howl',
-    desc: "Düşmanları yavaşlatan buz kükremesi, sahibine saldırı hızı buff'ı verir.",
+    desc: "Düşmanları yavaşlatan buz kükremesi, sahibine saldırı hızı güçlendirmesi verir.",
   },
   cat: {
     name: 'Gölge Kedisi',
@@ -38,6 +38,6 @@ export const PETS = {
     rarity: 'celestial',
     col: '#ff5a2a',
     skill: 'p_breath',
-    desc: "Delici ejder nefesi atar, sahibine hasar buff'ı verir.",
+    desc: "Delici ejder nefesi atar, sahibine hasar güçlendirmesi verir.",
   },
 };

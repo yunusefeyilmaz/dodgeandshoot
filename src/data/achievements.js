@@ -151,13 +151,13 @@ export const ACHIEVEMENTS = [
   {
     id: 'pet1',
     name: 'Dost',
-    desc: 'İlk petini bul',
+    desc: 'İlk yoldaşını bul',
     test: (m) => Object.keys(m.found.pets || {}).length >= 1,
   },
   {
     id: 'pet5',
     name: 'Hayvanat Bahçesi',
-    desc: '5 farklı pet bul',
+    desc: '5 farklı yoldaş bul',
     test: (m) => Object.keys(m.found.pets || {}).length >= 5,
   },
   {

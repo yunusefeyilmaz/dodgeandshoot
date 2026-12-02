@@ -118,16 +118,16 @@ export const CHARS = {
     icon: '🧙',
     cost: 6000,
     col: '#6aa8ff',
-    desc: 'Cam top. Her 8. skill kullanımı bedava bir Arkana patlaması çıkarır.',
+    desc: 'Cam top. Her 8. yetenek kullanımı bedava bir Arkana patlaması çıkarır.',
     passive: {
       name: 'Arkana Akışı',
-      text: 'Her 8. skill kullanımında etrafında bedava bir Arkana patlaması (Büyü Gücü ile güçlenir, alan hasarı).',
+      text: 'Her 8. yetenek kullanımında etrafında bedava bir Arkana patlaması (Büyü Gücü ile güçlenir, alan hasarı).',
     },
     mods: [m('ap', 10), m('haste', 15), m('maxHp', -10)],
     tree: [
       N('m1', 'Keskin Zihin', '+4 Büyü Gücü', 1, null, [m('ap', 4)]),
       N('m2', 'Akıcı Güç', '+10 hızlandırma', 1, 'm1', [m('haste', 10)]),
-      N('m3', 'Çifte Akış', 'Arkana 2 skill daha erken', 2, 'm1', [
+      N('m3', 'Çifte Akış', 'Arkana 2 yetenek daha erken', 2, 'm1', [
         m('arcanaEvery', -2),
       ]),
       N('m4', 'Büyü Zırhı', '+12 büyü direnci, +15 can', 2, 'm2', [

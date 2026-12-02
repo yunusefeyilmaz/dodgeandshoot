@@ -43,7 +43,7 @@ export const STAR_PERKS = [
     name: 'Şans Yıldızı',
     icon: '🍀',
     cost: 2,
-    desc: '+3 şans (daha nadir kart/item)',
+    desc: '+3 şans (daha nadir kart/eşya)',
     mods: [m('luck', 3)],
   },
   {

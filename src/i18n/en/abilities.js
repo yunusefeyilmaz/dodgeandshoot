@@ -45,7 +45,7 @@ export const MUTATORS = {
   'Tüm düşmanlar ölünce patlar (uyarı halkasıyla)':
     'All enemies explode on death (with a warning ring)',
   '%10 genel can çalma ama max can -%20': '10% omnivamp but max health -20%',
-  'Altın ×1.5, item şansı ×1.5 ama düşman canı +%20':
+  'Altın ×1.5, eşya şansı ×1.5 ama düşman canı +%20':
     'Gold ×1.5, item chance ×1.5 but enemy health +20%',
 };
 
@@ -60,7 +60,7 @@ export const STAR_ABILITIES = {
   'Altın Bereketi': 'Golden Blessing',
   'Her koşuya +40 altınla başla': 'Start every run with +40 gold',
   'Şans Yıldızı': 'Lucky Star',
-  '+3 şans (daha nadir kart/item)': '+3 luck (rarer cards/items)',
+  '+3 şans (daha nadir kart/eşya)': '+3 luck (rarer cards/items)',
   'İkinci Nefes': 'Second Wind',
   'Ölünce bir kez %40 canla geri dön (2 sn dokunulmaz)':
     'Revive once at 40% health when you die (2s invulnerable)',

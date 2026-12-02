@@ -51,7 +51,7 @@ export function updateTarget() {
     ' · zincir %' +
     pc(R.chain) +
     (t.abilities.length
-      ? '<br>Skiller: ' + t.abilities.map((a) => a.name).join(', ')
+      ? '<br>Yetenekler: ' + t.abilities.map((a) => a.name).join(', ')
       : '') +
     (t.absorb
       ? '<br><b style="color:#6fd36f">Emer: ' +

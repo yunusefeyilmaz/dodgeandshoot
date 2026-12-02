@@ -45,7 +45,7 @@ function example(u) {
         w.name +
         ' ' +
         (type === 'ad' ? 'Saldırı Gücü' : 'Büyü Gücü') +
-        ' ile güçlenir; bu stat silahını değil diğer skillerini etkiler.</div>'
+        ' ile güçlenir; bu stat silahını değil diğer yeteneklerini etkiler.</div>'
       );
   } else if (u.stat !== 'damage') return '';
   const [cur, nxt] = nowNext(u),
@@ -110,7 +110,7 @@ const TABS = [
   ['magic', 'Büyü'],
   ['def', 'Savunma'],
   ['util', 'Yardımcı'],
-  ['pet', 'Petler'],
+  ['pet', 'Yoldaşlar'],
 ];
 let curTab = 'weapon';
 function tabOf(n, by, weaponIds) {

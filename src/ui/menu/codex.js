@@ -63,7 +63,7 @@ export function codexScreen() {
       })),
     },
     pets: {
-      n: 'Petler',
+      n: 'Yoldaşlar',
       l: Object.entries(PETS).map(([id, p]) => ({
         id,
         name: p.name,

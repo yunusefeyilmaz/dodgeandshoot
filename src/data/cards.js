@@ -46,13 +46,13 @@ export const CARDS = [
   S(
     'Ateş Topu',
     'uncommon',
-    'Yeni skill: Ateş Topu (Büyü Gücü ile güçlenir)',
+    'Yeni yetenek: Ateş Topu (Büyü Gücü ile güçlenir)',
     ABILITIES.fireball,
   ),
   S(
     'Buz Patlaması',
     'uncommon',
-    'Yeni skill: Buz Patlaması, yavaşlatır (Büyü Gücü)',
+    'Yeni yetenek: Buz Patlaması, yavaşlatır (Büyü Gücü)',
     ABILITIES.nova,
   ),
   {
@@ -66,7 +66,7 @@ export const CARDS = [
     },
   },
   // Yaygın Olmayan
-  C('Ateş Ustalığı', 'uncommon', 'Ateş skilleri +%25', [
+  C('Ateş Ustalığı', 'uncommon', 'Ateş yetenekleri +%25', [
     m('damage', 1.25, 'mul', 'Fire'),
   ]),
   C('Aşırı Yük', 'uncommon', 'Tüm hasar +%10', [m('damage', 1.1, 'mul')]),
@@ -80,7 +80,7 @@ export const CARDS = [
   C('Seri El', 'uncommon', 'Silah saldırı hızı +%10', [
     m('attackSpeed', 1.1, 'mul', 'Weapon'),
   ]),
-  C('Geniş Alan', 'uncommon', 'Alan skilleri ve kılıç +%10 geniş', [
+  C('Geniş Alan', 'uncommon', 'Alan yetenekleri ve kılıç +%10 geniş', [
     m('area', 1.1, 'mul', 'Area'),
   ]),
   C('Efekt Gücü', 'uncommon', 'Zehir/zincir/yavaşlatma/void +%10 güçlü', [
@@ -114,7 +114,7 @@ export const CARDS = [
   S(
     'Zehir Dikeni',
     'veryrare',
-    'Yeni skill: zehirleyen diken (Büyü Gücü)',
+    'Yeni yetenek: zehirleyen diken (Büyü Gücü)',
     ABILITIES.venom,
   ),
   C('Kan Susuzluğu', 'veryrare', '%4 genel can çalma', [m('omnivamp', 0.04)]),
@@ -125,7 +125,7 @@ export const CARDS = [
     'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı',
     [m('voidShred', 0.3)],
   ),
-  C('Çift Atış', 'ultrarare', 'Tüm mermi skillerine +1 mermi', [
+  C('Çift Atış', 'ultrarare', 'Tüm mermi yeteneklerine +1 mermi', [
     m('multishot', 1, 'add', 'Projectile'),
   ]),
   {
@@ -139,7 +139,7 @@ export const CARDS = [
   S(
     'Gök Gürültüsü',
     'ultrarare',
-    'Yeni skill: rastgele alanlara zincirli yıldırım (Büyü Gücü)',
+    'Yeni yetenek: rastgele alanlara zincirli yıldırım (Büyü Gücü)',
     ABILITIES.thunder,
   ),
   // Destansı
@@ -173,11 +173,11 @@ export const CARDS = [
     requires: 'Dönen Tırpanlar',
     part: scythe(4, 135, -2.2, 22, 13),
   },
-  S('Meteor', 'epic', 'Yeni skill: Meteor (büyük alan, Büyü Gücü)', ABILITIES.meteor),
+  S('Meteor', 'epic', 'Yeni yetenek: Meteor (büyük alan, Büyü Gücü)', ABILITIES.meteor),
   S(
     'Bıçak Halkası',
     'epic',
-    'Yeni skill: etrafa 12 bıçak (Saldırı Gücü)',
+    'Yeni yetenek: etrafa 12 bıçak (Saldırı Gücü)',
     ABILITIES.blades,
   ),
   {
@@ -192,7 +192,7 @@ export const CARDS = [
   S(
     'Meteor Yağmuru',
     'mythic',
-    'Yeni skill: rastgele alanlara meteor yağdırır (Büyü Gücü)',
+    'Yeni yetenek: rastgele alanlara meteor yağdırır (Büyü Gücü)',
     ABILITIES.rainp,
   ),
   C('Kaos Fırtınası', 'mythic', 'Zincir +%40, +1 mermi, hasar +%10', [
@@ -222,18 +222,18 @@ export const CARDS = [
     apply: () => addPet(id),
   })),
   {
-    name: 'Pet Slotu',
+    name: 'Yoldaş Slotu',
     rarity: 'ancient',
     codex: 1,
-    desc: '+1 pet slotu',
+    desc: '+1 yoldaş slotu',
     max: 2,
     apply: () => state.petSlots++,
   },
   {
-    name: 'Pet Yeteneği',
+    name: 'Yoldaş Yeteneği',
     rarity: 'legendary',
     codex: 1,
-    desc: 'Petlerin +1 skill slotu olur (rastgele bir skilline sahip olurlar)',
+    desc: 'Yoldaşların +1 yetenek slotu olur (rastgele bir yeteneğine sahip olurlar)',
     max: 2,
     cond: () => state.pets.length > 0,
     apply: () => state.petSkillSlots++,
@@ -305,7 +305,7 @@ const UP = (n, tag, rarity, kind) => {
     C(
       n + ': Hasar',
       rarity,
-      'Bu skillin hasarı +%15',
+      'Bu yeteneğin hasarı +%15',
       [m('damage', 1.15, 'mul', tag)],
       { requires: n, repeat: true, max: 4 },
     ),
@@ -315,7 +315,7 @@ const UP = (n, tag, rarity, kind) => {
       C(
         n + ': Hız',
         rarity,
-        'Bu skillin bekleme süresi kısalır (+15 hızlandırma)',
+        'Bu yeteneğin bekleme süresi kısalır (+15 hızlandırma)',
         [m('haste', 15, 'add', tag)],
         { requires: n, repeat: true, max: 4 },
       ),
@@ -479,19 +479,19 @@ CARDS.push(
   S(
     'Buz Mızrağı',
     'rare',
-    'Yeni skill: delici, yavaşlatan buz mızrağı (Büyü Gücü)',
+    'Yeni yetenek: delici, yavaşlatan buz mızrağı (Büyü Gücü)',
     ABILITIES.icelance,
   ),
   S(
     'Gölge Hançerleri',
     'uncommon',
-    'Yeni skill: 3 hançer fırlatır (Saldırı Gücü)',
+    'Yeni yetenek: 3 hançer fırlatır (Saldırı Gücü)',
     ABILITIES.knives,
   ),
   S(
     'Şifa Çiçeği',
     'rare',
-    'Yeni skill: canını yeniler + çevreye hasar (Büyü Gücü)',
+    'Yeni yetenek: canını yeniler + çevreye hasar (Büyü Gücü)',
     ABILITIES.bloom,
   ),
 );

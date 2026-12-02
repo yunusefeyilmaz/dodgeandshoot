@@ -34,8 +34,8 @@ export const CARDS = {
   'Kaos Fırtınası': 'Chaos Storm',
   Ölümsüz: 'Immortal',
   'Altın Çağ': 'Golden Age',
-  'Pet Slotu': 'Pet Slot',
-  'Pet Yeteneği': 'Pet Skill',
+  'Yoldaş Slotu': 'Pet Slot',
+  'Yoldaş Yeteneği': 'Pet Skill',
   'Patlayıcı Vuruş': 'Explosive Hit',
   'Zincirleme Patlama': 'Chain Explosion',
   'Kader Çarkı': 'Wheel of Fate',
@@ -109,12 +109,12 @@ export const CARD_NAMES = {
 
 export const CARD_DESCS = {
   // — kart açıklamaları —
-  'Yeni skill: Ateş Topu (Büyü Gücü ile güçlenir)': 'New skill: Fireball (scales with Ability Power)',
-  'Yeni skill: Buz Patlaması, yavaşlatır (Büyü Gücü)': 'New skill: Frost Nova, slows (Ability Power)',
-  'Ateş skilleri +%25': 'Fire skills +25%',
+  'Yeni yetenek: Ateş Topu (Büyü Gücü ile güçlenir)': 'New skill: Fireball (scales with Ability Power)',
+  'Yeni yetenek: Buz Patlaması, yavaşlatır (Büyü Gücü)': 'New skill: Frost Nova, slows (Ability Power)',
+  'Ateş yetenekleri +%25': 'Fire skills +25%',
   '+3 Şans': '+3 luck',
   'Tüm mermiler +1 düşman deler': 'All projectiles pierce +1 enemy',
-  'Alan skilleri ve kılıç +%10 geniş': 'Area skills and sword +10% wider',
+  'Alan yetenekleri ve kılıç +%10 geniş': 'Area skills and sword +10% wider',
   'Zehir/zincir/yavaşlatma/void +%10 güçlü':
     'Poison/chain/slow/void +10% stronger',
   "Vuruşlar zehirler: hasarın %35'i 3 sn DoT":
@@ -129,31 +129,31 @@ export const CARD_DESCS = {
   '%4 genel can çalma': '4% omnivamp',
   'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı':
     "Shreds 30% of the target's armor and magic resist + void damage",
-  'Tüm mermi skillerine +1 mermi': '+1 projectile on all projectile skills',
+  'Tüm mermi yeteneklerine +1 mermi': '+1 projectile on all projectile skills',
   'Etrafında dönen 3 tırpan, değdiği düşmanlara hasar verir':
     '3 scythes orbit you and damage enemies they touch',
-  'Yeni skill: rastgele alanlara zincirli yıldırım (Büyü Gücü)': 'New skill: chain lightning on random areas (Ability Power)',
+  'Yeni yetenek: rastgele alanlara zincirli yıldırım (Büyü Gücü)': 'New skill: chain lightning on random areas (Ability Power)',
   'Zehir +%50, zehirli düşmanlar yavaşlar':
     'Poison +50%, poisoned enemies are slowed',
   'Zincir +%60, +8 Büyü Gücü': 'Chain +60%, +8 Ability Power',
   'Boşluk aşındırma +%30, +10 sabit zırh delme': 'Void shred +30%, +10 flat armor penetration',
   'İkinci bir dış halka: 4 büyük tırpan ters yönde döner':
     'A second outer ring: 4 large scythes orbit in the opposite direction',
-  'Yeni skill: Meteor (büyük alan, Büyü Gücü)': 'New skill: Meteor (big area, Ability Power)',
-  'Yeni skill: etrafa 12 bıçak (Saldırı Gücü)': 'New skill: 12 blades around you (Attack Power)',
+  'Yeni yetenek: Meteor (büyük alan, Büyü Gücü)': 'New skill: Meteor (big area, Ability Power)',
+  'Yeni yetenek: etrafa 12 bıçak (Saldırı Gücü)': 'New skill: 12 blades around you (Attack Power)',
   '+1 sınıf slotu': '+1 class slot',
-  'Yeni skill: rastgele alanlara meteor yağdırır (Büyü Gücü)': 'New skill: rains meteors on random areas (Ability Power)',
+  'Yeni yetenek: rastgele alanlara meteor yağdırır (Büyü Gücü)': 'New skill: rains meteors on random areas (Ability Power)',
   'Zincir +%40, +1 mermi, hasar +%10': 'Chain +40%, +1 projectile, damage +10%',
   '+80 can, +1 can/sn, %5 genel can çalma': '+80 health, +1 health/s, 5% omnivamp',
   '+8 Şans, +%12 hasar': '+8 luck, +12% damage',
-  '+1 pet slotu': '+1 pet slot',
-  'Petlerin +1 skill slotu olur (rastgele bir skilline sahip olurlar)':
+  '+1 yoldaş slotu': '+1 pet slot',
+  'Yoldaşların +1 yetenek slotu olur (rastgele bir yeteneğine sahip olurlar)':
     'Pets get +1 skill slot (a random skill)',
   "Vuruşların %15 ihtimalle patlar: hasarın %80'i alan hasarı":
     'Hits explode with 15% chance: 80% of damage as area damage',
   'Her patlamada +1 ek patlama': '+1 extra explosion on every blast',
-  'Bu skillin hasarı +%15': "This skill's damage +15%",
-  'Bu skillin bekleme süresi kısalır (+15 hızlandırma)':
+  'Bu yeteneğin hasarı +%15': "This skill's damage +15%",
+  'Bu yeteneğin bekleme süresi kısalır (+15 hızlandırma)':
     "This skill's cooldown is shorter (+15 haste)",
   '+1 mermi ve +1 delme': '+1 projectile and +1 pierce',
   '+1 yağmur vuruşu': '+1 rain strike',
@@ -172,9 +172,9 @@ export const CARD_DESCS = {
   '+1 dash hakkı, +0.1 sn dokunulmazlık, ateş izi':
     '+1 dash charge, +0.1s invulnerability, fire trail',
   'Zincir +%40, boşluk aşındırma +%20': 'Chain +40%, void shred +20%',
-  'Yeni skill: delici, yavaşlatan buz mızrağı (Büyü Gücü)': 'New skill: piercing, slowing ice lance (Ability Power)',
-  'Yeni skill: 3 hançer fırlatır (Saldırı Gücü)': 'New skill: throws 3 daggers (Attack Power)',
-  'Yeni skill: canını yeniler + çevreye hasar (Büyü Gücü)': 'New skill: heals you + damages surroundings (Ability Power)',
+  'Yeni yetenek: delici, yavaşlatan buz mızrağı (Büyü Gücü)': 'New skill: piercing, slowing ice lance (Ability Power)',
+  'Yeni yetenek: 3 hançer fırlatır (Saldırı Gücü)': 'New skill: throws 3 daggers (Attack Power)',
+  'Yeni yetenek: canını yeniler + çevreye hasar (Büyü Gücü)': 'New skill: heals you + damages surroundings (Ability Power)',
   '+%8 zırh delme, +%8 büyü delme': '+8% armor pen, +8% magic pen',
   '+4 şans, kritik hasarı +%25': '+4 luck, crit damage +25%',
   'Hasar +%10, +100 max can, +3 şans': 'Damage +10%, +100 max health, +3 luck',
@@ -183,7 +183,7 @@ export const CARD_DESCS = {
   'Tüm hasar +%10': 'All damage +10%',
   'Silah saldırı hızı +%10': 'Weapon attack speed +10%',
   'Kritik hasarı +%20': 'Crit damage +20%',
-  'Yeni skill: zehirleyen diken (Büyü Gücü)': 'New skill: poison spike (Ability Power)',
+  'Yeni yetenek: zehirleyen diken (Büyü Gücü)': 'New skill: poison spike (Ability Power)',
   'Patlama ihtimali +%10': 'Blast chance +10%',
   'Patlama hasarı +%30': 'Blast damage +30%',
   'Patlama alanı +%25': 'Blast radius +25%',
@@ -282,12 +282,12 @@ export const BONDS = {
   KADEME: 'TIER',
   Kademe: 'Tier',
   'Patlama şansı +%6': 'Blast chance +6%',
-  'Patlama +%6, Ateş skilleri +%8 hasar': 'Blast +6%, Fire skills +8% damage',
-  'Patlama gücü +%25, Ateş skilleri +%12 hasar':
+  'Patlama +%6, Ateş yetenekleri +%8 hasar': 'Blast +6%, Fire skills +8% damage',
+  'Patlama gücü +%25, Ateş yetenekleri +%12 hasar':
     'Blast power +25%, Fire skills +12% damage',
   'Yavaşlatma +%12': 'Slow +12%',
-  'Yavaşlatma +%12, Buz skilleri +%8 hasar': 'Slow +12%, Ice skills +8% damage',
-  'Efekt gücü +%15, Buz skilleri +%12 hasar':
+  'Yavaşlatma +%12, Buz yetenekleri +%8 hasar': 'Slow +12%, Ice skills +8% damage',
+  'Efekt gücü +%15, Buz yetenekleri +%12 hasar':
     'Effect power +15%, Ice skills +12% damage',
   'Zehir +%10': 'Poison +10%',
   'Zehir +%15': 'Poison +15%',

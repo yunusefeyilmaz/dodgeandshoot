@@ -25,7 +25,7 @@ export const picked = state.picked;
 
 // ——— Kart bileşeni: nadirliğe göre çerçeve, büyük simge, stat farkı (önce → sonra), güç artışı, bağ (sinerji) kademesi, evrim ilerlemesi ———
 const GOOD_LOW = new Set(['dashCdMul']);
-const KIND_TR = { Skill: 'Yetenek' }; // veri anahtarı İngilizce kalır, ekranda Türkçe
+const KIND_TR = { Skill: 'Yetenek', Pet: 'Yoldaş' }; // veri anahtarı İngilizce kalır, ekranda Türkçe
 function statChips(part) {
   if (!part || !part.mods || !part.mods.length) return '';
   const p = state.player,

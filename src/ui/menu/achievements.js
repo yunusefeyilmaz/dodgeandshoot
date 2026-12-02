@@ -81,7 +81,7 @@ function entries() {
       t: i.name,
       s: rc(i.rarity).name,
       col: rc(i.rarity).col,
-      d: i.desc || 'Bir itemdır.',
+      d: i.desc || 'Bir eşyadır.',
     })),
   };
 }
@@ -92,8 +92,8 @@ export function achScreen() {
       ['cards', 'Kartlar'],
       ['classes', 'Sınıflar'],
       ['combos', 'Kombolar'],
-      ['pets', 'Petler'],
-      ['items', 'Itemlar'],
+      ['pets', 'Yoldaşlar'],
+      ['items', 'Eşyalar'],
     ],
     E = entries(),
     list = E[menuState.tab];
