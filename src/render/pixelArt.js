@@ -7,7 +7,7 @@ const INK = [26, 18, 32];
 const hexRgb = (h) => {
   const s = (h || '#ffffff').replace('#', '');
   const n = parseInt(s.length === 3 ? s.replace(/./g, '$&$&') : s.slice(0, 6), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return Number.isNaN(n) ? [255, 255, 255] : [(n >> 16) & 255, (n >> 8) & 255, n & 255]; // hex olmayan renk: beyaz
 };
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 // taban renkten 4 ton: 0 parıltı, 1 açık, 2 taban, 3 koyu (gölgeler mora kayar)

@@ -397,5 +397,9 @@ Object.assign(STAT_FRAGMENTS, {
   'yalnızca alan hasarı': 'area damage only',
   'yalnızca ateş': 'fire only',
   'yalnızca buz': 'ice only',
+  'yalnızca dönen silahlar': 'orbiting weapons only',
+  'yalnızca tırpanlar': 'scythes only',
+  Yörünge: 'Orbit',
+  Tırpan: 'Scythe',
   'yalnızca bu yetenek': 'this skill only',
 });

@@ -226,15 +226,13 @@ export function drawEntities(p) {
 
 // Dönen silahlar: büyü yörüngesi (asa ağacı, type 'magic') küre, diğerleri tırpan olarak çizilir.
 export function drawOrbits() {
-  for (const e of state.ents) {
-    if (e.under) continue;
+  for (const e of state.ents)
     for (const o of e.orbits) {
       const magic = o.type === 'magic',
         kind = magic ? null : scytheKind(o, e);
       for (const b of o.pos)
         if (b) magic ? drawOrb(b.x, b.y, o.size * 0.8, o.col || '#c9a8ff') : drawScythe(b.x, b.y, b.a, o.size, kind);
     }
-  }
 }
 
 export function drawBossNames() {

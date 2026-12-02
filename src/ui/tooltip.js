@@ -48,6 +48,8 @@ const TAG_NAMES = {
   Area: 'yalnızca alan hasarı',
   Fire: 'yalnızca ateş',
   Ice: 'yalnızca buz',
+  Orbit: 'yalnızca dönen silahlar',
+  Scythe: 'yalnızca tırpanlar',
 };
 // kart çiplerinde kısa ad (· Silah)
 const TAG_SHORT = {
@@ -60,6 +62,8 @@ const TAG_SHORT = {
   Fire: 'Ateş',
   Ice: 'Buz',
   Pet: 'Yoldaş',
+  Orbit: 'Yörünge',
+  Scythe: 'Tırpan',
 };
 export const tagShort = (t) => TAG_SHORT[t] || (t.startsWith('ab_') ? 'Yetenek' : t);
 const tagName = (t) =>
