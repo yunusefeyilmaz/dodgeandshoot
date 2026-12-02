@@ -29,7 +29,7 @@ const itemDrop = (tier, luck, x, y, title) => {
 // engel türü → görev. h: işaretin çizileceği yükseklik (sprite boyu, ölçek 1)
 const ENV = {
   ruin: { title: 'Yıkıntıyı ara', icon: '💰', need: 2.5, col: '#ffd84f', h: 54, reward: 'altın + eşya şansı',
-    give: (q, n) => { coins(q.x, q.cy, 25 + n * 4); if (Math.random() < 0.4) itemDrop(2, 1, q.x, q.cy, 'Yıkıntı zulası'); } },
+    give: (q, n) => { coins(q.x, q.cy, 25 + n * 4); if (Math.random() < 0.15) itemDrop(2, 1, q.x, q.cy, 'Yıkıntı zulası'); } },
   tree: { title: 'Ağaç kovuğundaki zulayı al', icon: '🌳', need: 2, col: '#7ed07e', h: 76, reward: 'altın + can',
     give: (q, n) => { coins(q.x, q.cy, 18 + n * 3); heal(0.3); } },
   stump: { title: 'Kütüğün içini ara', icon: '🌳', need: 1.8, col: '#7ed07e', h: 28, reward: 'altın + can',
@@ -38,8 +38,8 @@ const ENV = {
     give: (q, n) => coins(q.x, q.cy, 35 + n * 5, 10) },
   cactus: { title: 'Kaktüs çiçeğini topla', icon: '🍀', need: 1.8, col: '#ff5fd2', h: 56, reward: 'can + altın',
     give: (q, n) => { heal(0.45); coins(q.x, q.cy, 12 + n * 2, 5); } },
-  pillar: { title: 'Eski sunağı uyandır', icon: '🗿', need: 3, col: '#6fd3ff', h: 64, reward: 'nadir eşya',
-    give: (q) => itemDrop(3, 1, q.x, q.cy, 'Sunak armağanı') },
+  pillar: { title: 'Eski sunağı uyandır', icon: '🗿', need: 3, col: '#6fd3ff', h: 64, reward: 'eşya şansı / altın',
+    give: (q, n) => { if (Math.random() < 0.4) itemDrop(3, 1, q.x, q.cy, 'Sunak armağanı'); else { coins(q.x, q.cy, 30 + n * 5); state.rerolls++; } } },
   crystal: { title: 'Kristali uyumla', icon: '💎', need: 3, col: '#b86bff', h: 60, reward: 'tam can + kart yenileme',
     give: () => { heal(1); state.rerolls++; } },
 };

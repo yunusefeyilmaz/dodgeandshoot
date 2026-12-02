@@ -130,7 +130,7 @@ function track(e, now) {
 // v: 'img' (normal) | 'white' (vuruş parlaması) | 'blue' (dash hayaleti); görsel, karenin kendi atlasından.
 function blit(v, f, x, footY, k, flip, qx = 1, qy = 1) {
   const [sx, sy, sw, sh, A] = f;
-  const src = A[v];
+  const src = A[v] || (v[0] === '#' ? (A[v] = silhouette(A.img, v)) : A.img); // '#rrggbb': o renkte siluet (faz rengi)
   const w = sw * k,
     h = sh * k;
   g.save();
@@ -204,7 +204,21 @@ export function drawSprite(e, s) {
     }
   }
   e._dashing = !!e.dashV;
-  blit('img', f, e.x, footY, k, e._flip, qx, qy);
+  if (e.glow) {
+    // faz parıltısı (örn. Itsugo Kızıl Mod): sprite ve elindeki kılıç çevresinde nabız gibi atan ışık
+    g.save();
+    g.shadowColor = e.glow;
+    g.shadowBlur = 14 + Math.sin(now / 120) * 6;
+    blit('img', f, e.x, footY, k, e._flip, qx, qy);
+    g.restore();
+  } else blit('img', f, e.x, footY, k, e._flip, qx, qy);
+  if (e.tint) {
+    // faz rengi: sprite'ın üstüne o renkte yarı saydam siluet
+    const a = g.globalAlpha;
+    g.globalAlpha = a * (e.tintA ?? 0.45);
+    blit(e.tint, f, e.x, footY, k, e._flip, qx, qy);
+    g.globalAlpha = a;
+  }
   if (ch > 0.55 && Math.sin(now / 35) > 0) {
     // hazırlanmanın sonunda beyaz yanıp söner: "şimdi geliyor"
     const a = g.globalAlpha;

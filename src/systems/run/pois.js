@@ -186,7 +186,7 @@ export const TYPES = {
       q.cost = Math.round(20 + state.wave.n * 6);
       q.mimic = Math.random() < 0.12;
     },
-    label: (q) => 'Sandığı aç' + (q.cost ? ' (' + q.cost + ' altın)' : ''),
+    label: (q) => 'Sandığı aç' + (q.cost ? ' (' + q.cost + ' altın)' : ' (bedava)'),
     use: (q) => {
       if (state.coins < (q.cost || 0)) return toast('Yetersiz altın!');
       openChest(q);

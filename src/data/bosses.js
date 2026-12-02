@@ -1,4 +1,5 @@
 import { defineBoss } from './enemyFactories.js';
+import { BOSS_PATTERNS, ITSUGO_CRIMSON } from './bossPatterns.js';
 
 // Her 5 turda bir boss. Liste bitince başa döner, her döngüde %75 güçlenir. Özel: Hulud, Nel·Don·Peshce, Itsugo. Kendi tasarımlarım: Kaboom, Rüzgar Efendisi, Vesper, Kronos, Raiden. Sondaki 11 boss anime esinli (kendi skilleri, fazları (SCRIPTS) ve arena mekaniği var).
 // arena: boss arena mekaniği (systems/boss/arena.js MECH tablosu). Demir Titan'ın kalkan kristalleri: systems/boss/bossScripts.js 'titan'
@@ -23,7 +24,7 @@ export const BOSSES = [
       ],
     },
   ),
-  defineBoss('hulud', 'Hulud', '#c9a23a', 2200, 75, 50, ['ring', 'quake'], {
+  defineBoss('hulud', 'Hulud', '#c9a23a', 2200, 95, 50, ['ring', 'quake'], {
     script: 'worm',
     r: 30,
     contact: 2.5,
@@ -37,10 +38,11 @@ export const BOSSES = [
     1000,
     55,
     20,
-    ['ring', 'summon'],
+    ['ring'],
     {
       orbit: [{ n: 3, r: 95, speed: 2.4, dmg: 18, size: 12 }],
       arena: 'blood',
+      flee: true, // yaklaşınca kan havuzu bırakıp ışınlanır
     },
   ),
   {
@@ -421,3 +423,8 @@ export const BOSSES = [
     orbit: [{ n: 4, r: 100, speed: 2.6, dmg: 30, size: 11 }],
   }),
 ];
+
+// saldırı kalıpları (data/bossPatterns.js): tanımı olmayan bosslara eklenir
+for (const b of BOSSES)
+  for (const d of b.group || [b]) if (!d.pat && BOSS_PATTERNS[d.id]) d.pat = BOSS_PATTERNS[d.id];
+BOSSES.find((b) => b.id === 'itsugo').patCrimson = ITSUGO_CRIMSON;

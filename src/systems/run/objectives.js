@@ -94,9 +94,14 @@ function reward(o, x, y) {
     toast('Hasarsız tur! +1 kart yenileme');
   }
   if (o.type === 'zone') {
-    const def = rollItem(3, 1);
     toast('Bölge savunuldu!');
-    revealItem(def, () => state.pickups.push({ type: 'item', def, x, y }), { title: 'Ödül sandığı' });
+    if (Math.random() < 0.4) {
+      const def = rollItem(3, 1);
+      revealItem(def, () => state.pickups.push({ type: 'item', def, x, y }), { title: 'Ödül sandığı' });
+    } else {
+      coins(25 + n * 4);
+      state.rerolls++;
+    }
   }
   if (o.type === 'hunt') {
     const c = spawnPoi('chest', { x, y });
@@ -181,7 +186,7 @@ export function startTrial() {
 const REWARD = {
   time: 'bonus altın',
   nohit: '+1 kart yenileme',
-  zone: 'nadir eşya',
+  zone: 'eşya şansı / altın',
   hunt: 'ödül sandığı',
 };
 export function objectiveInfo() {

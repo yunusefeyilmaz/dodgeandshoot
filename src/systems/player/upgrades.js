@@ -4,7 +4,7 @@ import { UPGRADES, totalAt } from '../../data/upgrades.js';
 import { WEAPONS } from '../../data/weapons.js';
 import { rebuildPets, petNodes } from './pets.js';
 // Tüm upgrade'ler (genel + seçili silah) oyuncuda TEK part: seviyelere göre modifier'lar yeniden kurulur
-export const upgradePart = { mods: [] };
+export const upgradePart = { mods: [], src: 'Altın geliştirmeleri' };
 export const weaponUpgrades = () =>
   state.weapon ? WEAPONS[state.weapon].upgrades : [];
 export const levelOf = (id) => state.upgradeLevels[id] || 0;

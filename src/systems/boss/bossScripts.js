@@ -1,59 +1,137 @@
-import { state, dist, toast, rnd } from '../../core/state.js';
+import { state, dist, toast, rnd, W, H } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
 import { addTele } from '../combat/telegraph.js';
 import { burst, shake, ring } from '../fx.js';
 import { dealDamage } from '../combat/damage.js';
 import { make } from '../../core/entity.js';
 import { ABILITIES } from '../../data/abilities.js';
+import { phaseLook, MOVES, tickQ } from './patterns.js';
 // Özel boss davranışları. custom:true => varsayılan AI yerine update() çalışır. tick() her karede ek davranış. onDeath() true dönerse ölüm iptal (yeniden doğuş).
+// ——— HULUD (kum solucanı) ———
+// Yüzeyde kovalar ve birkaç saniyede bir telegraph'lı bir saldırı yapar; sonra yer altına dalar ve çıkınca BİTKİN kalır.
+// Saldırılar (faza göre açılır): kum püskürtme (koni), kuyruk savurma, baş hamlesi (çizgi), yer altı avı (toz izi seni kovalar),
+// son fazda art arda üç çıkış + asit izi + yavrular.
+const W_SAND = '#d9b25a';
+function wormMoveTo(e, sp) {
+  e.x = sp.x;
+  e.y = sp.y;
+  e.segs.forEach((g) => {
+    g.x = sp.x;
+    g.y = sp.y;
+  });
+}
+function wormShot(e, a, sp) {
+  state.projs.push({
+    x: e.x, y: e.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, dmg: 9 * stat(e, 'damage'), type: 'phys',
+    team: 'e', src: e, tags: ['Projectile'], life: 2.6, col: W_SAND, size: 6, pierce: 0, hit: new Set(),
+  });
+}
+// yerden çıkış: alanda duran vurulur, kum mermileri saçılır; son çıkışta Hulud bitkin kalır
+function emerge(e, sp, last) {
+  const ph = e.phaseIdx || 0,
+    r = 100;
+  if (dist(sp, state.player) < r + 10)
+    dealDamage(e, state.player, 40 * stat(e, 'damage'), ['Area'], { type: 'phys' });
+  state.fx.push({ x: sp.x, y: sp.y, r, t: 0.3 });
+  burst(sp.x, sp.y, e.col, 30, 300, 0.7);
+  shake(0.6);
+  wormMoveTo(e, sp);
+  const n = 8 + ph * 4;
+  for (let j = 0; j < n; j++) wormShot(e, (j * Math.PI * 2) / n + rnd(0, 0.3), 200);
+  if (!last) return;
+  e.under = false;
+  e.wstate = 'surface';
+  e.wt = ph >= 1 ? 4.5 : 5.5;
+  e.act = 1.6;
+  e.nAct = 0; // her yüzey turunda en az 2 saldırı, sonra dalış
+  e.exposed = ph >= 2 ? 2.5 : 3.2;
+  toast('Hulud bitkin düştü! Başını vur! (hasar ×1.6)'); // BİTKİN penceresi: hareket yok, hasar x1.6
+  if (ph >= 2)
+    for (let k = 0; k < 4; k++)
+      state.spawnAt && state.spawnAt('swarmer', sp.x + rnd(-60, 60), sp.y + rnd(-60, 60));
+}
 function dive(e, p) {
-  // Hulud: yer altına girer; çıkacağı alan(lar) önce gösterilir
+  // yer altına girer; çıkacağı alan(lar) önce gösterilir. Son fazda üç kez art arda çıkar.
   e.wstate = 'under';
   e.under = true;
-  const r = 100,
-    dmg = 40 * stat(e, 'damage'),
-    ph = e.phaseIdx || 0,
+  e.breach = (e.phaseIdx || 0) >= 2 ? 3 : 1;
+  breach(e, p);
+}
+function breach(e, p) {
+  const ph = e.phaseIdx || 0,
+    last = e.breach <= 1,
     spots = [{ x: p.x, y: p.y }];
-  if (ph >= 1) spots.push({ x: p.x + rnd(-280, 280), y: p.y + rnd(-280, 280) }); // faz 2: ikinci patlama alanı
+  if (ph >= 1) spots.push({ x: p.x + rnd(-280, 280), y: p.y + rnd(-280, 280) }); // faz 2: ikinci (sahte) çıkış
   spots.forEach((sp, i) =>
     addTele({
-      kind: 'circle',
-      x: sp.x,
-      y: sp.y,
-      r,
-      t: 1.5,
-      team: 'e',
-      follow: e,
+      kind: 'circle', x: sp.x, y: sp.y, r: 100, t: last ? 1.4 : 1.0, team: 'e', follow: e,
       onEnd: () => {
-        if (dist(sp, state.player) < r + 10)
-          dealDamage(e, state.player, dmg, ['Area'], { type: 'phys' });
-        state.fx.push({ x: sp.x, y: sp.y, r, t: 0.3 });
-        burst(sp.x, sp.y, e.col, 30, 300, 0.7);
-        shake(0.6);
-        if (i) return; // asıl çıkış ilk alan
-        e.x = sp.x;
-        e.y = sp.y;
-        e.segs.forEach((g) => {
-          g.x = sp.x;
-          g.y = sp.y;
-        });
-        e.under = false;
-        e.wstate = 'surface';
-        e.wt = ph >= 1 ? 5 : 7;
-        e.exposed = ph >= 2 ? 2.5 : 3.5;
-        toast('Hulud bitkin düştü! Başını vur! (hasar ×1.6)'); // BİTKİN penceresi: hareket yok, hasar x1.6
-        if (ph >= 2)
-          for (let k = 0; k < 4; k++)
-            state.spawnAt &&
-              state.spawnAt(
-                'swarmer',
-                sp.x + rnd(-60, 60),
-                sp.y + rnd(-60, 60),
-              );
+        if (i) {
+          if (dist(sp, state.player) < 110) dealDamage(e, state.player, 30 * stat(e, 'damage'), ['Area'], { type: 'phys' });
+          burst(sp.x, sp.y, W_SAND, 24, 260, 0.6);
+          return;
+        }
+        emerge(e, sp, last);
+        if (!last) {
+          e.breach--;
+          e.under = true;
+          wormLater(e, 0.45, () => breach(e, state.player));
+        }
       },
     }),
   );
 }
+const wormLater = (e, t, fn) => (e.patQ ||= []).push({ t, fn });
+// yüzey saldırıları: süre döner (baş o süre durur)
+const WORM_ACTS = {
+  // kum püskürtme: koni uyarısı, sonra kum mermisi yağmuru
+  spit(e, p) {
+    return MOVES.breath(e, p, 1, { col: W_SAND, w: 0.45, r: 460 });
+  },
+  // kuyruk savurma: kuyruğun çevresi kızarır, sonra yere vurur
+  tail(e) {
+    const t = e.segs[e.segs.length - 1],
+      tp = { x: t.x, y: t.y };
+    addTele({
+      kind: 'circle', x: tp.x, y: tp.y, r: 130, t: 0.85, team: 'e', follow: e,
+      onEnd: () => {
+        if (dist(tp, state.player) < 140) dealDamage(e, state.player, 34 * stat(e, 'damage'), ['Area'], { type: 'phys' });
+        state.fx.push({ x: tp.x, y: tp.y, r: 130, t: 0.3 });
+        burst(tp.x, tp.y, W_SAND, 26, 300, 0.6);
+        shake(0.5);
+      },
+    });
+    return 1.0;
+  },
+  // baş hamlesi: çizgi uyarısı, sonra baş ileri fırlar; yere çakılınca kısa açık verir
+  lunge(e, p) {
+    const a = Math.atan2(p.y - e.y, p.x - e.x),
+      L = 420;
+    addTele({
+      kind: 'line', x1: e.x, y1: e.y, x2: e.x + Math.cos(a) * L, y2: e.y + Math.sin(a) * L, w: 70, t: 0.8, team: 'e', follow: e, anchor: e,
+      onEnd: () => {
+        e.face = a;
+        e.lunge = { t: L / 1300, a };
+      },
+    });
+    wormLater(e, 0.8 + L / 1300 + 0.05, () => {
+      shake(0.5);
+      burst(e.x, e.y, W_SAND, 24, 280, 0.6);
+      e.exposed = Math.max(e.exposed || 0, 1.4);
+      state.texts.push({ x: e.x, y: e.y - 40, vy: -30, t: 1.2, col: '#ffd84f', text: 'BAŞ AÇIKTA! ×1.6' });
+    });
+    return 0.8 + L / 1300 + 0.2;
+  },
+  // yer altı avı: dalar, toz izi seni kovalar; durunca çıkacağı yer gösterilir
+  hunt(e) {
+    e.wstate = 'hunt';
+    e.under = true;
+    e.hm = { x: e.x, y: e.y, t: 2.4 };
+    toast('Hulud yer altından seni kovalıyor! Toz izinden kaç!');
+    return 0;
+  },
+};
+const WORM_LIST = [['spit', 'tail'], ['spit', 'lunge', 'tail', 'hunt'], ['lunge', 'hunt', 'spit', 'tail']];
 // Faz sistemi (tüm bosslar için ortak): script.phases = [{at: can oranı, text, enter(e)}]
 export function checkPhase(e) {
   const S = SCRIPTS[e.script],
@@ -66,6 +144,7 @@ export function checkPhase(e) {
   burst(e.x, e.y, e.col, 40, 380, 0.8);
   shake(0.8);
   ph.enter(e);
+  phaseLook(e, e.phaseIdx);
 }
 export const SCRIPTS = {
   worm: {
@@ -78,6 +157,7 @@ export const SCRIPTS = {
         enter(e) {
           e.parts.push({ mods: [{ stat: 'speed', op: 'mul', value: 1.25 }] });
           e.wt = 0;
+          e.nAct = 2;
         },
       },
       {
@@ -86,28 +166,57 @@ export const SCRIPTS = {
         enter(e) {
           e.acid = true;
           e.wt = 0;
+          e.nAct = 2;
         },
       },
     ],
     init(e) {
       e.segs = Array.from({ length: 16 }, () => ({ x: e.x, y: e.y, r: 17 }));
       e.wstate = 'surface';
-      e.wt = 7;
+      e.wt = 6;
+      e.act = 2.5;
       e.exposed = 0;
     },
     update(e, p, dt) {
+      tickQ(e, dt); // zamanlı adımlar (çoklu çıkış, nefes, baş hamlesi)
       if (e.exposed > 0) {
         e.exposed -= dt;
         return;
       } // bitkin: kıpırdamaz, zararsız, ağır hasar alır
+      if (e.wstate === 'hunt') {
+        // toz izi oyuncuya doğru ilerler; süre bitince çıkış alanı gösterilir
+        const h = e.hm,
+          d = dist(h, p) || 1,
+          sp = (230 + (e.phaseIdx || 0) * 40) * dt;
+        h.x += ((p.x - h.x) / d) * Math.min(sp, d);
+        h.y += ((p.y - h.y) / d) * Math.min(sp, d);
+        e.x = h.x;
+        e.y = h.y;
+        if (Math.random() < 0.7) burst(h.x + rnd(-12, 12), h.y + rnd(-8, 8), W_SAND, 2, 90, 0.4);
+        if ((h.t -= dt) <= 0) {
+          e.wstate = 'under';
+          e.breach = 1;
+          const at = { x: h.x, y: h.y };
+          addTele({ kind: 'circle', x: at.x, y: at.y, r: 100, t: 0.75, team: 'e', follow: e, onEnd: () => emerge(e, at, true) });
+        }
+        return;
+      }
       if (e.wstate !== 'surface') return;
-      const want = Math.atan2(p.y - e.y, p.x - e.x),
-        da = ((want - e.face + Math.PI * 3) % (Math.PI * 2)) - Math.PI,
-        tr = 1.7 * dt;
-      e.face += Math.max(-tr, Math.min(tr, da));
-      const s = stat(e, 'speed') * (e.slow ? 1 - e.slow.v : 1) * dt;
-      e.x += Math.cos(e.face) * s;
-      e.y += Math.sin(e.face) * s;
+      if (e.lunge) {
+        // baş hamlesi: hızla ileri
+        e.x = Math.max(0, Math.min(W, e.x + Math.cos(e.lunge.a) * 1300 * dt));
+        e.y = Math.max(0, Math.min(H, e.y + Math.sin(e.lunge.a) * 1300 * dt));
+        if ((e.lunge.t -= dt) <= 0) e.lunge = null;
+      } else if (!(e.hold > 0)) {
+        const want = Math.atan2(p.y - e.y, p.x - e.x),
+          da = ((want - e.face + Math.PI * 3) % (Math.PI * 2)) - Math.PI,
+          tr = 1.9 * dt;
+        e.face += Math.max(-tr, Math.min(tr, da));
+        const s = stat(e, 'speed') * (e.slow ? 1 - e.slow.v : 1) * dt;
+        e.x += Math.cos(e.face) * s;
+        e.y += Math.sin(e.face) * s;
+      }
+      if (e.hold > 0) e.hold -= dt;
       let px = e.x,
         py = e.y,
         touch = dist(e, p) < e.r + 10;
@@ -145,7 +254,19 @@ export const SCRIPTS = {
         state.flash = Math.max(state.flash, 0.3);
         shake(0.12);
       }
-      if ((e.wt -= dt) <= 0) dive(e, p);
+      if (!(e.hold > 0) && !e.lunge && (e.act = (e.act ?? 2) - dt) <= 0) {
+        // yüzey saldırısı (sırayla); sırasında baş durur
+        const L = WORM_LIST[Math.min(2, e.phaseIdx || 0)],
+          id = L[(e.actI = ((e.actI ?? -1) + 1) % L.length)];
+        e.hold = WORM_ACTS[id](e, p);
+        e.nAct = (e.nAct || 0) + 1;
+        e.act = 2.4 - (e.phaseIdx || 0) * 0.4 + e.hold;
+        if (id === 'hunt') {
+          e.wt = 99; // av bitince emerge() yeni dalış sayacını kurar
+          return;
+        }
+      }
+      if ((e.wt -= dt) <= 0 && (e.nAct || 0) >= 2 && !(e.hold > 0) && !e.lunge) dive(e, p);
     },
   },
   nel: {
@@ -178,6 +299,10 @@ export const SCRIPTS = {
   },
   itsugo: {
     tick(e, p, dt) {
+      if (e.crimson && Math.random() < 0.6) {
+        // Kızıl Mod: bedenden ve kılıçtan kıvılcımlar yükselir
+        state.parts.push({ x: e.x + rnd(-e.r, e.r), y: e.y + rnd(-e.r, e.r * 0.6), vx: rnd(-20, 20), vy: rnd(-90, -40), t: 0.6, max: 0.6, col: Math.random() < 0.5 ? '#ff3a2a' : '#ffb040', r: 2 });
+      }
       if (e.phase === 2 && e.dashV) {
         e.trail = (e.trail || 0) - dt;
         if (e.trail <= 0) {
@@ -204,6 +329,20 @@ export const SCRIPTS = {
       e.hp = e.hpMax * 0.85;
       e.name = 'Itsugo · Kızıl Mod';
       e.col = '#ff5a3a';
+      // görünüm: gerçekten kızıl (sprite kırmızı siluetle boyanır) ve kılıç/beden parlar
+      e.crimson = true;
+      e.tint = '#ff1a1a';
+      e.tintA = 0.5;
+      e.glow = '#ff2a1a';
+      // yeni saldırı kalıbı: yanan çarpmalar, ışınlanıp kesme, kızıl süpürme
+      if (e.patCrimson) {
+        e.pat = e.patCrimson;
+        e.patI = 0;
+        e.patPh = 0;
+        e.patQ = [];
+        e.mvT = 0;
+        e.under = false;
+      }
       e.dashV = null;
       e.lock = 0;
       e.parts.push({

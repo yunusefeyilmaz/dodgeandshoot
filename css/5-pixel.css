@@ -1331,3 +1331,25 @@ body:not(.sm) #ov[data-kind='shop'] .tdetail {
   font-size: 12px;
   text-align: center;
 }
+
+/* ---------- Yetenek seviyesi rozeti + evrim parıltısı (ui/icons.js syncIcons) ---------- */
+.ico em.lv {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  z-index: 2;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffe27a;
+  text-shadow: 0 0 2px #000, 0 0 3px #000;
+  pointer-events: none;
+}
+.ico em.lv:empty {
+  display: none;
+}
+.ico.evo {
+  box-shadow:
+    inset 0 0 12px var(--evo, #ffd84f),
+    0 0 8px var(--evo, #ffd84f);
+}

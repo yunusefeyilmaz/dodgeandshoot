@@ -46,14 +46,14 @@ on('Kill', ({ target: t }) => {
   const chance = t.boss
     ? 1
     : t.mini
-      ? 0.45
+      ? 0.25
       : Math.min(
           BAL.itemDropMax,
           (BAL.itemDropBase + luck * BAL.itemDropLuck) /
             (1 + state.wave.n * 0.1),
         ) *
         (t.elite
-          ? 4
+          ? 3
           : 1) /* tur başına ~1 item: düşman sayısı arttıkça kill başına şans düşer */ *
         state.mut.itemMul; // item şansı düşük; boss garantili
   if (Math.random() < chance) {

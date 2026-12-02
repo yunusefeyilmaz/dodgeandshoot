@@ -200,9 +200,9 @@ export function drawParticles() {
 
 export function drawBeamLines() {
   for (const l of state.lines) {
-    g.strokeStyle = '#8fd0ff';
-    g.lineWidth = 3;
-    g.globalAlpha = l.t / 0.18;
+    g.strokeStyle = l.col || '#8fd0ff'; // col/w/max: kan bağı gibi renkli bağlar (boss/patterns.js siphon)
+    g.lineWidth = l.w || 3;
+    g.globalAlpha = Math.min(1, l.t / (l.max || 0.18));
     g.beginPath();
     g.moveTo(l.x1, l.y1);
     g.lineTo(l.x2, l.y2);

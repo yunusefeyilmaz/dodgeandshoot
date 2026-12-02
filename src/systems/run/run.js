@@ -21,7 +21,7 @@ export function startRun(id, opts = {}) {
   state.runLog = []; // sunak anlaşması gibi tek seferlik kalıcı modlar (koşu kaydı için: runSave.js)
   state.won = false;
   state.victory = null;
-  addPart(state.player, { mods: starPerkMods() });
+  addPart(state.player, { mods: starPerkMods(), src: 'Yıldız ödülleri (menü)' });
   state.revive = hasPerk('sp_rev') ? 1 : 0;
   state.paid = 0;
   state.adapt = 1;
@@ -43,7 +43,7 @@ export function startRun(id, opts = {}) {
   for (const p of STAR_PERKS)
     if (p.coins && hasPerk(p.id)) state.coins += p.coins;
   addPart(state.player, { ability: w.ability });
-  addPart(state.player, { mods: treeMods(id).map((x) => ({ ...x })) });
+  addPart(state.player, { mods: treeMods(id).map((x) => ({ ...x })), src: 'Silah ağacı (menü)' });
   for (const pt of treeParts(id))
     addPart(state.player, { orbit: { ...pt.orbit } });
   discover('weapons', id, w.name, 'Silah');
@@ -55,7 +55,7 @@ export function startRun(id, opts = {}) {
     : pickMutators(state.heat);
   for (const mu of state.mutators) {
     if (mu.mods.length)
-      addPart(state.player, { mods: mu.mods.map((x) => ({ ...x })) });
+      addPart(state.player, { mods: mu.mods.map((x) => ({ ...x })), src: 'Mutatör: ' + mu.name });
     for (const [k, v] of Object.entries(mu.flags))
       state.mut[k] = typeof v === 'boolean' ? v : state.mut[k] * v;
   }

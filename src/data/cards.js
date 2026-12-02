@@ -586,7 +586,7 @@ FILL(
 );
 
 // --- SİLAH EVRİMLERİ: oyuncu seviyesi BAL.weaponEvoLevel'e ulaşınca kart ekranı silahın iki evrimini sunar (birini seç).
-const WEAPON_EVO = {
+export const WEAPON_EVO = {
   sword: ['Sword', [
     ['Kasırga Kılıcı', 'Silah evrimi: kılıç alanı +%40, her savuruş hilal dalgası atar.', [['area', 1.4, 'mul'], ['crescent', 1, 'add']]],
     ['Kan Kılıcı', 'Silah evrimi: kılıç hasarı +%60, kritik şansı +%15, vuruşlar can çalar (%8).', [['damage', 1.6, 'mul'], ['critChance', 0.15, 'add'], ['lifesteal', 0.08, 'add']]],

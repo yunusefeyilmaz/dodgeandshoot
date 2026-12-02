@@ -6,6 +6,7 @@ import { stat } from '../core/stats.js';
 import { g } from './canvas.js';
 import { atlasFrame, atlasImage, frameImage, lastAttack } from './sprites.js';
 import { spawnVfx } from './vfx.js';
+import { weaponLook } from '../systems/player/abProgress.js';
 
 // silah → sprite, ölçek, savurma tipi
 const WEAPON = {
@@ -31,9 +32,11 @@ function aimOf(p) {
 }
 
 export function drawHeldWeapon(p) {
-  const w = WEAPON[state.weapon];
-  const f = w && atlasFrame(w.name);
+  const w = WEAPON[state.weapon],
+    look = state.picked ? weaponLook() : null; // silah evrimi: yeni sprite + renkli parıltı/iz
+  const f = w && atlasFrame((look && look.sprite) || w.name);
   if (!f) return;
+  const glow = look && (look.glow || look.col);
   const now = performance.now(),
     [atkAt, atkId] = lastAttack(p),
     t = atkId === state.weapon ? (now - atkAt) / w.ms : 1, // 0..1 saldırı ilerlemesi
@@ -60,11 +63,15 @@ export function drawHeldWeapon(p) {
         cur = start + side * Math.PI * 2 * s;
       rot = cur + Math.PI / 2;
       const R = 52 * stat(p, 'area', ['Weapon', 'Sword', 'Area']); // ABILITIES.sword Nova yarıçapı × alan
-      drawSmear(p.x, p.y, R, start, cur, 1 - t);
+      drawSmear(p.x, p.y, R, start, cur, 1 - t, look && look.smear);
       g.save();
       g.translate(p.x, p.y);
       g.rotate(cur + Math.PI / 2);
       g.imageSmoothingEnabled = false;
+      if (glow) {
+        g.shadowColor = glow;
+        g.shadowBlur = 12;
+      }
       // savrulan kılıç: kabza oyuncuda, uç vuruş yarıçapına doğru
       const L = Math.min(R * 0.95, sh * k * 1.4),
         kk = L / sh;
@@ -86,6 +93,10 @@ export function drawHeldWeapon(p) {
   g.imageSmoothingEnabled = false;
   g.translate(Math.round(handX + Math.cos(a) * push), Math.round(handY + Math.sin(a) * push));
   g.rotate(rot);
+  if (glow) {
+    g.shadowColor = glow;
+    g.shadowBlur = 8 + Math.sin(now / 180) * 3;
+  }
   const W = sw * k,
     H = sh * k;
   if (w.swing === 'recoil') g.drawImage(atlasImage(), sx, sy, sw, sh, -W / 2, -H / 2, W, H);
@@ -94,13 +105,13 @@ export function drawHeldWeapon(p) {
 }
 
 // Kılıç izi: savurma yayı boyunca sönen şerit (R: vuruş yarıçapı). Dış kenar = vuruş sınırı.
-function drawSmear(x, y, R, a0, a1, alpha) {
+function drawSmear(x, y, R, a0, a1, alpha, col) {
   const lo = Math.min(a0, a1),
     hi = Math.max(a0, a1);
   if (hi - lo < 0.05) return;
   g.save();
   g.globalAlpha = 0.35 * alpha;
-  g.strokeStyle = '#fff3c4';
+  g.strokeStyle = col || '#fff3c4';
   g.lineCap = 'butt';
   g.lineWidth = R * 0.5;
   g.beginPath();
@@ -109,6 +120,10 @@ function drawSmear(x, y, R, a0, a1, alpha) {
   g.globalAlpha = 0.95 * alpha;
   g.lineWidth = 3;
   g.strokeStyle = '#ffffff';
+  if (col) {
+    g.shadowColor = col;
+    g.shadowBlur = 10;
+  }
   g.beginPath();
   g.arc(x, y, R, lo, hi, false);
   g.stroke();

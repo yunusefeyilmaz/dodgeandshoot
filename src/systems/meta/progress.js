@@ -80,6 +80,7 @@ export function applyAccount(p) {
   // koşu başında kalıcı rütbe ödüllerini uygula
   const b = accountBonus(acc().lvl);
   addPart(p, {
+    src: 'Hesap rütbesi (menü)',
     mods: [
       { stat: 'maxHp', op: 'add', value: b.hp },
       { stat: 'damage', op: 'mul', value: 1 + b.dmg },

@@ -5,7 +5,10 @@ import { CARDS } from '../data/cards.js';
 import { PETS } from '../data/pets.js';
 import { ABILITIES } from '../data/abilities.js';
 import { setTip, partLines } from './tooltip.js';
-import { LABELS } from '../core/labels.js';
+import { LABELS, fmtStat, fmtMod } from '../core/labels.js';
+import { BASE } from '../core/entity.js';
+import { CLASSES } from '../data/classes.js';
+import { abProgress } from '../systems/player/abProgress.js';
 // LoL tarzı küçük kare ikonlar: glyph + renkli çerçeve + dönen cooldown/süre taraması + sayı. Elemanlar anahtarla korunur (hover bozulmaz).
 export function syncIcons(box, items) {
   box._m = box._m || new Map();
@@ -16,13 +19,24 @@ export function syncIcons(box, items) {
     if (!d) {
       d = document.createElement('div');
       d.className = 'ico';
-      d.innerHTML = '<span class="g"></span><i></i><b></b>';
+      d.innerHTML = '<span class="g"></span><em class="lv"></em><i></i><b></b>';
       d.onmouseenter = () => setTip(() => d._tip());
       d.onmouseleave = () => setTip(null);
       box.appendChild(d);
       box._m.set(it.id, d);
+    }
+    if (d._g !== it.glyph) {
+      // evrimle simge değişebilir
+      d._g = it.glyph;
       d.firstChild.textContent = it.glyph;
     }
+    const lv = it.lv || '';
+    if (d._lv !== lv) {
+      d._lv = lv;
+      d.children[1].textContent = lv;
+    }
+    d.classList.toggle('evo', !!it.evo);
+    if (it.evo) d.style.setProperty('--evo', it.evo);
     if (it.click) d.onclick = it.click;
     d.classList.toggle('off', !!it.off);
     d._tip = it.tip;
@@ -365,11 +379,60 @@ export function abTip(ab, o) {
     ).toFixed(2) +
     ' sn</b></div><div class="dim">' +
     abDesc(ab, o) +
-    '</div><div style="margin-top:4px">Toplam hasar: <b>' +
+    '</div>' +
+    abProgressHtml(ab) +
+    abStatsHtml(ab, o) +
+    '<div style="margin-top:4px">Toplam hasar: <b>' +
     Math.round(s.dmg).toLocaleString('tr') +
     '</b> · Öldürme: <b>' +
     s.kills +
     '</b></div>'
+  );
+}
+function abProgressHtml(ab) {
+  if (!state.picked) return '';
+  const pr = abProgress(ab);
+  return (
+    (pr.lv ? '<div style="color:#ffe27a">Seviye <b>' + pr.lv + '</b> / 5</div>' : '') +
+    (pr.evo
+      ? '<div style="margin-top:3px;color:' + pr.evo.col + '"><b>★ Evrim: ' + pr.evo.name + '</b></div><div class="dim">' + (pr.evo.desc || '') + '</div>'
+      : '')
+  );
+}
+// Yeteneğin şu anki gerçek değerleri (bu yeteneğin etiketleriyle: menü ağacı, kart, eşya hepsi dahil) +
+// yalnızca bu yeteneğe/silaha özel bonusların kaynakları.
+const AB_KEYS = ['damage', 'attackSpeed', 'area', 'critChance', 'critDmg', 'multishot', 'pierce', 'ricochet', 'homing',
+  'armorPen', 'magicPen', 'lifesteal', 'knockback', 'crescent', 'surge', 'focus', 'chain', 'poison', 'slow', 'blast', 'fifthBlast'];
+const partSrc = (pt) => {
+  if (pt.src) return pt.src;
+  const c = CARDS.find((x) => x.part === pt);
+  if (c) return 'Kart: ' + c.name;
+  const it = (state.inventory || []).find((x) => x && x.part === pt) || (state.relic && state.relic.part === pt && state.relic);
+  if (it) return 'Eşya: ' + it.def.name;
+  const cl = Object.values(CLASSES).find((x) => x.part === pt);
+  if (cl) return 'Sınıf: ' + cl.name;
+  return 'Diğer';
+};
+export function abStatsHtml(ab, o) {
+  const rows = AB_KEYS.filter((k) => LABELS[k] && BASE[k] !== undefined)
+    .map((k) => [k, stat(o, k, ab.tags)])
+    .filter(([k, v]) => Math.abs(v - BASE[k]) > 1e-9)
+    .map(([k, v]) => '<span style="margin-right:8px;white-space:nowrap">' + LABELS[k] + ' <b>' + fmtStat(k, v) + '</b></span>');
+  const by = new Map();
+  for (const pt of o.parts || [])
+    for (const m of pt.mods || [])
+      if (m.tag && ab.tags.includes(m.tag)) {
+        const src = partSrc(pt);
+        if (!by.has(src)) by.set(src, []);
+        by.get(src).push(fmtMod(m) + ' ' + (LABELS[m.stat] || m.stat));
+      }
+  return (
+    (rows.length ? '<div style="margin-top:4px"><small>ŞU ANKİ DEĞERLER</small><div>' + rows.join(' ') + '</div></div>' : '') +
+    (by.size
+      ? '<div style="margin-top:4px"><small>BU ' + (ab.tags.includes('Weapon') ? 'SİLAHA' : 'YETENEĞE') + ' ÖZEL BONUSLAR</small>' +
+        [...by].map(([src, l]) => '<div><span style="color:#e0b040">' + src + ':</span> ' + l.join(', ') + '</div>').join('') +
+        '</div>'
+      : '')
   );
 }
 // Kart ipucu: ne yapıyor, şu anki etkisi, bu oyundaki öldürme/hasar

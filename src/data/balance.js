@@ -38,9 +38,9 @@ export const BAL = {
   mrPerWave: 0.2,
   bossHpCube: 0.00006,
   bossDpsCap: 0.12, // geç oyun eğrileri (kübik/kuadratik), düşman zırhı/MR tur başına, boss saniyede en çok bu oranda can kaybeder
-  itemDropBase: 0.035,
-  itemDropLuck: 0.0008,
-  itemDropMax: 0.12,
+  itemDropBase: 0.015, // eşya çok geliyordu: düşüş şansı yarıdan aşağı indirildi
+  itemDropLuck: 0.0005,
+  itemDropMax: 0.06,
   itemLife: 60, // item şansı (düşman başına), yerde kalma süresi
   enemyHp: 2.2,
   enemyHpPerWave: 0.24,

@@ -250,7 +250,7 @@ export function installSynergy(p) {
         });
       }
     });
-  addPart(p, { mods });
+  addPart(p, { mods, src: 'Silah sinerjisi' });
 }
 // Bir kartı alırsak ne olur? [{tag, n, after, up}]
 export function synPreview(c) {

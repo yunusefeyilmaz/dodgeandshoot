@@ -128,8 +128,8 @@ export function applyChar(p, id) {
     soldiers: [],
     lastHp: p.hp,
   });
-  addPart(p, { mods: c.mods.map((x) => ({ ...x })) });
-  addPart(p, { mods: charTreeMods(id) });
+  addPart(p, { mods: c.mods.map((x) => ({ ...x })), src: 'Karakter: ' + c.name });
+  addPart(p, { mods: charTreeMods(id), src: 'Karakter ağacı (menü)' });
   if (id === 'warrior')
     addPart(p, {
       mods: [

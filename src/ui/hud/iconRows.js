@@ -7,7 +7,8 @@ import { PETS } from '../../data/pets.js';
 import { partLines } from '../tooltip.js';
 import { syncIcons, glyphOf, abDesc, abTip, CLASS_GLYPH } from '../icons.js';
 import { $ } from './dom.js';
-import { statusItems, dashItem } from './status.js';
+import { abProgress } from '../../systems/player/abProgress.js';
+import { statusItems, dashItem, bossEffectItems } from './status.js';
 
 // buff / debuff barı (HP'nin altı)
 export function updateBuffBar(p) {
@@ -28,6 +29,7 @@ export function updateBuffBar(p) {
         ' sn kaldı</div>',
     })),
     ...statusItems(p),
+    ...bossEffectItems(p),
     ...(state.curse && state.curse.waves > 0
       ? [
           {
@@ -53,11 +55,13 @@ export function updateSkillBar(p) {
     ...p.abilities.map((ab) => {
       const cd = Math.max(0, p.cd[ab.id] || 0),
         mx = p.cdMax[ab.id] || ab.cooldown,
-        as = ab.tags.includes('Weapon') ? stat(p, 'attackSpeed', ab.tags) : 1;
+        pr = abProgress(ab);
       return {
         id: ab.id,
-        glyph: glyphOf(ab),
-        col: ab.dmgType === 'magic' ? '#6fb4ff' : '#e8e6df',
+        glyph: pr.evo ? pr.evo.icon : glyphOf(ab),
+        col: pr.evo ? pr.evo.col : ab.dmgType === 'magic' ? '#6fb4ff' : '#e8e6df',
+        lv: pr.evo ? '★' : pr.lv ? 'Sv' + pr.lv : '',
+        evo: pr.evo && pr.evo.col,
         frac: cd / mx,
         text: cd > 0.05 ? cd.toFixed(cd < 10 ? 1 : 0) : '',
         tip: () =>

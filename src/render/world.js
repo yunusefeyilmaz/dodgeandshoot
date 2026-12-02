@@ -175,6 +175,7 @@ export function drawPois() {
   for (const q of state.pois) {
     // haritadaki olaylar: sprite (props.js); yoksa renkli halka + ikon
     const near = !!pr && Math.abs(pr.x - q.x) < 2 && Math.abs(pr.y - q.y) < 2;
+    if (q.type === 'chest' && !q.cost) freeMark(q);
     if (drawPoiSprite(q, near)) {
       if (q.type === 'camp') {
         g.strokeStyle = q.col;
@@ -260,4 +261,32 @@ function markRing(x, y, r, col, arrow) {
 export function drawTargetMark() {
   if (state.target && state.target.hp > 0 && !state.target.under)
     markRing(state.target.x, state.target.y, state.target.r + 8, '#ffd84f', false);
+}
+
+// Bedava sandık (kamp ödülü vb.): yeşil ışık sütunu + zıplayan "BEDAVA" rozeti, uzaktan ayırt edilsin
+function freeMark(q) {
+  const t = performance.now() / 1000,
+    bob = Math.sin(t * 4) * 4,
+    y = q.y - 46 + bob;
+  g.save();
+  const gr = g.createLinearGradient(0, q.y + 14, 0, q.y - 120);
+  gr.addColorStop(0, '#5aff8a66');
+  gr.addColorStop(1, '#5aff8a00');
+  g.fillStyle = gr;
+  g.fillRect(q.x - 14, q.y - 120, 28, 134);
+  g.font = 'bold 13px ' + UI_FONT;
+  g.textAlign = 'center';
+  g.lineWidth = 4;
+  g.strokeStyle = '#000';
+  g.strokeText(T('BEDAVA'), q.x, y);
+  g.fillStyle = '#7dff9a';
+  g.fillText(T('BEDAVA'), q.x, y);
+  // aşağı bakan ok
+  g.beginPath();
+  g.moveTo(q.x - 7, y + 6);
+  g.lineTo(q.x + 7, y + 6);
+  g.lineTo(q.x, y + 14);
+  g.closePath();
+  g.fill();
+  g.restore();
 }
