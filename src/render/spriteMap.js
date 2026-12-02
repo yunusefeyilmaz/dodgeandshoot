@@ -69,7 +69,7 @@ export const SPRITE_MAP = {
   scytheWitch: { base: 'x_scytheWitch' },
   windGenie: { base: 'x_windGenie' },
 
-  // bosslar (Hulud bilerek yok: segmentli solucan, entities.js onu her zaman şekille çizer)
+  // bosslar (Hulud burada yok: parçalı solucan; baş/gövde/kuyruk sprite'larını entities.js drawWorm döndürerek çizer)
   shadowWarden: { base: 'x_shadowWarden' },
   bloodPriest: { base: 'x_bloodPriest' },
   nel: { base: 'x_nel' },

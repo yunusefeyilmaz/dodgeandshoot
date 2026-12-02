@@ -1617,6 +1617,48 @@ def _petDragon(s, a):
 FRAMES = 4
 
 
+# ------------------------------------------------ Hulud: parçalı kum solucanı (üstten görünüm, SAĞA bakar)
+# Oyun her parçayı solucanın yönüne döndürerek çizer (render/entities.js drawWorm): baş + gövde halkaları + kuyruk.
+HULUD = {'sand': ramp('#c9a23a'), 'sand2': ramp('#8a6a2a'), 'maw': ramp('#a8323e'), 'tooth': ramp('#f0e6c8', 0.5, 1.0)}
+
+
+@char('huludHead', 32, 32, 'hop', HULUD)
+def _huludHead(s, a):
+    o = (0, 1, 2, 1)[a.f]  # ağız açılıp kapanır
+    s.ell(13, 15, 11, 12, 'sand')  # zırhlı baş kubbesi
+    s.line(5, 7, 5, 23, 'sand2')  # zırh halkaları
+    s.line(9, 4, 9, 26, 'sand2')
+    s.poly([(12, 3), (16, 3), (14, 0 + 1)], 'sand2')  # yan dikenler
+    s.poly([(12, 27), (16, 27), (14, 30)], 'sand2')
+    s.ell(23, 15, 6, 8 + o // 2, 'sand')  # ağız halkası
+    s.ell(24, 15, 4, 5 + o, 'maw')  # kızıl iç
+    s.ell(25, 15, 2, 2 + o, INK)  # boğaz
+    for dy in (-6, -3, 0, 3, 6):  # diş halkası
+        y = 15 + dy + (o if dy > 0 else -o if dy < 0 else 0) // 2
+        s.p(20 + abs(dy) // 3, y, 'tooth')
+        s.p(28 - abs(dy) // 3, y, 'tooth')
+    s.p(16, 9, (255, 80, 60))  # küçük kor gözler
+    s.p(16, 21, (255, 80, 60))
+
+
+@char('huludBody', 20, 20, 'hop', HULUD)
+def _huludBody(s, a):
+    s.ell(9, 9, 8, 8, 'sand')
+    s.line(5, 2, 5, 16, 'sand2')  # zırh halkası çizgileri
+    s.line(12, 2, 12, 16, 'sand2')
+    s.poly([(7, 2), (11, 2), (9, 1)], 'sand2')  # sırt dikenleri
+    s.poly([(7, 16), (11, 16), (9, 18)], 'sand2')
+    s.p(8 + (a.f % 2), 9, 'sand2')  # kabuk dokusu
+
+
+@char('huludTail', 16, 16, 'hop', HULUD)
+def _huludTail(s, a):
+    s.poly([(14, 2), (14, 13), (1, 8)], 'sand')  # sola incelen kuyruk
+    s.line(11, 4, 11, 12, 'sand2')
+    s.line(7, 6, 7, 10, 'sand2')
+    s.p(2 + (a.f % 2), 8, 'tooth')  # iğne uç
+
+
 def build():
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(ROOT, 'assets', 'vendor', '0x72', 'tile_list.txt')) as fh:

@@ -4,7 +4,7 @@ import { state } from '../core/state.js';
 import { T } from '../i18n/index.js';
 import { g, v, circle, UI_FONT } from './canvas.js';
 import { drawIcon } from '../ui/pixelIcons.js';
-import { spriteOf, drawSprite } from './sprites.js';
+import { spriteOf, drawSprite, atlasAnim } from './sprites.js';
 import { trackHit } from './vfx.js';
 import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
 import { drawScythe, drawOrb, scytheKind } from './pixelArt.js';
@@ -141,11 +141,67 @@ function drawSpriteEntity(e, p, s) {
   drawHpBar(e, p);
 }
 
+// Hulud (parçalı solucan): baş / gövde halkası / kuyruk sprite'ları (tools/make-sprites.py) her parça
+// bir öncekine dönük çizilir. Sprite'lar sağa bakar; sola giderken dikey aynalanır (ışık hep üstte kalsın).
+// Atlas yoksa false döner ve eski şekil çizimine düşülür.
+function wormPart(name, x, y, ang, size, hurt, f) {
+  const fr = atlasAnim(name);
+  if (!fr) return false;
+  const [sx, sy, w, h, A] = fr[f % fr.length],
+    k = size / w;
+  g.save();
+  g.translate(x, y);
+  g.rotate(ang);
+  if (Math.cos(ang) < 0) g.scale(1, -1);
+  g.imageSmoothingEnabled = false;
+  g.drawImage(A.img, sx, sy, w, h, -w * k / 2, -h * k / 2, w * k, h * k);
+  if (hurt > 0) {
+    g.globalAlpha = Math.min(0.85, hurt / 0.12);
+    g.drawImage(A.white, sx, sy, w, h, -w * k / 2, -h * k / 2, w * k, h * k);
+  }
+  g.restore();
+  return true;
+}
+function drawWorm(e) {
+  if (!atlasAnim('x_huludHead_run_anim')) return false;
+  const f = Math.floor(performance.now() / 140),
+    n = e.segs.length,
+    hurt = e.hurt || 0;
+  g.fillStyle = '#0007'; // kum üstünde gölge
+  for (let i = n - 1; i >= 0; i -= 2) {
+    const q = e.segs[i];
+    g.beginPath();
+    g.ellipse(q.x, q.y + q.r * 0.7, q.r, q.r * 0.45, 0, 0, 7);
+    g.fill();
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    const q = e.segs[i],
+      to = i ? e.segs[i - 1] : e,
+      ang = Math.atan2(to.y - q.y, to.x - q.x),
+      r = q.r * (1 - i / 40);
+    wormPart(i === n - 1 ? 'x_huludTail_idle_anim' : 'x_huludBody_idle_anim', q.x, q.y, ang, r * 2.3, hurt, f + i);
+  }
+  if (e.boss) {
+    g.globalAlpha = 0.18 + 0.08 * Math.sin(performance.now() / 220);
+    g.fillStyle = e.col;
+    circle(e.x, e.y, e.r + 8);
+    g.fill();
+    g.globalAlpha = 1;
+  } // boss hâlesi
+  wormPart(e.exposed > 0 ? 'x_huludHead_idle_anim' : 'x_huludHead_run_anim', e.x, e.y, e.face || 0, e.r * 2.4, hurt, e.exposed > 0 ? 0 : f);
+  return true;
+}
+
 // Tek varlığı çizer (ekran dışı/under kontrolü çağıranda). p: oyuncu.
 export function drawEntity(e, p) {
   trackHit(e); // yeni vuruşta kıvılcım efekti
   const s = !e.segs && spriteOf(e);
   if (s) return drawSpriteEntity(e, p, s);
+  if (e.segs && drawWorm(e)) {
+    drawStatusRings(e);
+    drawHpBar(e, p);
+    return;
+  }
   if (e.segs) {
     g.fillStyle = '#8a7430';
     for (let i = e.segs.length - 1; i >= 0; i--) {

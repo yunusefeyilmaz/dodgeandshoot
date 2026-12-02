@@ -30,18 +30,24 @@ function spawnPos(boss, ang) {
   const p = state.player,
     v = state.view,
     ok = (x, y) => x > 20 && x < W - 20 && y > 20 && y < H - 20;
-  const d = boss
-    ? Math.max(v.w, v.h) * 0.75 + 200
-    : Math.max(v.w, v.h) * 0.5 + 40 + rnd(0, 120);
+  // sıradan düşman: görüş alanının HEMEN dışında doğar (o yöndeki ekran kenarı + 30..90 px), böylece
+  // dikey yönde de ekrana yakın gelir; boss uzakta doğar (giriş anı görünsün)
+  const d = (a) => {
+    if (boss) return Math.max(v.w, v.h) * 0.75 + 200;
+    const c = Math.abs(Math.cos(a)) || 1e-6,
+      s = Math.abs(Math.sin(a)) || 1e-6;
+    return Math.min(v.w / 2 / c, v.h / 2 / s) + 30 + rnd(0, 60);
+  };
   let x, y;
   if (ang !== undefined) {
-    x = p.x + Math.cos(ang) * d;
-    y = p.y + Math.sin(ang) * d;
+    x = p.x + Math.cos(ang) * d(ang);
+    y = p.y + Math.sin(ang) * d(ang);
   } else
     for (let i = 0; i < 12; i++) {
-      const a = rnd(0, 6.28);
-      x = p.x + Math.cos(a) * d;
-      y = p.y + Math.sin(a) * d;
+      const a = rnd(0, 6.28),
+        r = d(a);
+      x = p.x + Math.cos(a) * r;
+      y = p.y + Math.sin(a) * r;
       if (ok(x, y)) break;
     }
   return {
