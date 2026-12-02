@@ -6,35 +6,55 @@ import { g } from './canvas.js';
 import { SPRITE_MAP } from './spriteMap.js';
 import { spawnVfx } from './vfx.js';
 
-const DIR = 'assets/vendor/0x72/';
-const anims = {}; // 'knight_m_run_anim' -> [[x,y,w,h], ...]
-let atlas = null, // yüklenmiş atlas görseli
-  white = null, // aynı atlasın beyaz silueti (vuruş parlaması)
-  blue = null, // mavi silüet (dash hayaletleri)
+// İki atlas: 0x72 paketi (zorunlu; props/tiles/vfx/weapon de kullanır) ve tools/make-sprites.py'nin ürettiği
+// özgün düşman/boss atlası (isteğe bağlı; adları 'x_' önekli, 0x72 adlarıyla çakışmaz).
+const ATLASES = [
+  { dir: 'assets/vendor/0x72/', img: 'atlas.png', list: 'tile_list.txt' },
+  { dir: 'assets/sprites/', img: 'custom.png', list: 'custom_list.txt' },
+];
+// 'knight_m_run_anim' -> [[x,y,w,h,A], ...]; A = { img, white, blue }: karenin atlası ve onun siluetleri
+const anims = {};
+let atlas = null, // 0x72 atlas görseli (atlasImage() bunu döner)
   started = false;
 
-export function loadSprites() {
-  if (started || typeof Image === 'undefined') return;
-  started = true;
+function loadAtlas(def) {
   const img = new Image();
   const imgLoaded = new Promise((ok, fail) => {
     img.onload = ok;
     img.onerror = fail;
   });
-  img.src = DIR + 'atlas.png';
-  Promise.all([fetch(DIR + 'tile_list.txt').then((r) => r.text()), imgLoaded])
-    .then(([txt]) => {
-      for (const line of txt.split('\n')) {
-        const [name, x, y, w, h] = line.trim().split(/\s+/);
-        if (!h) continue;
-        const m = name.match(/^(.*)_f(\d+)$/); // animasyon karesi: <ad>_f<n>
-        ((anims[m ? m[1] : name] ??= [])[m ? +m[2] : 0] = [+x, +y, +w, +h]);
-      }
-      // boşlukları at (kaynakta 'zombie_anim_f10' gibi numara hataları var; döngü sırası yine doğru kalır)
-      for (const k in anims) anims[k] = anims[k].filter(Boolean);
-      white = silhouette(img, '#fff');
-      blue = silhouette(img, '#6fd3ff');
+  img.src = def.dir + def.img;
+  const list = fetch(def.dir + def.list).then((r) => {
+    if (!r.ok) throw new Error(def.list + ' ' + r.status);
+    return r.text();
+  });
+  return Promise.all([list, imgLoaded]).then(([txt]) => {
+    // vuruş parlaması (beyaz) ve dash hayaleti (mavi) siluetleri: atlas başına bir kez
+    const A = { img, white: silhouette(img, '#fff'), blue: silhouette(img, '#6fd3ff') };
+    const mine = {};
+    for (const line of txt.split('\n')) {
+      const [name, x, y, w, h] = line.trim().split(/\s+/);
+      if (!h) continue;
+      const m = name.match(/^(.*)_f(\d+)$/); // animasyon karesi: <ad>_f<n>
+      ((mine[m ? m[1] : name] ??= [])[m ? +m[2] : 0] = [+x, +y, +w, +h, A]);
+    }
+    // boşlukları at (kaynakta 'zombie_anim_f10' gibi numara hataları var; döngü sırası yine doğru kalır).
+    // Ad çakışırsa önce yüklenen (0x72) kazanır.
+    for (const k in mine) anims[k] ??= mine[k].filter(Boolean);
+    return img;
+  });
+}
+
+export function loadSprites() {
+  if (started || typeof Image === 'undefined') return;
+  started = true;
+  const [main, ...extra] = ATLASES;
+  loadAtlas(main)
+    .then((img) => {
       atlas = img;
+      // özgün atlas 0x72'den sonra kaydedilir; yüklenemezse o varlıklar eski şekillere düşer
+      for (const def of extra)
+        loadAtlas(def).catch((err) => console.warn('Ek sprite atlası yüklenemedi:', def.img, err));
     })
     .catch((err) => console.warn('Sprite atlası yüklenemedi, şekiller kullanılacak.', err));
 }
@@ -51,12 +71,15 @@ function silhouette(img, col) {
   return c;
 }
 
-// Atlas animasyon kareleri ('coin_anim', 'chest_full_open_anim' …): [[x,y,w,h], …] ya da null.
+// Atlas animasyon kareleri ('coin_anim', 'chest_full_open_anim' …): [[x,y,w,h,A], …] ya da null.
 export const atlasAnim = (name) => (atlas && anims[name]) || null;
 
-// Atlas'tan tek kare (silah/eşya gibi statik sprite'lar): [x,y,w,h] ya da null.
+// Atlas'tan tek kare (silah/eşya gibi statik sprite'lar): [x,y,w,h,A] ya da null (ilk 4 öğe kaynak dikdörtgeni).
 export const atlasFrame = (name) => (atlas && anims[name] ? anims[name][0] : null);
+// 0x72 atlas görseli: props/tiles/vfx/weapon 0x72 adlarıyla atlasFrame() + atlasImage() kullanır.
 export const atlasImage = () => atlas;
+// Bir karenin kendi atlas görseli (özgün atlastaki 'x_…' kareleri için atlasImage() yerine bu kullanılır).
+export const frameImage = (f) => (f && f[4] ? f[4].img : atlas);
 
 // HUD portresi: sınıfın kahraman sprite'ının üst gövdesi, bekleme animasyonuyla (kare değişince çizilir).
 // cv: 20x20 piksellik tuval (CSS ile büyütülür). Atlas hazır değilse false.
@@ -69,12 +92,12 @@ export function drawPortrait(cv, charId) {
   if (cv._k === key) return true;
   cv._k = key;
   const c = cv.getContext('2d'),
-    [sx, sy, sw, sh] = fr[i];
+    [sx, sy, sw, sh, A] = fr[i];
   c.clearRect(0, 0, cv.width, cv.height);
   c.imageSmoothingEnabled = false;
   // karenin üst kısmı (baş + gövde), ortalanmış
   const top = Math.max(0, sh - 22);
-  c.drawImage(atlas, sx, sy + top, sw, Math.min(20, sh), (cv.width - sw) / 2, 1, sw, Math.min(20, sh));
+  c.drawImage(A.img,sx, sy + top, sw, Math.min(20, sh), (cv.width - sw) / 2, 1, sw, Math.min(20, sh));
   return true;
 }
 
@@ -104,8 +127,10 @@ function track(e, now) {
 }
 
 // Bir kareyi ayak noktası (x, footY) altta-ortada olacak şekilde çizer. qx/qy: ezilme-uzama çarpanı.
-function blit(src, f, x, footY, k, flip, qx = 1, qy = 1) {
-  const [sx, sy, sw, sh] = f;
+// v: 'img' (normal) | 'white' (vuruş parlaması) | 'blue' (dash hayaleti); görsel, karenin kendi atlasından.
+function blit(v, f, x, footY, k, flip, qx = 1, qy = 1) {
+  const [sx, sy, sw, sh, A] = f;
+  const src = A[v];
   const w = sw * k,
     h = sh * k;
   g.save();
@@ -142,7 +167,7 @@ export function drawGhosts() {
     if (a <= 0) continue;
     ghosts[n++] = q;
     g.globalAlpha = a * 0.55;
-    blit(blue, q.f, q.x, q.y, q.k, q.flip);
+    blit('blue', q.f, q.x, q.y, q.k, q.flip);
   }
   ghosts.length = n;
   g.globalAlpha = 1;
@@ -175,12 +200,12 @@ export function drawSprite(e, s) {
     }
   }
   e._dashing = !!e.dashV;
-  blit(atlas, f, e.x, footY, k, e._flip, qx, qy);
+  blit('img', f, e.x, footY, k, e._flip, qx, qy);
   if (hurt) {
     // vuruş: beyaz siluet parlaması
     const a = g.globalAlpha;
     g.globalAlpha = a * Math.min(0.85, (e.hurt / 0.12) * 0.85);
-    blit(white, f, e.x, footY, k, e._flip, qx, qy);
+    blit('white', f, e.x, footY, k, e._flip, qx, qy);
     g.globalAlpha = a;
   }
 }
@@ -198,9 +223,9 @@ export function drawDeathSprite(d) {
   g.translate(Math.round(d.x), Math.round(d.y + d.r * 0.9));
   g.scale(1 + k * 0.8, 1 - k * 0.85);
   g.globalAlpha = 1 - k;
-  blit(atlas, f, 0, 0, sc, d.flip);
+  blit('img', f, 0, 0, sc, d.flip);
   g.globalAlpha = (1 - k) * Math.min(1, k * 3);
-  blit(white, f, 0, 0, sc, d.flip);
+  blit('white', f, 0, 0, sc, d.flip);
   g.restore();
   return true;
 }

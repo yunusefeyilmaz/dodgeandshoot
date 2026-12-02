@@ -20,5 +20,9 @@ Hepsi **CC0** (kamu malı): ticari kullanım ve dağıtım serbest, atıf zorunl
   karşılığı olmayan 8 ikon (şimşek, yıldız, ay, kan, çizme, salyangoz, dalga, döngü) aynı stille elle çizildi
   (`tools/make-icons.py`). Emojiler `src/ui/pixelIcons.js` ile bu ikonlara çevrilir.
 
+## Özgün görseller (`assets/sprites/`)
+
+- `custom.png` + `custom_list.txt`: harita düşmanları, mini bosslar ve bossların sprite'ları özgündür (üçüncü taraf kaynak yok), `tools/make-sprites.py` ile kodla üretilir; 0x72 paketinin stiline uyacak şekilde çizildi.
+
 Yeni paket eklerken: yalnızca CC0 / OFL gibi yeniden dağıtıma izin veren lisanslar (repo herkese açık).
 "No redistribution" lisanslı paketler (BDragon, Pimen, CraftPix, Unity Asset Store, Fab) repoya konmaz.

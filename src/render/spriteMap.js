@@ -1,6 +1,6 @@
 // Hangi varlık hangi sprite'ı kullanır. Anahtar: entity.spriteId (= data/enemies.js / data/bosses.js id'si),
 // oyuncu için 'hero_<charId>'. Değer: 0x72 atlasındaki taban ad (…_idle_anim / …_run_anim / …_hit_anim / …_anim).
-// Burada olmayan id'ler eski şekil çizimine düşer (bosslar ve bazı harita düşmanları: ileride üretilecek).
+// Burada olmayan id'ler eski şekil çizimine düşer. 'x_' önekli tabanlar özgün atlastadır (assets/sprites/custom.png).
 // k: boyut çarpanı (varsayılan 1; sprite genişliği ≈ çarpışma çapı olacak şekilde otomatik ölçeklenir).
 export const SPRITE_MAP = {
   // oyuncu sınıfları
@@ -33,10 +33,63 @@ export const SPRITE_MAP = {
   frostknight: { base: 'ice_zombie' },
   knight: { base: 'knight_f' },
 
-  // harita düşmanları (eşi olmayanlar şimdilik şekil)
+  // harita düşmanları
   wisp: { base: 'angel' },
   sporeling: { base: 'slug' },
   mummy: { base: 'zombie' },
   cultist: { base: 'wizzard_f' },
   sentinel: { base: 'big_demon' },
+
+  // --- özgün sprite'lar: assets/sprites/custom.png ('x_' önekli; üretici: tools/make-sprites.py) ---
+  wolf: { base: 'x_wolf' },
+  treant: { base: 'x_treant' },
+  banshee: { base: 'x_banshee' },
+  scorpion: { base: 'x_scorpion' },
+  sandwraith: { base: 'x_sandwraith' },
+  scarab: { base: 'x_scarab' },
+  voidling: { base: 'x_voidling' },
+  riftmage: { base: 'x_riftmage' },
+  gazer: { base: 'x_gazer' },
+  shade: { base: 'x_shade' },
+  shadowclone: { base: 'x_shadowclone' }, // Kakaşi'nin çağırdığı klonlar
+
+  // mini bosslar
+  boneKnight: { base: 'x_boneKnight' },
+  bombDwarf: { base: 'x_bombDwarf' },
+  venomSpider: { base: 'x_venomSpider' },
+  ghost: { base: 'x_ghost' },
+  scytheWitch: { base: 'x_scytheWitch' },
+  windGenie: { base: 'x_windGenie' },
+
+  // bosslar (Hulud bilerek yok: segmentli solucan, entities.js onu her zaman şekille çizer)
+  shadowWarden: { base: 'x_shadowWarden' },
+  bloodPriest: { base: 'x_bloodPriest' },
+  nel: { base: 'x_nel' },
+  don: { base: 'x_don' },
+  peshce: { base: 'x_peshce' },
+  kaboom: { base: 'x_kaboom' },
+  itsugo: { base: 'x_itsugo' },
+  windLord: { base: 'x_windLord' },
+  vesper: { base: 'x_vesper' },
+  venomQueen: { base: 'x_venomQueen' },
+  kronos: { base: 'x_kronos' },
+  iceDragon: { base: 'x_iceDragon' },
+  fireLord: { base: 'x_fireLord' },
+  raiden: { base: 'x_raiden' },
+  crimsonGolem: { base: 'x_crimsonGolem' },
+  ironTitan: { base: 'x_ironTitan' },
+  nefer: { base: 'x_nefer' },
+  magmor: { base: 'x_magmor' },
+  ancientSpirit: { base: 'x_ancientSpirit' },
+  garu: { base: 'x_garu' },
+  itachi: { base: 'x_itachi' },
+  kakashi: { base: 'x_kakashi' },
+  pain: { base: 'x_pain' },
+  kenpachi: { base: 'x_kenpachi' },
+  byakuro: { base: 'x_byakuro' },
+  ulkiora: { base: 'x_ulkiora' },
+  grimmjow: { base: 'x_grimmjow' },
+  aizen: { base: 'x_aizen' },
+  frieza: { base: 'x_frieza' },
+  sukuna: { base: 'x_sukuna' },
 };
