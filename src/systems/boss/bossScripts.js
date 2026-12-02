@@ -289,6 +289,7 @@ function spawnCrystals(e) {
   burst(e.x, e.y, '#6fe0ff', 24, 300, 0.6);
 }
 SCRIPTS.crystal = { custom: true, update() {} };
+SCRIPTS.pat = {}; // saldırı kalıplı bosslar: fazları ve hamleleri boss/patterns.js yönetir
 SCRIPTS.titan = {
   phases: [
     {

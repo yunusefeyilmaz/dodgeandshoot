@@ -37,7 +37,7 @@ function follow(t) {
   if (!dx && !dy) return;
   t._ax = a.x;
   t._ay = a.y;
-  if (t.kind === 'circle') {
+  if (t.kind === 'circle' || t.kind === 'cone') {
     t.x += dx;
     t.y += dy;
   } else {

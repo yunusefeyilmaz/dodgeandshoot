@@ -8,12 +8,19 @@ export const BOSSES = [
     'shadowWarden',
     'Gölge Bekçi',
     '#8b3fd9',
-    375, // orman haritasının ilk bossu: 500 → 375 (-%25)
+    220, // orman haritasının ilk bossu (saniyelik hasar sınırı kalktı, açık pencereleri var: ~35-45 sn)
     50,
     10,
-    ['fan', 'dash'],
+    [],
     {
       arena: 'dark',
+      script: 'pat',
+      // GÖLGE BEKÇİ (öğretici boss): çarpma → yağmur → sarmal, sonra yorulur. Faz 2'de uçup çarpar, faz 3'te kalkan açar.
+      pat: [
+        ['charge', 'rain', ['spiral', { arms: 2, spin: 1.2, dur: 2.2 }]],
+        [['charge', { n: 2 }], 'leap', 'rain', ['spiral', { arms: 3 }]],
+        [['leap', { n: 2, ring: 10 }], ['charge', { n: 3 }], ['guard', { waves: 3, n: 12 }], ['rain', { n: 7 }]],
+      ],
     },
   ),
   defineBoss('hulud', 'Hulud', '#c9a23a', 2200, 75, 50, ['ring', 'quake'], {
@@ -118,11 +125,17 @@ export const BOSSES = [
     1800,
     60,
     30,
-    ['ring', 'spit', 'rain'],
+    [],
     {
-      dodge: true,
       arena: 'clouds',
       absorb: ['Poison'],
+      script: 'pat',
+      // ZEHİR KRALİÇE: zehir nefesi (koni) → zehir yağmuru (havuz bırakır) → kalkan + mermi dalgaları, kalkan çökünce açık.
+      pat: [
+        [['breath', { col: '#7bd94a' }], ['rain', { pool: true, col: '#7bd94a' }], ['guard', { col: '#9bff6a' }]],
+        [['breath', { col: '#7bd94a', w: 0.6 }], ['summon', { n: 3, kind: 'swarmer' }], ['rain', { n: 7, pool: true, col: '#7bd94a' }], ['guard', { waves: 4, col: '#9bff6a' }]],
+        [['breath', { col: '#7bd94a', w: 0.7 }], ['spiral', { arms: 4, col: '#7bd94a' }], ['rain', { n: 8, pool: true, col: '#7bd94a' }], ['guard', { waves: 4, n: 18, col: '#9bff6a' }], ['breath', { col: '#7bd94a', w: 0.7 }]],
+      ],
     },
   ),
   defineBoss(
@@ -259,9 +272,15 @@ export const BOSSES = [
     1800,
     120,
     25,
-    ['flurry', 'garupunch'],
+    [],
     {
       script: 'garu',
+      // GARU (dövüşçü): seri çarpmalar ve uçan tekme. Karşı duruşu (garu script) korur: beyazken vurma!
+      pat: [
+        [['charge', { n: 2, dmg: 26 }], ['leap', { r: 90 }], ['charge', { n: 3, len: 420, dmg: 24 }]],
+        [['charge', { n: 3, dmg: 28 }], ['leap', { n: 2, r: 90, ring: 8 }], ['spiral', { arms: 4, dur: 2 }]],
+        [['charge', { n: 4, len: 460, dmg: 30, stun: 1.2 }], ['leap', { n: 3, r: 85, ring: 10 }], ['spiral', { arms: 5, dur: 2.4, spin: 2 }]],
+      ],
       arena: 'shock',
       keep: 0,
       r: 22,

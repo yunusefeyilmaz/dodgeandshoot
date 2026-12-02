@@ -63,6 +63,23 @@ function drawStatusRings(e) {
     );
     g.fill();
   } // parlayan zayıf nokta
+  if (e.guard > 0) {
+    // boss kalkanı: dokunulmaz (patterns.js guard)
+    const k = performance.now() / 120;
+    g.globalAlpha = 0.25;
+    g.fillStyle = '#ffe680';
+    circle(e.x, e.y, e.r + 16);
+    g.fill();
+    g.globalAlpha = 1;
+    g.strokeStyle = '#ffd84f';
+    g.lineWidth = 4;
+    g.setLineDash([12, 6]);
+    g.lineDashOffset = -k * 4;
+    circle(e.x, e.y, e.r + 16 + Math.sin(k) * 2);
+    g.stroke();
+    g.setLineDash([]);
+    g.lineWidth = 2;
+  }
   if (e.exposed > 0) {
     g.strokeStyle = '#ffd84f';
     g.lineWidth = 4;

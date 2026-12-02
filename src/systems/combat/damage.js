@@ -37,6 +37,14 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
     });
     return 0;
   }
+  if (t.guard > 0 && src.team === 'p') {
+    // boss kalkanı (patterns.js guard): hiç hasar almaz, vuruş sekmesi gösterilir
+    if (!(t.guardTxt > state.clock)) {
+      t.guardTxt = state.clock + 0.4;
+      state.texts.push({ x: t.x, y: t.y - t.r - 6, vy: -40, t: 0.6, col: '#ffd84f', text: 'KALKAN' });
+    }
+    return 0;
+  }
   if (t.invuln > 0) {
     if (!tags.includes('Status') && src !== t) perfectDodge();
     return 0;

@@ -52,6 +52,31 @@ function teleCircle(t, c, k, now) {
   runeRing(x, y, r - 6, now / 900, Math.max(6, Math.round(r / 14)), hot ? c.hot : c.edge, 0.85);
 }
 
+function teleCone(t, c, k, now) {
+  // koni (nefes): merkezden dışa dolar
+  const { x, y, r, a, w } = t,
+    hot = k > 0.8;
+  const fan = (rr) => {
+    g.beginPath();
+    g.moveTo(x, y);
+    g.arc(x, y, rr, a - w, a + w);
+    g.closePath();
+  };
+  g.fillStyle = `rgba(${c.fill},${0.2 + 0.12 * k})`;
+  fan(r);
+  g.fill();
+  g.fillStyle = `rgba(${c.edge},${0.14 + 0.22 * k})`;
+  fan(r * k);
+  g.fill();
+  g.setLineDash([10, 6]);
+  g.lineDashOffset = -now / 30;
+  g.strokeStyle = `rgba(${hot ? c.hot : c.edge},.9)`;
+  g.lineWidth = hot ? 3 : 2;
+  fan(r);
+  g.stroke();
+  g.setLineDash([]);
+}
+
 function teleLine(t, c, k, now) {
   const dx = t.x2 - t.x1,
     dy = t.y2 - t.y1,
@@ -103,6 +128,7 @@ export function drawTelegraphs() {
     const k = Math.max(0, Math.min(1, 1 - t.t / t.max)),
       c = t.team === 'e' ? PAL.e : PAL.p;
     if (t.kind === 'circle') teleCircle(t, c, k, now);
+    else if (t.kind === 'cone') teleCone(t, c, k, now);
     else teleLine(t, c, k, now);
   }
   g.lineWidth = 1;

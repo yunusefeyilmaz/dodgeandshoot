@@ -37,7 +37,7 @@ export const BAL = {
   armorPerWave: 0.3,
   mrPerWave: 0.2,
   bossHpCube: 0.00006,
-  bossDpsCap: 0.045, // geç oyun eğrileri (kübik/kuadratik), düşman zırhı/MR tur başına, boss saniyede en çok bu oranda can kaybeder
+  bossDpsCap: 0.12, // geç oyun eğrileri (kübik/kuadratik), düşman zırhı/MR tur başına, boss saniyede en çok bu oranda can kaybeder
   itemDropBase: 0.035,
   itemDropLuck: 0.0008,
   itemDropMax: 0.12,

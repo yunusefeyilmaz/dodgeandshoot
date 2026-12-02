@@ -7,6 +7,7 @@ import { pushDeath, updateDeaths } from '../boss/deathFx.js';
 import { sfx } from '../../core/audio.js';
 import { BAL, tempoAt } from '../../data/balance.js';
 import { SCRIPTS } from '../boss/bossScripts.js';
+import { runPattern } from '../boss/patterns.js';
 import { updateBuffs } from './buffs.js';
 import { reviveIfPossible } from '../meta/campaign.js';
 import { charCast } from '../player/characters.js';
@@ -73,6 +74,7 @@ export function updateCombat(dt) {
       if (S && S.custom) S.update(e, p, dt);
       else enemyAI(e, p, dt);
       if (S && S.tick) S.tick(e, p, dt);
+      if (e.pat) runPattern(e, p, dt); // boss saldırı kalıpları (boss/patterns.js)
     }
     if (!(e.lock > 0) && !e.under && !(e.stun > 0) && !(e.exposed > 0))
       for (const ab of e.abilities) {
