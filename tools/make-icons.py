@@ -255,6 +255,22 @@ ITEMS = {
     'stormcrown': (141, B),
     'titanplate': (85, Y),
     'chalice': (824, R),
+    'reaper': (564, R),       # Biçici Kılıç: kavisli kızıl ağız
+    'voidpen': (435, P),      # Boşluk Kolyesi
+    'hunter': (91, G),        # Avcı Pençesi
+    'crown': (141, None),     # Kumarbaz Tacı: altın taç
+    'heart': (532, Y),        # Titan Kalbi
+    'venomcrown': (142, G),   # Zehir Kraliçesi Tacı
+    'h1a': (89, BR),          # Kadim Pençe
+    'h1b': (817, None),       # Kadim Rün: parşömen
+    'h2a': (279, Y),          # İlahi Asa
+    'h2b': (233, Y),          # İlahi Kalkan
+    'h3a': (187, P),          # Kozmik Küre
+    'h3b': (83, P),           # Kozmik Zırh
+    'wormtooth': (669, G),    # Solucan Dişi
+    'bloodcrown': (142, R),   # Kan Tacı
+    'glassorb': (187, B),     # Cam Küre
+    'madheart': (531, P),     # Çılgın Kalp
 }
 
 

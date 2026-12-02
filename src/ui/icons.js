@@ -3,6 +3,7 @@ import { stat } from '../core/stats.js';
 import { RARITIES } from '../core/rarity.js';
 import { CARDS } from '../data/cards.js';
 import { PETS } from '../data/pets.js';
+import { ABILITIES } from '../data/abilities.js';
 import { setTip, partLines } from './tooltip.js';
 import { LABELS } from '../core/labels.js';
 // LoL tarzı küçük kare ikonlar: glyph + renkli çerçeve + dönen cooldown/süre taraması + sayı. Elemanlar anahtarla korunur (hover bozulmaz).
@@ -52,7 +53,37 @@ const GL = {
   Cero: '🔆',
   Pet: '🐾',
 };
+// Etiketi GL'de olmayan (ya da kendine özgü simge isteyen) yetenekler: id → simge
+const AB_GLYPH = {
+  blades: '🌀',
+  arrow: '🏹',
+  blast: '💥',
+  mend: '❤️',
+  rainS: '✨',
+  rain: '☄️',
+  crescent: '🌙',
+  summonbomb: '💣',
+  slowfield: '⏱️',
+  fuse: '🧨',
+  fuseBig: '🧨',
+  knives: '🔪',
+  bloom: '🌸',
+  summon: '💀',
+  flurry: '👊',
+  shuriken: '✴️',
+  summonclone: '👥',
+  reiatsu: '💢',
+  senbon: '🌺',
+  senkei: '⭕',
+  lanza: '⚡',
+  hado: '⬛',
+  reishi: '🔵',
+  deathball: '🌑',
+  cleavefan: '🪭',
+};
 export const glyphOf = (ab) => {
+  if (ab.icon) return ab.icon;
+  if (AB_GLYPH[ab.id]) return AB_GLYPH[ab.id];
   for (const t of ab.tags) if (GL[t]) return GL[t];
   return '✦';
 };
@@ -160,6 +191,8 @@ export function cardGlyph(c) {
   if (c.part && c.part.ability) return glyphOf(c.part.ability);
   if (c.part && c.part.orbit) return '🌀';
   const mod = c.part && c.part.mods && c.part.mods[0];
+  const ab = mod && /^ab_/.test(mod.stat) && ABILITIES[mod.stat.slice(3)];
+  if (ab) return glyphOf(ab); // yetenek yükseltmesi: yeteneğin kendi simgesi
   return (mod && SG[mod.stat]) || '🃏';
 }
 

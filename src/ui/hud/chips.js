@@ -22,7 +22,7 @@ export function updateAdaptChip() {
     ac.onmouseenter = () =>
       setTip(
         () =>
-          '<b>⚖ Uyarlanabilir zorluk</b><div class="dim">Düşmanların çoğunu tek vuruşta deviriyorsan düşmanlar her tur biraz güçlenir; zorlanırsan biraz zayıflar. Değişim yavaştır, güçlendiğini yine hissedersin. Erken turlarda tek atmak serbest, ilerledikçe tek vuruşta ölen düşman azalır. Boss sonrası 2 tur zorluk artmaz.</div>',
+          '<b>📊 Uyarlanabilir zorluk</b><div class="dim">Düşmanların çoğunu tek vuruşta deviriyorsan düşmanlar her tur biraz güçlenir; zorlanırsan biraz zayıflar. Değişim yavaştır, güçlendiğini yine hissedersin. Erken turlarda tek atmak serbest, ilerledikçe tek vuruşta ölen düşman azalır. Boss sonrası 2 tur zorluk artmaz.</div>',
       );
     ac.onmouseleave = () => setTip(null);
   }
