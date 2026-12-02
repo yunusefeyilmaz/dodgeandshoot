@@ -1,4 +1,5 @@
 import { state } from '../../core/state.js';
+import { smashCircle, smashLine } from '../run/obstacles.js';
 // Uyarı alanları: boss/düşman saldırıları önce kırmızı alan/çizgi olarak görünür, süre dolunca onEnd çalışır.
 // anchor: uyarı, sahibinin konumuna bağlıdır (saldırı bittiğinde sahibin O ANKİ yerinden çıkar) →
 // sahibi itilir/kayarsa uyarı da onunla taşınır; eski yerinde kalmaz.
@@ -14,6 +15,15 @@ export function charge(e, d, col) {
 export const addTele = (t) => {
   t.max = t.t;
   if (caster && t.team !== 'p') charge(caster, t.t);
+  if (caster && caster.boss && t.team !== 'p') {
+    // boss alan saldırısı bitince altındaki engelleri de vurur (ağaç, taş, yıkıntı kırılabilir)
+    const end = t.onEnd;
+    t.onEnd = () => {
+      if (end) end();
+      if (t.kind === 'circle') smashCircle(t.x, t.y, t.r);
+      else if (t.kind === 'line') smashLine(t.x1, t.y1, t.x2, t.y2, t.w || 40);
+    };
+  }
   if (t.anchor) {
     t._ax = t.anchor.x;
     t._ay = t.anchor.y;

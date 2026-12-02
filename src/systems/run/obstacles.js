@@ -3,6 +3,7 @@
 // oyuncu mermileri ve boss saldırıları geçer.
 // Çarpışma şekli: nesnenin ayak noktasına göre 1-3 daire (c: [dx, dy, r]). Çizim: src/render/obstacles.js.
 import { state, W, H, rnd } from '../../core/state.js';
+import { burst, shake } from '../fx.js';
 
 // harita → [tür, ağırlık]
 const KINDS = {
@@ -21,6 +22,11 @@ const SHAPE = {
   ruin: [[-26, -8, 13], [0, -8, 13], [26, -8, 13]],
 };
 
+// kaç boss vuruşuyla kırılır
+const HP = { stump: 2, cactus: 2, tree: 3, crystal: 3, rock: 4, pillar: 4, ruin: 5 };
+// kırıntı rengi
+const DEBRIS = { tree: '#3f7a3c', stump: '#7a5030', cactus: '#5e8a3a', crystal: '#a070ff', rock: '#8a8a8a', pillar: '#9a9080', ruin: '#9a9080' };
+
 const pick = (list) => {
   let x = Math.random() * list.reduce((s, r) => s + r[1], 0);
   for (const [k, w] of list) if ((x -= w) < 0) return k;
@@ -35,7 +41,8 @@ function make(kind, x, y, s) {
   // kaba sınır (hızlı ön eleme)
   let R = 0;
   for (const [dx, dy, r] of c) R = Math.max(R, Math.hypot(dx, dy) + r);
-  return { kind, x, y, s, c, R, flip: Math.random() < 0.5, v: Math.floor(Math.random() * 4) };
+  const hp = HP[kind] || 3;
+  return { kind, x, y, s, c, R, hp, max: hp, flip: Math.random() < 0.5, v: Math.floor(Math.random() * 4) };
 }
 // Yer boş mu? (diğer nesnelere en az `gap` uzaklıkta)
 function fits(o, gap) {
@@ -47,6 +54,7 @@ function fits(o, gap) {
 
 export function initObstacles() {
   state.obstacles = [];
+  state.rubble = [];
   const list = KINDS[state.map && state.map.id] || KINDS.forest,
     n = 16 + Math.floor(Math.random() * 7);
   for (let i = 0; i < n; i++) {
@@ -125,6 +133,7 @@ export function pushOut(e, p) {
       e.x += nx * ov;
       e.y += ny * ov;
       touched = true;
+      if (foe && e.boss && (e.dashV || e.charging) && !(o.hitT > 0)) damageObstacle(o, 2); // boss hamlesi engeli parçalar
       if (foe) {
         // yana kayma: engelin etrafından dolanıp oyuncuya ulaşsın
         const tx = -ny,
@@ -160,4 +169,64 @@ export function pushOut(e, p) {
     e._side = 0;
     e._flipped = false;
   }
+}
+
+// ---- KIRILMA: bazı boss saldırıları (alan uyarıları, şok dalgaları, atılışlar) engellere hasar verir.
+// Kırılan engel enkaza döner (geçilebilir); boss yenilince hepsi yerden yükselerek geri gelir.
+export function damageObstacle(o, n = 1) {
+  if (!o || o.hp <= 0 || o.grow < 1) return;
+  o.hp -= n;
+  o.hitT = 0.25; // titreme
+  const col = DEBRIS[o.kind] || '#8a8a8a';
+  burst(o.x, o.y - 20 * o.s, col, 8, 180, 0.4);
+  if (o.hp > 0) return;
+  // kırıldı
+  burst(o.x, o.y - 20 * o.s, col, 26, 300, 0.7);
+  burst(o.x, o.y - 10, '#c8b8a0', 10, 200, 0.5);
+  shake(0.25);
+  if (o.quest) {
+    o.quest.gone = true; // üstündeki görev de kaybolur
+    o.quest = null;
+  }
+  state.obstacles = state.obstacles.filter((q) => q !== o);
+  state.rubble.push(o);
+}
+// daire alanı (boss uyarı alanı bittiğinde)
+export function smashCircle(x, y, r, n = 1) {
+  for (const o of [...state.obstacles]) if (Math.hypot(o.x - x, o.y - 8 - y) < r + o.R * 0.6) damageObstacle(o, n);
+}
+// çizgi alanı (hamle, ışın)
+export function smashLine(x1, y1, x2, y2, w, n = 1) {
+  const dx = x2 - x1,
+    dy = y2 - y1,
+    L2 = dx * dx + dy * dy || 1;
+  for (const o of [...state.obstacles]) {
+    const t = Math.max(0, Math.min(1, ((o.x - x1) * dx + (o.y - 8 - y1) * dy) / L2)),
+      d = Math.hypot(o.x - x1 - dx * t, o.y - 8 - y1 - dy * t);
+    if (d < w / 2 + o.R * 0.6) damageObstacle(o, n);
+  }
+}
+// Her kare (arena.js): boss yokken kırılan engelleri geri getir, titreme/yükselme sürelerini işlet
+export function updateObstacles(dt) {
+  for (const o of state.obstacles) {
+    if (o.hitT > 0) o.hitT -= dt;
+    if (o.grow < 1) o.grow = Math.min(1, o.grow + dt * 1.6);
+  }
+  if (!state.rubble || !state.rubble.length) return;
+  if (state.ents.some((e) => e.boss && e.hp > 0)) {
+    state.rubbleT = 2;
+    return;
+  }
+  if ((state.rubbleT = (state.rubbleT ?? 2) - dt) > 0) return;
+  const p = state.player;
+  for (const o of state.rubble) {
+    if (p && Math.hypot(p.x - o.x, p.y - o.y) < o.R + p.r + 10) continue; // oyuncunun üstünde yeniden çıkmasın
+    o.hp = o.max;
+    o.grow = 0;
+    o.back = true;
+    state.obstacles.push(o);
+    burst(o.x, o.y, DEBRIS[o.kind] || '#8a8a8a', 10, 140, 0.5);
+  }
+  state.rubble = state.rubble.filter((o) => !o.back);
+  for (const o of state.obstacles) o.back = false;
 }

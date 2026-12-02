@@ -5,7 +5,7 @@ import { burst, shake } from '../fx.js';
 import { addTele } from './telegraph.js';
 import { addBuff } from './buffs.js';
 import { dealDamage } from './damage.js';
-import { clampX, clampY, reach, power, fxStyle } from './helpers.js';
+import { clampX, clampY, reach, power, fxStyle, predict } from './helpers.js';
 
 export const EFFECTS = {
   Projectile(c, fx, ab) {
@@ -136,9 +136,11 @@ export const EFFECTS = {
   },
   Dash(c, fx, ab) {
     // atılacak yer önce çizgiyle gösterilir
-    const t = nearest(c);
-    if (!t) return;
-    const a = Math.atan2(t.y - c.y, t.x - c.x),
+    const t0 = nearest(c);
+    if (!t0) return;
+    // boss: oyuncunun hazırlanma süresi sonunda nerede olacağını tahmin edip oraya atılır (yarı yarıya: kaçılabilir kalsın)
+    const t = c.boss && t0 === state.player ? predict(t0, fx.windup * 0.55) : t0,
+      a = Math.atan2(t.y - c.y, t.x - c.x),
       len = fx.speed * fx.dur,
       dmg = power(c, fx, ab);
     c.lock = fx.windup + fx.dur;

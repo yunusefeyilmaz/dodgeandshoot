@@ -8,7 +8,7 @@ import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
 import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
 import { drawScythe, drawOrb, scytheKind } from './pixelArt.js';
-import { drawObstacle, obstacleTop } from './obstacles.js';
+import { drawObstacle, obstacleTop, drawRubble } from './obstacles.js';
 import { meta } from '../core/save.js';
 import { drawCharge, drawSwordProp, drawQuestMark } from './bossFx.js';
 
@@ -238,6 +238,7 @@ export function drawEntities(p) {
     visible.push(o);
   } // yere saplı kılıç vb. // engeller varlıklarla y'ye göre sıralanır (ağacın arkasındaki düşman ağacın arkasında kalır)
   visible.sort((a, b) => a.y + a.r - (b.y + b.r));
+  for (const o of state.rubble || []) if (o.x > v.x - 80 && o.x < v.x + v.w + 80 && o.y > v.y - 40 && o.y < v.y + v.h + 40) drawRubble(o);
   if (p && !p.under && p.hp > 0) drawPlayerMark(p);
   for (const e of visible) e.obst ? drawObstacle(e, p) : e.prop ? drawSwordProp(e) : drawEntity(e, p);
   if (p && !p.under) drawEntity(p, p);

@@ -22,6 +22,7 @@ export const LOADOUT = {
   'Dönen Tırpanlar': 'Spinning Scythes',
   'Karanlık Tükürük': 'Dark Spit',
   'Gölge Yelpazesi': 'Shadow Fan',
+  'Spor Tükürüğü': 'Spore Spit',
   'Kan Halkası': 'Blood Ring',
   Deprem: 'Quake',
   Patlama: 'Blast',

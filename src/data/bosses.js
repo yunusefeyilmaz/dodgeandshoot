@@ -8,7 +8,7 @@ export const BOSSES = [
     'shadowWarden',
     'Gölge Bekçi',
     '#8b3fd9',
-    500,
+    375, // orman haritasının ilk bossu: 500 → 375 (-%25)
     50,
     10,
     ['fan', 'dash'],

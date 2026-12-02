@@ -18,6 +18,7 @@ export const state = {
   quests: [], // yan görevler (kılıcı al, yıkıntıyı ara...)
   relic: null, // özel eşya yuvası (satılamaz)
   obstacles: [], // haritadaki katı nesneler (taş, yıkıntı, ağaç): systems/run/obstacles.js
+  rubble: [], // boss saldırısıyla kırılan engeller (boss ölünce geri gelir)
   prompt: null,
   curse: null,
   hitstop: 0,

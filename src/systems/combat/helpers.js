@@ -7,6 +7,11 @@ export const ccOn = (t) => t !== state.player || meta.settings.cc === true;
 
 export const clampX = (v) => Math.min(W, Math.max(0, v));
 export const clampY = (v) => Math.min(H, Math.max(0, v));
+// Oyuncunun t saniye sonraki tahmini yeri (state.pv: enemyAI.trackPlayer ölçer; arena sınırında kırpılır)
+export function predict(p, t) {
+  const v = state.pv || { x: 0, y: 0 };
+  return { x: clampX(p.x + v.x * t), y: clampY(p.y + v.y * t) };
+}
 export const reach = (x, y, e, ex) =>
   (x - e.x) ** 2 + (y - e.y) ** 2 < (ex + e.r) ** 2; // gövde parçalı bosslar (Hulud)
 export const resistFactor = (x, key, rp) =>

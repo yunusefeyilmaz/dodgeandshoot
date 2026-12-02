@@ -12,7 +12,7 @@ import { reviveIfPossible } from '../meta/campaign.js';
 import { charCast } from '../player/characters.js';
 import { EFFECTS } from './effects.js';
 import { dealDamage } from './damage.js';
-import { tryDodge, enemyAI, updateOrbits, deathBlast } from './enemyAI.js';
+import { tryDodge, enemyAI, updateOrbits, deathBlast, trackPlayer } from './enemyAI.js';
 import { weaponExtras, updateProjectiles } from './projectiles.js';
 import { updateZones } from './zones.js';
 import { clampX, clampY } from './helpers.js';
@@ -23,6 +23,7 @@ export function updateCombat(dt) {
     friends: state.ents.filter((e) => e.team === 'p' && e.hp > 0 && !e.isPet),
   };
   const p = state.player;
+  trackPlayer(p, dt); // boss zekası için oyuncu hızı
   for (const e of state.ents) {
     if (e.crystal && e.owner.hp <= 0) e.hp = 0; // kristaller boss ile birlikte yok olur
     e.hurt = Math.max(0, (e.hurt || 0) - dt);
