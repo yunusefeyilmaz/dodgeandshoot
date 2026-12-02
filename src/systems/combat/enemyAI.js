@@ -17,11 +17,14 @@ export function updateOrbits(e, dt) {
         (o.dmg + stat(e, o.type === 'magic' ? 'ap' : 'ad')) *
         stat(e, 'damage', tags),
       fs = foes(e);
-    o.a = (o.a || 0) + o.speed * dt;
+    // adet ve dönüş hızı kartlardan artar (orbitCount / orbitSpeed); ters dönen halka yönünü korur
+    const n = o.n + Math.round(stat(e, 'orbitCount', tags));
+    o.a = (o.a || 0) + o.speed * stat(e, 'orbitSpeed', tags) * dt;
     for (const [f, t] of o.hit)
       t - dt <= 0 ? o.hit.delete(f) : o.hit.set(f, t - dt);
-    for (let i = 0; i < o.n; i++) {
-      const a = o.a + (i * 6.283) / o.n,
+    o.pos.length = n;
+    for (let i = 0; i < n; i++) {
+      const a = o.a + (i * 6.283) / n,
         x = e.x + Math.cos(a) * o.r * sc,
         y = e.y + Math.sin(a) * o.r * sc;
       o.pos[i] = { x, y, a };

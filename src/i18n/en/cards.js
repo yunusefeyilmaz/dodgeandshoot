@@ -157,6 +157,8 @@ export const CARD_DESCS = {
     "This skill's cooldown is shorter (+15 haste)",
   '+1 mermi ve +1 delme': '+1 projectile and +1 pierce',
   '+1 yağmur vuruşu': '+1 rain strike',
+  'Her tırpan halkasına +1 tırpan': '+1 scythe on every scythe ring',
+  'Tırpanlar %15 daha hızlı döner': 'Scythes spin 15% faster',
   'Atılma dolumu %15 hızlanır': 'Dash recharge 15% faster',
   'Atılma bittiği yerde patlama çıkar':
     'An explosion occurs where your dash ends',

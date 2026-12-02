@@ -59,6 +59,8 @@ export const BASE = {
   soulEvery: 6,
   soldierMax: 3,
   soldierLife: 18,
+  orbitCount: 0,
+  orbitSpeed: 1,
 };
 export const make = (o) => ({
   parts: [],

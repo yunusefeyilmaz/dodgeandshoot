@@ -28,7 +28,8 @@ const scythe = (n, r, speed, dmg, size) => ({
     speed,
     dmg,
     size,
-    tags: ['Orbit'],
+    tags: ['Orbit', 'Scythe'],
+    kind: 'scythe',
     pos: [],
     hit: new Map(),
     a: 0,
@@ -310,7 +311,24 @@ const UP = (n, tag, rarity, kind) => {
       { requires: n, repeat: true, max: 4 },
     ),
   );
-  if (kind !== 'orbit')
+  if (kind === 'orbit')
+    CARDS.push(
+      C(
+        n + ': Adet',
+        rarity,
+        'Her tırpan halkasına +1 tırpan',
+        [m('orbitCount', 1, 'add', 'Scythe')],
+        { requires: n, repeat: true, max: 4 },
+      ),
+      C(
+        n + ': Hız',
+        rarity,
+        'Tırpanlar %15 daha hızlı döner',
+        [m('orbitSpeed', 1.15, 'mul', 'Scythe')],
+        { requires: n, repeat: true, max: 4 },
+      ),
+    );
+  else
     CARDS.push(
       C(
         n + ': Hız',

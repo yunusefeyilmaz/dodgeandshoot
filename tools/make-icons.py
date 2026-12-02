@@ -205,6 +205,33 @@ STATS = {
     '': (622, L),    # soldierLife: kafatası
     '': (620, L),    # soldierMax: kemik
     '': (88, BR),    # speed: çizme
+    '': (564, L),    # orbitCount: kavisli tırpan ağzı
+}
+WOLF = [
+    '................',
+    '.##..........##.',
+    '.###........###.',
+    '.####......####.',
+    '.##############.',
+    '.##############.',
+    '.###..####..###.',
+    '.###..####..###.',
+    '..############..',
+    '..############..',
+    '...##########...',
+    '....###..###....',
+    '.....######.....',
+    '......####......',
+    '.......##.......',
+    '................',
+]
+# Yoldaş ikonları: her yoldaş kendi renginde ve ayırt edilebilir (tilki ile kurt aynı karoyu paylaşıyordu).
+PET_ICONS = {
+    '🦊': (374, (255, 138, 61)),   # Alev Tilkisi
+    '🐺': (WOLF, (143, 216, 255)),  # Kış Kurdu: elle çizilen kurt başı
+    '🐈‍⬛': (373, (170, 130, 255)),  # Gölge Kedisi
+    '🦅': (369, (255, 224, 102)),  # Fırtına Kartalı
+    '🐉': (421, (255, 90, 42)),    # Kadim Ejderha
 }
 # Eşya id ->(1-Bit karo no, yeniden boyama rengi ya da None). Envanter ve yerdeki düşüşler kullanır.
 ITEMS = {
@@ -269,6 +296,13 @@ if __name__ == '__main__':
         x, y = (src % COLS_SRC) * 16, (src // COLS_SRC) * 16
         emoji_idx[ch] = len(tiles)
         tiles.append(recolor(sheet.crop((x, y, x + 16, y + 16)), rgb))
+    for e, (src, rgb) in PET_ICONS.items():
+        emoji_idx[norm(e)] = len(tiles)
+        if isinstance(src, list):
+            tiles.append(draw(rgb, src))
+        else:
+            x, y = (src % COLS_SRC) * 16, (src // COLS_SRC) * 16
+            tiles.append(recolor(sheet.crop((x, y, x + 16, y + 16)), rgb))
     item_idx = {}
     for iid, (src, rgb) in ITEMS.items():
         if isinstance(src, str):  # emoji ikonunu paylaş

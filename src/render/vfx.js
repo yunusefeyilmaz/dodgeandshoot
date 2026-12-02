@@ -17,7 +17,8 @@ const DEFS = {
   blast: { strip: CS + 'explosions/explosion-gold-48.png', fps: 26, fill: 0.8 },
   ice: { strip: CS + 'magic/magic-ice-48.png', fps: 24, add: true, fill: 0.9 },
   dark: { strip: CS + 'magic/magic-arcane-48.png', fps: 24, add: true, fill: 0.9 },
-  heal: { strip: CS + 'magic/magic-poison-48.png', fps: 22, add: true, fill: 0.9 },
+  heal: { strip: CS + 'magic/magic-holy-48.png', fps: 22, add: true, fill: 0.9 },
+  gust: { strip: CS + 'explosions/explosion-frost-48.png', fps: 24, add: true, fill: 0.85 },
   bolt: { strip: CS + 'hit-sparks/hit-spark-48.png', fps: 24, add: true, fill: 0.9 },
   quake: { seq: FZ + 'Earth_Spike/', n: 9, fps: 22, fill: 0.8 },
   hit: { strip: CS + 'hit-sparks/hit-spark-24.png', fps: 32, add: true, fill: 1 },
@@ -32,7 +33,7 @@ const DEFS = {
 // Yüklenmiş efekt kareleri (harita objeleri için): [{img,sx,sy,w,h}] ya da undefined.
 export const vfxFrames = (name) => anims[name];
 // state.fx 's' türü → efekt (slash vektör kalır: kılıç savurması kendi çizimiyle daha okunur)
-const FX_KIND = { fire: 'fire', poison: 'poison', ice: 'ice', dark: 'dark', heal: 'heal', bolt: 'bolt', quake: 'quake' };
+const FX_KIND = { fire: 'fire', poison: 'poison', ice: 'ice', dark: 'dark', heal: 'heal', bolt: 'bolt', quake: 'quake', gust: 'gust' };
 
 const anims = {}; // ad → [{img, sx, sy, w, h}]
 let started = false;

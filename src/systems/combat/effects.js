@@ -174,7 +174,7 @@ export const EFFECTS = {
       stat(c, 'maxHp'),
       c.hp + fx.amount + stat(c, 'ap') * (fx.ratio || 0),
     );
-    state.fx.push({ x: c.x, y: c.y, r: 45, t: 0.25 });
+    state.fx.push({ x: c.x, y: c.y, r: 45, t: 0.25, s: 'heal' });
   }, // kendini iyileştirir (Şifa Çiçeği)
   HealAllies(c, fx) {
     for (const e of state.ents)
@@ -186,7 +186,7 @@ export const EFFECTS = {
         dist(e, c) < fx.radius
       )
         e.hp = Math.min(e.hpMax, e.hp + e.hpMax * fx.pct);
-    state.fx.push({ x: c.x, y: c.y, r: fx.radius, t: 0.25 });
+    state.fx.push({ x: c.x, y: c.y, r: fx.radius, t: 0.25, s: 'heal' });
   },
   Buff(c, fx) {
     addBuff(c.owner || c, fx);
@@ -258,7 +258,7 @@ export const EFFECTS = {
               type: 'magic',
             });
           }
-        state.fx.push({ x: c.x, y: c.y, r, t: 0.3 });
+        state.fx.push({ x: c.x, y: c.y, r, t: 0.3, s: 'gust' });
         burst(c.x, c.y, '#bfe8ff', 24, 360, 0.6);
         shake(0.4);
       },
@@ -311,7 +311,7 @@ export const EFFECTS = {
         for (const e of foes({ team }))
           if (reach(x, y, e, r))
             dealDamage(c, e, dmg, ab.tags, { type: ab.dmgType, ab: ab.id });
-        state.fx.push({ x, y, r, t: 0.3 });
+        state.fx.push({ x, y, r, t: 0.3, s: 'dark' });
         burst(x, y, c.col, 24, 300, 0.6);
         shake(0.3);
       },

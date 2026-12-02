@@ -59,6 +59,8 @@ export const LABELS = {
   soulEvery: 'Ruh Hasadı Aralığı',
   soldierMax: 'Asker Sınırı',
   soldierLife: 'Asker Ömrü (sn)',
+  orbitCount: 'Ek Tırpan',
+  orbitSpeed: 'Dönüş Hızı',
 };
 const PCT = new Set([
   'critChance',
@@ -84,6 +86,7 @@ const MUL = new Set([
   'blastRadius',
   'dashCdMul',
   'projSpeed',
+  'orbitSpeed',
 ]);
 export const DESCS = {
   // — saldırı —
@@ -184,6 +187,8 @@ export const DESCS = {
   soulEvery: 'Ruh Hasadı için gereken öldürme sayısı.',
   soldierMax: 'Aynı anda yanında olabilecek en fazla asker sayısı.',
   soldierLife: 'Çağrılan bir askerin yaşadığı süre (saniye).',
+  orbitCount: 'Her dönen tırpan halkasına eklenen tırpan sayısı (en fazla 4).',
+  orbitSpeed: 'Dönen tırpanların dönüş hızı çarpanı; hızlı dönen tırpan aynı düşmana daha sık değer.',
 };
 export const fmtMod = (m) =>
   m.op === 'mul'

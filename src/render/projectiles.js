@@ -1,9 +1,11 @@
 // Mermi çizimi: her mermi türü kendine özgü şekilde.
 import { g } from './canvas.js';
 import { drawProjSprite } from './vfx.js';
+import { drawPixelProj } from './pixelArt.js';
 
 export function drawProj(pr) {
   if (drawProjSprite(pr)) return; // ateş topu, rüzgâr hilali, sıvı, ok, bıçak, balta: sprite (vfx.js)
+  if (drawPixelProj(pr)) return; // küre, buz kıymığı, yıldırım, yaprak: piksel sprite (pixelArt.js)
   // her mermi türü kendine özgü şekilde çizilir
   const a = Math.atan2(pr.vy, pr.vx),
     s = pr.size || 4,

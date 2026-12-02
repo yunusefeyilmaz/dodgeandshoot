@@ -7,6 +7,7 @@ import { drawIcon } from '../ui/pixelIcons.js';
 import { spriteOf, drawSprite } from './sprites.js';
 import { trackHit } from './vfx.js';
 import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
+import { drawScythe, drawOrb, scytheKind } from './pixelArt.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -223,24 +224,17 @@ export function drawEntities(p) {
   for (const e of visible) drawEntity(e, p);
 }
 
+// Dönen silahlar: büyü yörüngesi (asa ağacı, type 'magic') küre, diğerleri tırpan olarak çizilir.
 export function drawOrbits() {
-  for (const e of state.ents)
-    for (const o of e.orbits)
-      for (const b of o.pos) {
-        // dönen tırpanlar
-        g.save();
-        g.translate(b.x, b.y);
-        g.rotate(b.a * 3);
-        g.fillStyle = o.col || (e.team === 'e' ? '#ff5a5a' : '#c0e8ff');
-        g.beginPath();
-        g.moveTo(o.size, 0);
-        g.lineTo(0, o.size * 0.45);
-        g.lineTo(-o.size, 0);
-        g.lineTo(0, -o.size * 0.45);
-        g.closePath();
-        g.fill();
-        g.restore();
-      }
+  for (const e of state.ents) {
+    if (e.under) continue;
+    for (const o of e.orbits) {
+      const magic = o.type === 'magic',
+        kind = magic ? null : scytheKind(o, e);
+      for (const b of o.pos)
+        if (b) magic ? drawOrb(b.x, b.y, o.size * 0.8, o.col || '#c9a8ff') : drawScythe(b.x, b.y, b.a, o.size, kind);
+    }
+  }
 }
 
 export function drawBossNames() {

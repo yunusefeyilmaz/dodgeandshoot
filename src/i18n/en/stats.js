@@ -270,6 +270,8 @@ const LABEL_EN = {
   soulEvery: 'Soul Harvest Interval',
   soldierMax: 'Soldier Limit',
   soldierLife: 'Soldier Lifetime (s)',
+  orbitCount: 'Extra Scythes',
+  orbitSpeed: 'Spin Speed',
 };
 const DESC_EN = {
   ad: 'Added to every hit of physical skills and physical weapons (times the skill ratio, ×1 for most), then the Damage Multiplier applies.',
@@ -363,6 +365,8 @@ const DESC_EN = {
   soulEvery: 'Kills needed for a Soul Harvest.',
   soldierMax: 'Maximum number of soldiers you can have at once.',
   soldierLife: 'How long a summoned soldier lives (seconds).',
+  orbitCount: 'Scythes added to every spinning scythe ring (up to 4).',
+  orbitSpeed: 'Spin speed multiplier of the scythes; faster scythes hit the same enemy more often.',
 };
 for (const k in LABEL_EN) if (LABELS[k]) STAT_LABELS[LABELS[k]] = LABEL_EN[k];
 for (const k in DESC_EN) if (DESCS[k]) STAT_DESCS[DESCS[k]] = DESC_EN[k];

@@ -1520,6 +1520,99 @@ def _sukuna(s, a):
     sparks(s, [(3, 10), (28, 12), (2, 24), (29, 26)], a.f, (255, 70, 100))
 
 
+# ------------------------------------------------ yoldaşlar (petler; data/pets.js id'leri 'pet' önekiyle)
+@char('petFox', 22, 16, 'quad', {'fur': ramp('#ff8a3d', 1.0, 1.0), 'fur2': ramp('#c85a2a'), 'belly': ramp('#fff0dc', 0.5, 1.0),
+                                  'sock': ramp('#3a2a2a', 1.0, 1.0)})
+def _petFox(s, a):
+    # alev tilkisi: gür kuyruğun ucunda titreyen alev
+    G = s.h - 2
+    yo = a.yo
+    for (dx, lift), x in ((a.R, 6), (a.L, 13), (a.L, 7), (a.R, 14)):
+        s.rect(x + dx // 2, 11 + yo, 1, G - lift - 11 - yo + 1, 'sock')
+    s.ell(10, 9 + yo, 5.5, 2.5, 'fur')
+    s.rect(12, 10 + yo, 4, 1, 'belly')
+    sw = a.sw
+    s.ell(4, 7 + yo + sw, 3, 2, 'fur')  # gür kuyruk
+    s.ell(2, 5 + yo + sw, 1.5, 1.5, 'belly')  # beyaz uç
+    flame(s, 2, 3 + yo + sw, 3, a.f)
+    s.ell(16, 6 + yo, 2.5, 2.5, 'fur')  # baş
+    s.rect(17, 7 + yo, 3, 2, 'fur')  # burun
+    s.rect(17, 8 + yo, 3, 1, 'belly')
+    s.p(20, 7 + yo, INK)
+    s.rect(14, 2 + yo, 1, 2, 'fur2')  # sivri kulaklar
+    s.rect(17, 2 + yo, 1, 2, 'fur2')
+    s.p(17, 6 + yo, (60, 30, 20))
+
+
+@char('petWolf', 16, 16, 'quad', {'fur': ramp('#d4ecfa', 0.6, 1.0), 'fur2': ramp('#7fa8c8'), 'belly': ramp('#ffffff', 0.3, 1.0)})
+def _petWolf(s, a):
+    # kış kurdu: harita kurdunun buz rengi, mavi göz ve kırağı pırıltıları
+    _wolf(s, a)
+    s.p(13, 6 + a.yo, (90, 220, 255))
+    sparks(s, [(2, 3), (9, 3), (6, 1), (14, 12)], a.f, (230, 250, 255))
+
+
+@char('petCat', 18, 16, 'quad', {'fur': ramp('#5a4680', 1.0, 1.0), 'fur2': ramp('#3a2e58', 1.0, 1.0)})
+def _petCat(s, a):
+    # gölge kedisi: koyu mor tüy, kıvrık kuyruk, parlayan mor gözler
+    G = s.h - 2
+    yo = a.yo
+    for (dx, lift), x in ((a.R, 5), (a.L, 11), (a.L, 6), (a.R, 12)):
+        s.rect(x + dx // 2, 11 + yo, 1, G - lift - 11 - yo + 1, 'fur2')
+    s.ell(8.5, 9 + yo, 4.5, 2.5, 'fur')
+    sw = a.sw
+    s.line(4, 8 + yo, 2, 5 + yo, 'fur')  # kıvrık kuyruk
+    s.line(2, 5 + yo, 3 + sw, 2 + yo, 'fur')
+    s.p(4 + sw, 2 + yo, 'fur2')
+    s.ell(13, 6 + yo, 2.5, 2.5, 'fur')  # baş
+    s.rect(11, 2 + yo, 1, 2, 'fur')  # kulaklar
+    s.rect(15, 2 + yo, 1, 2, 'fur')
+    eye = (220, 160, 255) if not (a.f == 3 and not a.run) else (90, 60, 140)
+    s.p(13, 6 + yo, eye)
+    s.p(15, 6 + yo, eye)
+    s.p(14, 8 + yo, (255, 170, 210))
+    sparks(s, [(1, 11), (16, 12), (7, 3)], a.f, (170, 120, 255))
+
+
+@char('petEagle', 22, 20, 'float', {'feather': ramp('#a8743a', 1.0, 1.0), 'wing': ramp('#8a5a2a', 1.0, 1.0),
+                                     'wing2': ramp('#6a4222', 1.0, 1.0), 'head': ramp('#f4f0e4', 0.4, 1.0)})
+def _petEagle(s, a):
+    # fırtına kartalı: çırpan geniş kanatlar, beyaz baş, altın gaga, kanat uçlarında kıvılcım
+    hv = a.hv
+    cy = 12 - hv // 2
+    fl = (0, 2, 4, 2)[a.f]
+    wings(s, 10, cy - 1, 7, 10, a.f, 'wing2', side=-1, flap=(fl + 2) % 5)  # arka kanat
+    s.poly([(5, cy), (1, cy - 1), (1, cy + 2), (5, cy + 2)], 'wing')  # kuyruk
+    s.ell(9, cy, 4.5, 2.5, 'feather')
+    s.ell(15, cy - 3, 2.5, 2, 'head')  # baş
+    s.rect(17, cy - 3, 2, 1, (244, 190, 40))  # gaga
+    s.p(19, cy - 2, (200, 140, 20))
+    s.p(16, cy - 4, INK)
+    s.p(8, cy + 3, (244, 190, 40))  # pençeler
+    s.p(11, cy + 3, (244, 190, 40))
+    wings(s, 11, cy - 1, 8, 12, a.f, 'wing', side=-1, flap=fl)  # ön kanat
+    sparks(s, [(3, cy - 6 + fl), (20, cy + 3), (6, 2)], a.f, (255, 240, 110))
+
+
+DRAGON_PAL = {'main': ramp('#ff6a2a', 1.0, 1.0), 'scale': ramp('#a8321a', 1.0, 1.0),
+              'belly': ramp('#ffd08a', 0.7, 1.0), 'wing': ramp('#ff9a5a', 0.9, 1.0)}
+
+
+@char('petDragon', 32, 34, 'quad', DRAGON_PAL)
+def _petDragon(s, a):
+    # kadim ejderha: buz ejderhasının ateş renkli yavrusu; sırt dikenleri kor, ağızda alev
+    _iceDragon(s, a)
+    for y in range(s.h):
+        for x in range(s.w):
+            if s.m[y][x] == (230, 250, 255):
+                s.m[y][x] = (255, 210, 90)
+    yo = a.yo
+    for i, x in enumerate((29, 30)):
+        if (i + a.f) % 2 == 0:
+            s.p(x, 12 + yo, (255, 200, 60))
+    sparks(s, [(4, 8), (27, 4), (8, 4)], a.f, (255, 170, 60))
+
+
 # ================================================================ derleme
 FRAMES = 4
 
