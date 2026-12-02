@@ -14,6 +14,9 @@ export const state = {
   abStats: {},
   cardKills: {},
   pois: [],
+  props: [], // kalıcı dünya nesneleri (yere saplı kılıç): systems/run/sideQuests.js
+  quests: [], // yan görevler (kılıcı al, yıkıntıyı ara...)
+  relic: null, // özel eşya yuvası (satılamaz)
   obstacles: [], // haritadaki katı nesneler (taş, yıkıntı, ağaç): systems/run/obstacles.js
   prompt: null,
   curse: null,

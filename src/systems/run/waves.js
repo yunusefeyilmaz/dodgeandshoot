@@ -8,6 +8,7 @@ import { BAL } from '../../data/balance.js';
 import { onWaveStart } from './tracking.js';
 import { onWaveEnd } from './pois.js';
 import { startObjective, endObjective } from './objectives.js';
+import { waveQuests } from './sideQuests.js';
 import { onVictory } from '../meta/campaign.js';
 
 export const BOSS_EVERY = 5,
@@ -251,6 +252,7 @@ export function startWave() {
   );
   onWaveStart(w.n, w.bossPending);
   startObjective(w.n);
+  waveQuests(w.n);
   state.bannerQ.push({
     text: 'TUR ' + w.n,
     sub: w.bossPending

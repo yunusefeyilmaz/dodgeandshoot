@@ -100,8 +100,6 @@ export function itemTip(inst) {
     (inst.def.tracks
       ? '<div>Aldıktan sonraki öldürme: <b>' + inst.kills + '</b></div>'
       : '') +
-    '<div class="dim">Satış: ' +
-    r.sell +
-    ' altın</div>'
+    (inst.def.relic ? '' : '<div class="dim">Satış: ' + r.sell + ' altın</div>')
   );
 }

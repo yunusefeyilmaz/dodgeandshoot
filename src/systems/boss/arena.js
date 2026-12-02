@@ -1,6 +1,6 @@
 import { state, toast, rnd, dist, W, H } from '../../core/state.js';
 import { stat } from '../../core/stats.js';
-import { addTele } from '../combat/telegraph.js';
+import { addTele, setCaster, charge } from '../combat/telegraph.js';
 import { burst, ring, shake } from '../fx.js';
 import { dealDamage } from '../combat/damage.js';
 // BOSS ARENA MEKANİKLERİ: her mekanik MECH tablosunda; boss tanımındaki `arena` alanıyla eşlenir. Boss ölünce arena temizlenir.
@@ -25,8 +25,10 @@ const waveMech = (hint, every, speed, dmg, proc, col) => ({
   tick(e, ar, dt, A) {
     // genişleyen halka: dash ile içinden geç
     ar.t = (ar.t ?? 3) - dt;
+    if (ar.t > 0 && ar.t < 0.7 && !idle(e)) charge(e, ar.t, col); // yere vurmadan önce güç toplar
     if (ar.t > 0 || idle(e)) return;
     ar.t = every;
+    burst(e.x, e.y + e.r * 0.8, col, 18, 260, 0.5); // yer yarılır
     A.waves.push({
       x: e.x,
       y: e.y,
@@ -300,8 +302,10 @@ export function updateArena(dt) {
       e.ar = {};
       toast(m.hint);
     }
+    setCaster(e);
     m.tick(e, e.ar, dt, A);
   }
+  setCaster(null);
   const p = P();
   for (const w of A.waves) {
     w.r += w.speed * dt;

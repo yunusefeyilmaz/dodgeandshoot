@@ -10,6 +10,7 @@ import { drawHeldWeapon, drawEnemyWeapon } from './weapon.js';
 import { drawScythe, drawOrb, scytheKind } from './pixelArt.js';
 import { drawObstacle, obstacleTop } from './obstacles.js';
 import { meta } from '../core/save.js';
+import { drawCharge, drawSwordProp, drawQuestMark } from './bossFx.js';
 
 // Şekil gövdesi: sprite'ı olmayan (ya da atlas henüz yüklenmemiş) varlıklar için yedek çizim.
 // Sprite eşlemesi: src/render/spriteMap.js. Çağrıdan önce g.fillStyle/globalAlpha ayarlanmış olur.
@@ -130,6 +131,7 @@ function drawSpriteEntity(e, p, s) {
     g.fill();
     g.globalAlpha = 1;
   } // boss/elit hâlesi
+  if (e.chg) drawCharge(e);
   g.globalAlpha = me && p.invuln > 0 ? 0.45 : 1;
   drawSprite(e, s);
   if (me) drawHeldWeapon(p);
@@ -178,6 +180,7 @@ export function drawEntity(e, p) {
     g.fill();
     g.globalAlpha = 1;
   } // boss/elit hâlesi
+  if (e.chg) drawCharge(e);
   g.globalAlpha = e === p && p.invuln > 0 ? 0.45 : 1;
   g.fillStyle = e === p ? '#5cc8ff' : e.col;
   if (e === p) {
@@ -227,11 +230,18 @@ export function drawEntities(p) {
     o.obst = true;
     o.r = 0;
     visible.push(o);
-  } // engeller varlıklarla y'ye göre sıralanır (ağacın arkasındaki düşman ağacın arkasında kalır)
+  }
+  for (const o of state.props) {
+    if (o.x < v.x - 80 || o.x > v.x + v.w + 80 || o.y < v.y - 20 || o.y - 120 > v.y + v.h) continue;
+    o.prop = true;
+    o.r = 0;
+    visible.push(o);
+  } // yere saplı kılıç vb. // engeller varlıklarla y'ye göre sıralanır (ağacın arkasındaki düşman ağacın arkasında kalır)
   visible.sort((a, b) => a.y + a.r - (b.y + b.r));
   if (p && !p.under && p.hp > 0) drawPlayerMark(p);
-  for (const e of visible) e.obst ? drawObstacle(e, p) : drawEntity(e, p);
+  for (const e of visible) e.obst ? drawObstacle(e, p) : e.prop ? drawSwordProp(e) : drawEntity(e, p);
   if (p && !p.under) drawEntity(p, p);
+  for (const q of state.quests) if (q.active && !q.done) drawQuestMark(q);
 }
 
 // Oyuncu işareti: ayak altında dönen parlak halka + yönü gösteren çentikler. Kalabalıkta oyuncu hemen bulunur.

@@ -33,6 +33,19 @@ export function buildInv() {
     }
     g.appendChild(d);
   });
+  // özel eşya yuvası: envanterden ayrı, satılamaz
+  const rr = $('relicRow'),
+    ri = state.relic;
+  rr.innerHTML = '<small>Özel eşya</small>';
+  const rs = document.createElement('div');
+  rs.className = 'slot relic' + (ri ? ' has' : '');
+  if (ri) {
+    rs.innerHTML = '<span class="rgl">⚔</span>';
+    rs.onmouseenter = () => setTip(() => itemTip(ri) + '<div class="dim">Özel eşya · satılamaz</div>');
+  } else rs.onmouseenter = () => setTip(() => 'Bazı bosslar yenilince özel eşya bırakır. Görevle alınır, satılamaz.');
+  rs.onmouseleave = () => setTip(null);
+  rr.appendChild(rs);
+  if (ri) rr.insertAdjacentHTML('beforeend', '<b class="rnm">' + ri.def.name + '</b>');
   const s = $('invSel'),
     inst = state.inventory[hudState.sel];
   s.innerHTML = '';

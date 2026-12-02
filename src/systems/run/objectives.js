@@ -5,6 +5,7 @@ import { rollItem } from './rewards.js';
 import { spawnPoi } from './pois.js';
 import { burst, ring } from '../fx.js';
 import { revealItem } from '../../ui/reveal.js';
+import { updateSideQuests } from './sideQuests.js';
 // TUR HEDEFLERİ (boss turları hariç): başarırsan ödül, kaçırırsan ceza yok. + RİSK PORTALI denemesi (20 sn hayatta kal)
 const cl = (v, a, b) => Math.min(b, Math.max(a, v));
 export function startObjective(n) {
@@ -108,6 +109,7 @@ function reward(o, x, y) {
 export function updateObjective(dt) {
   const o = state.obj,
     p = state.player;
+  updateSideQuests(dt);
   if (o && o.flash > 0) o.flash -= dt;
   if (o && !o.done && !o.failed && state.wave.phase === 'active') {
     if (o.type === 'time') {
