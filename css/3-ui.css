@@ -2237,3 +2237,33 @@ kbd {
 .sum2 h4 small {
   display: inline !important;
 }
+
+/* ana menü: logonun sağ altında eğik, nabız gibi atan şaka yazısı (data/splashes.js) */
+.mm .logo {
+  position: relative;
+  align-self: center;
+}
+.mm .splash {
+  position: absolute;
+  right: -46px;
+  bottom: -6px;
+  transform: rotate(-16deg);
+  transform-origin: center;
+  color: #ffff3c;
+  font: 700 15px var(--pixel, sans-serif);
+  text-shadow: 2px 2px 0 #3f3f00;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  animation: splashPulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes splashPulse {
+  to {
+    transform: rotate(-16deg) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm .splash {
+    animation: none;
+  }
+}

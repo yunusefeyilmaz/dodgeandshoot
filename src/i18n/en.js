@@ -35,6 +35,8 @@ import {
 import { STATS, STAT_LABELS, STAT_DESCS, STAT_FRAGMENTS } from './en/stats.js';
 import { UI, RARITY, SUMMARY } from './en/ui.js';
 import { TUTORIAL } from './en/tutorial.js';
+import { SPLASHES } from '../data/splashes.js';
+const SPLASH = Object.fromEntries(SPLASHES);
 
 export const EN = {};
 Object.assign(
@@ -85,4 +87,5 @@ Object.assign(
   PICKUPS,
   THREAT,
   TUTORIAL,
+  SPLASH,
 );

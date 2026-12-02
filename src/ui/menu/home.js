@@ -1,3 +1,4 @@
+import { SPLASHES } from '../../data/splashes.js';
 import { pageTour } from '../tutorial.js';
 import { M, $, hov, go } from './helpers.js';
 import { meta, wipe, save } from '../../core/save.js';
@@ -63,7 +64,7 @@ export function mainScreen() {
   const seen = meta.settings.seenFeat,
     feats = FEATS.filter((f) => runs >= f[2]),
     hidden = FEATS.length - feats.length;
-  M.innerHTML = `<div class="mm"><h1>DODGE<br>AND SHOOT</h1>
+  M.innerHTML = `<div class="mm"><div class="logo"><h1>DODGE<br>AND SHOOT</h1><span class="splash" id="mSplash"></span></div>
     <div class="mm-grid"><div class="mm-left">${
       sv
         ? `<button class="big go" id="mResume">▶ DEVAM ET<small>${sv.mapName} · Tur ${sv.n + 1} · ${WEAPONS[sv.weapon]?.name || ''}</small></button><button class="newrun" id="mNew">Yeni oyun</button>`
@@ -130,5 +131,19 @@ export function mainScreen() {
     $('mCodex'),
     'Keşfettiğin kartlar, sınıflar, eşyalar ve bosslar. Keşfedilmemişler gizemli kalır.',
   );
+  splash();
   pageTour('p_main');
+}
+
+// logonun yanındaki eğik şaka yazısı: her açılışta rastgele, tıklayınca yenisi
+let lastSplash = -1;
+function splash() {
+  const el = document.getElementById('mSplash');
+  if (!el) return;
+  let i;
+  do i = Math.floor(Math.random() * SPLASHES.length);
+  while (i === lastSplash && SPLASHES.length > 1);
+  lastSplash = i;
+  el.textContent = SPLASHES[i][0]; // tam cümle: EN çevirisi i18n gözlemcisiyle
+  el.onclick = splash;
 }
