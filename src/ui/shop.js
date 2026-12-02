@@ -77,7 +77,10 @@ const tip = (n) => {
     '</div>' +
     (isMax(n)
       ? '<div><b>MAKSİMUM seviye</b></div>'
-      : '<div>Sonraki seviye: <b>' +
+      : (CAPS[n.stat] !== undefined && cur >= CAPS[n.stat] - 1e-9
+          ? '<div style="color:#ff8a5a"><b>⚠ Sınırda</b> (en fazla ' + fmtStat(n.stat, CAPS[n.stat]) + '): bu yükseltme şu an işe yaramaz</div>'
+          : '') +
+        '<div>Sonraki seviye: <b>' +
         step +
         '</b><br>' +
         LABELS[n.stat] +

@@ -48,6 +48,8 @@ export const PHRASES = {
   'BU SİLAHA ÖZEL BONUSLAR': 'WEAPON-SPECIFIC BONUSES',
   'BU YETENEĞE ÖZEL BONUSLAR': 'SKILL-SPECIFIC BONUSES',
   'MENÜ GÜÇLENDİRMELERİ': 'MENU UPGRADES',
+  '⚠ Sınırda': '⚠ At cap',
+  'bu yükseltme şu an işe yaramaz': 'this upgrade does nothing right now',
   'Hesap rütbesi': 'Account rank',
   'Silah ağacı': 'Weapon tree',
   'Karakter ağacı': 'Character tree',
