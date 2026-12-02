@@ -37,6 +37,7 @@ export const SETTINGS_GRAPHICS = {
 
 export const SETTINGS_SHAKE = {
   'Ekran sarsıntısı': 'Screen shake',
+  'Görsel efekt yoğunluğu': 'Visual effect intensity',
   Kapalı: 'Off',
   Az: 'Low',
   Normal: 'Normal',

@@ -1,7 +1,8 @@
+import { meta } from '../core/save.js';
 import { state, rnd } from '../core/state.js';
 // Parçacık, halka ve ekran sarsıntısı
 export function burst(x, y, col, n = 6, sp = 140, life = 0.5) {
-  n = Math.ceil(n * (state.fxQ ?? 1));
+  n = Math.ceil(n * (state.fxQ ?? 1) * ({ low: 0.45, normal: 0.75, high: 1 }[meta.settings.fxi || 'normal'] ?? 0.75));
   const cap = Math.round(260 * (state.fxQ ?? 1));
   for (let i = 0; i < n; i++) {
     const a = rnd(0, 6.28),

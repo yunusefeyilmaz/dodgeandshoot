@@ -1,7 +1,8 @@
 // Kare çizimi: katmanları SIRAYLA çağırır (sıra görsel sonucu belirler, değiştirmeyin).
 import { meta } from '../core/save.js';
 import { state } from '../core/state.js';
-import { g, v, resetTransform, updateCamera } from './canvas.js';
+import { g, v, circle, resetTransform, updateCamera } from './canvas.js';
+const FX_ALPHA = { low: 0.4, normal: 0.7, high: 1 }; // Ayarlar → Görsel efekt yoğunluğu (meta.settings.fxi)
 import { drawDecorCached } from './decor.js';
 import { drawProj } from './projectiles.js';
 import {
@@ -56,27 +57,51 @@ export function render() {
   drawDecorCached(th);
   drawGround(th);
   drawMagnetRange(p);
+  // OKUNABİLİRLİK: kendi efektlerimiz soluk (Ayarlar → Görsel efekt yoğunluğu), tehlikeler (düşman mermisi, uyarılar) en üstte ve tam parlak
+  const fa = FX_ALPHA[meta.settings.fxi || 'normal'] ?? 0.7;
+  g.globalAlpha = fa;
   for (const f of state.fx) drawFx(f);
   drawVfx('under'); // sprite patlamaları/büyüleri
   drawDeaths();
   drawRings();
   drawParticles();
+  g.globalAlpha = 1;
   drawPickups();
   drawArenaObjects();
   drawWaypoint(p);
   const ob = state.obj;
   drawObjective(ob);
   drawPois();
-  for (const pr of state.projs) drawProj(pr);
-  endProjFrame(); // kaybolan sprite mermiler için çarpma efekti
+  g.globalAlpha = fa;
+  for (const pr of state.projs) if (pr.team !== 'e') drawProj(pr); // oyuncunun mermileri: soluk
+  g.globalAlpha = 1;
   drawZones();
-  drawTelegraphs();
   drawTargetMark();
+  g.globalAlpha = fa;
   drawBeamLines();
+  g.globalAlpha = 1;
   drawGhosts(); // dash hayaletleri
   drawEntities(p);
+  g.globalAlpha = fa;
   drawOrbits();
   drawVfx('over'); // vuruş kıvılcımları, mermi çarpmaları
+  g.globalAlpha = 1;
+  drawTelegraphs(); // boss/düşman uyarıları: varlıkların ve efektlerin ÜSTÜNDE
+  for (const pr of state.projs)
+    if (pr.team === 'e') {
+      // düşman mermisi: koyu hale + ince açık kenar → her zeminde seçilir
+      const s = (pr.size || 4) + 4;
+      g.fillStyle = 'rgba(10,4,14,.55)';
+      circle(pr.x, pr.y, s);
+      g.fill();
+      g.strokeStyle = 'rgba(255,240,230,.7)';
+      g.lineWidth = 1.5;
+      circle(pr.x, pr.y, s);
+      g.stroke();
+      drawProj(pr);
+    }
+  g.lineWidth = 1;
+  endProjFrame(); // kaybolan sprite mermiler için çarpma efekti
   drawBossNames();
   drawDamageTexts();
   drawPlayerName(); // en üstte: hasar yazıları oyuncunun adını örtmesin
