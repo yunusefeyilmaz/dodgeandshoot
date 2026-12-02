@@ -265,6 +265,44 @@ export const ABILITIES = {
     range: 700,
     effects: [{ type: 'HealAllies', radius: 170, pct: 0.15 }],
   },
+  // sıradan düşman sürümleri (boss/mini boss tam sürümü kullanır)
+  fanS: {
+    id: 'fanS',
+    name: 'Gölge Yelpazesi',
+    tags: ['Dark', 'Projectile'],
+    dmgType: 'magic',
+    cooldown: 2.4,
+    effects: [
+      {
+        type: 'Projectile',
+        shape: 'bolt',
+        size: 4,
+        damage: 5,
+        speed: 200,
+        count: 3,
+        spread: 0.5,
+        color: '#b04fff',
+      },
+    ],
+  },
+  spitS: {
+    id: 'spitS',
+    name: 'Spor Tükürüğü',
+    tags: ['Dark', 'Projectile'],
+    dmgType: 'magic',
+    cooldown: 2.9,
+    effects: [
+      {
+        type: 'Projectile',
+        shape: 'glob',
+        size: 5,
+        damage: 5,
+        speed: 190,
+        color: '#b06ad0',
+        proc: { poison: 0.3 },
+      },
+    ],
+  },
   rainS: {
     id: 'rainS',
     name: 'Kıvılcım Yağmuru',

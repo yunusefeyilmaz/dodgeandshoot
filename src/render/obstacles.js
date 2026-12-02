@@ -166,9 +166,11 @@ export function drawObstacle(o, p) {
   const mapId = (state.map && state.map.id) || 'forest',
     c = sprite(o.kind, mapId, o.v),
     k = 2 * o.s,
+    gr = o.grow < 1 ? 1 - (1 - o.grow) ** 3 : 1, // kırıldıktan sonra yerden yükselerek geri gelir
     w = c.width * k,
-    h = c.height * k,
-    x0 = o.x - w / 2,
+    h = c.height * k * gr,
+    jit = o.hitT > 0 ? Math.sin(performance.now() / 18) * 3 * (o.hitT / 0.25) : 0, // vurulunca titrer
+    x0 = o.x - w / 2 + jit,
     y0 = o.y - h + 2 * k; // kontur pikseli ayak çizgisinin altında
   // gölge
   g.fillStyle = '#0006';
@@ -180,12 +182,22 @@ export function drawObstacle(o, p) {
   g.save();
   g.imageSmoothingEnabled = false;
   if (behind) g.globalAlpha = 0.45;
+  if (gr < 1) g.globalAlpha *= 0.4 + 0.6 * gr;
   if (o.flip) {
-    g.translate(o.x * 2, 0);
+    g.translate((o.x + jit) * 2, 0);
     g.scale(-1, 1);
   }
   g.drawImage(c, Math.round(x0), Math.round(y0), w, h);
   g.restore();
+  if (o.hp < o.max && o.hp > 0) {
+    // hasarlı: çatlak pikselleri
+    g.fillStyle = '#1a1220';
+    for (let i = 0; i < (o.max - o.hp) * 3; i++) {
+      const a = hash(i, o.v + 3),
+        b = hash(i + 9, o.v);
+      g.fillRect(Math.round(x0 + w * (0.25 + a * 0.5)), Math.round(y0 + h * (0.3 + b * 0.6)), 4, 4);
+    }
+  }
   if (o.kind === 'crystal') {
     // boşluk kristali hafif parlar
     g.save();
@@ -200,3 +212,21 @@ export function drawObstacle(o, p) {
 }
 // Kaba görünürlük sınırı (ekran dışı elemesi için)
 export const obstacleTop = (o) => 2 * o.s * 32;
+
+// Kırılmış engel: yerde dağınık taş/odun parçaları (geçilebilir). Boss yenilince engel geri gelir.
+const RUB = { tree: ['#2f5a2c', '#5a3c28'], stump: ['#5a3c28', '#3a2818'], cactus: ['#4e7a32', '#2e4a20'], crystal: ['#8a60e0', '#4a3080'], rock: ['#6a6a6a', '#3a3a40'], pillar: ['#7a7060', '#3a3630'], ruin: ['#7a7060', '#3a3630'] };
+export function drawRubble(o) {
+  const [a, b] = RUB[o.kind] || RUB.rock,
+    n = 10 + Math.round(o.R / 4);
+  g.fillStyle = '#0005';
+  g.beginPath();
+  g.ellipse(o.x, o.y - 4, o.R * 0.9, o.R * 0.35, 0, 0, 7);
+  g.fill();
+  for (let i = 0; i < n; i++) {
+    const dx = (hash(i, o.v + 1) - 0.5) * o.R * 1.8,
+      dy = (hash(i + 5, o.v) - 0.5) * o.R * 0.6,
+      s = hash(i + 2, 7) > 0.6 ? 8 : 4;
+    g.fillStyle = i % 3 ? b : a;
+    g.fillRect(Math.round((o.x + dx) / 2) * 2, Math.round((o.y - 4 + dy) / 2) * 2, s, s - 2);
+  }
+}

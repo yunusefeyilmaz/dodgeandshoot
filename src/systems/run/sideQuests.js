@@ -112,7 +112,7 @@ export function updateSideQuests(dt) {
     q.t = inside ? q.t + dt : Math.max(0, q.t - dt * 0.6);
     if (q.t >= q.need) complete(q);
   }
-  state.quests = state.quests.filter((q) => !q.done);
+  state.quests = state.quests.filter((q) => !q.done && !q.gone); // gone: hedef nesne boss saldırısıyla kırıldı
 }
 
 function complete(q) {

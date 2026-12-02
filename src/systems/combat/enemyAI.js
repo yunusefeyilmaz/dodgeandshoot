@@ -6,7 +6,7 @@ import { addTele } from './telegraph.js';
 import { sfx } from '../../core/audio.js';
 import { dealDamage } from './damage.js';
 import { EFFECTS } from './effects.js';
-import { ccOn, clampX, clampY, reach } from './helpers.js';
+import { ccOn, clampX, clampY, reach, predict } from './helpers.js';
 
 // Etrafında dönen tırpanlar (düşman, boss ve oyuncu kartı için ortak)
 export function updateOrbits(e, dt) {
@@ -77,7 +77,9 @@ export function enemyAI(e, p, dt) {
     }
     return;
   }
-  if (!(e.lock > 0)) {
+  if (!(e.lock > 0) && e.boss && bossMove(e, p, d, dt)) {
+    // boss zekası hareketi üstlendi (aşağıda)
+  } else if (!(e.lock > 0)) {
     const want = Math.atan2(p.y - e.y, p.x - e.x),
       da = ((want - e.face + Math.PI * 3) % (Math.PI * 2)) - Math.PI,
       tr = e.turn * dt;
@@ -100,6 +102,95 @@ export function enemyAI(e, p, dt) {
     shake(0.12);
     sfx('hurt');
   }
+}
+
+// ---------- BOSS ZEKASI ----------
+// Boss türü yetenek setinden bir kez çıkarılır:
+//  brute  (dash / yüksek temas / kılıç): oyuncunun gideceği yeri tahmin edip oraya koşar, canı azalınca hızlanır.
+//  ranged (keep ≥ 200 ya da çoğu yeteneği menzilli): mesafe korur, oyuncunun etrafında yana kayar (strafe),
+//         oyuncu yaklaşınca geri çekilir.
+//  caster (ışınlanma / çağırma / yavaşlatma alanı): orta mesafede dolanır, canı azalınca kaçmaya çalışır.
+// Oyuncu hızı (state.pv) combat/update.js'te her kare ölçülür; Dash yeteneği de bunu kullanıp önüne atılır.
+const RANGED = new Set(['fan', 'frostfan', 'thunderbeams', 'spit', 'rain', 'gust', 'ring', 'bomb']),
+  CASTER = new Set(['blink', 'summon', 'summonbomb', 'slowfield']),
+  MELEE = new Set(['dash', 'katana', 'iaido']);
+export function bossKind(e) {
+  if (e._kind) return e._kind;
+  const ids = e.abilities.map((a) => a.id);
+  e._kind =
+    (e.keep || 0) >= 200 ? 'ranged'
+    : ids.some((i) => MELEE.has(i)) || (e.contact || 0) >= 2.5 ? 'brute'
+    : ids.some((i) => CASTER.has(i)) ? 'caster'
+    : ids.filter((i) => RANGED.has(i)).length * 2 >= ids.length ? 'ranged'
+    : 'brute';
+  return e._kind;
+}
+export function trackPlayer(p, dt) {
+  const v = state.pv || (state.pv = { x: 0, y: 0, lx: p.x, ly: p.y });
+  if (dt > 0) {
+    let vx = (p.x - v.lx) / dt,
+      vy = (p.y - v.ly) / dt;
+    const m = Math.hypot(vx, vy);
+    if (m > 700) (vx = 0), (vy = 0); // ışınlanma / yeni koşu: ölçme
+    const k = Math.min(1, dt * 6);
+    v.x += (vx - v.x) * k;
+    v.y += (vy - v.y) * k;
+  }
+  v.lx = p.x;
+  v.ly = p.y;
+}
+function bossMove(e, p, d, dt) {
+  const kind = bossKind(e),
+    low = e.hp / e.hpMax < 0.4,
+    spd = stat(e, 'speed') * (e.slow ? 1 - e.slow.v : 1);
+  let tx, ty, mx, my;
+  if (kind === 'brute') {
+    // önünü kes: oyuncuya varış süresi kadar ileriyi hedefle (en çok 0.7 sn)
+    const q = predict(p, Math.min(0.7, d / Math.max(60, spd)));
+    tx = q.x;
+    ty = q.y;
+    const a = Math.atan2(ty - e.y, tx - e.x);
+    mx = Math.cos(a);
+    my = Math.sin(a);
+    if (e.keep && d <= e.keep * 0.6) mx = my = 0;
+  } else {
+    // menzilli / büyücü: istenen mesafede kal, etrafında dolan
+    const R = kind === 'ranged' ? Math.max(e.keep || 0, 260) : low ? 320 : 220,
+      ax = (p.x - e.x) / d,
+      ay = (p.y - e.y) / d;
+    if ((e._sdT = (e._sdT || 0) - dt) <= 0) {
+      e._sd = Math.random() < 0.5 ? 1 : -1; // yana kayma yönü ara sıra değişir
+      e._sdT = 1.8 + Math.random() * 2.2;
+    }
+    const radial = d < R * 0.8 ? -1 : d > R * 1.2 ? 1 : (d - R) / (R * 0.2) * 0.4,
+      tang = d < R * 1.6 ? 0.75 : 0.25;
+    mx = ax * radial - ay * e._sd * tang;
+    my = ay * radial + ax * e._sd * tang;
+    const m = Math.hypot(mx, my) || 1;
+    mx /= m;
+    my /= m;
+    tx = p.x;
+    ty = p.y;
+  }
+  // yüz her zaman oyuncuya döner (yetenekler face'e göre atılır)
+  const want = Math.atan2(ty - e.y, tx - e.x),
+    da = ((want - e.face + Math.PI * 3) % (Math.PI * 2)) - Math.PI,
+    tr = e.turn * dt;
+  e.face += Math.max(-tr, Math.min(tr, da));
+  const boost = low ? (kind === 'brute' ? 1.2 : kind === 'caster' && d < 200 ? 1.3 : 1.1) : 1,
+    s = spd * boost * dt,
+    ox = e.x,
+    oy = e.y;
+  if (kind === 'brute') {
+    // dönüş hızı sınırlı: kolay kaçılabilir kalsın
+    e.x += Math.cos(e.face) * s * Math.hypot(mx, my);
+    e.y += Math.sin(e.face) * s * Math.hypot(mx, my);
+  } else {
+    e.x = clampX(e.x + mx * s);
+    e.y = clampY(e.y + my * s);
+    if (Math.abs(e.x - ox - mx * s) > 0.5 || Math.abs(e.y - oy - my * s) > 0.5) e._sd = -(e._sd || 1); // duvara dayandı: yön değiştir
+  }
+  return true;
 }
 
 export function deathBlast(e) {

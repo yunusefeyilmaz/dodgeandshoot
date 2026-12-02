@@ -26,12 +26,12 @@ Object.assign(ENEMIES, {
   }),
   wisp: E({
     name: 'Orman Ruhu',
-    hp: 26,
+    hp: 18,
     speed: 70,
     r: 8,
     col: '#9bffd0',
     shape: 'diamond',
-    abilities: ['fan'],
+    abilities: ['fanS'], // 3'lü zayıf yelpaze (bosslar 5'li 'fan' kullanır)
     keep: 240,
     dodge: true,
     stats: { ap: 3 },
@@ -53,12 +53,12 @@ Object.assign(ENEMIES, {
   }),
   sporeling: E({
     name: 'Spor Mantarı',
-    hp: 30,
+    hp: 20,
     speed: 50,
     r: 11,
     col: '#b06ad0',
-    abilities: ['spit'],
-    deathBlast: { radius: 90, damage: 25 },
+    abilities: ['spitS'], // zayıf tükürük: daha az hasar ve zehir
+    deathBlast: { radius: 80, damage: 16 },
     keep: 200,
   }),
   banshee: E({

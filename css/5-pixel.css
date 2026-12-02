@@ -1269,3 +1269,17 @@ body:not(.sm) #ov[data-kind='shop'] .tdetail {
 .sm #relicRow .slot.relic {
   width: 34px;
 }
+
+/* Rütbe rozeti rakamı: kalın Silkscreen + font-size-adjust + bulanık gölge rakamı lekeye çeviriyordu.
+   Düz ağırlık, 8'in katı boyut (ızgarasına oturur), sert piksel gölge. */
+.rk-badge b {
+  font: 400 32px 'PxDigits', 'Pixelify Sans', sans-serif;
+  font-size-adjust: none !important;
+  line-height: 1;
+  margin-top: 2px;
+  text-shadow: 3px 3px 0 #000;
+}
+.sm .rk-badge b {
+  font-size: 24px;
+  text-shadow: 2px 2px 0 #000;
+}

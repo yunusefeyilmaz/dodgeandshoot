@@ -3,6 +3,7 @@ import { stat } from '../../core/stats.js';
 import { addTele, setCaster, charge } from '../combat/telegraph.js';
 import { burst, ring, shake } from '../fx.js';
 import { dealDamage } from '../combat/damage.js';
+import { updateObstacles, damageObstacle } from '../run/obstacles.js';
 // BOSS ARENA MEKANİKLERİ: her mekanik MECH tablosunda; boss tanımındaki `arena` alanıyla eşlenir. Boss ölünce arena temizlenir.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   P = () => state.player;
@@ -280,6 +281,7 @@ export function pillarBlocks(pr) {
   return false;
 }
 export function updateArena(dt) {
+  updateObstacles(dt);
   let A = state.arena;
   const bosses = state.ents.filter(
     (e) => e.boss && e.arena && e.hp > 0 && MECH[e.arena],
@@ -309,6 +311,14 @@ export function updateArena(dt) {
   const p = P();
   for (const w of A.waves) {
     w.r += w.speed * dt;
+    for (const o of state.obstacles) {
+      // şok dalgası engelden geçerken onu sarsar/kırar (her dalga bir kez)
+      if (Math.abs(Math.hypot(o.x - w.x, o.y - w.y) - w.r) > w.w / 2 + o.R * 0.5) continue;
+      if (!w.hitObs) w.hitObs = new Set();
+      if (w.hitObs.has(o)) continue;
+      w.hitObs.add(o);
+      damageObstacle(o, 1);
+    }
     if (
       !w.hit &&
       Math.abs(Math.hypot(p.x - w.x, p.y - w.y) - w.r) < w.w / 2 + 10
