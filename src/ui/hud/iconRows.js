@@ -7,7 +7,9 @@ import { PETS } from '../../data/pets.js';
 import { partLines } from '../tooltip.js';
 import { syncIcons, glyphOf, abDesc, abTip, CLASS_GLYPH } from '../icons.js';
 import { $ } from './dom.js';
-import { abProgress } from '../../systems/player/abProgress.js';
+import { abProgress, droppable, dropSkill } from '../../systems/player/abProgress.js';
+import { confirmBox } from '../overlay.js';
+import { toast } from '../../core/state.js';
 import { statusItems, dashItem, bossEffectItems } from './status.js';
 
 // buff / debuff barı (HP'nin altı)
@@ -75,6 +77,16 @@ export function updateSkillBar(p) {
           p.off[ab.id] = !p.off[ab.id];
           sfx('click');
         },
+        // kartla alınan yetenekler bırakılabilir (silah, sınıf, karakter, yoldaş yetenekleri hariç)
+        drop: droppable(ab)
+          ? () =>
+              confirmBox(ab.name + ' bırakılsın mı?<br><small>Seviyeleri ve evrimi de gider; yuva boşalır.</small>', () => {
+                if (dropSkill(p, ab)) {
+                  toast(ab.name + ' bırakıldı. Yetenek yuvası boşaldı.');
+                  sfx('click');
+                }
+              })
+          : null,
       };
     }),
   ]);

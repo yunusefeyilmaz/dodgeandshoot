@@ -43,23 +43,12 @@ on('Kill', ({ target: t }) => {
       x: t.x + rnd(-18, 18),
       y: t.y + rnd(-18, 18),
     });
-  const chance = t.boss
-    ? 1
-    : t.mini
-      ? 0.25
-      : Math.min(
-          BAL.itemDropMax,
-          (BAL.itemDropBase + luck * BAL.itemDropLuck) /
-            (1 + state.wave.n * 0.1),
-        ) *
-        (t.elite
-          ? 3
-          : 1) /* tur başına ~1 item: düşman sayısı arttıkça kill başına şans düşer */ *
-        state.mut.itemMul; // item şansı düşük; boss garantili
+  // EŞYA: sıradan/elit düşmanlardan düşmez; sadece boss (garanti), mini boss (%25) ve görevlerden gelir
+  const chance = t.boss ? 1 : t.mini ? 0.25 * state.mut.itemMul : 0;
   if (Math.random() < chance) {
     state.pickups.push({
       type: 'item',
-      def: rollItem(t.boss ? 5 : t.mini ? 3 : t.elite ? 2 : 0, t.boss ? 3 : 0),
+      def: rollItem(t.boss ? 5 : 3, t.boss ? 3 : 0),
       x: t.x,
       y: t.y,
     }); // luck+tur+boss bonusu; her boss en az Destansı item düşürür

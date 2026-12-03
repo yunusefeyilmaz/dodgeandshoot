@@ -38,11 +38,26 @@ export function syncIcons(box, items) {
     d.classList.toggle('evo', !!it.evo);
     if (it.evo) d.style.setProperty('--evo', it.evo);
     if (it.click) d.onclick = it.click;
+    if (it.drop && !d._x) {
+      // bırakma tuşu (sağ üst ✕)
+      d._x = document.createElement('u');
+      d._x.className = 'drop';
+      d._x.textContent = '✕';
+      d._x.title = 'Yeteneği bırak';
+      d.appendChild(d._x);
+    }
+    if (d._x) {
+      d._x.style.display = it.drop ? '' : 'none';
+      d._x.onclick = (ev) => {
+        ev.stopPropagation();
+        it.drop && it.drop();
+      };
+    }
     d.classList.toggle('off', !!it.off);
     d._tip = it.tip;
     d.style.borderColor = it.col;
     d.style.setProperty('--f', Math.max(0, Math.min(1, it.frac || 0)));
-    d.lastChild.textContent = it.text || '';
+    d.children[3].textContent = it.text || '';
   }
   for (const [id, d] of box._m)
     if (!seen.has(id)) {

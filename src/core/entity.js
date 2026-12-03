@@ -80,7 +80,7 @@ export function addPart(e, p) {
   e.parts.push(p);
   if (p.ability && !e.abilities.includes(p.ability))
     e.abilities.push(p.ability);
-  if (p.orbit) e.orbits.push({ ...p.orbit, pos: [], hit: new Map(), a: 0 });
+  if (p.orbit) e.orbits.push({ ...p.orbit, pos: [], hit: new Map(), a: 0, _part: p }); // _part: yetenek bırakılınca silinir
 }
 // updateCombat içinde kare başına bir kez hesaplanan önbellek (her mermi/skill için dizi kopyalamak takılma yapıyordu)
 export const foes = (c) =>

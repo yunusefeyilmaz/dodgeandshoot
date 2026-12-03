@@ -215,10 +215,7 @@ function drawPicks() {
         ),
       ]
     : pickWeighted(pool, 3, boost);
-  // SKILL KASMA: seviye kartı varsa ekranda en az biri olsun (yoksa son kartın yerine bir tane gelir)
-  const lvs = pool.filter((c) => c.lv);
-  if (lvs.length && !out.some((c) => c.lv) && out.length && out[out.length - 1] !== evo)
-    out[out.length - 1] = pickWeighted(lvs, 1, boost)[0] || out[out.length - 1];
+  // seviye kartları da diğer kartlar gibi rastgele gelir (eskiden her ekranda zorla bir tane çıkıyordu)
   return out;
 }
 export function banPick(i) {

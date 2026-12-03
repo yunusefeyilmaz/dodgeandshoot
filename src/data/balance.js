@@ -1,6 +1,6 @@
 // Tüm denge ayarları tek yerde.
 export const BAL = {
-  skillSlots: 4, // kartla alınan yetenek sınırı (data/cards.js slotsFull)
+  skillSlots: 3, // kartla alınan yetenek sınırı (silah ve atılma hariç; data/cards.js slotsFull). Alt bardan bırakılabilir
   weaponEvoLevel: 10, // bu oyuncu seviyesinde silah evrimi kartları gelir
   tempoStart: 1.3, // başlangıçta saldırı/yetenek bekleme süreleri bu kadar uzun…
   tempoFadeWave: 12, // …ve bu tura kadar doğrusal olarak normale (×1) iner

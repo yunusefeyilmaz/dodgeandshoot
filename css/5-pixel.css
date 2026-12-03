@@ -1353,3 +1353,27 @@ body:not(.sm) #ov[data-kind='shop'] .tdetail {
     inset 0 0 12px var(--evo, #ffd84f),
     0 0 8px var(--evo, #ffd84f);
 }
+
+/* yetenek bırakma tuşu (alt bar) */
+.ico u.drop {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  line-height: 14px;
+  font-size: 10px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: #a02a2a;
+  border: 1px solid #ff8a8a;
+  cursor: pointer;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: auto;
+}
+.ico:hover u.drop {
+  opacity: 1;
+}
