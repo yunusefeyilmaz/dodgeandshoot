@@ -8,6 +8,7 @@ import { sfx } from '../../core/audio.js';
 import { BAL, tempoAt } from '../../data/balance.js';
 import { SCRIPTS } from '../boss/bossScripts.js';
 import { runPattern, miniTick } from '../boss/patterns.js';
+import '../boss/signatures.js'; // boss imza hamleleri MOVES tablosuna eklenir
 import { updateBuffs } from './buffs.js';
 import { reviveIfPossible } from '../meta/campaign.js';
 import { charCast } from '../player/characters.js';

@@ -5,6 +5,11 @@ import { state } from '../core/state.js';
 import { g } from './canvas.js';
 import { SPRITE_MAP } from './spriteMap.js';
 import { spawnVfx } from './vfx.js';
+// boss hazırlanırken duruşu (render/bossFx.js CAST görünümleriyle birlikte)
+const CAST_POSE = {
+  vesper: 1, kronos: 1, ancientSpirit: 1, ulkiora: 1, aizen: 1, frieza: 1, pain: 1, windLord: 1, itachi: 1, bloodPriest: 1, shadowWarden: 1,
+  kenpachi: 2, garu: 2, raiden: 2, kakashi: 2, grimmjow: 2, ironTitan: 2, crimsonGolem: 2, sukuna: 2, itsugo: 2,
+};
 
 // İki atlas: 0x72 paketi (zorunlu; props/tiles/vfx/weapon de kullanır) ve tools/make-sprites.py'nin ürettiği
 // özgün düşman/boss atlası (isteğe bağlı; adları 'x_' önekli, 0x72 adlarıyla çakışmaz).
@@ -185,15 +190,18 @@ export function drawSprite(e, s) {
   const fps = moving ? 12 : 7;
   const f = frames[Math.floor(now / (1000 / fps) + e._ph) % frames.length];
   const k = scaleFor(e, s, f);
-  const footY = e.y + e.r * 0.9;
+  let footY = e.y + e.r * 0.9;
   // saldırırken ezilip genişler; koşarken hafif zıplar
   const atk = attackPulse(e, now),
     bob = moving ? Math.abs(Math.sin((now / 1000) * 12 + e._ph)) * 0.06 : 0,
     // hazırlanma (boss yetenek öncesi): çömelir, sonra fırlamadan önce titrer
     ch = e.chg ? Math.min(1, 1 - e.chg.t / e.chg.max) : 0,
-    tr = ch > 0.7 ? Math.sin(now / 18) * 0.04 : 0;
-  let qx = 1 + atk * 0.16 + ch * 0.1 + tr,
-    qy = 1 - atk * 0.12 + bob - ch * 0.16;
+    tr = ch > 0.7 ? Math.sin(now / 18) * 0.04 : 0,
+    pose = ch ? CAST_POSE[e.spriteId] : 0;
+  // bossa özel duruş: 1 = havalanır (büyücüler), 2 = gerilip büyür (dövüşçüler), yoksa çömelir
+  let qx = 1 + atk * 0.16 + (pose === 2 ? -ch * 0.06 : ch * 0.1) + tr,
+    qy = 1 - atk * 0.12 + bob + (pose === 2 ? ch * 0.14 : pose === 1 ? ch * 0.04 : -ch * 0.16);
+  if (pose === 1) footY -= ch * 16 + Math.sin(now / 160) * 3 * ch;
   if (e._deathQ) [qx, qy] = e._deathQ; // ölüm animasyonu ezilmeyi kendisi verir
   // dash: hayalet bırak (+ başlangıçta toz)
   if (e.dashV) {

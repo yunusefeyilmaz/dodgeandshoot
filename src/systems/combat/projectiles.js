@@ -127,6 +127,7 @@ export function updateProjectiles(dt) {
       pr.vy *= k;
     }
     if (pr.homing > 0 && pr.team === 'p') steer(pr, dt);
+    if (pr.upd && pr.upd(pr, dt) === false) continue; // boss imza mermileri: kendi hareketi (geri dönen, yörüngede dönen, güdümlü...)
     pr.x += pr.vx * dt;
     pr.y += pr.vy * dt;
     pr.life -= dt;

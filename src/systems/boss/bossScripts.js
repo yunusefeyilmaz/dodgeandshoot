@@ -139,7 +139,7 @@ const WORM_ACTS = {
     return 0;
   },
 };
-const WORM_LIST = [['spit', 'tail'], ['spit', 'lunge', 'seal', 'tail', 'hunt'], ['lunge', 'seal', 'hunt', 'spit', 'shrink', 'tail']];
+const WORM_LIST = [['spit', 'tail'], ['spit', 'lunge', 'tail', 'hunt'], ['lunge', 'hunt', 'spit', 'tail', 'hunt']]; // kendine özgü: kum, kuyruk, baş hamlesi, yer altı avı
 // Faz sistemi (tüm bosslar için ortak): script.phases = [{at: can oranı, text, enter(e)}]
 export function checkPhase(e) {
   const S = SCRIPTS[e.script],

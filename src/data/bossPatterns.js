@@ -1,142 +1,182 @@
-// BOSS SALDIRI KALIPLARI (boss/patterns.js MOVES): [[faz 1], [faz 2 (%66 can)], [faz 3 (%33 can)]].
-// Her tur bitince boss YORULUR (açık: hasar ×1.6). Kendi yetenekleri olan bosslar hamleler arasında onları da atar.
-// Hamleler: leap (uçup çarpma), charge (hızlı çarpma), breath (koni nefes), guard (sarı kalkan), rain (yağmur),
-// spiral, summon, blink (ışınlanma), nova (patlama halkası), siphon (kan bağı), slashX (çapraz kesik),
-// sweep (süpüren ışınlar), vortex (girdap: çekip patlatır).
+// BOSS SALDIRI KALIPLARI: [[faz 1], [faz 2 (%66 can)], [faz 3 (%33 can)]]. Her tur bitince boss YORULUR (açık: hasar ×1.6).
+// Her bossun EN AZ 3 İMZA HAMLESİ var (systems/boss/signatures.js) — başka bossta olmayan, adına/temasına özel mekanikler.
+// Ortak hamleler (leap, charge, breath, rain, spiral, nova, sweep, slashX, blink, vortex, guard, seal, shrink) sadece ara dolgu.
+// Arena kapatma (seal) sadece temaya uyan bosslarda: Nefer (kum fırtınası), Sukuno (mabet), Nel (son faz);
+// arena daralma (shrink): Kenpaçi (ruhani baskı) ve Demir Titan.
 const c = (col) => ({ col });
 
 export const BOSS_PATTERNS = {
-  // KAN RAHİBİ: kan bağıyla can emer, yaklaşınca kan havuzu bırakıp ışınlanır (flee), kan gölleri yağdırır.
+  // GÖLGE BEKÇİ (ilk boss, öğretici): gölge elleri, gölge kafesi, gölge aynası
+  shadowWarden: [
+    [['shadowGrasp'], 'charge', ['spiral', { arms: 2, spin: 1.2, dur: 2.2 }]],
+    [['shadowGrasp'], ['shadowCage'], ['charge', { n: 2 }], 'leap'],
+    [['shadowMirror'], ['shadowCage'], ['shadowGrasp'], ['charge', { n: 2 }], ['guard', { waves: 3, n: 12 }]],
+  ],
+  // KAN RAHİBİ: kan totemleri (kır yoksa iyileşir), kan izi (durma), kalp atışı (halkadaki açıklık)
   bloodPriest: [
-    [['siphon', c('#ff2a4a')], ['rain', { n: 5, pool: true, col: '#b01030' }], ['nova', { col: '#ff2a4a', pool: true }]],
-    [['blink', { nova: 12, col: '#ff2a4a' }], ['siphon', { dur: 3, col: '#ff2a4a' }], ['summon', { n: 3 }], ['rain', { n: 7, pool: true, col: '#b01030' }]],
-    [['vortex', { col: '#ff2a4a', r: 190 }], ['siphon', { dur: 3, heal: 4, col: '#ff2a4a' }], ['blink', { nova: 16, col: '#ff2a4a' }], ['spiral', { arms: 4, col: '#ff2a4a' }], ['rain', { n: 9, pool: true, col: '#b01030', r: 80 }]],
+    [['heartbeat'], ['siphon', c('#ff2a4a')], ['bloodTrail']],
+    [['bloodTotems'], ['heartbeat'], ['siphon', { dur: 3, col: '#ff2a4a' }], ['bloodTrail']],
+    [['bloodTotems'], ['bloodTrail'], ['heartbeat'], ['siphon', { dur: 3, heal: 4, col: '#ff2a4a' }], ['heartbeat']],
   ],
-  nel: [[['sweep', { col: '#ff9ad5', n: 6 }]], [['sweep', { col: '#ff9ad5', n: 8 }], ['nova', c('#ff9ad5')]]],
-  // Nel grubunun diğer ikisi: Don ağır çarpar, Peshce hızlı ve kaçak
-  don: [[['charge', { n: 1, dmg: 26 }], ['leap', {}]], [['charge', { n: 2, dmg: 26 }], ['leap', {}], ['nova', c('#6aa0ff')]]],
-  peshce: [[['charge', { n: 2, dmg: 20 }], ['sweep', { col: '#6affc0', n: 5 }]], [['blink', { dmg: 22 }], ['charge', { n: 3, dmg: 20 }], ['rain', { n: 6, col: '#6affc0', pool: true }]]],
+  // NEL grubu: Nel mermileri yutup Cero Doble ile tükürür; Don göbek şoku (iter); Peshce sümük halkası
+  nel: [[['ceroDoble'], ['sweep', { col: '#ff9ad5', n: 6 }]], [['ceroDoble'], ['sweep', { col: '#ff9ad5', n: 8 }], ['seal', { col: '#ff9ad5' }]]],
+  don: [[['bellyShock'], ['charge', { n: 1, dmg: 26 }]], [['bellyShock'], ['charge', { n: 2, dmg: 26 }], ['bellyShock']]],
+  peshce: [[['slimeRing'], ['charge', { n: 2, dmg: 20 }]], [['slimeRing'], ['blink', { dmg: 22 }], ['charge', { n: 3, dmg: 20 }]]],
+  // KABOOM: zıplayan bombalar, mega bomba, halı bombardımanı
   kaboom: [
-    [['rain', { n: 6, col: '#ff7a2a' }], ['nova', c('#ff7a2a')]],
-    [['charge', { n: 2 }], ['rain', { n: 8, col: '#ff7a2a', pool: true }], ['nova', { col: '#ff7a2a', n: 20 }]],
-    [['vortex', c('#ff7a2a')], ['rain', { n: 10, col: '#ff7a2a', pool: true }], ['charge', { n: 3 }]],
+    [['bounceBombs'], ['carpetBomb'], ['nova', c('#ff7a2a')]],
+    [['megaBomb'], ['bounceBombs'], ['carpetBomb'], ['charge', { n: 2 }]],
+    [['carpetBomb'], ['megaBomb'], ['bounceBombs'], ['charge', { n: 3 }], ['megaBomb']],
   ],
-  // ITSUGO: kılıç ustası; çapraz kesikler, art arda çarpmalar, arkana ışınlanıp kesme.
+  // ITSUGO: getsuga (hilal dalga), yankı kesikleri, iaido (arenayı bölen kesik)
   itsugo: [
-    [['slashX', { dmg: 28 }], ['charge', { n: 2, dmg: 28 }]],
-    [['slashX', { n: 2, dmg: 28 }], ['charge', { n: 3, dmg: 28 }], ['blink', { dmg: 28 }]],
-    [['blink', { dmg: 30 }], ['slashX', { n: 3, dmg: 30 }], ['charge', { n: 3, len: 480, dmg: 30 }]],
+    [['getsuga'], ['charge', { n: 2, dmg: 28 }], ['iaido']],
+    [['echoSlash'], ['getsuga'], ['iaido'], ['slashX', { n: 2, dmg: 28 }]],
+    [['iaido'], ['echoSlash'], ['getsuga'], ['charge', { n: 3, len: 480, dmg: 30 }], ['echoSlash']],
   ],
+  // RÜZGAR EFENDİSİ: hortumlar, rüzgar seli (sürüklenme), fırtınanın gözü (YANINA gel)
   windLord: [
-    [['sweep', c('#bfe8ff')], ['vortex', { col: '#bfe8ff', force: 120 }]],
-    [['sweep', { col: '#bfe8ff', n: 9 }], ['spiral', { arms: 4, col: '#bfe8ff' }], ['vortex', c('#bfe8ff')]],
-    [['blink', { away: true, nova: 14, col: '#bfe8ff' }], ['sweep', { col: '#bfe8ff', n: 11, spread: 2 }], ['vortex', { col: '#bfe8ff', force: 180 }]],
+    [['tornadoes'], ['gale'], ['sweep', c('#bfe8ff')]],
+    [['stormEye'], ['tornadoes'], ['gale'], ['spiral', { arms: 4, col: '#bfe8ff' }]],
+    [['tornadoes'], ['stormEye'], ['gale'], ['sweep', { col: '#bfe8ff', n: 11, spread: 2 }], ['stormEye']],
   ],
+  // VESPER: yarasa sürüsü, gece avı, ay ışığı
   vesper: [
-    [['blink', { col: '#cfd8ff' }], ['sweep', c('#cfd8ff')]],
-    [['blink', { col: '#cfd8ff' }], ['slashX', { n: 2 }], ['blink', { away: true, nova: 12, col: '#cfd8ff' }]],
-    [['blink', { col: '#cfd8ff' }], ['slashX', { n: 2 }], ['blink', { col: '#cfd8ff' }], ['sweep', { col: '#cfd8ff', n: 10, spread: 2 }]],
+    [['batSwarm'], ['moonbeam'], ['blink', { col: '#cfd8ff' }]],
+    [['nightHunt'], ['moonbeam'], ['batSwarm'], ['slashX', { n: 2 }]],
+    [['nightHunt'], ['batSwarm'], ['moonbeam'], ['blink', { col: '#cfd8ff' }], ['nightHunt']],
   ],
+  // ZEHİR KRALİÇE: yumurtalar (kır), asit çiçekleri (büyür), diken halkaları; faz 3'te üç yöne nefes duruyor
+  venomQueen: [
+    [['breath', { col: '#7bd94a' }], ['venomEggs'], ['acidBloom']],
+    [['spikeRings'], ['venomEggs'], ['breath', { col: '#7bd94a', w: 0.6 }], ['acidBloom']],
+    [['breath', { col: '#7bd94a', w: 0.7 }], ['spikeRings'], ['venomEggs'], ['acidBloom'], ['guard', { waves: 4, n: 18, col: '#9bff6a' }]],
+  ],
+  // KRONOS: zaman durdu (donan mermiler), saat kolları (dönen ışınlar), geri sar (eski yerine çekilirsin)
   kronos: [
-    [['nova', c('#6f7bff')], ['rain', { n: 6, col: '#6f7bff' }]],
-    [['vortex', c('#6f7bff')], ['rain', { n: 8, col: '#6f7bff' }], ['spiral', { arms: 3, col: '#6f7bff' }]],
-    [['vortex', c('#6f7bff')], ['spiral', { arms: 5, col: '#6f7bff', spin: 2 }], ['nova', { col: '#6f7bff', r: 240 }]],
+    [['clockHands'], ['rain', { n: 6, col: '#6f7bff' }], ['rewind']],
+    [['timeStop'], ['clockHands'], ['rewind'], ['vortex', c('#6f7bff')]],
+    [['timeStop'], ['rewind'], ['clockHands'], ['spiral', { arms: 5, col: '#6f7bff', spin: 2 }], ['timeStop']],
   ],
+  // BUZ EJDERİ: buz zemini (kayarsın), mutlak sıfır (sütunun arkasına saklan), çığ
   iceDragon: [
-    [['breath', c('#8fd8ff')], ['leap', { r: 110 }]],
-    [['breath', { col: '#8fd8ff', w: 0.6 }], ['rain', { n: 7, col: '#8fd8ff' }], ['leap', { r: 110, ring: 10 }]],
-    [['leap', { n: 2, ring: 12 }], ['breath', { col: '#8fd8ff', w: 0.7 }], ['spiral', { arms: 4, col: '#8fd8ff' }]],
+    [['breath', c('#8fd8ff')], ['iceFloor'], ['avalanche']],
+    [['absoluteZero'], ['iceFloor'], ['avalanche'], ['leap', { r: 110, ring: 10 }]],
+    [['iceFloor'], ['absoluteZero'], ['avalanche'], ['breath', { col: '#8fd8ff', w: 0.7 }], ['absoluteZero']],
   ],
+  // ATEŞ LORDU: alev duvarı (tek açıklık), meteor, anka dalışı
   fireLord: [
-    [['breath', c('#ff8a3d')], ['rain', { n: 5, pool: true, col: '#ff5a1a' }]],
-    [['breath', { col: '#ff8a3d', w: 0.6 }], ['nova', { col: '#ff8a3d', pool: true }], ['rain', { n: 7, pool: true, col: '#ff5a1a' }]],
-    [['vortex', c('#ff8a3d')], ['breath', { col: '#ff8a3d', w: 0.7 }], ['rain', { n: 9, pool: true, col: '#ff5a1a' }]],
+    [['flameWall'], ['breath', c('#ff8a3d')], ['meteor']],
+    [['phoenixDive'], ['flameWall'], ['meteor'], ['breath', { col: '#ff8a3d', w: 0.6 }]],
+    [['meteor'], ['flameWall'], ['phoenixDive'], ['breath', { col: '#ff8a3d', w: 0.7 }], ['flameWall']],
   ],
+  // RAİDEN: paratonerler, fırtına bulutu (kovalar), yıldırım hızı (zikzak)
   raiden: [
-    [['sweep', c('#ffe066')], ['rain', { n: 6, col: '#ffe066' }]],
-    [['sweep', { col: '#ffe066', n: 9 }], ['slashX', { n: 2 }], ['rain', { n: 8, col: '#ffe066' }]],
-    [['blink', { away: true, nova: 14, col: '#ffe066' }], ['sweep', { col: '#ffe066', n: 11, spread: 2 }], ['slashX', { n: 3 }]],
+    [['rods'], ['sweep', c('#ffe066')], ['lightningStep']],
+    [['stormCloud'], ['rods'], ['lightningStep'], ['sweep', { col: '#ffe066', n: 9 }]],
+    [['rods'], ['stormCloud'], ['lightningStep'], ['sweep', { col: '#ffe066', n: 11, spread: 2 }], ['lightningStep']],
   ],
+  // KIZIL GOLEM: kaya yuvarlama, kaya yörüngesi, yer yarıkları
   crimsonGolem: [
-    [['leap', { r: 120 }], ['charge', { dmg: 34 }]],
-    [['leap', { r: 120, ring: 10 }], ['nova', c('#d94a3f')], ['charge', { n: 2, dmg: 34 }]],
-    [['leap', { n: 2, r: 120, ring: 12 }], ['charge', { n: 3, dmg: 34 }], ['nova', { col: '#d94a3f', r: 240 }]],
+    [['boulder'], ['leap', { r: 120 }], ['fissures']],
+    [['orbitRocks'], ['boulder'], ['fissures'], ['leap', { r: 120, ring: 10 }]],
+    [['fissures'], ['orbitRocks'], ['boulder'], ['leap', { n: 2, r: 120, ring: 12 }], ['orbitRocks']],
   ],
+  // DEMİR TİTAN (kalkan kristalleri ayrıca): roket yumruk (geri döner), hidrolik pres, çelik kasırga
   ironTitan: [
-    [['leap', { r: 130, dmg: 40 }], ['nova', { r: 240, col: '#c0c8d8' }]],
-    [['leap', { r: 130, ring: 12, dmg: 40 }], ['charge', { dmg: 40 }], ['nova', { r: 240, col: '#c0c8d8' }]],
-    [['leap', { n: 2, r: 130, ring: 12, dmg: 40 }], ['charge', { n: 2, dmg: 40 }], ['nova', { r: 260, n: 20, col: '#c0c8d8' }]],
+    [['rocketFist'], ['leap', { r: 130, dmg: 40 }], ['press']],
+    [['steelSpin'], ['rocketFist'], ['press'], ['leap', { r: 130, ring: 12, dmg: 40 }]],
+    [['shrink', {}], ['press'], ['steelSpin'], ['rocketFist'], ['press']],
   ],
+  // NEFER: mumyalar, kum mezarı (çeker), Ra'nın ışınları (dönen çarpı); kum fırtınası mühürü
   nefer: [
-    [['vortex', c('#e0c070')], ['rain', { n: 5, pool: true, col: '#c9a560' }]],
-    [['sweep', c('#e0c070')], ['vortex', c('#e0c070')], ['rain', { n: 7, pool: true, col: '#c9a560' }]],
-    [['blink', { away: true, nova: 12, col: '#e0c070' }], ['vortex', { col: '#e0c070', force: 190 }], ['sweep', { col: '#e0c070', n: 10 }]],
+    [['raRays'], ['quicksand'], ['mummies']],
+    [['quicksand'], ['raRays'], ['seal', { col: '#e0c070' }], ['mummies']],
+    [['mummies'], ['raRays'], ['seal', { col: '#e0c070' }], ['quicksand'], ['raRays']],
   ],
+  // MAGMOR: lav damaları, magma yükselişi (taş adacıklar), magma çekirdekleri
   magmor: [
-    [['breath', c('#ff5a1a')], ['leap', { ring: 10 }]],
-    [['breath', { col: '#ff5a1a', w: 0.6 }], ['rain', { n: 7, pool: true, col: '#ff5a1a' }], ['leap', { ring: 12 }]],
-    [['nova', { col: '#ff5a1a', pool: true, r: 230 }], ['breath', { col: '#ff5a1a', w: 0.7 }], ['leap', { n: 2, ring: 12 }]],
+    [['lavaChecker'], ['breath', c('#ff5a1a')], ['magmaCores']],
+    [['magmaRise'], ['lavaChecker'], ['magmaCores'], ['leap', { ring: 12 }]],
+    [['magmaCores'], ['magmaRise'], ['lavaChecker'], ['breath', { col: '#ff5a1a', w: 0.7 }], ['magmaRise']],
   ],
+  // KADİM RUH: yargı ışıkları (sarmal), ruh alevleri, kadim hafıza (başka bossun hamlesini taklit)
   ancientSpirit: [
-    [['spiral', { arms: 4, col: '#ffd84f' }], ['nova', c('#ffd84f')]],
-    [['sweep', { col: '#ffd84f', n: 9 }], ['spiral', { arms: 5, col: '#ffd84f' }], ['nova', c('#ffd84f')]],
-    [['vortex', c('#ffd84f')], ['blink', { away: true, nova: 16, col: '#ffd84f' }], ['sweep', { col: '#ffd84f', n: 12, spread: 2.4 }], ['guard', { waves: 4, n: 18 }]],
+    [['judgement'], ['wisps'], ['spiral', { arms: 4, col: '#ffd84f' }]],
+    [['mimic'], ['judgement'], ['wisps'], ['mimic']],
+    [['wisps'], ['mimic'], ['judgement'], ['mimic'], ['guard', { waves: 4, n: 18 }]],
   ],
+  // GARU (karşı duruşu ayrıca): ki dalgası, şimşek tekmeler, yüz el
+  garu: [
+    [['hops'], ['flurry'], ['kiBeam']],
+    [['kiBeam'], ['hops'], ['flurry'], ['charge', { n: 3, dmg: 28 }]],
+    [['flurry'], ['kiBeam'], ['hops'], ['charge', { n: 4, len: 460, dmg: 30, stun: 1.2 }], ['kiBeam']],
+  ],
+  // İTAÇİ: amaterasu (peşinden yayılan kara alev), karga bölünmesi, susanoo
   itachi: [
-    [['slashX', { dmg: 26 }], ['blink', { col: '#c01030' }]],
-    [['breath', { col: '#301018', w: 0.6 }], ['slashX', { n: 2 }], ['blink', { col: '#c01030' }]], // amaterasu: kara alevler
-    [['spiral', { arms: 5, col: '#201018' }], ['breath', { col: '#301018', w: 0.7 }], ['blink', { away: true, nova: 14, col: '#c01030' }], ['slashX', { n: 3 }]], // kargalar
+    [['amaterasu'], ['slashX', { dmg: 26 }], ['crowSplit']],
+    [['crowSplit'], ['amaterasu'], ['susanoo'], ['slashX', { n: 2 }]],
+    [['susanoo'], ['crowSplit'], ['amaterasu'], ['slashX', { n: 3 }], ['susanoo']],
   ],
+  // KAKAŞİ: raikiri avı, kamui, su ejderhası
   kakashi: [
-    [['charge', { n: 2, dmg: 30 }], ['slashX', {}]], // chidori
-    [['charge', { n: 3, dmg: 30 }], ['blink', { col: '#9bd8ff' }], ['slashX', { n: 2 }]],
-    [['sweep', { col: '#9bd8ff', n: 9 }], ['charge', { n: 3, dmg: 32, stun: 1.2 }], ['blink', { col: '#9bd8ff' }]],
+    [['raikiri'], ['waterDragon'], ['slashX', {}]],
+    [['kamui'], ['raikiri'], ['waterDragon'], ['blink', { col: '#9bd8ff' }]],
+    [['raikiri'], ['kamui'], ['waterDragon'], ['sweep', { col: '#9bd8ff', n: 9 }], ['raikiri']],
   ],
+  // PEYN: shinra tensei (iter), chibaku tensei (çekirdek), asura füzeleri
   pain: [
-    [['vortex', { col: '#ff9a3a', r: 200 }], ['rain', { n: 6, col: '#ff9a3a' }]],
-    [['nova', { col: '#ff9a3a', r: 260 }], ['vortex', { col: '#ff9a3a', force: 180 }], ['rain', { n: 8, col: '#ff9a3a' }]],
-    [['vortex', { col: '#ff9a3a', force: 200 }], ['spiral', { arms: 5, col: '#ff9a3a' }], ['nova', { col: '#ff9a3a', r: 280, n: 22 }]],
+    [['shinraTensei'], ['asuraMissiles'], ['rain', { n: 6, col: '#ff9a3a' }]],
+    [['chibakuTensei'], ['shinraTensei'], ['asuraMissiles'], ['nova', { col: '#ff9a3a', r: 260 }]],
+    [['shinraTensei'], ['chibakuTensei'], ['asuraMissiles'], ['shinraTensei'], ['asuraMissiles']],
   ],
+  // KENPAÇİ: dev kesik, çılgın hücum, ruhani baskı dalgaları; son fazda baskı arenayı daraltır
   kenpachi: [
-    [['charge', { n: 2, dmg: 34 }], ['slashX', { w: 60, dmg: 32 }]],
-    [['leap', { r: 110, dmg: 40 }], ['charge', { n: 2, dmg: 36 }], ['slashX', { n: 2, w: 60 }]],
-    [['charge', { n: 3, dmg: 38 }], ['nova', { col: '#e04a3a', r: 220 }], ['leap', { n: 2, r: 110 }]],
+    [['bigCut'], ['charge', { n: 2, dmg: 34 }], ['reiatsuWaves']],
+    [['berserk'], ['bigCut'], ['reiatsuWaves'], ['charge', { n: 2, dmg: 36 }]],
+    [['shrink', {}], ['berserk'], ['bigCut'], ['reiatsuWaves'], ['berserk']],
   ],
+  // BYAKURO: kageyoshi (dönen yaprak kolları), senkei (kılıç halkası hapsi), gōkei (kapanan küre)
   byakuro: [
-    [['spiral', { arms: 5, col: '#ffb0d0' }], ['blink', { col: '#ffb0d0' }]],
-    [['sweep', { col: '#ffb0d0', n: 9 }], ['spiral', { arms: 6, col: '#ffb0d0' }], ['blink', { col: '#ffb0d0' }]],
-    [['slashX', { n: 2 }], ['sweep', { col: '#ffb0d0', n: 12, spread: 2.4 }], ['guard', { waves: 4, n: 20, col: '#ffb0d0' }]],
+    [['kageyoshi'], ['blink', { col: '#ffb0d0' }], ['gokei']],
+    [['senkei'], ['kageyoshi'], ['gokei'], ['sweep', { col: '#ffb0d0', n: 9 }]],
+    [['kageyoshi'], ['senkei'], ['gokei'], ['slashX', { n: 2 }], ['kageyoshi']],
   ],
+  // ULKİORA: lanza (gecikmeli dev patlama), takip eden cero, kara kanatlar (yanları süpürür)
   ulkiora: [
-    [['sweep', c('#37f08a')], ['blink', { col: '#37f08a' }]],
-    [['nova', c('#37f08a')], ['sweep', { col: '#37f08a', n: 9 }], ['blink', { col: '#37f08a' }]],
-    [['vortex', c('#37f08a')], ['sweep', { col: '#37f08a', n: 12, spread: 2.2 }], ['blink', { away: true, nova: 16, col: '#37f08a' }]],
+    [['ceroTrack'], ['blink', { col: '#37f08a' }], ['lanza']],
+    [['wings'], ['ceroTrack'], ['lanza'], ['blink', { col: '#37f08a' }]],
+    [['lanza'], ['wings'], ['ceroTrack'], ['lanza'], ['wings']],
   ],
+  // GRİMJO: desgarrón (paralel pençe izleri), gran rey cero, panter hücumu
   grimmjow: [
-    [['charge', { n: 2, dmg: 32 }], ['slashX', {}]],
-    [['leap', { r: 100 }], ['charge', { n: 3, dmg: 32 }], ['slashX', { n: 2 }]],
-    [['charge', { n: 4, len: 480, dmg: 34 }], ['sweep', { col: '#4ac8ff', n: 9 }], ['leap', { n: 2, r: 100, ring: 10 }]],
+    [['pounce'], ['desgarron'], ['charge', { n: 2, dmg: 32 }]],
+    [['granRey'], ['desgarron'], ['pounce'], ['leap', { r: 100 }]],
+    [['desgarron'], ['pounce'], ['granRey'], ['charge', { n: 4, len: 480, dmg: 34 }], ['granRey']],
   ],
+  // AYZEN (sahte kopyaları ayrıca): kurohitsugi (kara tabut), raikōhō (süzülen şimşek küresi), kyōka (yer değiştirme)
   aizen: [
-    [['slashX', {}], ['blink', { col: '#c08aff' }]],
-    [['sweep', { col: '#c08aff', n: 9 }], ['slashX', { n: 2 }], ['blink', { col: '#c08aff' }]],
-    [['nova', { col: '#c08aff', r: 240 }], ['spiral', { arms: 5, col: '#c08aff' }], ['slashX', { n: 3 }], ['blink', { away: true, nova: 16, col: '#c08aff' }]],
+    [['kurohitsugi'], ['slashX', {}], ['raikoho']],
+    [['kyokaSwap'], ['kurohitsugi'], ['raikoho'], ['sweep', { col: '#c08aff', n: 9 }]],
+    [['kyokaSwap'], ['raikoho'], ['kurohitsugi'], ['kyokaSwap'], ['slashX', { n: 3 }]],
   ],
+  // FRİZO (formları ayrıca): ölüm ışınları, süpernova, ölüm diskleri
   frieza: [
-    [['sweep', c('#d070ff')], ['rain', { n: 6, col: '#d070ff' }]],
-    [['sweep', { col: '#d070ff', n: 9 }], ['nova', c('#d070ff')], ['rain', { n: 8, col: '#d070ff' }]],
-    [['vortex', c('#d070ff')], ['nova', { col: '#d070ff', r: 260, n: 22 }], ['sweep', { col: '#d070ff', n: 12, spread: 2.4 }]],
+    [['deathBeam'], ['deathDiscs'], ['rain', { n: 6, col: '#d070ff' }]],
+    [['supernova'], ['deathBeam'], ['deathDiscs'], ['nova', c('#d070ff')]],
+    [['deathDiscs'], ['supernova'], ['deathBeam'], ['deathBeam'], ['supernova']],
   ],
+  // SUKUNO: parçala (ızgara kesik), ayır (üstüne üç kesik), fuga (ateş oku); mabet son fazlarda alanı mühürler
   sukuna: [
-    [['slashX', { n: 2, dmg: 30 }], ['charge', { dmg: 34 }]],
-    [['sweep', { col: '#ff3a5a', n: 9 }], ['slashX', { n: 2, dmg: 30 }], ['charge', { n: 2, dmg: 34 }]],
-    [['slashX', { n: 3, dmg: 32 }], ['nova', { col: '#ff3a5a', r: 240 }], ['breath', { col: '#ff7a2a', w: 0.7 }]], // fuga: ateş oku
+    [['dismantle'], ['cleave'], ['charge', { dmg: 34 }]],
+    [['fuga'], ['dismantle'], ['cleave'], ['seal', { col: '#ff3a5a' }]],
+    [['dismantle'], ['fuga'], ['seal', { col: '#ff3a5a' }], ['cleave'], ['fuga']],
   ],
 };
 
-// ITSUGO KIZIL MOD (yeniden doğunca): yanan çarpmalar (iz bırakır), ışınlanıp kesme, kızıl süpürme.
+// ITSUGO KIZIL MOD (yeniden doğunca): imza hamleleri daha sık ve kızıl, araya yanan çarpmalar.
 export const ITSUGO_CRIMSON = [
-  [['charge', { n: 3, dmg: 32, stun: 1.2 }], ['slashX', { n: 2, t: 0.75, dmg: 32 }], ['blink', { nova: 12, col: '#ff3a2a', dmg: 32 }]],
-  [['blink', { nova: 14, col: '#ff3a2a', dmg: 32 }], ['sweep', { col: '#ff3a2a', n: 9 }], ['charge', { n: 4, dmg: 34 }], ['slashX', { n: 3, t: 0.7 }]],
-  [['sweep', { col: '#ff3a2a', n: 12, spread: 2.4 }], ['charge', { n: 4, len: 520, dmg: 36 }], ['blink', { nova: 16, col: '#ff3a2a', dmg: 34 }], ['slashX', { n: 3, t: 0.65 }]],
+  [['echoSlash'], ['charge', { n: 3, dmg: 32, stun: 1.2 }], ['getsuga', { ph: 1 }], ['iaido']],
+  [['iaido'], ['getsuga', { ph: 2 }], ['echoSlash'], ['charge', { n: 4, dmg: 34 }]],
+  [['getsuga', { ph: 2 }], ['iaido'], ['echoSlash'], ['iaido'], ['charge', { n: 4, len: 520, dmg: 36 }]],
 ];

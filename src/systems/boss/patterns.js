@@ -448,6 +448,8 @@ export const MOVES = {
     return 0.9;
   },
 };
+// imza hamleleri (boss/signatures.js) bu yardımcıları kullanır
+export { later, hitIn, shot, smash, D, P, ang, charge0 };
 // oyuncu mühürlü dilimin içinde mi?
 export const inSeal = (s, q) => {
   const d = Math.hypot(q.x - s.x, q.y - s.y);
