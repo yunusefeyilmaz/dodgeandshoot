@@ -10,11 +10,12 @@ import { CLASSES } from '../data/classes.js';
 import { addClass } from '../systems/player/classes.js';
 import { xpNeed } from '../systems/run/rewards.js';
 import { burst, ring } from '../systems/fx.js';
+import { abProgress, droppable, dropSkill } from '../systems/player/abProgress.js';
 import { showOverlay, hideOverlay, btn, overlayKind } from './overlay.js';
 import { cardTour } from './tutorialHooks.js';
 import { setTip, tagShort } from './tooltip.js';
 import { previewParts, cardGlyph } from './icons.js';
-import { LABELS, fmtStat } from '../core/labels.js';
+import { LABELS, fmtStat, EFFECT_HINT } from '../core/labels.js';
 import { powerRating, fmtPower } from '../systems/meta/progress.js';
 import {
   SYN,
@@ -56,6 +57,17 @@ function statChips(part) {
   }
   return h;
 }
+// yüzdeli efektlerin ne yaptığını kartın üstünde tek satırla söyler (en çok 2 satır)
+function effHints(part) {
+  const seen = new Set(),
+    out = [];
+  for (const m of (part && part.mods) || []) {
+    if (!EFFECT_HINT[m.stat] || seen.has(m.stat) || out.length >= 2) continue;
+    seen.add(m.stat);
+    out.push(EFFECT_HINT[m.stat].replace(/%X/g, '%' + Math.round(Math.abs(m.op === 'mul' ? m.value - 1 : m.value) * 100)));
+  }
+  return out.length ? '<div class="c2-hint">' + out.map((t) => 'ⓘ ' + t).join('<br>') + '</div>' : '';
+}
 function cardEl(c, onPick, idx = 0) {
   const r = RARITIES[c.rarity || 'common'],
     d = document.createElement('div'),
@@ -68,9 +80,9 @@ function cardEl(c, onPick, idx = 0) {
       part && part.mods
         ? powerRating({ ...p, parts: [...p.parts, part] }) - powerRating(p)
         : 0,
-    isNew = c.codex && r.tier >= 2 && !meta.found.cards[c.name];
+    isNew = !c.replace && c.codex && r.tier >= 2 && !meta.found.cards[c.name];
   const syn =
-    c.part || c.id
+    !c.replace && (c.part || c.id)
       ? synPreview(c)
           .map((s) => {
             const S = SYN[s.tag];
@@ -102,7 +114,7 @@ function cardEl(c, onPick, idx = 0) {
           })
           .join('')
       : '';
-  const ev = c.part ? evoHint(c) : null;
+  const ev = c.part && !c.replace ? evoHint(c) : null;
   d.innerHTML =
     '<div class="c2-fx"></div><div class="c2-top"><span class="c2-rar">' +
     r.name +
@@ -118,7 +130,9 @@ function cardEl(c, onPick, idx = 0) {
     c.name +
     '</h3><p>' +
     c.desc +
-    '</p><div class="c2-chips">' +
+    '</p>' +
+    effHints(part) +
+    '<div class="c2-chips">' +
     statChips(part) +
     '</div>' +
     (syn ? '<div class="c2-tags">' + syn + '</div>' : '') +
@@ -167,8 +181,7 @@ function pickWeighted(pool, n, luck) {
 export function buildPool() {
   // bu an seçilebilir kartlar (yasaklılar, koşullar, evrim şartları dahil)
   const p = state.player,
-    pool = [],
-    full = slotsFull();
+    pool = [];
   for (const c of CARDS) {
     if (c.part?.ability && p.abilities.includes(c.part.ability)) continue;
     const n = state.picked.filter((x) => x === c.name).length;
@@ -177,7 +190,7 @@ export function buildPool() {
     if (c.needs && !c.needs.every((x) => state.picked.includes(x))) continue; // EVRİM: iki kartın ikisi de gerekir
     if (c.cond && !c.cond()) continue;
     if (state.banned.includes(c.name)) continue;
-    if (full && isSlotSkill(c)) continue; // YETENEK YUVASI dolu: yeni yetenek kartı gelmez, sadece mevcutlar seviye atlar
+    // YETENEK YUVASI dolu olsa da yeni yetenek kartı gelir; seçilirse hangi yeteneğin yerine geçeceği sorulur (showReplace)
     pool.push({ ...c, apply: c.apply || (() => addPart(p, c.part)) });
   }
   // Silah yükseltmeleri kart havuzuna GİRMEZ: onlar yalnız Yükseltmeler (B) ekranından altınla alınır.
@@ -230,6 +243,61 @@ export function banPick(i) {
   if (n) cur[i] = n;
   else cur.splice(i, 1);
 }
+// seçilen kartı uygula (yetenek değiştirme ekranı da bunu kullanır)
+function takeCard(c) {
+  c.apply();
+  state.picked.push(c.name);
+  if (c.codex) discover('cards', c.name, c.name, 'Kart');
+  recount();
+  if (c.evo || c.evo2) {
+    meta.stats.evos = (meta.stats.evos || 0) + 1;
+    state.bannerQ.push({ text: 'EVRİM!', sub: c.name, kind: 'evo' });
+    toast('EVRİM! ' + c.name);
+    ring(state.player.x, state.player.y, 200, '#ff5fd2');
+    burst(state.player.x, state.player.y, '#ff5fd2', 40, 360, 0.9);
+  }
+  cur = null;
+  hideOverlay();
+}
+// YETENEK YUVASI DOLU: yeni yetenek hangi yeteneğin yerine geçsin? (eskisinin seviyeleri/evrimi gider). Vazgeç → kartlara dön.
+function showReplace(c) {
+  const p = state.player,
+    owned = p.abilities.filter(droppable),
+    row = document.createElement('div');
+  row.className = 'c2-row';
+  row.append(
+    ...owned.map((ab, i) => {
+      const sc = CARDS.find((x) => x.kind === 'Skill' && x.part && x.part.ability && x.part.ability.id === ab.id),
+        pr = abProgress(ab);
+      return cardEl(
+        {
+          ...sc,
+          kind: null,
+          replace: true, // sinerji/evrim/YENİ etiketleri gösterilmez (bu kart alınmıyor, bırakılıyor)
+          desc: 'Seviye ' + pr.lv + (pr.evo ? ' · ' + pr.evo.name : '') + ' · bırakılır, yerine ' + c.name + ' gelir',
+          part: { ability: ab },
+          requires: null,
+        },
+        () => {
+          dropSkill(p, ab);
+          toast(ab.name + ' bırakıldı → ' + c.name);
+          takeCard(c);
+        },
+        i,
+      );
+    }),
+  );
+  const back = btn('↩ Vazgeç', () => showCards(false));
+  const ctl = document.createElement('div');
+  ctl.className = 'c2-ctl';
+  ctl.append(back);
+  showOverlay(
+    'Yetenek yuvaları dolu: <b>' + c.name + '</b> hangi yeteneğin yerine geçsin?',
+    [row, ctl],
+    'cards',
+    'Bıraktığın yeteneğin seviyeleri ve evrimi gider; kartı ileride yeniden gelebilir.',
+  );
+}
 function showCards(ban, fresh) {
   if (fresh || !cur) cur = drawPicks();
   if (!cur.length) {
@@ -245,19 +313,8 @@ function showCards(ban, fresh) {
             banPick(i);
             return showCards(false);
           }
-          c.apply();
-          state.picked.push(c.name);
-          if (c.codex) discover('cards', c.name, c.name, 'Kart');
-          recount();
-          if (c.evo || c.evo2) {
-            meta.stats.evos = (meta.stats.evos || 0) + 1;
-            state.bannerQ.push({ text: 'EVRİM!', sub: c.name, kind: 'evo' });
-            toast('EVRİM! ' + c.name);
-            ring(state.player.x, state.player.y, 200, '#ff5fd2');
-            burst(state.player.x, state.player.y, '#ff5fd2', 40, 360, 0.9);
-          }
-          cur = null;
-          hideOverlay();
+          if (isSlotSkill(c) && slotsFull()) return showReplace(c);
+          takeCard(c);
         },
         i,
       ),
@@ -379,7 +436,9 @@ export function autoLevelUp(choose) {
   state.level++;
   const picks = drawPicks();
   if (!picks.length) return null;
-  const c = (choose && choose(picks)) || picks[0];
+  const ok = slotsFull() ? picks.filter((x) => !isSlotSkill(x)) : picks; // simülatör: dolu yuvada yetenek değiştirmez
+  if (!ok.length) return null;
+  const c = (choose && choose(ok)) || ok[0];
   c.apply();
   state.picked.push(c.name);
   recount();

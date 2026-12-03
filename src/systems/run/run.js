@@ -21,6 +21,8 @@ export function startRun(id, opts = {}) {
   state.runLog = []; // sunak anlaşması gibi tek seferlik kalıcı modlar (koşu kaydı için: runSave.js)
   state.won = false;
   state.victory = null;
+  state.winAt = 0; // son tur bitti → zafer bu ana kadar bekler (waves.js)
+  state.bubbles = [];
   addPart(state.player, { mods: starPerkMods(), src: 'Yıldız ödülleri (menü)' });
   state.revive = hasPerk('sp_rev') ? 1 : 0;
   state.paid = 0;

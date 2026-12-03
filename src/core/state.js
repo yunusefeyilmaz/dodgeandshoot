@@ -9,6 +9,7 @@ export const state = {
   fx: [],
   texts: [],
   deaths: [],
+  bubbles: [], // konuşma balonları (bossların son sözleri): systems/boss/deathFx.js
   lines: [],
   flash: 0,
   abStats: {},

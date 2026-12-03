@@ -1,5 +1,7 @@
 // Stat adları (Başlık Düzeni, kısaltma yok) ve açıklamaları. Açıklamalar oyunun GERÇEK formüllerini anlatır:
 // damage.js (dealDamage), helpers.js (power), update.js (bekleme), dash.js, rewards.js, rarity.js.
+import { CAPS } from '../data/balance.js';
+const pc = (v) => '%' + Math.round(v * 100);
 export const LABELS = {
   ad: 'Saldırı Gücü',
   ap: 'Büyü Gücü',
@@ -25,15 +27,15 @@ export const LABELS = {
   pierce: 'Delip Geçme',
   multishot: 'Ek Mermi',
   damage: 'Hasar Çarpanı',
-  poison: 'Zehir',
-  chain: 'Zincir Şimşek',
+  poison: 'Zehir (vuruş hasarının %)',
+  chain: 'Zincir Şimşek (vuruş hasarının %)',
   slow: 'Yavaşlatma',
   voidShred: 'Boşluk Aşındırma',
   knockback: 'Geri İtme',
   effPower: 'Efekt Gücü',
   resPen: 'Efekt Direnci Delme',
   blast: 'Patlama Şansı',
-  blastPower: 'Patlama Hasarı',
+  blastPower: 'Patlama Hasarı (vuruş hasarının %)',
   blastRadius: 'Patlama Alanı',
   blastCount: 'Ek Patlama',
   dashCharges: 'Atılma Hakkı',
@@ -97,21 +99,21 @@ export const DESCS = {
   damage:
     'Tüm hasarını çarpar: vuruş = (taban + Saldırı/Büyü Gücü) × bu değer. ×3 üstündeki kısmın yalnızca %40’ı sayılır.',
   attackSpeed:
-    'Yalnızca silah: silah bekleme süresi bu değere bölünür (en fazla ×3, en kısa 0,16 sn).',
+    `Yalnızca silah: silah bekleme süresi bu değere bölünür (en fazla ×${CAPS.attackSpeed}, en kısa 0,16 sn).`,
   haste:
     'Silah, yetenek ve atılma bekleme sürelerini kısaltır: süre × 100/(100+değer). 100 = yarı süre.',
   critChance:
-    'Her vuruşun kritik olma ihtimali (en fazla %80). Zehir, zincir, patlama gibi ek hasarlar kritik olmaz.',
+    `Her vuruşun kritik olma ihtimali (en fazla ${pc(CAPS.critChance)}). Zehir, zincir, patlama gibi ek hasarlar kritik olmaz.`,
   critDmg:
-    'Kritik vuruşun hasarı bu değerle çarpılır (başlangıç ×1,5, en fazla ×4).',
+    `Kritik vuruşun hasarı bu değerle çarpılır (başlangıç ×1,5, en fazla ×${CAPS.critDmg}).`,
   backstab:
     'Düşmana arkasından vurduğunda hasar bu değerle çarpılır (başlangıç ×1).',
   armorPen:
-    'Hedefin zırhının bu yüzdesini yok sayar (en fazla %60). Sabit Zırh Delme’den önce uygulanır.',
+    `Hedefin zırhının bu yüzdesini yok sayar (en fazla ${pc(CAPS.armorPen)}). Sabit Zırh Delme’den önce uygulanır.`,
   lethality:
     'Yüzde delmeden sonra hedefin zırhından bu kadar düşer (zırh 0’ın altına inmez).',
   magicPen:
-    'Hedefin büyü direncinin bu yüzdesini yok sayar (en fazla %60). Sabit Büyü Delme’den önce uygulanır.',
+    `Hedefin büyü direncinin bu yüzdesini yok sayar (en fazla ${pc(CAPS.magicPen)}). Sabit Büyü Delme’den önce uygulanır.`,
   magicFlat:
     'Yüzde delmeden sonra hedefin büyü direncinden bu kadar düşer (direnç 0’ın altına inmez).',
   // — savunma —
@@ -120,31 +122,31 @@ export const DESCS = {
   armor:
     'Gelen fiziksel hasarı azaltır: alınan hasar × 100/(100+zırh). 100 zırh = %50 az hasar.',
   mr: 'Gelen büyü hasarını azaltır: alınan hasar × 100/(100+direnç). 100 direnç = %50 az hasar.',
-  regen: 'Saniyede yenilenen can (en fazla 12/sn).',
+  regen: `Saniyede yenilenen can (en fazla ${CAPS.regen}/sn).`,
   lifesteal:
-    'Yalnızca silah vuruşları: verdiğin (azaltma sonrası) hasarın bu yüzdesi kadar can kazanırsın (en fazla %25).',
+    `Yalnızca silah vuruşları: verdiğin (azaltma sonrası) hasarın bu yüzdesi kadar can kazanırsın (en fazla ${pc(CAPS.lifesteal)}).`,
   omnivamp:
-    'Silah, yetenek, zehir, patlama dahil verdiğin tüm hasarın bu yüzdesi kadar can (en fazla %25). Can Çalma ile toplanır.',
+    `Silah, yetenek, zehir, patlama dahil verdiğin tüm hasarın bu yüzdesi kadar can (en fazla ${pc(CAPS.omnivamp)}). Can Çalma ile toplanır.`,
   // — hareket ve şans —
-  speed: 'Saniyedeki hareket mesafesi (en fazla 380).',
+  speed: `Saniyedeki hareket mesafesi (en fazla ${CAPS.speed}).`,
   magnet: 'Altın ve eşyaların sana doğru çekildiği mesafe.',
   luck: 'Kart/eşya/sınıf nadirliğini yükseltir; her puan altın değerini +%1 artırır, eşya düşme şansını biraz yükseltir.',
   knockback:
     'Vuruşta düşmanı iten güç (güçlü düşmanlar ve bosslar kısmen direnir).',
   area: 'Yetenek yarıçapı, menzil ve dönen silah boyutu çarpanı.',
   pierce:
-    'Merminin yok olmadan içinden geçebileceği ek düşman sayısı (en fazla 5).',
+    `Merminin yok olmadan içinden geçebileceği ek düşman sayısı (en fazla ${CAPS.pierce}).`,
   multishot:
-    'Mermili yeteneklerde ek mermi, yağmur yeteneklerinde ek vuruş sayısı (en fazla 4).',
+    `Mermili yeteneklerde ek mermi, yağmur yeteneklerinde ek vuruş sayısı (en fazla ${CAPS.multishot}).`,
   projSpeed: 'Mermilerin uçuş hızı çarpanı.',
   // — on-hit efektler —
   poison:
     "Her vuruşun (azaltma sonrası) hasarının %X'i kadar zehir, 3 saniyeye yayılır; zırh ve büyü direncini yok sayar. Örn. %35: 100 hasarlık vuruş → 35 zehir.",
   chain:
     "Her vuruş, yakındaki 2 düşmana vuruş hasarının %X'i kadar büyü hasarı (şimşek) atlatır. Örn. %50: 100 hasarlık vuruş → 2 düşmana 50'şer.",
-  slow: 'Vurulan düşman 1,5 saniye boyunca %X yavaşlar (en fazla %70).',
+  slow: `Vurulan düşman 1,5 saniye boyunca %X yavaşlar (en fazla ${pc(CAPS.slow)}).`,
   voidShred:
-    "Vurulan düşmanın zırhı ve büyü direnci 4 saniye %X azalır (en fazla %60); ayrıca vuruşun %X'inin yarısı kadar savunmayı yok sayan boşluk hasarı alır.",
+    `Vurulan düşmanın zırhı ve büyü direnci 4 saniye %X azalır (en fazla ${pc(CAPS.voidShred)}); ayrıca vuruşun %X'inin yarısı kadar savunmayı yok sayan boşluk hasarı alır.`,
   effPower:
     'Zehir, Zincir Şimşek, Yavaşlatma ve Boşluk Aşındırma değerlerini çarpar (patlamayı etkilemez).',
   resPen:
@@ -192,7 +194,7 @@ export const DESCS = {
   soulEvery: 'Ruh Hasadı için gereken öldürme sayısı.',
   soldierMax: 'Aynı anda yanında olabilecek en fazla asker sayısı.',
   soldierLife: 'Çağrılan bir askerin yaşadığı süre (saniye).',
-  orbitCount: 'Her dönen tırpan halkasına eklenen tırpan sayısı (en fazla 4).',
+  orbitCount: `Her dönen tırpan halkasına eklenen tırpan sayısı (en fazla ${CAPS.orbitCount}).`,
   orbitSpeed: 'Dönen tırpanların dönüş hızı çarpanı; hızlı dönen tırpan aynı düşmana daha sık değer.',
 };
 export const fmtMod = (m) =>
@@ -208,3 +210,14 @@ export const fmtStat = (s, v) =>
     : MUL.has(s)
       ? '×' + v.toFixed(2)
       : String(+v.toFixed(1));
+
+// KART ÜSTÜ KISA AÇIKLAMA: yüzdeli efekt kartlarında "%50 zincir ne demek?" sorusunu kartın üstünde cevaplar (ui/cards.js)
+export const EFFECT_HINT = {
+  poison: "Zehir %X: vuruş hasarının %X'i kadar zehir, 3 sn'de işler (zırh/direnç yok sayılır).",
+  chain: "Zincir Şimşek %X: her vuruşta yakındaki 2 düşmana vuruş hasarının %X'i kadar şimşek.",
+  slow: 'Yavaşlatma %X: vurulan düşman 1,5 sn %X yavaş hareket eder.',
+  voidShred: 'Boşluk Aşındırma %X: vurulanın zırh ve büyü direnci 4 sn %X düşer.',
+  blast: 'Patlama %X: her vuruş %X ihtimalle patlar, çevreye hasar verir.',
+  effPower: 'Efekt Gücü: zehir, zincir, yavaşlatma ve aşındırma değerlerini çarpar.',
+  resPen: 'Efekt Direnci Delme: düşmanın zehir/yavaşlatma/zincir direncini azaltır.',
+};

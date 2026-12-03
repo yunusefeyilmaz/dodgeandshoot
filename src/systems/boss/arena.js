@@ -179,7 +179,7 @@ const MECH = {
   wind: {
     hint: 'Rüzgar sürekli itiyor! Atılarak karşı koy!',
     tick(e, ar, dt, A) {
-      const w = (A.wind ??= { a: rnd(0, 6.28), f: 120 }),
+      const w = (A.wind ??= { a: rnd(0, 6.28), f: 65 }), // oyuncu hızının yarısından az: rüzgara karşı yürünebilir
         p = P();
       ar.t = (ar.t ?? 5) - dt;
       if (ar.t <= 0) {

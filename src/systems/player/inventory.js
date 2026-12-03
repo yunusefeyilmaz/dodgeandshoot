@@ -2,6 +2,7 @@ import { state, toast } from '../../core/state.js';
 import { addPart } from '../../core/entity.js';
 import { RARITIES } from '../../core/rarity.js';
 import { discover } from '../../core/save.js';
+import { specialGet } from '../../ui/specialGet.js';
 // Item = {def, kills, part}. Part oyuncuya eklenir; satılınca çıkarılır.
 export function addItem(def) {
   const i = state.inventory.indexOf(null);
@@ -11,6 +12,7 @@ export function addItem(def) {
   state.inventory[i] = inst;
   addPart(state.player, inst.part);
   toast('Eşya: ' + def.name);
+  if (def.unique && !def.cursed) specialGet(def, { tag: 'BOSS ÖDÜLÜ' }); // boss'a özel eşya: büyük gösteri
   discover('items', def.id, def.name, 'Eşya');
   return true;
 }

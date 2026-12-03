@@ -116,7 +116,7 @@ export function resumeRun() {
       return inst;
     });
     if (d.relic) {
-      giveRelic(d.relic.id);
+      giveRelic(d.relic.id, true);
       if (state.relic) state.relic.kills = d.relic.kills;
     }
     state.runLog = d.log.map((x) => ({ mods: x.mods.map((m) => ({ ...m })) }));

@@ -40,13 +40,14 @@ const ALIAS = {
   secret: 'cosmic',
 };
 for (const k in ALIAS) RARITIES[k] = RARITIES[ALIAS[k]];
-// bonus = luck + 0.3*tur + 1.5*(yenilen boss) + olay bonusu. 25'ten sonrası yarı etkili (çok yüksek şans oyunu bozmasın)
+// bonus = luck + tur payı + boss payı + olay bonusu. Tur payı karekök gibi yavaşlar (tur 10: 2.6, tur 30: 5.5, tur 50: 7.4);
+// 20'den sonrası yarı, 35'ten sonrası çeyrek etkili (geç oyunda efsanevi kart yağmuru olmasın)
 export const rarityBoost = (bonus = 0) =>
   (state.player ? stat(state.player, 'luck') : 0) +
-  0.3 * state.wave.n +
-  1.5 * (state.bossKillsRun || 0) +
+  1.05 * Math.sqrt(state.wave.n || 0) +
+  1 * (state.bossKillsRun || 0) +
   bonus;
-const soft = (b) => (b <= 25 ? b : 25 + (b - 25) * 0.5);
+const soft = (b) => (b <= 20 ? b : b <= 35 ? 20 + (b - 20) * 0.5 : 27.5 + (b - 35) * 0.25);
 export const weightOf = (id, boost) => {
   const r = RARITIES[id || 'common'];
   return (

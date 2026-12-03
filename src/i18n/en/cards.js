@@ -117,26 +117,22 @@ export const CARD_DESCS = {
   'Alan yetenekleri ve kılıç +%10 geniş': 'Area skills and sword +10% wider',
   'Zehir/zincir/yavaşlatma/boşluk +%10 güçlü':
     'Poison/chain/slow/void +10% stronger',
-  "Vuruşlar zehirler: hasarın %35'i 3 sn süreli hasar":
-    'Hits poison: 35% of damage as a 3s DoT',
-  'Vuruşlar yakındaki 2 düşmana %50 büyü hasarı zincirler':
-    'Hits chain 50% magic damage to 2 nearby enemies',
+  "Vuruşlar zehirler: vuruş hasarının %35'i kadar zehir, 3 sn'ye yayılarak işler": "Hits poison: 35% of the hit's damage as poison over 3s",
+  "Her vuruşta yakındaki 2 düşmana, vuruş hasarının %50'si kadar şimşek sıçrar": "Each hit arcs lightning to 2 nearby enemies for 50% of the hit's damage",
   'Vuruşlar %30 yavaşlatır, +120 geri itme': 'Hits slow by 30%, +120 knockback',
   'Düşmanların efekt dirençlerini %15 deler':
     'Pierces 15% of enemy effect resistance',
-  'Zehir gücü +%35': 'Poison power +35%',
-  'Zincir hasarı +%40': 'Chain damage +40%',
+  "Zehir güçlenir: vuruş hasarının %35'i kadar daha zehir": "Stronger poison: +35% of the hit's damage as poison",
+  "Şimşek güçlenir: sıçrama vuruş hasarının %40'ı kadar daha vurur": "Stronger lightning: arcs deal +40% of the hit's damage",
   '%4 genel can çalma': '4% omnivamp',
-  'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı':
-    "Shreds 30% of the target's armor and magic resist + void damage",
+  "Vurduğun düşmanın zırhı ve büyü direnci 4 sn %30 düşer, ayrıca vuruşun %15'i kadar boşluk hasarı": "Hit enemies lose 30% armor and magic resist for 4s, plus void damage equal to 15% of the hit",
   'Tüm mermi yeteneklerine +1 mermi': '+1 projectile on all projectile skills',
   'Etrafında dönen 3 tırpan, değdiği düşmanlara hasar verir':
     '3 scythes orbit you and damage enemies they touch',
   'Yeni yetenek: rastgele alanlara zincirli yıldırım (Büyü Gücü)': 'New skill: chain lightning on random areas (Ability Power)',
-  'Zehir +%50, zehirli düşmanlar yavaşlar':
-    'Poison +50%, poisoned enemies are slowed',
-  'Zincir +%60, +8 Büyü Gücü': 'Chain +60%, +8 Ability Power',
-  'Boşluk aşındırma +%30, +10 sabit zırh delme': 'Void shred +30%, +10 flat armor penetration',
+  "Zehir vuruş hasarının %50'si kadar daha güçlü, vurulanlar %20 yavaşlar": "Poison +50% of the hit's damage, hit enemies are slowed by 20%",
+  "Şimşek sıçraması vuruş hasarının %60'ı kadar daha güçlü, +8 Büyü Gücü": "Lightning arcs +60% of the hit's damage, +8 Ability Power",
+  "Zırh/direnç aşındırma %30 daha güçlü, +10 sabit zırh delme": "Armor/resist shred +30%, +10 flat armor penetration",
   'İkinci bir dış halka: 4 büyük tırpan ters yönde döner':
     'A second outer ring: 4 large scythes orbit in the opposite direction',
   'Yeni yetenek: Meteor (büyük alan, Büyü Gücü)': 'New skill: Meteor (big area, Ability Power)',
@@ -165,15 +161,14 @@ export const CARD_DESCS = {
   'Atılma yolunda yanan iz bırakır':
     'Leaves a burning trail along your dash path',
   'İz hasarı +%60': 'Trail damage +60%',
-  'Zehir +%30, zincir +%30, efekt gücü +%15':
-    'Poison +30%, chain +30%, effect power +15%',
+  "Zehir ve şimşek sıçraması vuruşun %30'u kadar daha güçlü, efekt gücü +%15": "Poison and lightning arcs +30% of the hit each, effect power +15%",
   'Mermiler: patlama +%15, +1 ek patlama':
     'Projectiles: blast +15%, +1 extra explosion',
   'Buz Patlaması: yavaşlatma +%30, alan +%25, hızlandırma +20':
     'Frost Nova: slow +30%, area +25%, haste +20',
   '+1 atılma hakkı, +0.1 sn dokunulmazlık, ateş izi':
     '+1 dash charge, +0.1s invulnerability, fire trail',
-  'Zincir +%40, boşluk aşındırma +%20': 'Chain +40%, void shred +20%',
+  "Şimşek sıçraması vuruşun %40'ı kadar daha güçlü, zırh/direnç aşındırma +%20": "Lightning arcs +40% of the hit, armor/resist shred +20%",
   'Yeni yetenek: delici, yavaşlatan buz mızrağı (Büyü Gücü)': 'New skill: piercing, slowing ice lance (Ability Power)',
   'Yeni yetenek: 3 hançer fırlatır (Saldırı Gücü)': 'New skill: throws 3 daggers (Attack Power)',
   'Yeni yetenek: canını yeniler + çevreye hasar (Büyü Gücü)': 'New skill: heals you + damages surroundings (Ability Power)',
@@ -199,7 +194,7 @@ export const CARD_DESCS = {
   'Saldırı hızı +%12, hareket hızı +20, yetenek hızlandırma +12':
     'Attack speed +12%, move speed +20, ability haste +12',
   'Hasar +%12, +25 Saldırı Gücü, +25 Büyü Gücü': 'Damage +12%, +25 Attack Power, +25 Ability Power',
-  'Zehir +%30, +4 Şans': 'Poison +30%, +4 luck',
+  "Zehir vuruşun %30'u kadar daha güçlü, +4 Şans": "Poison +30% of the hit, +4 luck",
   'Fırtına Kalbi': 'Storm Heart',
   'Kadim Kan': 'Ancient Blood',
   'Zırh Delici': 'Armor Piercer',
@@ -210,7 +205,7 @@ export const CARD_DESCS = {
   '+20 maksimum can, +0.2 can/sn': '+20 max health, +0.2 health/s',
   '+%3 kritik şansı, +%5 kritik hasarı': '+3% crit chance, +5% crit damage',
   '+4 zırh, +4 büyü direnci': '+4 armor, +4 magic resist',
-  'Zincir +%60, +1 mermi, hasar +%20': 'Chain +60%, +1 projectile, damage +20%',
+  "Şimşek sıçraması vuruşun %60'ı kadar daha güçlü, +1 mermi, tüm hasar +%20": "Lightning arcs +60% of the hit, +1 projectile, all damage +20%",
   'YAŞAM MAKİNESİ: +150 can, +3 can/sn, %10 genel can çalma': 'LIFE ENGINE: +150 health, +3 health/s, 10% omnivamp',
   "HER 5. SALDIRI PATLAR: silah hasarının ×1.5'i kadar alan patlaması, +5 Şans": 'EVERY 5TH ATTACK EXPLODES: area blast for ×1.5 weapon damage, +5 luck',
   'CAM TOP: hasar ×1.6, ama maksimum can -%30': 'GLASS CANNON: damage ×1.6, but max health -30%',
@@ -350,7 +345,7 @@ export const CARD_SCREEN = {
   'Silah evrimi: kılıç hasarı +%60, kritik şansı +%15, vuruşlar can çalar (%8).': 'Weapon evolution: sword damage +60%, crit chance +15%, hits steal life (8%).',
   'Silah evrimi: +2 ok, oklar 1 kez seker.': 'Weapon evolution: +2 arrows, arrows ricochet once.',
   'Silah evrimi: ok hasarı +%80, +3 delme, kritik hasarı +%50.': 'Weapon evolution: arrow damage +80%, +3 pierce, crit damage +50%.',
-  'Silah evrimi: büyüler %40 zincirlenir ve %25 ihtimalle patlar.': 'Weapon evolution: spells chain 40% of the time and explode 25% of the time.',
+  "Silah evrimi: büyüler yakındaki 2 düşmana vuruşun %40'ı kadar şimşek sıçratır ve %25 ihtimalle patlar.": "Weapon evolution: spells arc lightning to 2 nearby enemies for 40% of the hit and explode 25% of the time.",
   'Silah evrimi: büyü hasarı +%70, alan +%30.': 'Weapon evolution: spell damage +70%, area +30%.',
   'Seviye ': 'Level ',
   'birini seç': 'pick one',

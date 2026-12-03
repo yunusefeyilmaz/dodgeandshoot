@@ -340,14 +340,14 @@ export const SIG = {
     later(e, 0.6, () => {
       for (let i = 0; i < n; i++) {
         const a = rnd(0, TAU),
-          z = zone(e, { x: e.x + Math.cos(a) * 120, y: e.y + Math.sin(a) * 120, r: 48, t: 7 + ph, dps: D(e, 22), pull: 70, col: '#bfe8ff' });
+          z = zone(e, { x: e.x + Math.cos(a) * 120, y: e.y + Math.sin(a) * 120, r: 48, t: 7 + ph, dps: D(e, 22), pull: 28, col: '#bfe8ff' }); // çekim hafif: yürüyerek kurtulabilmelisin
         let h = rnd(0, TAU);
         each(e, 7 + ph, () => {
           h += rnd(-0.25, 0.25);
           const q = P(),
             d = dist2(z, q) || 1;
-          z.x = clampX(z.x + (Math.cos(h) * 70 + ((q.x - z.x) / d) * 45) / 30);
-          z.y = clampY(z.y + (Math.sin(h) * 70 + ((q.y - z.y) / d) * 45) / 30);
+          z.x = clampX(z.x + (Math.cos(h) * 60 + ((q.x - z.x) / d) * 25) / 30);
+          z.y = clampY(z.y + (Math.sin(h) * 60 + ((q.y - z.y) / d) * 25) / 30);
           if (Math.random() < 0.5) burst(z.x + rnd(-20, 20), z.y + rnd(-30, 10), '#e0f6ff', 1, 80, 0.4);
         }, 0, 1 / 30);
       }
@@ -367,7 +367,7 @@ export const SIG = {
     say('Rüzgar seli! Sürükleniyorsun — rüzgara karşı koş!');
     each(e, dur, () => {
       const q = P();
-      if (!q.dashV) move(q, (ca * (150 + ph * 30)) / 30, (sa * (150 + ph * 30)) / 30);
+      if (!q.dashV) move(q, (ca * (85 + ph * 15)) / 30, (sa * (85 + ph * 15)) / 30); // rüzgara karşı koşulabilsin
     }, 0.8);
     for (let s = 0.8; s < 0.8 + dur; s += 0.35)
       later(e, s, () => {

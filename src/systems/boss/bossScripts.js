@@ -44,7 +44,7 @@ function emerge(e, sp, last) {
   e.wt = ph >= 1 ? 4.5 : 5.5;
   e.act = 1.6;
   e.nAct = 0; // her yüzey turunda en az 2 saldırı, sonra dalış
-  e.exposed = ph >= 2 ? 2.5 : 3.2;
+  e.exposed = ph >= 2 ? 1.4 : 1.8; // bitkinlik kısa (3.2 sn'ydi: çok uzun hareketsiz kalıyordu)
   toast('Hulud bitkin düştü! Başını vur! (hasar ×1.6)'); // BİTKİN penceresi: hareket yok, hasar x1.6
   if (ph >= 2)
     for (let k = 0; k < 4; k++)
@@ -125,7 +125,7 @@ const WORM_ACTS = {
     wormLater(e, 0.8 + L / 1300 + 0.05, () => {
       shake(0.5);
       burst(e.x, e.y, W_SAND, 24, 280, 0.6);
-      e.exposed = Math.max(e.exposed || 0, 1.4);
+      e.exposed = Math.max(e.exposed || 0, 0.9);
       state.texts.push({ x: e.x, y: e.y - 40, vy: -30, t: 1.2, col: '#ffd84f', text: 'BAŞ AÇIKTA! ×1.6' });
     });
     return 0.8 + L / 1300 + 0.2;

@@ -14,6 +14,17 @@ const RX = new RegExp(
   'gu',
 );
 export const getLang = () => meta.settings.lang || 'tr';
+// BÜYÜK SAYI KISALTMA: 1.234 → "1,2B" (TR: Bin/Milyon/Milyar/Trilyon) · EN: "1.2K" (K/M/B/T)
+const SFX = { tr: ['', 'B', 'M', 'Mr', 'T'], en: ['', 'K', 'M', 'B', 'T'] };
+export function shortNum(v) {
+  const a = Math.abs(v);
+  if (a < 1000) return a >= 10 ? String(Math.round(v)) : v.toFixed(1);
+  const en = getLang() === 'en',
+    i = Math.min(4, Math.floor(Math.log10(a) / 3)),
+    n = v / Math.pow(1000, i),
+    s = Math.abs(n) >= 100 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, '');
+  return (en ? s : s.replace('.', ',')) + SFX[en ? 'en' : 'tr'][i];
+}
 export const T = (s) =>
   getLang() === 'en' && typeof s === 'string' ? s.replace(RX, (m) => EN[m]) : s;
 const rec = new WeakMap(); // metin düğümü -> {src: özgün Türkçe, out: çevrilmiş}

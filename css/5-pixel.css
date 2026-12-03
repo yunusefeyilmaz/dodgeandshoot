@@ -1377,3 +1377,77 @@ body:not(.sm) #ov[data-kind='shop'] .tdetail {
 .ico:hover u.drop {
   opacity: 1;
 }
+
+/* ÖZEL EŞYA ANİMASYONU (ui/specialGet.js) */
+.spGet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: sgIn 0.35s ease-out both;
+}
+.spGet.out {
+  animation: sgOut 0.6s ease-in forwards;
+}
+.spGet .sg-rays {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 45%, transparent) 0 8deg, transparent 8deg 22deg);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: sgSpin 6s linear infinite;
+}
+.spGet .sg-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 70%, #fff) 0%, transparent 65%);
+  opacity: 0.75;
+  animation: sgPulse 1s ease-in-out infinite alternate;
+}
+.spGet .sg-icon {
+  position: relative;
+  transform: scale(5);
+  margin-bottom: 70px;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px var(--c));
+  animation: sgRise 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.spGet .sg-glyph {
+  font-size: 20px;
+}
+.spGet .sg-tag {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 6px var(--c), 1px 1px 0 #000;
+  animation: sgFade 0.5s 0.4s both;
+}
+.spGet .sg-name {
+  position: relative;
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--c);
+  text-shadow: 0 0 10px var(--c), 2px 2px 0 #000;
+  animation: sgFade 0.5s 0.55s both;
+}
+.spGet .sg-rar {
+  position: relative;
+  font-size: 13px;
+  color: #ddd;
+  text-shadow: 1px 1px 0 #000;
+  animation: sgFade 0.5s 0.7s both;
+}
+@keyframes sgIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sgOut { to { opacity: 0; transform: scale(1.08); } }
+@keyframes sgSpin { to { transform: rotate(360deg); } }
+@keyframes sgPulse { from { transform: scale(0.9); } to { transform: scale(1.15); } }
+@keyframes sgRise { from { transform: translateY(80px) scale(1); opacity: 0; } to { transform: scale(5); opacity: 1; } }
+@keyframes sgFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

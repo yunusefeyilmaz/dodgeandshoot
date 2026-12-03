@@ -11,6 +11,7 @@ import { SCRIPTS, checkPhase } from '../boss/bossScripts.js';
 import { miniHit } from '../boss/patterns.js';
 import { perfectDodge } from '../player/dash.js';
 import { ccOn, reach, resistFactor } from './helpers.js';
+import { shortNum } from '../../i18n/index.js';
 
 export const DMG_COL = {
   phys: '#ffffff',
@@ -111,10 +112,10 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
       w.t = state.clock;
       w.s = 0;
     }
-    const room = Math.max(0, t.hpMax * BAL.bossDpsCap - w.s);
+    const room = Math.max(0, t.hpMax * ((state.wave?.n || 0) > 20 ? BAL.bossDpsCapLate : BAL.bossDpsCap) - w.s);
     if (amt > room) amt = room;
     w.s += amt;
-  } // boss saniyede en çok %4.5 canını kaybeder: en az ~22 sn sürer, tek vuruşta düşmez
+  } // boss saniyede en çok canının %12'sini (20. turdan sonra %6) kaybeder: tek vuruşta / birkaç saniyede düşmez
   if (t === state.player) state.waveHurt = (state.waveHurt || 0) + amt; // uyarlanabilir zorluk: tur boyunca alınan hasar
   t.hp -= amt;
   if (t.team === 'e' && src.team === 'p' && !t.boss) {
@@ -141,7 +142,7 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
       t: 0.7,
       big: crit,
       col: crit ? '#ff3b3b' : DMG_COL[kind] || '#fff',
-      text: amt >= 10 ? String(Math.round(amt)) : amt.toFixed(1),
+      text: shortNum(amt), // 1234 → 1,2B (TR) / 1.2K (EN)
     });
     burst(
       t.x,

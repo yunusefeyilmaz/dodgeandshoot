@@ -11,6 +11,7 @@ import { addPart } from '../../core/entity.js';
 import { burst, ring, shake } from '../fx.js';
 import { rollItem } from './rewards.js';
 import { revealItem } from '../../ui/reveal.js';
+import { specialGet } from '../../ui/specialGet.js';
 import { RELICS } from '../../data/relics.js';
 
 const coins = (x, y, total, n = 8) => {
@@ -131,7 +132,7 @@ function complete(q) {
 }
 
 // Özel eşya yuvası: envanterden ayrı, satılamaz. Statları normal eşya gibi oyuncuya eklenir.
-export function giveRelic(id) {
+export function giveRelic(id, quiet) {
   const def = RELICS[id];
   if (!def || state.relic) return;
   const inst = { def, kills: 0 };
@@ -139,4 +140,5 @@ export function giveRelic(id) {
   state.relic = inst;
   addPart(state.player, inst.part);
   toast('Özel eşya: ' + def.name);
+  if (!quiet) specialGet(def, { glyph: '⚔' }); // kayıttan yüklerken gösteri yok
 }

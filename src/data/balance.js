@@ -7,23 +7,23 @@ export const BAL = {
   // UYARLANABİLİR ZORLUK (waves.js adaptWave): iki yönlü ama YUMUŞAK. Ölçüt "tek atma oranı" (tek vuruşta ölen düşman payı).
   // Hedef oran ilerledikçe düşer: erken turlarda çoğu düşman tek atılır, geç oyunda daha az. Tur başına can çarpanı en çok
   // +%5 artar / -%6 azalır; üst sınır da turla birlikte yavaş yükselir (erken oyunda neredeyse hiç zorlaşmaz).
-  adaptOneShot0: 0.9, // adaptFrom turunda hedef tek atma oranı
+  adaptOneShot0: 0.7, // adaptFrom turunda hedef tek atma oranı (0.9'du: çoğu oyuncu altında kalıp sürekli yardım alıyordu)
   adaptOneShotPerWave: 0.016, // her tur hedef bu kadar düşer
   adaptOneShotMin: 0.3, // geç oyunda bile düşmanların ~%30'u tek atılabilir
   adaptGain: 0.25, // (gerçek oran - hedef) bu katsayıyla adım olur
   adaptStepUp: 0.05,
-  adaptStepDown: 0.06, // yardım, zorlaştırmadan biraz hızlı
+  adaptStepDown: 0.03, // yardım yavaş gelir ve yalnızca gerçekten zorlanınca (waves.js adaptWave)
   adaptCapPerWave: 0.035, // can çarpanı tavanı: 1 + 0.035 × (tur - adaptFrom)
   adaptMax: 2.5,
-  adaptMin: 0.7,
+  adaptMin: 0.75, // en fazla yardım: düşman canı ×0.75
   adaptHold: 2, // boss yenildikten sonra 2 tur zorluk artmaz: oyuncu yeni gücünü hissetsin
   adaptHurtLow: 1.2,
-  adaptHurtHigh: 10,
+  adaptHurtHigh: 2.5, // turda maks canının 2.5 katı hasar aldıysan zorlanıyorsun (10'du: hiç tetiklenmiyordu)
   adaptDmgUp: 1.04,
   adaptDmgDown: 0.94,
   adaptDmgCapPerWave: 0.02, // düşman hasarı tavanı: 1 + 0.02 × (tur - 10), en çok adaptDmgMax
   adaptDmgMax: 1.6,
-  adaptDmgMin: 0.7, // ikinci kontrolcü: tur başına alınan hasar (maks cana oranı) çok düşükse düşman hasarı artar
+  adaptDmgMin: 0.75, // ikinci kontrolcü: tur başına alınan hasar (maks cana oranı) çok düşükse düşman hasarı artar
   adaptFrom: 6,
   adaptTarget0: 32,
   adaptTargetPerWave: 0.5,
@@ -37,7 +37,9 @@ export const BAL = {
   armorPerWave: 0.3,
   mrPerWave: 0.2,
   bossHpCube: 0.00006,
-  bossDpsCap: 0.12, // geç oyun eğrileri (kübik/kuadratik), düşman zırhı/MR tur başına, boss saniyede en çok bu oranda can kaybeder
+  bossDpsCap: 0.12,
+  bossDpsCapLate: 0.06, // 20. turdan sonra boss saniyede en çok canının %6'sını kaybeder (en az ~17 sn)
+  bossLateHp: 0.07, // 20. turdan sonra boss canı tur başına +%7 (25: ×1.35, 35: ×2.05, 50: ×3.1) // geç oyun eğrileri (kübik/kuadratik), düşman zırhı/MR tur başına, boss saniyede en çok bu oranda can kaybeder
   itemDropBase: 0.015, // eşya çok geliyordu: düşüş şansı yarıdan aşağı indirildi
   itemDropLuck: 0.0005,
   itemDropMax: 0.06,
@@ -53,8 +55,8 @@ export const BAL = {
   bossDmgEarly: [0.4, 0.8], // 1. boss (5. tur) %40, 2. boss (10. tur) %20 daha az vurur: öğrenme payı
   miniHp: 6,
   waveBase: 10,
-  wavePerWave: 3.4, // harita %25 küçüldü: tur başına düşman ~%15 az
-  groupEvery: 3,
+  wavePerWave: 2.7, // tur başına eklenen düşman (3.4'tü: kalabalık çok hızlı artıyordu)
+  groupEvery: 4, // her 4 turda bir kerede doğan grup 1 büyür (3'tü)
   spawnBase: 0.7,
   spawnDecay: 0.012,
   spawnMin: 0.12,

@@ -3,6 +3,7 @@
 import { state } from '../../core/state.js';
 import { burst, shake, ring } from '../fx.js';
 import { onItsugoFall } from '../run/sideQuests.js';
+import { lastWords } from '../../data/bossQuotes.js';
 
 const DUR = { itsugo: 2.2, boss: 1.6, mini: 0.9 };
 
@@ -21,6 +22,9 @@ export function pushDeath(e) {
     flip: e._flip,
   });
   if (kind) shake(kind === 'mini' ? 0.25 : 0.45); // ilk sarsıntı; asıl patlama animasyonun ortasında
+  // SON SÖZ: boss (ve mini boss) ölürken başının üstünde konuşma balonu (kopyalar/yemler konuşmaz)
+  if (kind && kind !== 'mini' && !e.decoy && e.team === 'e')
+    state.bubbles.push({ x: e.x, y: e.y - e.r - 26, text: lastWords(e.spriteId), t: 4, max: 4 });
 }
 
 export function updateDeaths(dt) {
@@ -45,4 +49,6 @@ export function updateDeaths(dt) {
     }
   }
   state.deaths = state.deaths.filter((d) => d.t > 0);
+  for (const b of state.bubbles) b.t -= dt;
+  state.bubbles = state.bubbles.filter((b) => b.t > 0);
 }

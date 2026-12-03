@@ -89,13 +89,13 @@ export const CARDS = [
     m('effPower', 1.1, 'mul'),
   ]),
   // Nadir
-  C('Zehirli Uçlar', 'rare', "Vuruşlar zehirler: hasarın %35'i 3 sn süreli hasar", [
+  C('Zehirli Uçlar', 'rare', "Vuruşlar zehirler: vuruş hasarının %35'i kadar zehir, 3 sn'ye yayılarak işler", [
     m('poison', 0.35),
   ]),
   C(
     'Şimşek Zinciri',
     'rare',
-    'Vuruşlar yakındaki 2 düşmana %50 büyü hasarı zincirler',
+    "Her vuruşta yakındaki 2 düşmana, vuruş hasarının %50'si kadar şimşek sıçrar",
     [m('chain', 0.5)],
   ),
   C('Ağır Darbe', 'rare', 'Vuruşlar %30 yavaşlatır, +120 geri itme', [
@@ -107,10 +107,10 @@ export const CARDS = [
   ]),
   C('Kritik Ustası', 'rare', 'Kritik hasarı +%20', [m('critDmg', 0.2)]),
   // Çok Nadir
-  C('Ölümcül Zehir', 'veryrare', 'Zehir gücü +%35', [m('poison', 0.35)], {
+  C('Ölümcül Zehir', 'veryrare', "Zehir güçlenir: vuruş hasarının %35'i kadar daha zehir", [m('poison', 0.35)], {
     requires: 'Zehirli Uçlar',
   }),
-  C('Fırtına', 'veryrare', 'Zincir hasarı +%40', [m('chain', 0.4)], {
+  C('Fırtına', 'veryrare', "Şimşek güçlenir: sıçrama vuruş hasarının %40'ı kadar daha vurur", [m('chain', 0.4)], {
     requires: 'Şimşek Zinciri',
   }),
   S(
@@ -124,7 +124,7 @@ export const CARDS = [
   C(
     'Boşluğun Dokunuşu',
     'ultrarare',
-    'Hedefin zırhını ve büyü direncini %30 aşındırır + boşluk hasarı',
+    "Vurduğun düşmanın zırhı ve büyü direnci 4 sn %30 düşer, ayrıca vuruşun %15'i kadar boşluk hasarı",
     [m('voidShred', 0.3)],
   ),
   C('Çift Atış', 'ultrarare', 'Tüm mermi yeteneklerine +1 mermi', [
@@ -148,21 +148,21 @@ export const CARDS = [
   C(
     'Toksik Salgın',
     'epic',
-    'Zehir +%50, zehirli düşmanlar yavaşlar',
+    "Zehir vuruş hasarının %50'si kadar daha güçlü, vurulanlar %20 yavaşlar",
     [m('poison', 0.5), m('slow', 0.2)],
     { requires: 'Ölümcül Zehir' },
   ),
   C(
     'Yıldırım Çarpması',
     'epic',
-    'Zincir +%60, +8 Büyü Gücü',
+    "Şimşek sıçraması vuruş hasarının %60'ı kadar daha güçlü, +8 Büyü Gücü",
     [m('chain', 0.6), m('ap', 8)],
     { requires: 'Fırtına' },
   ),
   C(
     'Boşluk Çağrısı',
     'epic',
-    'Boşluk aşındırma +%30, +10 sabit zırh delme',
+    "Zırh/direnç aşındırma %30 daha güçlü, +10 sabit zırh delme",
     [m('voidShred', 0.3), m('lethality', 10)],
     { requires: 'Boşluğun Dokunuşu' },
   ),
@@ -198,7 +198,7 @@ export const CARDS = [
     ABILITIES.rainp,
   ),
   // NADİRLİK = GÜÇ: Mitik ve üstü kartlar oyun tarzını değiştirir (yeni mekanik ya da büyük takas); sıradanlar küçük kalır.
-  C('Kaos Fırtınası', 'mythic', 'Zincir +%60, +1 mermi, hasar +%20', [
+  C('Kaos Fırtınası', 'mythic', "Şimşek sıçraması vuruşun %60'ı kadar daha güçlü, +1 mermi, tüm hasar +%20", [
     m('chain', 0.6),
     m('multishot', 1, 'add', 'Projectile'),
     m('damage', 1.2, 'mul'),
@@ -459,7 +459,7 @@ const EVO = (name, rarity, desc, needs, mods) =>
 EVO(
   'Salgın Fırtınası',
   'mythic',
-  'Zehir +%30, zincir +%30, efekt gücü +%15',
+  "Zehir ve şimşek sıçraması vuruşun %30'u kadar daha güçlü, efekt gücü +%15",
   ['Zehirli Uçlar', 'Şimşek Zinciri'],
   [m('poison', 0.3), m('chain', 0.3), m('effPower', 1.15, 'mul')],
 );
@@ -494,14 +494,14 @@ EVO(
 EVO(
   'Boşluk Fırtınası',
   'mythic',
-  'Zincir +%40, boşluk aşındırma +%20',
+  "Şimşek sıçraması vuruşun %40'ı kadar daha güçlü, zırh/direnç aşındırma +%20",
   ['Boşluğun Dokunuşu', 'Fırtına'],
   [m('chain', 0.4), m('voidShred', 0.2)],
 );
 EVO(
   'Altın Zehir',
   'epic',
-  'Zehir +%30, +4 Şans',
+  "Zehir vuruşun %30'u kadar daha güçlü, +4 Şans",
   ['Zehirli Uçlar', 'Şanslı Tılsım'],
   [m('poison', 0.3), m('luck', 4)],
 );
@@ -596,7 +596,7 @@ export const WEAPON_EVO = {
     ['Avcı Yayı', 'Silah evrimi: ok hasarı +%80, +3 delme, kritik hasarı +%50.', [['damage', 1.8, 'mul'], ['pierce', 3, 'add'], ['critDmg', 0.5, 'add']]],
   ]],
   staff: ['Staff', [
-    ['Fırtına Asası', 'Silah evrimi: büyüler %40 zincirlenir ve %25 ihtimalle patlar.', [['chain', 0.4, 'add'], ['blast', 0.25, 'add']]],
+    ['Fırtına Asası', "Silah evrimi: büyüler yakındaki 2 düşmana vuruşun %40'ı kadar şimşek sıçratır ve %25 ihtimalle patlar.", [['chain', 0.4, 'add'], ['blast', 0.25, 'add']]],
     ['Kara Asa', 'Silah evrimi: büyü hasarı +%70, alan +%30.', [['damage', 1.7, 'mul'], ['area', 1.3, 'mul']]],
   ]],
 };

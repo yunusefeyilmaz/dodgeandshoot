@@ -12,6 +12,7 @@ import {
   drawParticles,
   drawBeamLines,
   drawDamageTexts,
+  drawBubbles,
 } from './fx.js';
 import { drawEntities, drawOrbits, drawBossNames, drawPlayerName } from './entities.js';
 import { loadSprites, drawGhosts } from './sprites.js';
@@ -104,6 +105,7 @@ export function render() {
   endProjFrame(); // kaybolan sprite mermiler için çarpma efekti
   drawBossNames();
   drawDamageTexts();
+  drawBubbles(); // bossların son sözleri
   drawPlayerName(); // en üstte: hasar yazıları oyuncunun adını örtmesin
   g.restore();
 

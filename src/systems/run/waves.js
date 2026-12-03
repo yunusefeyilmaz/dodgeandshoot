@@ -100,6 +100,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
             n * n * BAL.enemyHpQuad +
             n * n * n * BAL.enemyHpCube) *
           (def.mini ? BAL.miniHp : 1)) *
+      (boss && n > 20 ? 1 + (n - 20) * BAL.bossLateHp : 1) * // 20. turdan sonraki bosslar belirgin daha dayanıklı
       power *
       (elite ? 2.5 : 1) *
       (state.curse && state.curse.waves > 0 ? 1.25 : 1) *
@@ -245,7 +246,12 @@ export function adaptWave(w) {
     state.adaptR = state.adaptR == null ? r : state.adaptR * 0.6 + r * 0.4;
     step = clamp((state.adaptR - oneShotTarget(w.n)) * BAL.adaptGain, -BAL.adaptStepDown, BAL.adaptStepUp);
   }
-  // 2) yardım önceliği: uzun tur / ağır hasar → artmaz, gerekirse azalır
+  // 2) YARDIM yalnızca gerçekten zorlanınca: tur uzun sürdüyse ya da çok hasar aldıysan.
+  // (Eskiden tek atma oranı hedefin altındaysa da yardım ediyordu: çok vuruşlu yeteneklerle (tırpan, zehir, zincir)
+  // düşmanları hızla eritsen bile "tek atmıyor" sayılıp sürekli kolaylaşıyordu.)
+  const struggling = dur > tg * 1.2 || hr > BAL.adaptHurtHigh;
+  if (!struggling) step = Math.max(step, 0);
+  if (!struggling && dur < tg * 0.6) step = Math.max(step, 0.02); // turu çok hızlı temizliyorsan da zorlaşır
   if (dur > tg * 1.5) step = Math.min(step, -BAL.adaptStepDown);
   else if (dur > tg * 1.2) step = Math.min(step, 0);
   if (hr > BAL.adaptHurtHigh) step = Math.min(step, -0.03);
@@ -261,7 +267,7 @@ export function adaptWave(w) {
 }
 export function startWave() {
   const w = state.wave;
-  if (w.phase !== 'idle' || state.over) return;
+  if (w.phase !== 'idle' || state.over || state.winAt) return;
   w.n++;
   w.phase = 'active';
   w.timer = 0;
@@ -303,6 +309,10 @@ export function startWave() {
 
 export function updateWaves(dt) {
   const w = state.wave;
+  if (state.winAt && (state.clock || 0) >= state.winAt) {
+    state.winAt = 0;
+    if (!state.won && !state.over) onVictory();
+  }
   if (w.phase === 'active') {
     w.timer -= dt;
     if (w.bossPending) {
@@ -376,7 +386,11 @@ export function updateWaves(dt) {
       const p = state.player;
       p.hp = Math.min(stat(p, 'maxHp'), p.hp + stat(p, 'maxHp') * 0.25);
       toast('Tur ' + w.n + ' bitti! Bonus altın');
-      if (!state.won && state.map && w.n >= state.map.rounds) onVictory();
+      // SON TUR: zafer ekranı hemen gelmez; son boss son sözünü söylesin, ölüm animasyonu bitsin (~4 sn)
+      if (!state.won && state.map && w.n >= state.map.rounds) {
+        state.winAt = (state.clock || 0) + 4;
+        w.cd = 1e9;
+      }
     }
   } else if (w.auto && !state.over && (w.cd -= dt) <= 0) startWave();
 }

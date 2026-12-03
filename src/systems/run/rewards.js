@@ -10,8 +10,11 @@ import { sfx } from '../../core/audio.js';
 import { meta } from '../../core/save.js';
 import { RARITIES } from '../../core/rarity.js';
 
-export const xpNeed = () =>
-  Math.round(10 + 5 * state.level + 0.5 * state.level * state.level); // level atlama giderek yavaşlar
+// level atlama giderek yavaşlar; kübik terim geç oyunda kart yağmurunu keser (seviye 30: ~1100 XP, eskiden ~610)
+export const xpNeed = () => {
+  const L = state.level;
+  return Math.round(12 + 6 * L + 0.7 * L * L + 0.012 * L * L * L);
+};
 
 // Öldürme: altın, xp, item. Luck: altın değeri, item şansı ve item nadirliğini artırır (boss'ta ekstra).
 on('Kill', ({ target: t }) => {

@@ -244,3 +244,41 @@ export function drawDamageTexts() {
   }
   g.globalAlpha = 1;
 }
+
+// KONUŞMA BALONU (bossların son sözleri): yazı harf harf belirir, sonda söner
+export function drawBubbles() {
+  if (!state.bubbles || !state.bubbles.length) return;
+  g.font = 'bold 13px ' + UI_FONT;
+  g.textAlign = 'center';
+  for (const b of state.bubbles) {
+    const age = b.max - b.t,
+      full = T(b.text),
+      txt = full.slice(0, Math.ceil(Math.min(1, age / 1.2) * full.length)),
+      w = Math.max(60, g.measureText(full).width + 20),
+      h = 26,
+      x = b.x - w / 2,
+      y = b.y - h - Math.min(1, age * 3) * 8;
+    g.globalAlpha = Math.min(1, b.t / 0.5, age * 4);
+    g.fillStyle = '#f4ecd8';
+    g.strokeStyle = '#1a1020';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.roundRect ? g.roundRect(x, y, w, h, 6) : g.rect(x, y, w, h);
+    g.fill();
+    g.stroke();
+    g.beginPath(); // kuyruk
+    g.moveTo(b.x - 6, y + h - 1);
+    g.lineTo(b.x, y + h + 9);
+    g.lineTo(b.x + 6, y + h - 1);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(b.x - 6, y + h);
+    g.lineTo(b.x, y + h + 9);
+    g.lineTo(b.x + 6, y + h);
+    g.stroke();
+    g.fillStyle = '#2a1830';
+    g.fillText(txt, b.x, y + 17);
+  }
+  g.globalAlpha = 1;
+}
