@@ -380,8 +380,8 @@ MECH.sand = {
         src: e,
         dps: 8 * stat(e, 'damage'),
         col: '#c9a560',
-        slow: 0.5,
-        pull: 110,
+        slow: 0.3,
+        pull: 60,
         tick: 0,
       });
     }
@@ -619,8 +619,8 @@ Object.assign(MECH, {
         ar.pt -= dt;
         const d = dist(e, p) || 1;
         if (!p.dashV) {
-          p.x += ((e.x - p.x) / d) * 190 * dt;
-          p.y += ((e.y - p.y) / d) * 190 * dt;
+          p.x += ((e.x - p.x) / d) * 100 * dt;
+          p.y += ((e.y - p.y) / d) * 100 * dt;
         }
         if (ar.pt <= 0) {
           ar.m = null;
@@ -732,8 +732,8 @@ Object.assign(MECH, {
           src: e,
           dps: 12 * stat(e, 'damage'),
           col: '#2a1a5a',
-          slow: 0.4,
-          pull: 170,
+          slow: 0.3,
+          pull: 80,
           tick: 0,
         });
       }

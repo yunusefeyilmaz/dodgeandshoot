@@ -391,7 +391,7 @@ export const MOVES = {
         const q = P(),
           d = Math.hypot(e.x - q.x, e.y - q.y) || 1;
         if (q.dashV || d < 40) return;
-        const f = (o.force || 150) * (1 + 0.15 * (o.ph || 0));
+        const f = (o.force || 90) * (1 + 0.15 * (o.ph || 0));
         q.x = clampX(q.x + ((e.x - q.x) / d) * f / 30);
         q.y = clampY(q.y + ((e.y - q.y) / d) * f / 30);
       });

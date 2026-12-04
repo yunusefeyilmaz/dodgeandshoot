@@ -1029,11 +1029,8 @@ export const SIG = {
     setCaster(e);
     addTele({ kind: 'circle', x, y, r: R, t: 0.9 * k, team: 'e', follow: e,
       onEnd: () => {
-        zone(e, { x, y, r: R, t: 4 + ph, dps: D(e, 10), col: '#c9a560' });
+        zone(e, { x, y, r: R, t: 4 + ph, dps: D(e, 10), pull: 70 + ph * 10, col: '#c9a560' }); // çekim zones.js'de: toplamı sınırlı, yürüyerek çıkılabilir
         each(e, 4 + ph, () => {
-          const qq = P(),
-            d = Math.hypot(qq.x - x, qq.y - y) || 1;
-          if (d < R && d > 8 && !qq.dashV) move(qq, ((x - qq.x) / d) * (95 + ph * 20) / 30, ((y - qq.y) / d) * (95 + ph * 20) / 30);
           if (Math.random() < 0.3) burst(x + rnd(-R, R) * 0.7, y + rnd(-R, R) * 0.7, '#e0c070', 1, 40, 0.5);
         });
         later(e, 4 + ph, () => hitIn(e, x, y, 60, D(e, 30)));
@@ -1512,7 +1509,7 @@ export const SIG = {
     each(e, dur, () => {
       const qq = P(),
         d = dist2(qq, c) || 1;
-      if (!qq.dashV && d > 40) move(qq, ((c.x - qq.x) / d) * (85 + ph * 15) / 30, ((c.y - qq.y) / d) * (85 + ph * 15) / 30);
+      if (!qq.dashV && d > 40) move(qq, ((c.x - qq.x) / d) * (60 + ph * 10) / 30, ((c.y - qq.y) / d) * (60 + ph * 10) / 30);
       if (Math.random() < 0.4) burst(c.x + rnd(-120, 120), c.y + rnd(-120, 120), '#8a6a4a', 1, 50, 0.5);
     });
     for (let s = 0.4; s < dur; s += 0.3)
