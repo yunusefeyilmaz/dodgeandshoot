@@ -118,7 +118,7 @@ export const BOSS_PATTERNS = {
     [['crowSplit'], ['blackFlame'], ['spiritGuard'], ['slashX', { n: 2 }]],
     [['spiritGuard'], ['crowSplit'], ['blackFlame'], ['slashX', { n: 3 }], ['spiritGuard']],
   ],
-  // SEIRAN: thunderHunt avı, riftStep, su ejderhası
+  // SEIRAN: thunderHunt avı, riftStep, su yılanı
   seiran: [
     [['thunderHunt'], ['waterDragon'], ['slashX', {}]],
     [['riftStep'], ['thunderHunt'], ['waterDragon'], ['blink', { col: '#9bd8ff' }]],

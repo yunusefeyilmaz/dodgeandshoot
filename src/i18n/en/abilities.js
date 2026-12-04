@@ -13,7 +13,7 @@ export const SKILL_NAMES = {
   'Yumruk Fırtınası': 'Fist Storm',
   'Akış Yumruğu': 'Flow Punch',
   'Karga Sürüsü': 'Crow Flock',
-  'Şimşek Bıçağı': 'Lightning Blade',
+  'Yıldırım Hamlesi': 'Thunder Lunge',
   Şuriken: 'Shuriken',
   'Savaş Darbesi': 'War Strike',
   'Yarma Zinciri': 'Slash Chain',

@@ -289,7 +289,7 @@ export const BOSSES = [
   defineBoss(
     'seiran',
     'Seiran',
-    '#9bb0c8',
+    '#3ab0a0',
     3000,
     100,
     35,

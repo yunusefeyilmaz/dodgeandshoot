@@ -1311,10 +1311,10 @@ def _korvin(s, a):
     s.line(hx2 + 1, hy2 + 1, hx2 + 5, hy2 + 7, 'steel')  # aşağı tutulan kısa kılıç
 
 
-@char('seiran', 32, 36, 'walk', {'main': ramp('#9bb0c8'), 'cloth': ramp('#4a5a70'), 'dark': ramp('#2e3648'),
+@char('seiran', 32, 36, 'walk', {'main': ramp('#3ab0a0'), 'cloth': ramp('#4a5a70'), 'dark': ramp('#2e3648'),
                                   'vest': ramp('#6a7a8a')})
 def _seiran(s, a):
-    # fırtına avcısı (tek özellik: elde çatırdayan mavi şimşek): gri-mavi sivri başlık, açık yüz, kısa pelerin
+    # fırtına avcısı (tek özellik: elde çatırdayan mavi şimşek): deniz yeşili sivri başlık, açık yüz, kısa pelerin
     R = hum(s, a, dict(lh=7, th=9, tw=8, hr=5, leg='cloth', foot='dark', torso='vest', arm='cloth', hand='skin',
                        head='skin', belt='dark', eye=INK, cape='main', cape_up=8))
     hx_, hy_ = R['hc']

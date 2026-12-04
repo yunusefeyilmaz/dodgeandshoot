@@ -611,10 +611,10 @@ const FORMS = [
     'Zorvak üçüncü formda! Yer sarsılıyor!',
   ],
   [
-    'Zorvak · Tam Güç',
+    'Zorvak · Son Evre',
     '#ffd84f',
     'ring',
-    'ZORVAK TAM GÜÇTE! Her şey daha hızlı!',
+    'ZORVAK SON EVREDE! Her şey daha hızlı!',
   ],
 ];
 SCRIPTS.zorvak = {

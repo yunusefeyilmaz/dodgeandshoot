@@ -1420,7 +1420,7 @@ export const SIG = {
       pt = { x: q.x, y: q.y },
       tt = 1.8 - ph * 0.2;
     e.under = true;
-    burst(e.x, e.y, '#9bb0c8', 20, 200, 0.6);
+    burst(e.x, e.y, '#3ab0a0', 20, 200, 0.6);
     say('Yarık Adım! Girdabın içinden çıkacak!');
     each(e, tt, (s) => {
       const qq = P(),
@@ -1430,7 +1430,7 @@ export const SIG = {
         pt.y += ((qq.y - pt.y) / d) * Math.min(d, 3);
       }
       const a = s * 9;
-      burst(pt.x + Math.cos(a) * 60, pt.y + Math.sin(a) * 60, '#9bb0c8', 1, 30, 0.4);
+      burst(pt.x + Math.cos(a) * 60, pt.y + Math.sin(a) * 60, '#3ab0a0', 1, 30, 0.4);
     });
     setCaster(e);
     addTele({ kind: 'circle', x: pt.x, y: pt.y, r: 110, t: tt, team: 'e', follow: e, anchor: pt,
@@ -1439,7 +1439,7 @@ export const SIG = {
         e.x = pt.x;
         e.y = pt.y;
         hitIn(e, pt.x, pt.y, 110, D(e, 34));
-        burst(pt.x, pt.y, '#9bb0c8', 30, 300, 0.6);
+        burst(pt.x, pt.y, '#3ab0a0', 30, 300, 0.6);
         for (let j = 0; j < 8 + ph * 4; j++) shot(e, (j * TAU) / (8 + ph * 4), 260, D(e, 10), '#9bd8ff', { x: pt.x, y: pt.y, size: 6 });
         openUp(e, 1.0, 'AÇIK!');
       } });
@@ -1450,7 +1450,7 @@ export const SIG = {
     const ph = o.ph || 0,
       n = 16 + ph * 4;
     charge0(e, 0.7);
-    say('Su ejderhası! Kıvrılarak geliyor!');
+    say('Su yılanı! Kıvrılarak geliyor!');
     for (let i = 0; i < n; i++)
       later(e, 0.7 + i * 0.05, () => {
         const a = ang(e, P());

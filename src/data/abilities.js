@@ -846,7 +846,7 @@ Object.assign(ABILITIES, {
   },
   thunderBlade: {
     id: 'thunderBlade',
-    name: 'Şimşek Bıçağı',
+    name: 'Yıldırım Hamlesi',
     tags: ['Lightning', 'Dash'],
     dmgType: 'phys',
     cooldown: 5,
@@ -878,7 +878,7 @@ Object.assign(ABILITIES, {
   },
   summonclone: {
     id: 'summonclone',
-    name: 'Gölge Klon',
+    name: 'Fırtına Kopyası',
     tags: [],
     dmgType: 'phys',
     cooldown: 13,

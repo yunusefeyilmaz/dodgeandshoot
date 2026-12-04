@@ -45,7 +45,7 @@ export const BESTIARY = {
 
 export const ENEMY_NAMES = {
   // — düşmanlar —
-  'Gölge Klon': 'Shadow Clone',
+  'Fırtına Kopyası': 'Storm Double',
   'Gölge Kurdu': 'Shadow Wolf',
   'Orman Ruhu': 'Forest Spirit',
   'Kök Dev': 'Root Giant',
@@ -158,8 +158,8 @@ export const BOSS_ARENA = {
   'Zorvak ikinci formuna dönüştü!': 'Zorvak transformed into his second form!',
   'Zorvak üçüncü formda!': 'Zorvak is in his third form!',
   'Yer sarsılıyor!': 'The ground is shaking!',
-  'Zorvak · Tam Güç': 'Zorvak · Full Power',
-  'ZORVAK TAM GÜÇTE!': 'ZORVAK AT FULL POWER!',
+  'Zorvak · Son Evre': 'Zorvak · Final Stage',
+  'ZORVAK SON EVREDE!': 'ZORVAK ENTERS THE FINAL STAGE!',
   'Her şey daha hızlı!': 'Everything is faster!',
   'Velkor ciddileşti!': 'Velkor got serious!',
   'İKİNCİ UYANIŞ!': 'SECOND AWAKENING!',

@@ -206,7 +206,7 @@ export const ENEMIES = {
   // 'summonclone' skilli çağırır (Seiran)
   shadowclone: defineEnemy({
     id: 'shadowclone',
-    name: 'Gölge Klon',
+    name: 'Fırtına Kopyası',
     hp: 40,
     speed: 140,
     r: 9,
