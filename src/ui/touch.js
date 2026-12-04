@@ -56,7 +56,7 @@ export function initTouch() {
   bDash = document.getElementById('tDash');
   bAct = document.getElementById('tAct');
   hint = document.getElementById('rotHint');
-  const R = () => 58,
+  const R = () => Math.max(30, (joy.offsetWidth || 116) / 2 - 4), // tabanın yarıçapı (CSS boyutuna göre)
     set = (x, y) => {
       const [vx, vy] = joyVec(x - ox, y - oy, R());
       state.touch.x = vx;

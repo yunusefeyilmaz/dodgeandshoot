@@ -959,3 +959,112 @@ body.short .mhead .rchips span {
   padding: 4px 10px;
   font-size: 12px;
 }
+/* =====================================================================
+   DOKUNMATİK KONTROLLER — piksel tema (tools/make-touch-ui.py → assets/ui/*.svg)
+   Koyu panel + bronz çerçeve + altın vurgu (HUD panelleriyle aynı dil). Boyutlar görselin
+   tam katı (24px ızgara → 96/120, 16px → 48/64, 12px → 36/48) ki pikseller eşit kalsın.
+   "#touchUI #…" (iki ID) önceki yuvarlak/parlak kuralları ve 5-pixel.css'i ezer.
+   ===================================================================== */
+#touchUI #joy {
+  left: calc(max(24px, env(safe-area-inset-left)) + 60px);
+  top: calc(100% - max(24px, env(safe-area-inset-bottom)) - 60px);
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border: 0;
+  border-radius: 0;
+  background: url('../assets/ui/joy-base.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 #000a);
+  opacity: 0.55;
+}
+#touchUI #joy.on {
+  opacity: 1;
+}
+#touchUI #joy i {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 0;
+  border-radius: 0;
+  background: url('../assets/ui/joy-knob.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #000c);
+}
+#touchUI #tDash,
+#touchUI #tAct {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 #000a);
+  color: #f6e6b6;
+  gap: 1px;
+}
+#touchUI #tDash {
+  right: calc(max(20px, env(safe-area-inset-right)));
+  bottom: calc(max(22px, env(safe-area-inset-bottom)));
+  width: 64px;
+  height: 64px;
+  font-size: 22px;
+  background-image: url('../assets/ui/btn-dash.svg');
+}
+#touchUI #tAct {
+  right: calc(max(20px, env(safe-area-inset-right)));
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 76px);
+  width: 64px;
+  height: 64px;
+  font-size: 22px;
+  background-image: url('../assets/ui/btn-act.svg');
+}
+#touchUI #tDash small,
+#touchUI #tAct small {
+  font: 700 8px var(--pixel);
+  letter-spacing: 0.08em;
+  margin-top: 0;
+  color: #f0c869;
+  text-shadow: 1px 1px 0 #000;
+}
+#touchUI #tDash.hit,
+#touchUI #tDash:active {
+  transform: translate(1px, 1px);
+  filter: brightness(1.35) drop-shadow(2px 2px 0 #000a);
+}
+/* telefon yatay: daha küçük, köşeye yakın */
+body.short #touchUI #joy {
+  left: calc(max(14px, env(safe-area-inset-left)) + 48px);
+  top: calc(100% - max(14px, env(safe-area-inset-bottom)) - 48px);
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+}
+body.short #touchUI #joy i {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+}
+body.short #touchUI #tDash {
+  right: calc(max(12px, env(safe-area-inset-right)));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)));
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+body.short #touchUI #tAct {
+  right: calc(max(12px, env(safe-area-inset-right)));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px);
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+body.short #touchUI #tDash small,
+body.short #touchUI #tAct small {
+  display: none; /* 48px düğmede yazı okunmuyor: yalnız simge */
+}
+body.short #touchUI #tDash,
+body.short #touchUI #tAct {
+  font-size: 20px;
+}
