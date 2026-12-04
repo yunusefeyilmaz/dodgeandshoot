@@ -32,6 +32,18 @@ export function resetTuts() {
 let cur = null; // {id, steps, i, prevPaused, opts}
 const queue = [];
 export const tutOpen = () => !!cur;
+export const tutId = () => cur && cur.id;
+// Hedef ekranın görünen kısmına kırpılır (küçük ekranda kaydırılabilir listeler); hiç görünmüyorsa null → kutu ortada
+function visRect(sel) {
+  const r = rectOf(sel);
+  if (!r) return null;
+  const left = Math.max(0, r.left),
+    top = Math.max(0, r.top),
+    right = Math.min(innerWidth, r.right),
+    bottom = Math.min(innerHeight, r.bottom);
+  if (right - left < 8 || bottom - top < 8) return null;
+  return { left, top, right, bottom, width: right - left, height: bottom - top };
+}
 
 const root = document.createElement('div');
 root.id = 'tut';
@@ -41,10 +53,13 @@ const hole = root.firstChild,
   box = root.lastChild;
 
 // Hedef: seçici, eleman, eleman döndüren fonksiyon veya {left,top,width,height} dikdörtgeni döndüren fonksiyon
-function rectOf(sel) {
+function elOf(sel) {
   if (!sel) return null;
-  let t = typeof sel === 'function' ? sel() : sel;
-  if (typeof t === 'string') t = document.querySelector(t);
+  const t = typeof sel === 'function' ? sel() : sel;
+  return typeof t === 'string' ? document.querySelector(t) : t;
+}
+function rectOf(sel) {
+  const t = elOf(sel);
   if (!t) return null;
   const r = t.getBoundingClientRect ? t.getBoundingClientRect() : t;
   if (!(r.width > 2 && r.height > 2)) return null; // gizli / boş hedef: adım atlanır
@@ -144,7 +159,15 @@ function show() {
   };
   const pv = box.querySelector('.tut-prev');
   if (pv) pv.onclick = () => go(-1);
+  // küçük ekran: hedef kaydırılabilir bir alanın dışında kalmışsa görünür yere getir (anlatım açıkken oyuncu kaydıramaz)
+  const t = elOf(s.sel);
+  if (t && t.scrollIntoView) {
+    const r = t.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth)
+      t.scrollIntoView({ block: r.height > innerHeight * 0.6 ? 'start' : 'center', inline: 'nearest' });
+  }
   place();
+  setTimeout(place, 60); // kaydırma / yerleşim oturduktan sonra yeniden ölç
 }
 function doAction(s) {
   const f = s.onAction;
@@ -155,7 +178,7 @@ function doAction(s) {
 function place() {
   if (!cur) return;
   const s = cur.steps[cur.i],
-    r = rectOf(s.sel),
+    r = visRect(s.sel),
     vw = innerWidth,
     vh = innerHeight,
     pad = s.pad ?? 6;

@@ -68,10 +68,12 @@ export function updateSkillBar(p) {
         text: cd > 0.05 ? cd.toFixed(cd < 10 ? 1 : 0) : '',
         tip: () =>
           abTip(ab, p) +
-          '<div class="dim">Tıkla: ' +
+          '<div class="dim">' +
+          (document.body.classList.contains('touch') ? 'Tekrar dokun: ' : 'Tıkla: ') +
           (p.off && p.off[ab.id] ? 'AÇ (şu an KAPALI)' : 'kapat') +
           '</div>',
         off: !!(p.off && p.off[ab.id]),
+        toggle: true, // dokunmatik: ilk dokunuş yalnız bilgi gösterir, ikincisi kapatır/açar (icons.js)
         click: () => {
           p.off = p.off || {};
           p.off[ab.id] = !p.off[ab.id];

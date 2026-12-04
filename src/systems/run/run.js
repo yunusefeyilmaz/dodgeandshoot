@@ -63,7 +63,11 @@ export function startRun(id, opts = {}) {
   }
   initObstacles(); // haritaya göre rastgele engeller (önce: olaylar bunların dışına yerleşir)
   initPois();
-  toast('Shift: ATILMA — saldırı değmeden hemen önce atıl!');
+  toast(
+    document.body.classList.contains('touch')
+      ? 'ATIL düğmesi: saldırı değmeden hemen önce atıl!'
+      : 'Shift: ATILMA — saldırı değmeden hemen önce atıl!',
+  );
   state.mode = 'run';
   state.paused = false;
   document.getElementById('menu').style.display = 'none';

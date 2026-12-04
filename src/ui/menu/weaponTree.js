@@ -24,7 +24,7 @@ export function treeScreen() {
       .join(
         '',
       )}<button id="mReset" class="rst">↺ Puanları sıfırla</button></div>
-    <div class="shoplay"><div id="mtree" class="treewrap"></div><aside class="tdetail" id="mdet"><h4>DETAY</h4><div class="dim">Bir yeteneğin üstüne gel.</div></aside></div></div>`;
+    <div class="shoplay"><div id="mtree" class="treewrap"></div><aside class="tdetail" id="mdet"><h4>DETAY</h4><div class="dim">${document.body.classList.contains('touch') ? 'Bir yeteneğe dokun.' : 'Bir yeteneğin üstüne gel.'}</div></aside></div></div>`;
   $('mBack').onclick = () => go(weaponScreen);
   M.querySelectorAll('[data-w]').forEach(
     (b) =>

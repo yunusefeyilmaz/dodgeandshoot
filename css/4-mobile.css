@@ -536,3 +536,132 @@ button,
   max-width: min(300px, 86vw);
   font-size: 12.5px;
 }
+/* ---------- Kısa yatay ekran (telefon yatay, <520 yükseklik) ----------
+   "body.short" öneki: sonra yüklenen 5-pixel.css kurallarını da ezer. Masaüstü düzenine dokunmaz. */
+/* kart / sınıf seçimi: başlık + kartlar + Yenile/Yasakla tek ekrana sığar; kart içi uzun metin kart içinde kayar */
+body.short #ov {
+  padding-top: 8px;
+  gap: 4px;
+}
+body.short #ovt {
+  font-size: 17px;
+}
+body.short #ovt .lvl {
+  font-size: 11px;
+}
+body.short #ov[data-kind='cards'] #choices,
+body.short #ov[data-kind='ban'] #choices,
+body.short #ov[data-kind='class'] #choices {
+  gap: 6px;
+}
+body.short .c2-row {
+  padding: 4px 6px 6px;
+}
+body.short .card2 {
+  width: min(230px, 31vw);
+  max-height: calc(100vh - 118px);
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px 10px;
+  gap: 5px;
+  animation-duration: 0.3s;
+}
+body.short .card2 h3 {
+  font-size: 14px;
+}
+body.short .card2 p {
+  font-size: 12px;
+}
+body.short .c2-ctl {
+  flex-wrap: nowrap;
+}
+body.short .c2-ctl button {
+  width: auto;
+  padding: 6px 12px;
+  min-height: 34px;
+}
+/* Sefere Çık: alttaki yapışkan çubuk tek satır (zorluk + ağaç + başla), ekranın yarısını kaplamasın */
+body.short .launch {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-top: 4px;
+}
+body.short .lz {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body.short .lz b {
+  display: none;
+}
+body.short .lz small {
+  display: none;
+}
+body.short .heatseg {
+  gap: 3px;
+}
+body.short .heatseg button {
+  width: 30px;
+  padding: 3px 0;
+}
+body.short .launch .big {
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+body.short .launch #mGo {
+  padding: 9px 20px;
+  font-size: 15px;
+}
+/* Yükseltmeler / silah ağacı: dokunmatikte detay paneli her zaman görünür (3-ui.css <1000px'te gizliyor; ama
+   dokunmatikte "Satın al" düğmesi ve düğüm bilgisi orada, hover ipucu yok) */
+body.touch .tdetail {
+  display: block;
+}
+/* uzun açıklamada "Satın al" düğmesi kaydırma dışında kalmasın: panelin altına yapışık */
+body.touch .tdetail .buybtn {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 -8px 12px #0d0913;
+}
+/* kısa ekran: ağaç ile detay yan yana (alt alta dizilince detay ekran dışında kalıyordu) */
+body.short .shoplay {
+  flex-direction: row;
+  gap: 8px;
+}
+body.short .treewrap,
+body.short #choices .treewrap {
+  min-height: 0;
+  max-height: calc(100vh - 162px);
+  padding: 10px;
+}
+body.short .tdetail {
+  flex: 0 0 min(230px, 36vw);
+  width: auto;
+  max-height: calc(100vh - 162px);
+  padding: 8px 10px;
+  font-size: 12px;
+}
+body.short .shoptabs button {
+  padding: 5px 10px;
+  min-height: 32px;
+}
+/* öğretici kutusu: kısa ekranda daha dar ve sıkı */
+body.short .tut-box {
+  width: 290px;
+  padding: 9px 12px 8px;
+}
+body.short .tut-box.wide {
+  width: 330px;
+}
+body.short .tut-box h5 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+body.short .tut-box p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+body.short .tut-btns {
+  margin-top: 7px;
+}

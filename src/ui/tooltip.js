@@ -15,6 +15,18 @@ addEventListener('mousemove', (e) => {
   my = e.clientY;
   if (fn) place();
 });
+// Dokunmatik: fare ayrılmadığı için (mouseleave yok) ipucu ekranda takılı kalıyordu. Her yeni dokunuşta kapanır;
+// dokunulan öğe hemen ardından gelen taklit mouseenter ile kendi ipucunu yeniden açar. Konum: dokunulan nokta.
+addEventListener(
+  'pointerdown',
+  (e) => {
+    if (e.pointerType === 'mouse') return;
+    mx = e.clientX;
+    my = e.clientY;
+    if (fn) setTip(null);
+  },
+  true,
+);
 export const tipOn = (el, f) => {
   el.onmouseenter = () => setTip(f);
   el.onmouseleave = () => setTip(null);

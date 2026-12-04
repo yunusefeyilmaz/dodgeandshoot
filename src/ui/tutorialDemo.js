@@ -20,7 +20,7 @@ function scene(k) {
       col: r.col,
       name: it ? it.def.name : 'Eşya',
       line: r.name,
-      line2: 'Üstüne gel: statlarını gör',
+      line2: document.body.classList.contains('touch') ? 'Dokun: statlarını gör' : 'Üstüne gel: statlarını gör',
       btn: 'Sat',
       res: '+' + r.sell + ' altın',
     };

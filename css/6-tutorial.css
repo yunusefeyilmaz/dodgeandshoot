@@ -432,3 +432,7 @@
     animation-duration: 12s;
   }
 }
+/* dokunmatikte kbd gizli (4-mobile.css), ama öğretici kutusundaki kontrol etiketleri ("Sol başparmak", "ATIL düğmesi") görünmeli */
+.touch .tut-keys kbd {
+  display: inline-block !important;
+}

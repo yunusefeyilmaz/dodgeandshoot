@@ -175,4 +175,34 @@ export const TUTORIAL = {
   'Puanları geri alıp başka bir yola harcayabilirsin.': 'Refund your points and spend them on another path.',
   'Karakterler sayfasında keşfet': 'Discover on the Characters page',
   'Bu karakteri tanımak için ana menüden Karakterler sayfasını aç.': 'Open the Characters page from the main menu to learn about this character.',
+  // dokunmatik sürümler (tutorialData.js tx(), tutorialDemo.js, hud ikonları)
+  'Ekranın sol yarısında herhangi bir yere başparmağını koyup sürükle: joystick orada belirir. Parmağını kaldırınca durursun.':
+    'Put your thumb anywhere on the left half of the screen and drag: the joystick appears there. Lift your finger to stop.',
+  'Atıl düğmesi': 'Dash button',
+  'ATIL seni kısa mesafe fırlatır ve bir anlığına dokunulmaz yapar. Sandık, tüccar gibi bir nesnenin yanına gelince yanında el düğmesi belirir: ona basarak etkileşirsin.':
+    'DASH launches you a short distance and makes you invulnerable for a moment. When you get near an object like a chest or a merchant, a hand button appears next to it: press it to interact.',
+  'Haritadaki yan görevler burada. İşaretli nesnenin yanında kısa süre durursan ödülü alırsın. Başlığa dokunarak listeyi gizleyebilirsin.':
+    'Side quests on the map are listed here. Stand next to the marked object for a moment to claim the reward. Tap the title to hide the list.',
+  'Silahın ve kartlardan gelen yetenekler kendiliğinden kullanılır. Bir ikona dokununca ne yaptığını görürsün; aynı ikona tekrar dokunursan yeteneği kapatıp açarsın.':
+    'Skills from your weapon and cards are used automatically. Tap an icon to see what it does; tap the same icon again to turn the skill off or on.',
+  'Envanter, Yoldaşlar, Sınıflar ve Yükseltmeler ilk kez işine yarayacakları an burada belirir ve parlar. Dokununca sana anlatırım.':
+    'Inventory, Companions, Classes and Upgrades appear and glow here the first time you need them. Tap one and I will explain it.',
+  'İlk eşyanı aldın! Eşyalar burada birikir ve statları hemen sana eklenir. Bir eşyaya dokununca ne verdiğini görürsün; Sat dersen altına çevirirsin.':
+    'You got your first item! Items collect here and their stats apply right away. Tap an item to see what it gives; press Sell to turn it into gold.',
+  'Bir yoldaş kazandın! Seninle birlikte savaşır. Yuvasına dokununca yeteneklerini görürsün; istemezsen Bırak ile yuvayı boşaltırsın.':
+    'You gained a companion! It fights alongside you. Tap its slot to see its abilities; press Release to free the slot.',
+  'Yeterince altın topladın! Burada altınla bu koşu boyunca kalıcı nitelik alırsın. Bir düğüme dokununca şu anki ve sonraki değeri görürsün; Satın al düğmesiyle alırsın.':
+    'You have enough gold! Here you buy stats that last for this run. Tap a node to see the current and next value; buy it with the Buy button.',
+  'Bir saldırı tam sana çarpmak üzereyken atılırsan MÜKEMMEL KAÇIŞ yaparsın: 4 saniye boyunca saldırı hızın yüzde 25, hareket hızın yüzde 15 artar. Hadi dene: aşağıdaki Atıl düğmesine bas!':
+    'Dash just as an attack is about to hit you for a PERFECT DODGE: for 4 seconds your attack speed rises by 25 percent and move speed by 15 percent. Try it: press the Dash button below!',
+  'Tüm karakterler burada. Birine dokununca ayrıntısını görürsün. Kilitli olanları Ruh ile açarsın.':
+    'All characters are here. Tap one to see its details. Unlock locked ones with Souls.',
+  'Bir öğeye dokun, ne yaptığı burada yazar.': 'Tap an entry to read what it does here.',
+  'Oynadıkça başarılar açılır; bazıları ödül verir. Kilitli bir başarıya dokununca ne gerektiğini görürsün.':
+    'Achievements unlock as you play; some give rewards. Tap a locked one to see what it needs.',
+  'Dokunduğun düğümün ne yaptığı ve maliyeti burada.': 'What the tapped node does and what it costs.',
+  'Dokun: statlarını gör': 'Tap: see its stats',
+  'Tekrar dokun:': 'Tap again:',
+  'Bir yeteneğe dokun.': 'Tap a skill.',
+  'ATIL düğmesi: saldırı değmeden hemen önce atıl!': 'DASH button: dash right before an attack hits!',
 };

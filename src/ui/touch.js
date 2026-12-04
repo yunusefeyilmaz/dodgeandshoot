@@ -4,6 +4,7 @@ import { tryDash } from '../systems/player/dash.js';
 import { interact } from '../systems/run/pois.js';
 import { calcZoom } from '../render/canvas.js';
 import { showOverlay, hideOverlay, btn } from './overlay.js';
+import { tutId } from './tutorial.js';
 // ——— MOBİL / TABLET: dokunmatik kontroller + ekran sınıfları ———
 // Sol yarıda herhangi bir yere dokun-sürükle: yüzen joystick (analog). Sağ altta DASH, yanında bağlamsal ETKİLEŞİM düğmesi.
 // body sınıfları: touch (kontroller açık), sm (<900 genişlik veya <520 yükseklik), xs (<600 genişlik), short (<520 yükseklik), portrait.
@@ -146,11 +147,12 @@ export function initTouch() {
 }
 export function updateTouch() {
   // her çizimde: kontrolleri göster/gizle
-  const on =
-    document.body.classList.contains('touch') &&
-    state.mode === 'run' &&
-    !state.paused &&
-    !state.over;
+  const tid = tutId(),
+    on =
+      document.body.classList.contains('touch') &&
+      state.mode === 'run' &&
+      (!state.paused || tid === 'run') && // koşu anlatımı ekrandaki kontrolleri gösterebilsin
+      !state.over;
   if (on !== vis) {
     vis = on;
     document.getElementById('touchUI').style.display = on ? 'block' : 'none';

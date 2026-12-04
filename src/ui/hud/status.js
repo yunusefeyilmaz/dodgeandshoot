@@ -7,6 +7,7 @@ import { CARDS } from '../../data/cards.js';
 import { dashState, dashRecharge } from '../../systems/player/dash.js';
 import { syncIcons, glyphOf, abTip, cardTip, cardGlyph } from '../icons.js';
 import { $ } from './dom.js';
+import { keyOf, keyName } from '../../core/keymap.js';
 
 export const STAT_KEYS = [
   'ad',
@@ -167,7 +168,9 @@ export const dashItem = (p) => {
     frac: d.charges < mx ? Math.max(0, d.t) / rt : 0,
     text: d.charges + '/' + mx,
     tip: () =>
-      '<b>Atılma</b> <small>Shift</small><div class="dim">Kısa mesafe atılır ve ~' +
+      '<b>Atılma</b>' +
+      (document.body.classList.contains('touch') ? '' : ' <small>' + keyName(keyOf('dash')) + '</small>') +
+      '<div class="dim">Kısa mesafe atılır ve ~' +
       stat(p, 'dashIframe').toFixed(2) +
       ' sn dokunulmaz olursun.</div><div>Dolum: <b>' +
       rt.toFixed(1) +

@@ -10,6 +10,16 @@ import { BASE } from '../core/entity.js';
 import { CLASSES } from '../data/classes.js';
 import { abProgress } from '../systems/player/abProgress.js';
 // LoL tarzı küçük kare ikonlar: glyph + renkli çerçeve + dönen cooldown/süre taraması + sayı. Elemanlar anahtarla korunur (hover bozulmaz).
+// Dokunmatik "iki dokunuş": toggle'lı ikonda (yetenek kapat/aç) ilk dokunuş yalnız ipucunu gösterir, aynı ikona
+// ikinci dokunuş işi yapar. Başka bir yere dokununca hazırlık sıfırlanır.
+let armed = null;
+addEventListener(
+  'pointerdown',
+  (e) => {
+    if (armed && !armed.contains(e.target)) armed = null;
+  },
+  true,
+);
 export function syncIcons(box, items) {
   box._m = box._m || new Map();
   const seen = new Set();
@@ -37,7 +47,18 @@ export function syncIcons(box, items) {
     }
     d.classList.toggle('evo', !!it.evo);
     if (it.evo) d.style.setProperty('--evo', it.evo);
-    if (it.click) d.onclick = it.click;
+    if (it.click)
+      d.onclick = it.toggle
+        ? () => {
+            if (document.body.classList.contains('touch') && armed !== d) {
+              armed = d;
+              setTip(() => d._tip());
+              return;
+            }
+            it.click();
+            if (armed === d) setTip(() => d._tip()); // yeni durumu (AÇIK/KAPALI) göster
+          }
+        : it.click;
     if (it.drop && !d._x) {
       // bırakma tuşu (sağ üst ✕)
       d._x = document.createElement('u');

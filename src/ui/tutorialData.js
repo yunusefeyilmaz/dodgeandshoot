@@ -8,6 +8,8 @@ const K = (a) => keyName(keyOf(a));
 const touch = () => document.body.classList.contains('touch');
 const nth = (sel, i) => () => document.querySelectorAll(sel)[i];
 const M = (s) => () => document.getElementById('menu').querySelector(s);
+// fare / dokunmatik metni: dokunmatikte "üstüne gel", "tıkla" yerine "dokun"
+const tx = (mouse, tap) => (touch() ? tap : mouse);
 
 export const TOURS = {
   // ——— koşu başı: arayüz tanıtımı (ilk koşu) ———
@@ -19,14 +21,32 @@ export const TOURS = {
         ? [['Hareket', 'Sol başparmak'], ['Atıl', 'ATIL düğmesi']]
         : [['Hareket', K('up') + K('left') + K('down') + K('right')], ['Atıl (kısa dokunulmazlık)', K('dash')], ['Etkileşim', K('interact')]],
     },
+    // dokunmatik: ekran kontrolleri (anlatım açıkken görünür kalırlar: touch.js updateTouch)
+    ...(touch()
+      ? [
+          {
+            sel: '#joyZone',
+            optional: false,
+            pad: 0,
+            title: 'Hareket',
+            text: 'Ekranın sol yarısında herhangi bir yere başparmağını koyup sürükle: joystick orada belirir. Parmağını kaldırınca durursun.',
+          },
+          {
+            sel: '#tDash',
+            optional: false,
+            title: 'Atıl düğmesi',
+            text: 'ATIL seni kısa mesafe fırlatır ve bir anlığına dokunulmaz yapar. Sandık, tüccar gibi bir nesnenin yanına gelince yanında el düğmesi belirir: ona basarak etkileşirsin.',
+          },
+        ]
+      : []),
     { sel: '#hero', title: 'Can ve deneyim', text: 'Kırmızı çubuk canın: sıfırlanırsa koşu biter. Altındaki çubuk deneyim: dolunca seviye atlar ve bir kart seçersin.' },
     { sel: '#chips', title: 'Altın ve güç', text: 'Düşmanlardan altın düşer; onunla yükseltme alırsın. Şimşek, karakterinin toplam gücünü gösterir.' },
     { sel: '#goals', title: 'Hedefler', text: 'Bu koşunun hedefleri. Tamamladıkça Ruh kazanırsın; Ruh ile yeni karakterler açılır.' },
-    { sel: '#quests', title: 'Görevler', text: 'Haritadaki yan görevler burada. İşaretli nesnenin yanında kısa süre durursan ödülü alırsın. Başlığa tıklayarak listeyi gizleyebilirsin.' },
+    { sel: '#quests', title: 'Görevler', text: tx('Haritadaki yan görevler burada. İşaretli nesnenin yanında kısa süre durursan ödülü alırsın. Başlığa tıklayarak listeyi gizleyebilirsin.', 'Haritadaki yan görevler burada. İşaretli nesnenin yanında kısa süre durursan ödülü alırsın. Başlığa dokunarak listeyi gizleyebilirsin.') },
     { sel: '#tc', title: 'Turlar', text: 'Hangi turda olduğun ve kalan düşman sayısı. Her 5. tur bir BOSS, her 3. tur bir SÜRÜ. Turlar arasında nefes alırsın.' },
-    { sel: '#skills', title: 'Yetenek çubuğu', text: 'Silahın ve kartlardan gelen yetenekler kendiliğinden kullanılır. Üstüne gelince ne yaptığını görürsün, tıklayınca kapatıp açabilirsin.' },
+    { sel: '#skills', title: 'Yetenek çubuğu', text: tx('Silahın ve kartlardan gelen yetenekler kendiliğinden kullanılır. Üstüne gelince ne yaptığını görürsün, tıklayınca kapatıp açabilirsin.', 'Silahın ve kartlardan gelen yetenekler kendiliğinden kullanılır. Bir ikona dokununca ne yaptığını görürsün; aynı ikona tekrar dokunursan yeteneği kapatıp açarsın.') },
     { sel: '#clsRow', title: 'Mutatörler', text: 'Sol altta bu koşunun mutatörleri durur: oyunun kurallarını değiştirirler. Seçtiğin sınıflar da buraya gelir.' },
-    { sel: '#tr', title: 'Menüler', text: 'Envanter, Yoldaşlar, Sınıflar ve Yükseltmeler ilk kez işine yarayacakları an burada belirir ve parlar. Tıklayınca sana anlatırım.' },
+    { sel: '#tr', title: 'Menüler', text: tx('Envanter, Yoldaşlar, Sınıflar ve Yükseltmeler ilk kez işine yarayacakları an burada belirir ve parlar. Tıklayınca sana anlatırım.', 'Envanter, Yoldaşlar, Sınıflar ve Yükseltmeler ilk kez işine yarayacakları an burada belirir ve parlar. Dokununca sana anlatırım.') },
     { sel: '#hHelp', title: 'Yeniden dinle', text: 'Bu anlatımı istediğin zaman soru işaretine basarak yeniden açabilirsin. Hazırsan başlıyoruz!' },
   ],
 
@@ -36,7 +56,10 @@ export const TOURS = {
       sel: '#invP',
       demo: 'inv',
       title: 'Envanter',
-      text: 'İlk eşyanı aldın! Eşyalar burada birikir ve statları hemen sana eklenir. Üstüne gelince ne verdiğini görürsün; tıklayıp Sat dersen altına çevirirsin.',
+      text: tx(
+        'İlk eşyanı aldın! Eşyalar burada birikir ve statları hemen sana eklenir. Üstüne gelince ne verdiğini görürsün; tıklayıp Sat dersen altına çevirirsin.',
+        'İlk eşyanı aldın! Eşyalar burada birikir ve statları hemen sana eklenir. Bir eşyaya dokununca ne verdiğini görürsün; Sat dersen altına çevirirsin.',
+      ),
     },
     { sel: '#invGrid', title: 'Yuvalar', text: 'Envanterde 10 yer var. Yer dolunca zayıf eşyaları satıp güçlülere yer aç. Eşyalar sandıklardan, tüccardan ve bosslardan gelir.' },
     { sel: '#relicRow', title: 'Özel eşya', text: 'Bazı bosslar yenilince görevle özel eşya kazanırsın. Ayrı yuvada durur, satılamaz.' },
@@ -46,7 +69,10 @@ export const TOURS = {
       sel: '#petP',
       demo: 'pet',
       title: 'Yoldaşlar',
-      text: 'Bir yoldaş kazandın! Seninle birlikte savaşır. Yuvasına tıklayınca yeteneklerini görürsün; istemezsen Bırak ile yuvayı boşaltırsın.',
+      text: tx(
+        'Bir yoldaş kazandın! Seninle birlikte savaşır. Yuvasına tıklayınca yeteneklerini görürsün; istemezsen Bırak ile yuvayı boşaltırsın.',
+        'Bir yoldaş kazandın! Seninle birlikte savaşır. Yuvasına dokununca yeteneklerini görürsün; istemezsen Bırak ile yuvayı boşaltırsın.',
+      ),
     },
     { sel: '#petRow', title: 'Sol alt', text: 'Yoldaşların burada da görünür. Yoldaş yetenekleri ve fazladan yuvalar kartlardan gelir.' },
   ],
@@ -64,7 +90,10 @@ export const TOURS = {
       sel: '#ov .treewrap',
       demo: 'shop',
       title: 'Yükseltmeler',
-      text: 'Yeterince altın topladın! Burada altınla bu koşu boyunca kalıcı nitelik alırsın. Bir düğüme gelince şu anki ve sonraki değeri görürsün, tıklayınca satın alırsın.',
+      text: tx(
+        'Yeterince altın topladın! Burada altınla bu koşu boyunca kalıcı nitelik alırsın. Bir düğüme gelince şu anki ve sonraki değeri görürsün, tıklayınca satın alırsın.',
+        'Yeterince altın topladın! Burada altınla bu koşu boyunca kalıcı nitelik alırsın. Bir düğüme dokununca şu anki ve sonraki değeri görürsün; Satın al düğmesiyle alırsın.',
+      ),
     },
     { sel: '#ov .shoptabs', title: 'Sekmeler', text: 'Silah, savunma, hareket gibi gruplar. Alabileceğin yükseltme olan sekmede nokta yanar.' },
     { sel: '#ov .tdetail', title: 'Detay', text: 'Seçtiğin düğümün ne kazandıracağı burada. Altının yetiyorsa Yükseltmeler düğmesi yanıp söner.' },
@@ -85,8 +114,11 @@ export const TOURS = {
       sel: o.rect,
       pad: 14,
       title: 'Dikkat, saldırı geliyor!',
-      text: 'Bir saldırı tam sana çarpmak üzereyken atılırsan MÜKEMMEL KAÇIŞ yaparsın: 4 saniye boyunca saldırı hızın yüzde 25, hareket hızın yüzde 15 artar. Hadi dene!',
-      keys: touch() ? [['Atıl', 'ATIL düğmesi']] : [['Atıl', K('dash')]],
+      text: tx(
+        'Bir saldırı tam sana çarpmak üzereyken atılırsan MÜKEMMEL KAÇIŞ yaparsın: 4 saniye boyunca saldırı hızın yüzde 25, hareket hızın yüzde 15 artar. Hadi dene!',
+        'Bir saldırı tam sana çarpmak üzereyken atılırsan MÜKEMMEL KAÇIŞ yaparsın: 4 saniye boyunca saldırı hızın yüzde 25, hareket hızın yüzde 15 artar. Hadi dene: aşağıdaki Atıl düğmesine bas!',
+      ),
+      keys: touch() ? null : [['Atıl', K('dash')]],
       action: '💨 Atıl!',
       actionKey: 'dash',
       onAction: o.dash,
@@ -110,7 +142,7 @@ export const TOURS = {
     { sel: M('#mGo'), title: 'Hazırsan', text: 'BAŞLA ile sefere çık!' },
   ],
   p_chars: () => [
-    { sel: M('.wlist'), title: 'Karakterler', text: 'Tüm karakterler burada. Birine tıklayınca ayrıntısını görürsün. Kilitli olanları Ruh ile açarsın.' },
+    { sel: M('.wlist'), title: 'Karakterler', text: tx('Tüm karakterler burada. Birine tıklayınca ayrıntısını görürsün. Kilitli olanları Ruh ile açarsın.', 'Tüm karakterler burada. Birine dokununca ayrıntısını görürsün. Kilitli olanları Ruh ile açarsın.') },
     { sel: M('.cdet > div'), title: 'Ayrıntı', text: 'Karakterin pasif yeteneği, başlangıç statları ve seviyesi. Bir karakterle oynadıkça o karakter seviye atlar.' },
     { sel: M('#ctree'), title: 'Karakter ağacı', text: 'Her karakter seviyesi bir Ruh Puanı verir. Burada harcayıp karakterine kalıcı güç katarsın; istersen sıfırlayabilirsin.' },
     { sel: M('.mhead .sub'), title: 'Ruh', text: 'Ruh her koşu sonunda öldürme, tur ve boss başına kazanılır.' },
@@ -122,10 +154,10 @@ export const TOURS = {
   p_codex: () => [
     { sel: M('.wtabs'), title: 'Kodeks', text: 'Kartlar, sınıflar, eşyalar, düşmanlar ve bosslar sekmeler halinde.' },
     { sel: M('.cxgrid'), title: 'Keşifler', text: 'Oyunda karşılaştıkların görünür, karşılaşmadıkların soru işareti olarak kalır.' },
-    { sel: M('#cxd'), title: 'Ayrıntı', text: 'Bir öğeye tıkla, ne yaptığı burada yazar.' },
+    { sel: M('#cxd'), title: 'Ayrıntı', text: tx('Bir öğeye tıkla, ne yaptığı burada yazar.', 'Bir öğeye dokun, ne yaptığı burada yazar.') },
   ],
   p_ach: () => [
-    { sel: M('.mhead .sub'), title: 'Başarılar', text: 'Oynadıkça başarılar açılır; bazıları ödül verir. Kilitli başarının üstüne gelince ne gerektiğini görürsün.' },
+    { sel: M('.mhead .sub'), title: 'Başarılar', text: tx('Oynadıkça başarılar açılır; bazıları ödül verir. Kilitli başarının üstüne gelince ne gerektiğini görürsün.', 'Oynadıkça başarılar açılır; bazıları ödül verir. Kilitli bir başarıya dokununca ne gerektiğini görürsün.') },
   ],
   p_stat: () => [
     { sel: M('.mhead'), title: 'İstatistikler', text: 'Tüm koşularının toplamı: öldürmeler, oynama süresi, en iyi turlar ve silah başına sonuçlar.' },
@@ -140,7 +172,7 @@ export const TOURS = {
   p_tree: () => [
     { sel: M('.wtabs'), title: 'Silah ağacı', text: 'Yukarıdan bir silah seç. Her silahın kendi kalıcı ağacı var.' },
     { sel: M('#mtree'), title: 'Düğümler', text: 'Boss Puanı ile düğüm açarsın; dallar sırayla açılır. Bossları yendikçe puan kazanırsın.' },
-    { sel: M('#mdet'), title: 'Detay', text: 'Üstüne geldiğin düğümün ne yaptığı ve maliyeti burada.' },
+    { sel: M('#mdet'), title: 'Detay', text: tx('Üstüne geldiğin düğümün ne yaptığı ve maliyeti burada.', 'Dokunduğun düğümün ne yaptığı ve maliyeti burada.') },
     { sel: M('#mReset'), title: 'Sıfırla', text: 'Puanları geri alıp başka bir yola harcayabilirsin.' },
   ],
 };
