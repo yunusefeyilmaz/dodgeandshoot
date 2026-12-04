@@ -665,3 +665,297 @@ body.short .tut-box p {
 body.short .tut-btns {
   margin-top: 7px;
 }
+/* =====================================================================
+   TELEFON (yatay, <520 yükseklik) — KOMPAKT HUD
+   Masaüstü HUD'u (16px çerçeveler, 56px ikonlar) telefonda ekranın üçte birini kaplıyordu.
+   Hedef: oyun alanı görünsün; HUD köşelere küçük, ince çerçeveli şeritler olarak çekilir.
+   "body.short" öneki 5-pixel.css'teki ID kurallarını da ezer.
+   ===================================================================== */
+/* sol üst: portre + can/deneyim + altın/güç */
+body.short #tl {
+  left: calc(max(6px, env(safe-area-inset-left)));
+  top: 6px;
+  width: 176px;
+  gap: 3px;
+}
+body.short #hero {
+  gap: 6px;
+  padding: 0;
+  border-width: 6px;
+  border-image-width: 8px;
+  box-shadow: 2px 2px 0 #000a;
+}
+body.short #badge {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+body.short #bPort {
+  inset: 2px;
+  width: 26px;
+  height: 26px;
+}
+body.short #bIco {
+  font-size: 16px;
+}
+body.short #bLv {
+  min-width: 15px;
+  height: 13px;
+  right: -5px;
+  bottom: -5px;
+  font: 700 9px/13px var(--pixel);
+}
+body.short #vit {
+  gap: 3px;
+}
+body.short .bar.hp {
+  height: 12px;
+  border-radius: 6px;
+}
+body.short .bar.hp span {
+  font: 700 9px/12px var(--pixel);
+}
+body.short .bar.xp {
+  height: 4px;
+}
+body.short #chips {
+  gap: 3px;
+  margin-top: 0;
+}
+body.short #tl .chip {
+  padding: 1px 6px;
+  font-size: 10px;
+  border-width: 1px;
+  box-shadow: 1px 1px 0 #000a;
+}
+body.short #cpass {
+  padding: 2px 4px;
+  border-width: 1px;
+}
+body.short #cpass .bar {
+  height: 6px;
+}
+body.short #cpass .bar span {
+  display: none;
+}
+body.short #tl .irow .ico,
+body.short #bl .irow .ico {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+body.short #tgt {
+  font-size: 10px;
+}
+/* üst orta: tur kutusu tek ince şerit */
+body.short #tc {
+  top: 0;
+  padding: 0 4px 2px;
+  gap: 1px;
+  border-width: 0 6px 6px;
+  border-image-width: 0 8px 8px;
+  box-shadow: 2px 2px 0 #000a;
+}
+body.short #wave {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+body.short #pips {
+  gap: 3px;
+}
+body.short .pip {
+  width: 14px;
+  height: 14px;
+  font-size: 8px;
+}
+body.short #startBtn {
+  min-height: 0;
+  padding: 3px 10px;
+  font-size: 10px;
+  border-image-width: 6px;
+}
+body.short #tc label {
+  min-height: 0;
+  padding: 0 4px;
+  font-size: 9px;
+}
+body.short #tc label input {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px 0 0;
+}
+body.short #bossbar {
+  width: min(240px, 34vw);
+  height: 10px;
+}
+body.short #bossbar span {
+  font-size: 8px;
+  line-height: 10px;
+}
+body.short #adaptChip,
+body.short #obj {
+  font-size: 9px;
+}
+/* sağ üst: menü düğmeleri */
+body.short #tr {
+  right: calc(max(6px, env(safe-area-inset-right)));
+  top: 6px;
+  gap: 3px;
+}
+body.short #tr button {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  border-radius: 0;
+}
+body.short #tr button .ic {
+  font-size: 16px;
+}
+body.short #side {
+  top: 42px;
+  right: 6px;
+  width: 260px;
+  max-height: calc(100vh - 52px);
+}
+/* alt orta: yetenek çubuğu */
+body.short #skills {
+  bottom: calc(max(4px, env(safe-area-inset-bottom)));
+  gap: 3px;
+  padding: 0;
+  border-width: 5px;
+  border-image-width: 8px;
+}
+body.short #skills .ico {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+  border-radius: 0;
+}
+body.short #skills .ico b {
+  font-size: 8px;
+  right: 1px;
+  bottom: 0;
+}
+body.short .ico em.lv {
+  font-size: 8px;
+}
+body.short #skills .ico u.drop {
+  width: 13px;
+  height: 13px;
+  line-height: 12px;
+  font-size: 9px;
+}
+body.short #bl {
+  left: calc(max(6px, env(safe-area-inset-left)));
+  bottom: calc(max(4px, env(safe-area-inset-bottom)));
+}
+body.short #dice,
+body.short #rer {
+  left: calc(max(6px, env(safe-area-inset-left)));
+}
+/* dokunmatik kontroller: daha küçük, köşeye yakın */
+body.short #joy {
+  left: calc(max(16px, env(safe-area-inset-left)) + 50px);
+  top: calc(100% - max(16px, env(safe-area-inset-bottom)) - 50px);
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+}
+body.short #joy i {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+}
+body.short #tDash {
+  right: calc(max(14px, env(safe-area-inset-right)));
+  bottom: calc(max(14px, env(safe-area-inset-bottom)));
+  width: 58px;
+  height: 58px;
+  font-size: 20px;
+}
+body.short #tAct {
+  right: calc(max(18px, env(safe-area-inset-right)));
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 66px);
+  width: 46px;
+  height: 46px;
+  font-size: 18px;
+}
+/* bildirim/ipucu: alttaki kontrollerin (joystick, ATIL) üstüne binmesin; tur kutusunun altında dar şerit */
+body.short #toast,
+body.short.touch #toast {
+  top: 58px;
+  bottom: auto;
+  max-width: min(480px, 62vw);
+  font-size: 11px;
+  padding: 4px 12px;
+}
+body.short #banners {
+  top: 26%;
+}
+body.short #side .panel {
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: 0;
+  padding: 8px 10px;
+}
+/* ekran (duraklatma, kart) açıkken bildirim düğmelerin üstüne binmesin: en alta */
+body.short.ovopen #toast {
+  top: auto;
+  bottom: 6px;
+}
+/* ---------- Telefon yatay: ana menü tek ekrana sığar (alt düğmeler kaydırmadan görünür) ---------- */
+body.short .mm {
+  padding: 6px 0 8px;
+  gap: 6px;
+}
+body.short .mm h1 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+}
+body.short .splash {
+  font-size: 11px;
+}
+body.short #mPlay {
+  padding: 8px;
+  font-size: 16px;
+}
+body.short .mm-btns button {
+  min-height: 32px;
+  padding: 6px 8px;
+}
+body.short .mm-more {
+  font-size: 10px;
+}
+body.short .rank {
+  padding: 8px 12px;
+  gap: 5px;
+}
+body.short .rk-badge {
+  width: 44px;
+  height: 44px;
+}
+body.short .rk-badge b {
+  font-size: 18px;
+}
+body.short .rk-next {
+  padding: 5px 8px;
+}
+body.short .tipline {
+  display: none;
+}
+body.short .mfoot button {
+  min-height: 30px;
+  padding: 4px 10px;
+}
+/* menü sayfaları: başlık satırı ve düğmeler küçük */
+body.short .mhead {
+  gap: 6px;
+}
+body.short .mhead button,
+body.short .mhead .rchips span {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
