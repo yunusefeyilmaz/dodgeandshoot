@@ -10,6 +10,7 @@ export const LOADOUT = {
   Vampir: 'Vampire',
   Savunmacı: 'Defender',
   Kumarbaz: 'Gambler',
+  'Büyü Hırsızı': 'Spell Robber',
   'Çılgın Savaşçı': 'Berserker',
   'Baş Büyücü': 'Archmage',
   'Ateş Topu': 'Fireball',

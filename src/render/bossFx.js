@@ -99,14 +99,14 @@ export function drawShockwave(w) {
 // ---- BOSSA ÖZEL HAZIRLANMA GÖRÜNÜMLERİ: her boss güç toplarken kendi temasına göre farklı görünür.
 // (e, k: 0→1 dolum, now: sn, fy: ayak hizası, cols: bossun 4 tonu). Kendi renkleriyle çizenler flush'ı kendisi çağırır.
 const CAST_BY_ID = {
-  shadowWarden: 'shadow', hulud: 'sand', bloodPriest: 'blood', nel: 'cero', don: 'stone', peshce: 'venom',
-  kaboom: 'fuse', itsugo: 'blade', windLord: 'wind', vesper: 'moon', venomQueen: 'venom', kronos: 'clock',
+  shadowWarden: 'shadow', hulud: 'sand', bloodPriest: 'blood', mira: 'chargeBeam', bodo: 'stone', pip: 'venom',
+  kaboom: 'fuse', ren: 'blade', windLord: 'wind', vesper: 'moon', venomQueen: 'venom', kronos: 'clock',
   iceDragon: 'frost', fireLord: 'flame', raiden: 'bolt', crimsonGolem: 'stone', ironTitan: 'gear', nefer: 'sand',
-  magmor: 'flame', ancientSpirit: 'halo', garu: 'ki', itachi: 'sharingan', kakashi: 'bolt', pain: 'gravity',
-  kenpachi: 'reiatsu', byakuro: 'petals', ulkiora: 'wings', grimmjow: 'cero', aizen: 'mirror', frieza: 'orb', sukuna: 'domain',
+  magmor: 'flame', ancientSpirit: 'halo', baran: 'ki', korvin: 'redEye', seiran: 'bolt', orbis: 'gravity',
+  borak: 'warAura', lavin: 'petals', velkor: 'wings', zark: 'chargeBeam', valen: 'mirror', zorvak: 'orb', ragor: 'domain',
 };
 // tek renkli stillerin sabit rengi (yoksa bossun rengi)
-const CAST_COL = { shadow: '#6a2aa8', blood: '#d0203a', flame: '#ff7a2a', frost: '#9fe4ff', sand: '#d8b060', halo: '#ffd84f', reiatsu: '#ffe066', petals: '#ffb0d0', bolt: '#ffe066', fuse: '#ffb030', venom: '#7bd94a' };
+const CAST_COL = { shadow: '#6a2aa8', blood: '#d0203a', flame: '#ff7a2a', frost: '#9fe4ff', sand: '#d8b060', halo: '#ffd84f', warAura: '#ffe066', petals: '#ffb0d0', bolt: '#ffe066', fuse: '#ffb030', venom: '#7bd94a' };
 const fl = (col, a) => flush(T4(col), a);
 const CAST = {
   // kara dokunaçlar ayak altından kıvrılarak yükselir
@@ -288,20 +288,20 @@ const CAST = {
     void k;
     void fy;
   },
-  // başının üstünde dönen üç tomoe (kırmızı göz)
-  sharingan(e, k, now) {
+  // başının üstünde dikey yarık göz + çevresinde dönen kara tüyler (kuzgun kahin)
+  redEye(e, k, now) {
     const cx = e.x,
       cy = e.y - e.r * 2,
-      R = 10 + k * 6;
-    for (let i = 0; i < 16; i++) cell(2, cx + Math.cos((i / 16) * 6.283) * (R + 5), cy + Math.sin((i / 16) * 6.283) * (R + 5), 3);
-    fl('#c01030', 0.95);
-    for (let j = 0; j < 3; j++) {
-      const a = now * (3 + k * 6) + (j * 6.283) / 3;
-      cell(3, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 6);
-      cell(3, cx + Math.cos(a - 0.35) * (R + 3), cy + Math.sin(a - 0.35) * (R + 3), 3);
+      R = 12 + k * 6;
+    for (let j = 0; j < 6; j++) {
+      const a = now * (1.5 + k * 3) + (j * 6.283) / 6;
+      for (let t = 0; t < 3; t++) cell(1, cx + Math.cos(a - t * 0.12) * (R + t * 2), cy + Math.sin(a - t * 0.12) * (R + t * 2) * 0.6, 4 - t);
     }
-    cell(3, cx, cy, 5);
-    fl('#100008', 0.95);
+    fl('#1e1a28', 0.95);
+    for (let i = -3; i <= 3; i++) cell(3, cx, cy + i * 2, 4 - Math.abs(i) * 0.5);
+    fl('#c01030', 0.95);
+    cell(3, cx, cy, 2);
+    fl('#ffd0d8', 0.95);
   },
   // dışa yayılan yerçekimi halkaları + yükselen molozlar
   gravity(e, k, now, fy) {
@@ -316,8 +316,8 @@ const CAST = {
     }
     void k;
   },
-  // gökyüzüne çıkan sarı ruhani baskı sütunu
-  reiatsu(e, k, now, fy) {
+  // gökyüzüne çıkan sarı savaş aurası sütunu
+  warAura(e, k, now, fy) {
     const w = e.r * (0.9 + k * 0.6);
     for (let y = fy; y > fy - e.r * 6; y -= 6)
       for (const s of [-1, 1]) cell(hash(Math.floor(y), Math.floor(now * 12)) > 0.5 ? 0 : 1, e.x + s * w * (0.8 + 0.2 * Math.sin(y * 0.1 + now * 8)), y, 5);
@@ -343,10 +343,10 @@ const CAST = {
       }
     fl('#1a1a24', 0.95);
     for (const s of [-1, 1]) cell(1, e.x + s * 6, e.y - e.r * 0.6, 4);
-    fl('#37f08a', 0.9);
+    fl('#c060ff', 0.9);
   },
-  // önünde toplanan cero küresi (ağız/el hizasında)
-  cero(e, k, now, fy, cols) {
+  // önünde toplanan chargeBeam küresi (ağız/el hizasında)
+  chargeBeam(e, k, now, fy, cols) {
     const x = e.x + Math.cos(e.face || 0) * e.r * 1.2,
       y = e.y - e.r * 0.3,
       R = 4 + k * 12;
@@ -387,7 +387,7 @@ const CAST = {
     }
     cell(0, x, y, Math.max(4, R));
   },
-  // yerde kırmızı kesik ızgarası + el işareti (mabet)
+  // yerde kırmızı kesik ızgarası + el işareti (sunak)
   domain(e, k, now, fy) {
     const R = e.r * 2.6;
     for (let i = -2; i <= 2; i++)
@@ -459,7 +459,7 @@ export function drawCharge(e) {
   }
 }
 
-// ---- KILIÇ (Itsugo): yere saplı katana. Dikey: uç aşağıda toprağa gömülü.
+// ---- KILIÇ (Ren): yere saplı katana. Dikey: uç aşağıda toprağa gömülü.
 let swordC = null;
 function swordSprite() {
   if (swordC) return swordC;
@@ -537,9 +537,9 @@ export function drawSwordProp(o) {
   }
 }
 
-// ---- ÖLÜM: boss ve mini bosslar için uzun animasyon (state.deaths öğesi, d.kind = 'boss' | 'mini' | 'itsugo').
+// ---- ÖLÜM: boss ve mini bosslar için uzun animasyon (state.deaths öğesi, d.kind = 'boss' | 'mini' | 'ren').
 // boss: titrer, beyaz yanıp söner, ışık sütunları yükselir, sonra parçalara ayrılıp söner.
-// itsugo: diz çöker, kılıcını yere saplar; gövde kül olup savrulur, kılıç yerinde kalır (systems/boss/deathFx.js).
+// ren: diz çöker, kılıcını yere saplar; gövde kül olup savrulur, kılıç yerinde kalır (systems/boss/deathFx.js).
 export function drawBigDeath(d) {
   const s = d.spriteId && spriteOf({ spriteId: d.spriteId });
   const k = 1 - d.t / d.dur, // 0 → 1
@@ -558,7 +558,7 @@ export function drawBigDeath(d) {
     }
     g.restore();
   };
-  if (d.kind === 'itsugo') {
+  if (d.kind === 'ren') {
     // 0-0.3 sendeler · 0.3-0.45 diz çöker · sonra kül olur
     const kneel = Math.min(1, Math.max(0, (k - 0.2) / 0.25)),
       fade = Math.max(0, (k - 0.45) / 0.55),

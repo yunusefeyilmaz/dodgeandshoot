@@ -1,4 +1,4 @@
-// ÖZEL EŞYA ANİMASYONU: boss'a özel eşya (Solucan Dişi gibi) ya da özel eşya yuvasına giren kalıntı (Itsugo'nun Kılıcı)
+// ÖZEL EŞYA ANİMASYONU: boss'a özel eşya (Solucan Dişi gibi) ya da özel eşya yuvasına giren kalıntı (Ren'in Kılıcı)
 // alınınca ekranın ortasında büyük bir gösteri: dönen ışınlar, eşya simgesi yükselir, adı nadirlik renginde parlar.
 // Oyunu DURDURMAZ, tıklamayı engellemez; ~2.8 sn sonra kendiliğinden söner.
 import { state } from '../core/state.js';

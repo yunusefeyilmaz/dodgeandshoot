@@ -262,9 +262,9 @@ export const SIG = {
     return rows * 0.32 + 0.9;
   },
 
-  // ——————————— ITSUGO ———————————
-  // GETSUGA: kılıçtan dev hilal dalgası fırlar (geniş, yavaş) — yana kaç ya da atılarak içinden geç.
-  getsuga(e, p, k, o) {
+  // ——————————— REN ———————————
+  // KIZIL HİLAL: kılıçtan dev hilal dalgası fırlar (geniş, yavaş) — yana kaç ya da atılarak içinden geç.
+  crimsonArc(e, p, k, o) {
     const ph = o.ph || 0,
       waves = 1 + ph;
     charge0(e, 0.55);
@@ -1180,13 +1180,13 @@ export const SIG = {
   },
   // KADİM HAFIZA: Kadim Ruh, başka bir bossun imza hamlesini altın renkte taklit eder.
   mimic(e, p, k, o) {
-    const pool = ['shadowCage', 'clockHands', 'flameWall', 'rods', 'getsuga', 'lavaChecker', 'avalanche', 'heartbeat', 'raRays', 'kurohitsugi'],
+    const pool = ['shadowCage', 'clockHands', 'flameWall', 'rods', 'crimsonArc', 'lavaChecker', 'avalanche', 'heartbeat', 'raRays', 'shadowTomb'],
       id = pool[(Math.random() * pool.length) | 0];
     say('Kadim Ruh eski bir savaşçının hamlesini hatırlıyor!');
     return SIG[id](e, p, k, o);
   },
 
-  // ——————————— GARU ———————————
+  // ——————————— BARAN ———————————
   // Kİ DALGASI: ellerinde enerji toplar, kilitlendiği yöne geniş, uzun süren bir ışın salar. Yana çekil!
   kiBeam(e, p, k, o) {
     const ph = o.ph || 0,
@@ -1237,12 +1237,12 @@ export const SIG = {
     return 0.6 * k + dur + 0.1;
   },
 
-  // ——————————— NEL · DON · PESHCE ———————————
-  // CERO DOBLE (Nel): MERMİLERİNİ YUTAR; ne kadar çok yutarsa o kadar büyük Cero'yla geri tükürür. Bu sırada ateş etme!
-  ceroDoble(e, p, k, o) {
+  // ——————————— MIRA · BODO · PIP ———————————
+  // YUTAN IŞIN (Mira): MERMİLERİNİ YUTAR; ne kadar çok yutarsa o kadar büyük ışınla geri tükürür. Bu sırada ateş etme!
+  devourBeam(e, p, k, o) {
     let got = 0;
     e.guard = 2.2;
-    say('Nel mermilerini yutuyor! ATEŞ ETME — geri tükürecek!');
+    say('Mira mermilerini yutuyor! ATEŞ ETME — geri tükürecek!');
     each(e, 2.2, () => {
       for (const pr of state.projs)
         if (pr.team === 'p' && pr.life > 0 && dist2(pr, e) < 240) {
@@ -1255,11 +1255,11 @@ export const SIG = {
       const a = ang(e, P()),
         w = 60 + Math.min(120, got * 4);
       lineT(e, e.x, e.y, e.x + Math.cos(a) * 1000, e.y + Math.sin(a) * 1000, w, 0.6, D(e, 18 + Math.min(40, got * 2)), { col: '#ff9ad5' });
-      state.texts.push({ x: e.x, y: e.y - e.r - 20, vy: -30, t: 1.2, col: '#ff9ad5', text: 'CERO DOBLE ×' + got });
+      state.texts.push({ x: e.x, y: e.y - e.r - 20, vy: -30, t: 1.2, col: '#ff9ad5', text: 'YUTAN IŞIN ×' + got });
     });
     return 3.0;
   },
-  // GÖBEK ŞOKU (Don): yere göbekle çakılır, şok dalgası seni GERİ İTER ve taşlar saçılır.
+  // GÖBEK ŞOKU (Bodo): yere göbekle çakılır, şok dalgası seni GERİ İTER ve taşlar saçılır.
   bellyShock(e, p, k, o) {
     const ph = o.ph || 0,
       R = 260;
@@ -1277,14 +1277,14 @@ export const SIG = {
       } });
     return 0.9 * k + 0.4;
   },
-  // SÜMÜK HALKASI (Peshce): koşarak etrafında yapışkan iz bırakır; bir boşluğu olan çember oluşur.
+  // SÜMÜK HALKASI (Pip): koşarak etrafında yapışkan iz bırakır; bir boşluğu olan çember oluşur.
   slimeRing(e, p, k, o) {
     const q = P(),
       cx = q.x,
       cy = q.y,
       R = 200,
       gap = rnd(0, TAU);
-    say('Peshce çevreni sümükle kaplıyor! Boşluktan çık!');
+    say('Pip çevreni sümükle kaplıyor! Boşluktan çık!');
     for (let i = 0; i < 20; i++) {
       const a = gap + 0.5 + (i / 20) * (TAU - 1.0);
       later(e, i * 0.06, () => {
@@ -1297,14 +1297,14 @@ export const SIG = {
     return 1.6;
   },
 
-  // ——————————— İTAÇİ ———————————
-  // AMATERASU: kara alev senin olduğun yerde tutuşur ve SANA DOĞRU yayılır; söndürülemez, birikir.
-  amaterasu(e, p, k, o) {
+  // ——————————— KORVİN ———————————
+  // KARA ALEV: kara alev senin olduğun yerde tutuşur ve SANA DOĞRU yayılır; söndürülemez, birikir.
+  blackFlame(e, p, k, o) {
     const ph = o.ph || 0,
       q = P();
     let fx = q.x,
       fy = q.y;
-    say('Amaterasu! Kara alev peşinde — sürekli yer değiştir!');
+    say('Kara Alev! Peşinde — sürekli yer değiştir!');
     for (let i = 0; i < 9 + ph * 3; i++)
       later(e, i * 0.4, () => {
         const qq = P(),
@@ -1320,7 +1320,7 @@ export const SIG = {
       });
     return 1.0;
   },
-  // KARGA BÖLÜNMESİ: Itaçi kargalara dağılır; kargalar çevrende döner ve birer birer sana dalar.
+  // KARGA BÖLÜNMESİ: Korvin kargalara dağılır; kargalar çevrende döner ve birer birer sana dalar.
   crowSplit(e, p, k, o) {
     const ph = o.ph || 0,
       n = 10 + ph * 4,
@@ -1329,7 +1329,7 @@ export const SIG = {
       cy = q.y;
     e.under = true;
     burst(e.x, e.y, '#201018', 30, 300, 0.7);
-    say('Itaçi kargalara dağıldı! Kargalar dalacak!');
+    say('Korvin kargalara dağıldı! Kargalar dalacak!');
     for (let j = 0; j < n; j++) {
       const a0 = (j * TAU) / n,
         go = 1.0 + j * 0.13;
@@ -1362,13 +1362,13 @@ export const SIG = {
     });
     return end + 0.1;
   },
-  // SUSANOO: hayalet zırh (dokunulmaz) — dev kılıçla iki yanından yay şeklinde biçer; zırh düşünce açık.
-  susanoo(e, p, k, o) {
+  // RUH ZIRHI: hayalet zırh (dokunulmaz) — dev kılıçla iki yanından yay şeklinde biçer; zırh düşünce açık.
+  spiritGuard(e, p, k, o) {
     const ph = o.ph || 0,
       n = 2 + ph,
       gap = 0.95 * k;
     e.guard = n * gap + 0.6;
-    say('SUSANOO! Dev kılıcın biçtiği yaydan uzak dur!');
+    say('RUH ZIRHI! Dev kılıcın biçtiği yaydan uzak dur!');
     for (let i = 0; i < n; i++)
       later(e, 0.3 + i * gap, () => {
         const a = ang(e, P()) + (i % 2 ? 0.6 : -0.6);
@@ -1383,16 +1383,16 @@ export const SIG = {
             shake(0.3);
           } });
       });
-    later(e, n * gap + 0.6, () => openUp(e, 1.8, 'SUSANOO DAĞILDI! AÇIK!'));
+    later(e, n * gap + 0.6, () => openUp(e, 1.8, 'RUH ZIRHI DAĞILDI! AÇIK!'));
     return n * gap + 0.7;
   },
 
-  // ——————————— KAKAŞİ ———————————
-  // RAİKİRİ AVI: Kakaşi şimşek bıçağıyla her seferinde FARKLI yönden sana atılır (3+ kez).
-  raikiri(e, p, k, o) {
+  // ——————————— SEIRAN ———————————
+  // ŞİMŞEK AVI: Seiran şimşek bıçağıyla her seferinde FARKLI yönden sana atılır (3+ kez).
+  thunderHunt(e, p, k, o) {
     const ph = o.ph || 0,
       n = 3 + ph;
-    say('Raikiri! Her atılış farklı yönden!');
+    say('Şimşek Avı! Her atılış farklı yönden!');
     let t = 0;
     for (let i = 0; i < n; i++) {
       later(e, t, () => {
@@ -1413,15 +1413,15 @@ export const SIG = {
     later(e, t, () => openUp(e, 1.2, 'ÇAKRASI BİTTİ! AÇIK!'));
     return t + 0.1;
   },
-  // KAMUİ: Kakaşi başka boyuta geçer (dokunulmaz); bulunduğun yerde bir girdap açılır ve içinden çıkar.
-  kamui(e, p, k, o) {
+  // YARIK ADIM: Seiran başka boyuta geçer (dokunulmaz); bulunduğun yerde bir girdap açılır ve içinden çıkar.
+  riftStep(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       pt = { x: q.x, y: q.y },
       tt = 1.8 - ph * 0.2;
     e.under = true;
     burst(e.x, e.y, '#9bb0c8', 20, 200, 0.6);
-    say('Kamui! Girdabın içinden çıkacak!');
+    say('Yarık Adım! Girdabın içinden çıkacak!');
     each(e, tt, (s) => {
       const qq = P(),
         d = dist2(qq, pt) || 1;
@@ -1470,9 +1470,9 @@ export const SIG = {
     return 0.7 + n * 0.05 + 0.3;
   },
 
-  // ——————————— PEYN ———————————
+  // ——————————— ORBIS ———————————
   // SHİNRA TENSEİ: her şeyi İTER — seni savurur, yakındaki mermileri geri yollar. Arkanda duvar varsa ezilirsin!
-  shinraTensei(e, p, k, o) {
+  repulsion(e, p, k, o) {
     const ph = o.ph || 0,
       R = 320 + ph * 40;
     setCaster(e);
@@ -1498,17 +1498,17 @@ export const SIG = {
         burst(e.x, e.y, '#ffd0a0', 50, 500, 0.6);
         shake(0.8);
       } });
-    say('Shinra Tensei! İtileceksin — duvardan uzak dur!');
+    say('İtme Dalgası! İtileceksin — duvardan uzak dur!');
     return 1.0 * k + 0.3;
   },
   // CHİBAKU TENSEİ: gökte kara bir çekirdek; seni ve kayaları kendine çeker, kayalar her yönden ona uçar.
-  chibakuTensei(e, p, k, o) {
+  gravityWell(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       c = { x: clampX((e.x + q.x) / 2 + rnd(-80, 80)), y: clampY((e.y + q.y) / 2 + rnd(-80, 80)) },
       dur = 3.6 + ph * 0.5;
     zone(e, { x: c.x, y: c.y, r: 30, t: dur + 0.5, col: '#1a1010' });
-    say('Chibaku Tensei! Çekirdeğe çekiliyorsun, uçan kayalardan kaç!');
+    say('Çekim Çekirdeği! Çekirdeğe çekiliyorsun, uçan kayalardan kaç!');
     each(e, dur, () => {
       const qq = P(),
         d = dist2(qq, c) || 1;
@@ -1525,12 +1525,12 @@ export const SIG = {
     later(e, dur, () => circT(e, c.x, c.y, 160, 0.6, D(e, 40), { col: '#ff9a3a', nb: 40 }));
     return 1.0;
   },
-  // ASURA FÜZELERİ: Asura Yolu bedeni füze yağdırır; füzeler yavaşça dönerek seni izler.
-  asuraMissiles(e, p, k, o) {
+  // DEMİR FÜZELER: boss füze yağdırır; füzeler yavaşça dönerek seni izler.
+  ironMissiles(e, p, k, o) {
     const ph = o.ph || 0,
       n = 5 + ph * 2;
     charge0(e, 0.6);
-    say('Asura füzeleri! Keskin dönüşlerle atlat!');
+    say('Demir füzeler! Keskin dönüşlerle atlat!');
     for (let i = 0; i < n; i++)
       later(e, 0.6 + i * 0.15, () => {
         const a = ang(e, P()) + (i - (n - 1) / 2) * 0.35 + Math.PI;
@@ -1552,8 +1552,8 @@ export const SIG = {
     return 0.6 + n * 0.15 + 0.3;
   },
 
-  // ——————————— KENPAÇİ ———————————
-  // KENPAÇİ KESİĞİ: engellenemez, arenayı ikiye bölen dev kesik (çok geniş); ardında yarık kalır.
+  // ——————————— BORAK ———————————
+  // BORAK KESİĞİ: engellenemez, arenayı ikiye bölen dev kesik (çok geniş); ardında yarık kalır.
   bigCut(e, p, k, o) {
     const ph = o.ph || 0,
       a = ang(e, P()),
@@ -1562,7 +1562,7 @@ export const SIG = {
       x2 = e.x + Math.cos(a) * 1100,
       y2 = e.y + Math.sin(a) * 1100;
     charge0(e, 1.0 * k);
-    say('Kenpaçi kılıcını kaldırdı! Kesik hattından çekil!');
+    say('Borak kılıcını kaldırdı! Kesik hattından çekil!');
     lineT(e, x1, y1, x2, y2, 150 + ph * 20, 1.0 * k, D(e, 55), {
       type: 'phys', col: '#e04a3a',
       end: () => {
@@ -1573,12 +1573,12 @@ export const SIG = {
     later(e, 1.0 * k + 0.1, () => openUp(e, 1.4, 'KILICI SAPLANDI! AÇIK!'));
     return 1.0 * k + 0.2;
   },
-  // ÇILGIN HÜCUM: Kenpaçi kana susar, durmadan peşine düşer; yakınındaki herkes yaralanır. Kaç!
+  // ÇILGIN HÜCUM: Borak kana susar, durmadan peşine düşer; yakınındaki herkes yaralanır. Kaç!
   berserk(e, p, k, o) {
     const ph = o.ph || 0,
       dur = 3 + ph * 0.6;
     charge0(e, 0.5);
-    say('Kenpaçi kana susadı! Peşinde — yakalanma!');
+    say('Borak kana susadı! Peşinde — yakalanma!');
     each(e, dur, () => {
       const q = P(),
         d = dist2(q, e) || 1,
@@ -1591,12 +1591,12 @@ export const SIG = {
     later(e, 0.5 + dur, () => openUp(e, 1.6, 'SOLUKLANIYOR! AÇIK!'));
     return 0.5 + dur + 0.1;
   },
-  // RUHANİ BASKI: sarı ruhani baskı sütunu; üç şok dalgası yayılır (atılarak içinden geç).
-  reiatsuWaves(e, p, k, o) {
+  // SAVAŞ AURASI: sarı savaş aurası sütunu; üç şok dalgası yayılır (atılarak içinden geç).
+  auraWaves(e, p, k, o) {
     const ph = o.ph || 0,
       n = 3 + ph;
     charge0(e, 0.9);
-    say('Ruhani baskı! Dalgaların içinden atıl!');
+    say('Savaş aurası! Dalgaların içinden atıl!');
     for (let i = 0; i < n; i++)
       later(e, 0.9 + i * 0.7, () => {
         state.arena.waves.push({ x: e.x, y: e.y, r: 20, speed: 300 + i * 20, w: 30, dmg: 22, col: '#ffe066', hit: false, src: e });
@@ -1606,9 +1606,9 @@ export const SIG = {
     return 0.9 + n * 0.7;
   },
 
-  // ——————————— BYAKURO ———————————
-  // SENBONZAKURA KAGEYOSHİ: binlerce yaprak bıçak çevresinde döner, dışa açılıp içe kapanır.
-  kageyoshi(e, p, k, o) {
+  // ——————————— LAVIN ———————————
+  // YAPRAK KOLLARI: binlerce yaprak bıçak çevresinde döner, dışa açılıp içe kapanır.
+  petalArms(e, p, k, o) {
     const ph = o.ph || 0,
       arms = 4 + ph,
       per = 8,
@@ -1616,7 +1616,7 @@ export const SIG = {
       cx = e.x,
       cy = e.y;
     charge0(e, 0.6);
-    say('Senbonzakura Kageyoshi! Yaprak kollarının arasında kal!');
+    say('Yaprak Kolları! Yaprak kollarının arasında kal!');
     later(e, 0.6, () => {
       for (let a = 0; a < arms; a++)
         for (let j = 0; j < per; j++) {
@@ -1637,7 +1637,7 @@ export const SIG = {
     return 1.4;
   },
   // SENKEİ: kılıç halkası seni hapseder (çemberin kenarı keser); içeride yaprak yağar. Çıkmak yok, hayatta kal!
-  senkei(e, p, k, o) {
+  bladeRing(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       cx = q.x,
@@ -1658,7 +1658,7 @@ export const SIG = {
     return 1.2;
   },
   // GŌKEİ: yapraklar seni dört yandan saran bir küre olur ve aynı anda üzerine kapanır (sadece atılış kurtarır).
-  gokei(e, p, k, o) {
+  petalSphere(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       cx = q.x,
@@ -1666,7 +1666,7 @@ export const SIG = {
       R = 170,
       n = 36,
       tt = 1.3 * k;
-    say('Gōkei! Yaprak küresi kapanıyor — tam kapanırken ATIL!');
+    say('Yaprak Küresi! Yaprak küresi kapanıyor — tam kapanırken ATIL!');
     for (let j = 0; j < n; j++) {
       const a = (j * TAU) / n;
       state.projs.push({
@@ -1690,23 +1690,23 @@ export const SIG = {
     return tt + 0.6;
   },
 
-  // ——————————— ULKİORA ———————————
-  // LANZA DEL RELÁMPAGO: yeşil mızrak fırlatır; düştüğü yerde gecikmeli DEV patlama.
-  lanza(e, p, k, o) {
+  // ——————————— VELKOR ———————————
+  // HİÇLİK MIZRAĞI: yeşil mızrak fırlatır; düştüğü yerde gecikmeli DEV patlama.
+  voidLance(e, p, k, o) {
     const ph = o.ph || 0,
       q = predict(P(), 0.4),
       R = 200 + ph * 25;
     charge0(e, 0.7);
-    say('Lanza del Relámpago! Mızrağın düştüğü yerden çok uzaklaş!');
+    say('Hiçlik Mızrağı! Mızrağın düştüğü yerden çok uzaklaş!');
     later(e, 0.7, () => {
-      state.lines.push({ x1: e.x, y1: e.y, x2: q.x, y2: q.y, t: 0.4, max: 0.4, col: '#37f08a', w: 6 });
-      zone(e, { x: q.x, y: q.y, r: 18, t: 1.6, col: '#37f08a' });
-      circT(e, q.x, q.y, R, 1.5 * k, D(e, 55), { col: '#37f08a', nb: 60, end: () => { shake(1); smash(q.x, q.y, R); } });
+      state.lines.push({ x1: e.x, y1: e.y, x2: q.x, y2: q.y, t: 0.4, max: 0.4, col: '#c060ff', w: 6 });
+      zone(e, { x: q.x, y: q.y, r: 18, t: 1.6, col: '#c060ff' });
+      circT(e, q.x, q.y, R, 1.5 * k, D(e, 55), { col: '#c060ff', nb: 60, end: () => { shake(1); smash(q.x, q.y, R); } });
     });
     return 1.2;
   },
-  // CERO OSCURAS: kara-yeşil ışın SANA DÖNEREK takip eder (yavaş döner); dönüşünü geç.
-  ceroTrack(e, p, k, o) {
+  // HİÇLİK IŞINI: kara-yeşil ışın SANA DÖNEREK takip eder (yavaş döner); dönüşünü geç.
+  voidTrack(e, p, k, o) {
     const ph = o.ph || 0,
       L = 950,
       w = 70,
@@ -1714,7 +1714,7 @@ export const SIG = {
     let a = ang(e, P()) + (Math.random() < 0.5 ? 0.8 : -0.8);
     setCaster(e);
     addTele({ kind: 'line', x1: e.x, y1: e.y, x2: e.x + Math.cos(a) * L, y2: e.y + Math.sin(a) * L, w, t: 0.9 * k, team: 'e', follow: e, anchor: e });
-    say('Cero Oscuras seni takip ediyor! Işının dönüşünü geç!');
+    say('Hiçlik Işını seni takip ediyor! Işının dönüşünü geç!');
     let cd = 0;
     each(e, dur, () => {
       const want = ang(e, P()),
@@ -1723,7 +1723,7 @@ export const SIG = {
       const x2 = e.x + Math.cos(a) * L,
         y2 = e.y + Math.sin(a) * L;
       state.lines.push({ x1: e.x, y1: e.y, x2, y2, t: 0.05, max: 0.05, col: '#1a3a2a', w: w * 0.8 });
-      state.lines.push({ x1: e.x, y1: e.y, x2, y2, t: 0.05, max: 0.05, col: '#37f08a', w: w * 0.3 });
+      state.lines.push({ x1: e.x, y1: e.y, x2, y2, t: 0.05, max: 0.05, col: '#c060ff', w: w * 0.3 });
       cd -= 1 / 30;
       if (cd <= 0 && onLine(P(), e.x, e.y, x2, y2, w)) {
         cd = 0.35;
@@ -1755,12 +1755,12 @@ export const SIG = {
     return n * 0.85 * k + 0.3;
   },
 
-  // ——————————— GRİMJO ———————————
-  // DESGARRÓN: beş dev pençe izi senin üzerinden paralel olarak geçer; izlerin ARASINDA kal.
-  desgarron(e, p, k, o) {
+  // ——————————— ZARK ———————————
+  // PENÇE YARIĞI: beş dev pençe izi senin üzerinden paralel olarak geçer; izlerin ARASINDA kal.
+  clawRend(e, p, k, o) {
     const ph = o.ph || 0,
       n = 2 + ph;
-    say('Desgarrón! Pençe izlerinin arasına gir!');
+    say('Pençe Yarığı! Pençe izlerinin arasına gir!');
     for (let c = 0; c < n; c++)
       later(e, c * 0.8 * k, () => {
         const q = P(),
@@ -1771,27 +1771,27 @@ export const SIG = {
         for (let j = -2; j <= 2; j++) {
           const ox = -sa * (j * 95 + off),
             oy = ca * (j * 95 + off);
-          lineT(e, q.x - ca * 420 + ox, q.y - sa * 420 + oy, q.x + ca * 420 + ox, q.y + sa * 420 + oy, 46, 0.7 * k, D(e, 24), { type: 'phys', col: '#4ac8ff' });
+          lineT(e, q.x - ca * 420 + ox, q.y - sa * 420 + oy, q.x + ca * 420 + ox, q.y + sa * 420 + oy, 46, 0.7 * k, D(e, 24), { type: 'phys', col: '#ff8a2a' });
         }
       });
     return n * 0.8 * k + 0.4;
   },
-  // GRAN REY CERO: uzun dolum, dev mavi ışın; ardından parça parça dağılan küreler.
-  granRey(e, p, k, o) {
+  // MAVİ KÜKREME: uzun dolum, dev mavi ışın; ardından parça parça dağılan küreler.
+  roarBeam(e, p, k, o) {
     const ph = o.ph || 0,
       a = ang(e, P()),
       L = 1100,
       tt = 1.5 * k;
     charge0(e, tt);
-    say('GRAN REY CERO! Işın hattından çekil!');
+    say('MAVİ KÜKREME! Işın hattından çekil!');
     lineT(e, e.x, e.y, e.x + Math.cos(a) * L, e.y + Math.sin(a) * L, 140, tt, D(e, 50), {
-      col: '#4ac8ff',
+      col: '#ff8a2a',
       end: () => {
         shake(0.8);
-        for (let d = 200; d < L; d += 200) for (const s of [1, -1]) shot(e, a + s * (Math.PI / 2 + rnd(-0.4, 0.4)), 200 + ph * 30, D(e, 10), '#4ac8ff', { x: e.x + Math.cos(a) * d, y: e.y + Math.sin(a) * d, size: 7 });
+        for (let d = 200; d < L; d += 200) for (const s of [1, -1]) shot(e, a + s * (Math.PI / 2 + rnd(-0.4, 0.4)), 200 + ph * 30, D(e, 10), '#ff8a2a', { x: e.x + Math.cos(a) * d, y: e.y + Math.sin(a) * d, size: 7 });
       },
     });
-    later(e, tt + 0.2, () => openUp(e, 1.4, 'CERO SONRASI! AÇIK!'));
+    later(e, tt + 0.2, () => openUp(e, 1.4, 'KÜKREME SONRASI! AÇIK!'));
     return tt + 0.3;
   },
   // PANTER HÜCUMU: üç sıçrayış; her inişte önüne pençe konisi savurur.
@@ -1806,7 +1806,7 @@ export const SIG = {
           x2 = clampX(q.x - Math.cos(a) * 90),
           y2 = clampY(q.y - Math.sin(a) * 90);
         lineT(e, e.x, e.y, x2, y2, 50, 0.4 * k, D(e, 18), {
-          type: 'phys', col: '#4ac8ff',
+          type: 'phys', col: '#ff8a2a',
           end: () => {
             e.x = x2;
             e.y = y2;
@@ -1825,16 +1825,16 @@ export const SIG = {
     return n * 0.75 * k + 0.3;
   },
 
-  // ——————————— AYZEN ———————————
+  // ——————————— VALEN ———————————
   // KUROHİTSUGİ: etrafında kara bir tabut kurulur (kare); içinde kalan delinir. Kareden çık!
-  kurohitsugi(e, p, k, o) {
+  shadowTomb(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       S = 150,
       cx = q.x,
       cy = q.y,
       tt = 1.5 * k;
-    say('Kurohitsugi! Kara tabuttan dışarı çık!');
+    say('Gölge Tabut! Kara tabuttan dışarı çık!');
     setCaster(e);
     addTele({ kind: 'circle', x: cx, y: cy, r: S * 1.05, t: tt, team: 'e', follow: e,
       onEnd: () => {
@@ -1856,11 +1856,11 @@ export const SIG = {
     return tt + 0.4;
   },
   // RAİKŌHŌ: yavaş süzülen dev şimşek küresi; yakınından geçince patlar. Uzaktan dolaş!
-  raikoho(e, p, k, o) {
+  stormOrb(e, p, k, o) {
     const ph = o.ph || 0,
       n = 1 + (ph >= 1 ? 1 : 0);
     charge0(e, 0.8);
-    say('Hadō #63 Raikōhō! Şimşek küresinden uzak dur!');
+    say('Fırtına Küresi! Şimşek küresinden uzak dur!');
     for (let i = 0; i < n; i++)
       later(e, 0.8 + i * 0.6, () => {
         const b = { x: e.x, y: e.y };
@@ -1884,12 +1884,12 @@ export const SIG = {
       });
     return 1.4;
   },
-  // KYŌKA SUİGETSU: yanılsama — Ayzen seninle YER DEĞİŞTİRİR ve az önce durduğun yeri keser.
-  kyokaSwap(e, p, k, o) {
+  // SERAP: yanılsama — Valen seninle YER DEĞİŞTİRİR ve az önce durduğun yeri keser.
+  mirageSwap(e, p, k, o) {
     const ph = o.ph || 0,
       tt = 1.2 * k;
     charge0(e, tt);
-    say('Kyōka Suigetsu! Yerlerimiz değişecek — hemen kaç!');
+    say('Serap! Yerlerimiz değişecek — hemen kaç!');
     each(e, tt, () => Math.random() < 0.5 && burst(e.x + rnd(-40, 40), e.y + rnd(-40, 40), '#c08aff', 1, 60, 0.4));
     later(e, tt, () => {
       const q = P(),
@@ -1906,17 +1906,17 @@ export const SIG = {
     return tt + 0.8;
   },
 
-  // ——————————— FRİZO ———————————
+  // ——————————— ZORVAK ———————————
   // ÖLÜM IŞINI: parmağından ince, çok hızlı ışınlar; her biri ayrı nişan. Durmadan hareket et.
-  deathBeam(e, p, k, o) {
+  starBeam(e, p, k, o) {
     const ph = o.ph || 0,
       n = 5 + ph * 2;
-    say('Ölüm ışınları! Durma!');
+    say('Yıldız ışınları! Durma!');
     for (let i = 0; i < n; i++)
       later(e, i * 0.28, () => {
         const q = predict(P(), i % 2 ? 0.35 : 0),
           a = Math.atan2(q.y - e.y, q.x - e.x);
-        lineT(e, e.x, e.y, e.x + Math.cos(a) * 1000, e.y + Math.sin(a) * 1000, 22, 0.42, D(e, 18), { col: '#d070ff' });
+        lineT(e, e.x, e.y, e.x + Math.cos(a) * 1000, e.y + Math.sin(a) * 1000, 22, 0.42, D(e, 18), { col: '#e0a030' });
       });
     return n * 0.28 + 0.5;
   },
@@ -1950,11 +1950,11 @@ export const SIG = {
     return 1.2;
   },
   // ÖLÜM DİSKLERİ (Kienzan): kesici diskler seni yavaşça takip eder; birbirine çarptırmaya çalış, sürekli dolaş.
-  deathDiscs(e, p, k, o) {
+  starDiscs(e, p, k, o) {
     const ph = o.ph || 0,
       n = 2 + ph;
     charge0(e, 0.6);
-    say('Ölüm diskleri peşinde!');
+    say('Yıldız diskleri peşinde!');
     for (let i = 0; i < n; i++)
       later(e, 0.6 + i * 0.3, () => {
         const a = ang(e, P()) + (i - (n - 1) / 2) * 0.8;
@@ -1979,9 +1979,9 @@ export const SIG = {
     return 1.2;
   },
 
-  // ——————————— SUKUNO ———————————
-  // PARÇALA (Dismantle): görünmez kesikler arenayı ızgara gibi böler — sadece kare boşluklar güvenli.
-  dismantle(e, p, k, o) {
+  // ——————————— RAGOR ———————————
+  // PARÇALA: görünmez kesikler arenayı ızgara gibi böler — sadece kare boşluklar güvenli.
+  gridCut(e, p, k, o) {
     const ph = o.ph || 0,
       q = P(),
       S = 130,
@@ -1992,7 +1992,7 @@ export const SIG = {
       lineT(e, q.x + i * S + ox, q.y - 450, q.x + i * S + ox, q.y + 450, 36, 0.9 * k, D(e, 24), { type: 'phys', col: '#ff3a5a' });
       lineT(e, q.x - 450, q.y + i * S + oy, q.x + 450, q.y + i * S + oy, 36, 0.9 * k, D(e, 24), { type: 'phys', col: '#ff3a5a' });
     }
-    if (ph >= 1) later(e, 1.1 * k, () => SIG.dismantle(e, P(), k, { ph: 0 }));
+    if (ph >= 1) later(e, 1.1 * k, () => SIG.gridCut(e, P(), k, { ph: 0 }));
     return 1.1 * k + (ph >= 1 ? 1.1 * k : 0);
   },
   // AYIR (Cleave): tam bulunduğun noktaya peş peşe üç ayırma — her an hareket hâlinde ol.
@@ -2007,14 +2007,14 @@ export const SIG = {
       });
     return n * 0.42 + 0.6;
   },
-  // FUGA: ateş yayı gerilir; ok çok uzağa gider, çarptığı hatta alev koridoru kalır.
-  fuga(e, p, k, o) {
+  // ALEV OKU: ateş yayı gerilir; ok çok uzağa gider, çarptığı hatta alev koridoru kalır.
+  flameArrow(e, p, k, o) {
     const ph = o.ph || 0,
       a = ang(e, P()),
       L = 1100,
       tt = 1.3 * k;
     charge0(e, tt);
-    say('FUGA! Ateş okunun hattından çekil!');
+    say('ALEV OKU! Ateş okunun hattından çekil!');
     lineT(e, e.x, e.y, e.x + Math.cos(a) * L, e.y + Math.sin(a) * L, 60, tt, D(e, 50), {
       col: '#ff7a2a',
       end: () => {

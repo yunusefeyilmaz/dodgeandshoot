@@ -1,9 +1,9 @@
 // ÖZEL EŞYALAR (kalıntılar): bosslardan görevle kazanılır. Envanterde ayrı bir yuvada durur, satılamaz, yer kaplamaz.
 const mod = (stat, value, op = 'add') => ({ stat, op, value });
 export const RELICS = {
-  itsugo_blade: {
-    id: 'itsugo_blade',
-    name: "Itsugo'nun Kılıcı",
+  ren_blade: {
+    id: 'ren_blade',
+    name: "Ren'in Kılıcı",
     rarity: 'legendary',
     relic: true,
     desc: 'Yenilen kılıç ustasının yere sapladığı katana. Satılamaz.',

@@ -79,7 +79,7 @@ const GL = {
   Blood: '🩸',
   Wind: '🌪️',
   Dash: '💨',
-  Cero: '🔆',
+  Beam: '🔆',
   Pet: '🐾',
 };
 // Etiketi GL'de olmayan (ya da kendine özgü simge isteyen) yetenekler: id → simge
@@ -101,13 +101,13 @@ const AB_GLYPH = {
   flurry: '👊',
   shuriken: '✴️',
   summonclone: '👥',
-  reiatsu: '💢',
-  senbon: '🌺',
-  senkei: '⭕',
-  lanza: '⚡',
-  hado: '⬛',
-  reishi: '🔵',
-  deathball: '🌑',
+  warAura: '💢',
+  petalStorm: '🌺',
+  bladeRing: '⭕',
+  voidLance: '⚡',
+  arcaneRain: '⬛',
+  spiritOrbs: '🔵',
+  starCore: '🌑',
   cleavefan: '🪭',
 };
 export const glyphOf = (ab) => {
@@ -125,7 +125,7 @@ export const CLASS_GLYPH = {
   assassin: '🗡️',
   vampire: '🦇',
   tank: '🛡️',
-  sylas: '🔮',
+  spellthief: '🔮',
   gambler: '🎲',
   berserker: '🪓',
   archmage: '🧙',
@@ -274,7 +274,7 @@ export function abDesc(ab, o) {
       dmg(f) +
       '</b> hasar',
     Buff: (f) => 'Güçlendirme: ' + f.name + ' (' + f.desc + ')',
-    Cero: (f) => 'Delici ışın: <b>' + dmg(f) + '</b> hasar',
+    Beam: (f) => 'Delici ışın: <b>' + dmg(f) + '</b> hasar',
     Gust: () => 'Rüzgarla iter',
     Tornado: () => 'Kovalayan hortumlar',
     Summon: (f) => f.count + ' düşman çağırır',

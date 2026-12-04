@@ -65,21 +65,21 @@ export const TIPS = [
   () =>
     'Yıldızlar Yıldız Yetenekleri için harcanır; "İkinci Nefes" yeteneği ölümden bir kez döndürür.',
   () =>
-    "Garu karşı duruşa geçince (beyaz) saldırma: hasarın %75'i boşa gider ve karşılık verir. Uzaklaş ve bekle.",
+    "Baran karşı duruşa geçince (beyaz) saldırma: hasarın %75'i boşa gider ve karşılık verir. Uzaklaş ve bekle.",
   () =>
-    "Itaçi'nin Tsukuyomi'sinde kontrollerin tersine döner. Atılmak büyüyü bozar.",
+    "Korvin'in Kızıl Rüya'sında kontrollerin tersine döner. Atılmak büyüyü bozar.",
   () =>
-    'Peyn seni çekip sonra patlatır: çekim bitmeden atıl veya patlama alanının dışına kaç.',
+    'Orbis seni çekip sonra patlatır: çekim bitmeden atıl veya patlama alanının dışına kaç.',
   () =>
-    "Kenpaçi'nin yakınında ruhani baskı canını eritir. Uzaktan vur, yaklaşırsa kaç.",
+    "Borak'ın yakınında savaş aurası canını eritir. Uzaktan vur, yaklaşırsa kaç.",
   () =>
-    'Ayzen sahte klonlar çağırır. Gerçeğin can çubuğu olur ve klonlar tek vuruşta patlar: mesafeni koru.',
+    'Valen sahte klonlar çağırır. Gerçeğin can çubuğu olur ve klonlar tek vuruşta patlar: mesafeni koru.',
   () =>
-    "Frizo yarı canında dönüşür ve yeni yetenekler kazanır. Ölüm Topu'nun alanı çok büyüktür: erken kaç.",
+    "Zorvak yarı canında dönüşür ve yeni yetenekler kazanır. Yıldız Küresi'nin alanı çok büyüktür: erken kaç.",
   () =>
     "Kaboom'un mayınlarına basma; ateşle patlatabilirsin. Mayının yanında düşmanlar da hasar alır.",
   () =>
-    "Sukuno'nun çizgileri kısa uyarıyla gelir. Çizginin üstündeyse hemen yana adım at.",
+    "Ragor'un çizgileri kısa uyarıyla gelir. Çizginin üstündeyse hemen yana adım at.",
   () =>
     'Yükseltmeler ekranında (' +
     K('shop') +
@@ -121,7 +121,7 @@ export const GUIDE = [
   {
     t: 'Bossların Arenası',
     b: () =>
-      "<p>Her bossun kendine özgü bir arena mekaniği vardır; uyarı mesajında yazar. Örnekler: Garu (karşı duruş), Itaçi (kontrol tersi), Kakaşi (şimşek fırtınası), Peyn (çek ve patlat), Kenpaçi (baskı alanı), Byakuro (yaprak spiralleri), Ulkiora (boşluk çukurları), Grimjo (pençe izleri), Ayzen (sahte klonlar), Frizo (4 form + daralan çember), Sukuno (Kutsal Mabet).</p><p>Kırmızı uyarılar dolunca patlar: çık. Atılma dokunulmazlık verir ama bekleme süresi vardır.</p>",
+      "<p>Her bossun kendine özgü bir arena mekaniği vardır; uyarı mesajında yazar. Örnekler: Baran (karşı duruş), Korvin (kontrol tersi), Seiran (şimşek fırtınası), Orbis (çek ve patlat), Borak (baskı alanı), Lavin (yaprak spiralleri), Velkor (boşluk çukurları), Zark (pençe izleri), Valen (sahte klonlar), Zorvak (4 form + daralan çember), Ragor (Kızıl Sunak).</p><p>Kırmızı uyarılar dolunca patlar: çık. Atılma dokunulmazlık verir ama bekleme süresi vardır.</p>",
   },
   {
     t: 'Sınıflar ve Yoldaşlar',
@@ -175,21 +175,21 @@ const TIPS_EN = [
   () =>
     'Stars are spent in Star Perks; the "Second Wind" perk brings you back from death once.',
   () =>
-    'When Garu enters a counter stance (white), do not attack: 75% of your damage is wasted and he counters. Back off and wait.',
+    'When Baran enters a counter stance (white), do not attack: 75% of your damage is wasted and he counters. Back off and wait.',
   () =>
-    "During Itaçi's Tsukuyomi your controls reverse. Dashing breaks the spell.",
+    "During Korvin's Crimson Dream your controls reverse. Dashing breaks the spell.",
   () =>
-    'Peyn pulls you in and then blasts: dash before the pull ends or run out of the blast area.',
+    'Orbis pulls you in and then blasts: dash before the pull ends or run out of the blast area.',
   () =>
-    'Near Kenpaçi, his spirit pressure drains your health. Shoot from afar and run if he closes in.',
+    'Near Borak, his war aura drains your health. Shoot from afar and run if he closes in.',
   () =>
-    'Ayzen summons fake clones. The real one has the health bar, and clones explode on a single hit: keep your distance.',
+    'Valen summons fake clones. The real one has the health bar, and clones explode on a single hit: keep your distance.',
   () =>
-    'Frizo transforms at half health and gains new skills. The Death Ball has a huge area: dodge early.',
+    'Zorvak transforms at half health and gains new skills. The Star Orb has a huge area: dodge early.',
   () =>
     "Do not step on Kaboom's mines; you can detonate them by shooting. Enemies next to a mine take damage too.",
   () =>
-    "Sukuno's lines come with a short warning. If you are on a line, sidestep immediately.",
+    "Ragor's lines come with a short warning. If you are on a line, sidestep immediately.",
   () =>
     'In the Upgrades screen (' +
     K('shop') +
@@ -233,7 +233,7 @@ const GUIDE_EN = [
   {
     t: 'Boss Arenas',
     b: () =>
-      '<p>Every boss has its own arena mechanic, announced in a warning toast. Examples: Garu (counter stance), Itaçi (reversed controls), Kakaşi (lightning storm), Peyn (pull and blast), Kenpaçi (pressure aura), Byakuro (petal spirals), Ulkiora (void pits), Grimjo (claw marks), Ayzen (fake clones), Frizo (4 forms + shrinking ring), Sukuno (Malevolent Shrine).</p><p>Red warnings explode when they fill: get out. Dash grants invulnerability but has a cooldown.</p>',
+      '<p>Every boss has its own arena mechanic, announced in a warning toast. Examples: Baran (counter stance), Korvin (reversed controls), Seiran (lightning storm), Orbis (pull and blast), Borak (pressure aura), Lavin (petal spirals), Velkor (void pits), Zark (claw marks), Valen (fake clones), Zorvak (4 forms + shrinking ring), Ragor (Crimson Altar).</p><p>Red warnings explode when they fill: get out. Dash grants invulnerability but has a cooldown.</p>',
   },
   {
     t: 'Classes and Pets',

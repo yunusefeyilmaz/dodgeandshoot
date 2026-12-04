@@ -93,6 +93,12 @@ export function saveRun() {
 export function resumeRun() {
   const d = store.get();
   if (!d) return { ok: false };
+  // eski kayıt: yeniden adlandırılan sınıf / kalıntı / yetenek id'leri
+  const RN = { sylas: 'spellthief', itsugo_blade: 'ren_blade', cero: 'chargeBeam', cerooscuras: 'voidBeam', grandrey: 'blueRoar', deathbeam: 'starLance', amaterasu: 'blackFlame', shinra: 'repulse', chibaku: 'gravityCore', hado: 'arcaneRain', fuga: 'flameArrow', reishi: 'spiritOrbs', senkei: 'bladeRing', senbon: 'petalStorm', lanza: 'voidLance', deathball: 'starCore', reiatsu: 'warAura', zan: 'rendChain', chidori: 'thunderBlade', garrapanther: 'clawChain', garupunch: 'baranPunch' };
+  const rn = (x) => RN[x] || x;
+  d.classes = (d.classes || []).map(rn);
+  d.abil = (d.abil || []).map(rn);
+  if (d.relic) d.relic.id = rn(d.relic.id);
   startRun(d.weapon, { map: d.map, char: d.char, mutators: d.mutators, resume: true });
   const p = state.player;
   state.replaying = true;
@@ -130,13 +136,13 @@ export function resumeRun() {
       state.goalBase = d.goalBase;
     }
     if (d.sword) {
-      // Itsugo'nun kılıcı yerde bekliyorsa yeniden sapla
+      // Ren'in kılıcı yerde bekliyorsa yeniden sapla
       const o = { kind: 'sword', x: d.sword.x, y: d.sword.y + 20 };
       state.props.push(o);
       state.quests.push({
         id: 'q_sword', kind: 'sword', wave: d.sword.wave, active: d.sword.active,
         x: d.sword.x, y: d.sword.y, cy: d.sword.cy, r: 50, h: 80, need: 2.4, t: 0,
-        title: 'Itsugo’nun kılıcını al', icon: '⚔', col: '#ff7a5a', reward: 'özel eşya', prop: o,
+        title: 'Ren’in kılıcını al', icon: '⚔', col: '#ff7a5a', reward: 'özel eşya', prop: o,
       });
     }
     const bq = state.bannerQ.length;

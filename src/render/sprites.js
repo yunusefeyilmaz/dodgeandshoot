@@ -7,8 +7,8 @@ import { SPRITE_MAP } from './spriteMap.js';
 import { spawnVfx } from './vfx.js';
 // boss hazırlanırken duruşu (render/bossFx.js CAST görünümleriyle birlikte)
 const CAST_POSE = {
-  vesper: 1, kronos: 1, ancientSpirit: 1, ulkiora: 1, aizen: 1, frieza: 1, pain: 1, windLord: 1, itachi: 1, bloodPriest: 1, shadowWarden: 1,
-  kenpachi: 2, garu: 2, raiden: 2, kakashi: 2, grimmjow: 2, ironTitan: 2, crimsonGolem: 2, sukuna: 2, itsugo: 2,
+  vesper: 1, kronos: 1, ancientSpirit: 1, velkor: 1, valen: 1, zorvak: 1, orbis: 1, windLord: 1, korvin: 1, bloodPriest: 1, shadowWarden: 1,
+  borak: 2, baran: 2, raiden: 2, seiran: 2, zark: 2, ironTitan: 2, crimsonGolem: 2, ragor: 2, ren: 2,
 };
 
 // İki atlas: 0x72 paketi (zorunlu; props/tiles/vfx/weapon de kullanır) ve tools/make-sprites.py'nin ürettiği
@@ -213,7 +213,7 @@ export function drawSprite(e, s) {
   }
   e._dashing = !!e.dashV;
   if (e.glow) {
-    // faz parıltısı (örn. Itsugo Kızıl Mod): sprite ve elindeki kılıç çevresinde nabız gibi atan ışık
+    // faz parıltısı (örn. Ren Kızıl Mod): sprite ve elindeki kılıç çevresinde nabız gibi atan ışık
     g.save();
     g.shadowColor = e.glow;
     g.shadowBlur = 14 + Math.sin(now / 120) * 6;

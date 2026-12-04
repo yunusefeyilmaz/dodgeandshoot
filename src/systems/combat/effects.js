@@ -193,7 +193,7 @@ export const EFFECTS = {
   Buff(c, fx) {
     addBuff(c.owner || c, fx);
   },
-  Cero(c, fx, ab) {
+  Beam(c, fx, ab) {
     // uyarı çizgisi -> delip geçen büyük ışın. Güçlenince (c.pw) çoğalır
     const t = nearest(c);
     if (!t) return;

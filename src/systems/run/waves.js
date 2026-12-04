@@ -166,7 +166,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
   e.dr = Math.min(0.8, (def.dr || 0) + (elite ? 0.1 : 0));
   e.dodge = def.dodge;
   e.pat = def.pat; // saldırı kalıpları (boss/patterns.js)
-  e.patCrimson = def.patCrimson; // Itsugo yeniden doğunca
+  e.patCrimson = def.patCrimson; // Ren yeniden doğunca
   e.react = def.react; // mini boss tepkisi ve imza hamlesi (boss/patterns.js miniTick)
   e.sig = def.sig;
   e.flee = def.flee; // yaklaşınca ışınlanıp kaçar (boss/patterns.js)
@@ -190,7 +190,7 @@ function spawn(def, power = 1, ang, at, elite = false, extra) {
   e.script = sk;
   const S = sk && SCRIPTS[sk];
   e.custom = !!(S && S.custom);
-  if (boss) e.bossName = def.name; // kayıt adı sabit kalır (Itsugo yeniden doğunca görünen ad değişir)
+  if (boss) e.bossName = def.name; // kayıt adı sabit kalır (Ren yeniden doğunca görünen ad değişir)
   if (extra) {
     e.group = extra.group;
     e.groupN = extra.groupN;

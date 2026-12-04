@@ -1,11 +1,11 @@
 import { state, toast } from '../core/state.js';
 import { stat } from '../core/stats.js';
-// Sylas sadece GÜVENLİ skilleri çalar: Dash/Fuse(intihar)/Blink/Summon/HealAllies oyuncuda NaN, ölüm ve siyah ekran yapıyordu
+// Büyü Hırsızı sadece GÜVENLİ skilleri çalar: Dash/Fuse(intihar)/Blink/Summon/HealAllies oyuncuda NaN, ölüm ve siyah ekran yapıyordu
 const SAFE = new Set([
   'Projectile',
   'Nova',
   'Rain',
-  'Cero',
+  'Beam',
   'Gust',
   'Tornado',
   'Slowfield',
@@ -64,8 +64,8 @@ export const CLASSES = {
       ],
     },
   },
-  sylas: {
-    name: 'Sylas',
+  spellthief: {
+    name: 'Büyü Hırsızı',
     rarity: 'ultrarare',
     desc: 'Öldürdüğün düşmanın (güvenli) yeteneğini çalarsın. +10 yetenek hızlandırma.',
     part: {
@@ -149,7 +149,7 @@ export const KOMBOS = {
     armorScale: 0.3,
   },
   'assassin+gambler': { name: 'Şanslı Bıçak', bonus: 0.18 },
-  'gambler+sylas': { name: 'Vahşi Kopya', bonus: 0.2 },
+  'gambler+spellthief': { name: 'Vahşi Kopya', bonus: 0.2 },
 };
 export const DEFAULT_KOMBO = { name: 'Uyum', bonus: 0.12 };
 

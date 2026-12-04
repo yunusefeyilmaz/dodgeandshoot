@@ -277,9 +277,9 @@ export const SCRIPTS = {
       if ((e.wt -= dt) <= 0 && (e.nAct || 0) >= 2 && !(e.hold > 0) && !e.lunge) dive(e, p);
     },
   },
-  nel: {
+  mira: {
     tick(e) {
-      // Nel: arkadaşı ölünce Cero ve yansıtma güçlenir
+      // Mira: arkadaşı ölünce ışını ve yansıtma güçlenir
       const alive = state.ents.filter(
           (x) => x.group === e.group && x !== e && x.hp > 0,
         ).length,
@@ -305,7 +305,7 @@ export const SCRIPTS = {
         }
     },
   },
-  itsugo: {
+  ren: {
     tick(e, p, dt) {
       if (e.crimson && Math.random() < 0.6) {
         // Kızıl Mod: bedenden ve kılıçtan kıvılcımlar yükselir
@@ -335,7 +335,7 @@ export const SCRIPTS = {
       e.revived = true;
       e.phase = 2;
       e.hp = e.hpMax * 0.85;
-      e.name = 'Itsugo · Kızıl Mod';
+      e.name = 'Ren · Kızıl Mod';
       e.col = '#ff5a3a';
       // görünüm: gerçekten kızıl (sprite kırmızı siluetle boyanır) ve kılıç/beden parlar
       e.crimson = true;
@@ -363,7 +363,7 @@ export const SCRIPTS = {
         e.abilities.push(ABILITIES[id]);
         e.cd[id] = 1;
       }
-      toast('Itsugo yeniden doğdu!');
+      toast('Ren yeniden doğdu!');
       ring(e.x, e.y, 200, '#ff5a3a');
       burst(e.x, e.y, '#ff5a3a', 50, 400, 0.9);
       shake(0.9);
@@ -407,7 +407,7 @@ SCRIPTS.generic = {
     },
   ],
 };
-SCRIPTS.nel.phases = SCRIPTS.itsugo.phases = SCRIPTS.generic.phases;
+SCRIPTS.mira.phases = SCRIPTS.ren.phases = SCRIPTS.generic.phases;
 
 // DEMİR TİTAN: 3 kalkan kristali varken hasarın %80'i emilir. Hepsi kırılınca kalkan düşer ve Titan BİTKİN kalır. Fazlarda kristaller yenilenir.
 function spawnCrystals(e) {
@@ -479,7 +479,7 @@ SCRIPTS.titan = {
   },
 };
 
-// ——— F3: anime bossları ———
+// ——— F3: geç oyun bossları ———
 const addAb = (e, ...ids) =>
   ids.forEach((id) => {
     e.abilities.push(ABILITIES[id]);
@@ -487,12 +487,12 @@ const addAb = (e, ...ids) =>
   });
 const bump = (e, mods) => e.parts.push({ mods });
 const M = (stat, op, value) => ({ stat, op, value });
-// Garu: arada KARŞI DURUŞA geçer (beyaz). O sırada vurursan hasarın %25'i işler ve sana karşılık verir: dur ve bekle!
-SCRIPTS.garu = {
+// Baran: arada KARŞI DURUŞA geçer (beyaz). O sırada vurursan hasarın %25'i işler ve sana karşılık verir: dur ve bekle!
+SCRIPTS.baran = {
   phases: [
     {
       at: 0.66,
-      text: 'Garu kendini ısıtıyor! Daha hızlı!',
+      text: 'Baran kendini ısıtıyor! Daha hızlı!',
       enter(e) {
         bump(e, [M('speed', 'mul', 1.2), M('attackSpeed', 'mul', 1.25)]);
         e.exposed = 2;
@@ -501,7 +501,7 @@ SCRIPTS.garu = {
     },
     {
       at: 0.33,
-      text: 'Garu son hamlesinde! Karşı duruşlar sıklaşıyor!',
+      text: 'Baran son hamlesinde! Karşı duruşlar sıklaşıyor!',
       enter(e) {
         bump(e, [M('damage', 'mul', 1.3), M('speed', 'mul', 1.15)]);
         e.stanceEvery = 4.5;
@@ -517,18 +517,18 @@ SCRIPTS.garu = {
     else if (e.stanceT <= 0 && !(e.exposed > 0) && !e.under) {
       e.stanceT = e.stanceEvery || 7;
       e.stance = 2;
-      toast('Garu karşı duruşta! Saldırma, atılarak uzaklaş!');
+      toast('Baran karşı duruşta! Saldırma, atılarak uzaklaş!');
       ring(e.x, e.y, 90, '#ffffff');
     }
     e.col = e.stance > 0 ? '#ffffff' : '#d9a35a';
   },
 };
-// Kenpaçi: gözbağını söker, ruhani baskı alanı büyür (arena: aura)
-SCRIPTS.kenpachi = {
+// Borak: miğferini çıkarır, savaş aurası alanı büyür (arena: aura)
+SCRIPTS.borak = {
   phases: [
     {
       at: 0.5,
-      text: 'Kenpaçi gözbağını söktü! Baskı alanı büyüdü!',
+      text: 'Borak miğferini çıkardı! Baskı alanı büyüdü!',
       enter(e) {
         bump(e, [M('damage', 'mul', 1.3), M('speed', 'mul', 1.2)]);
         e.exposed = 1.5;
@@ -537,7 +537,7 @@ SCRIPTS.kenpachi = {
     },
     {
       at: 0.25,
-      text: 'Kenpaçi sınırsız güçte! Yaklaşma!',
+      text: 'Borak sınırsız güçte! Yaklaşma!',
       enter(e) {
         bump(e, [M('haste', 'add', 40), M('attackSpeed', 'mul', 1.25)]);
         e.exposed = 1;
@@ -545,7 +545,7 @@ SCRIPTS.kenpachi = {
     },
   ],
 };
-// Ayzen: Kyoka Suigetsu — gerçek Ayzen'in kopyaları (1 can, dokununca/vurulunca patlar). Gerçeğini bul!
+// Valen: Serap — gerçek Valen'in kopyaları (1 can, dokununca/vurulunca patlar). Gerçeğini bul!
 function decoys(e, n) {
   for (let i = 0; i < n; i++) {
     const c = make({
@@ -569,11 +569,11 @@ function decoys(e, n) {
   }
   burst(e.x, e.y, '#c08aff', 20, 260, 0.6);
 }
-SCRIPTS.ayzen = {
+SCRIPTS.valen = {
   phases: [
     {
       at: 0.7,
-      text: 'Kyoka Suigetsu! Sahte Ayzenler belirdi — gerçeği bul!',
+      text: 'Serap! Sahte Valenler belirdi — gerçeği bul!',
       enter(e) {
         decoys(e, 3);
         bump(e, [M('haste', 'add', 20)]);
@@ -582,11 +582,11 @@ SCRIPTS.ayzen = {
     },
     {
       at: 0.4,
-      text: 'Sahte Ayzen sürüsü! Gerçeğin canı çubukta!',
+      text: 'Sahte Valen sürüsü! Gerçeğin canı çubukta!',
       enter(e) {
         decoys(e, 5);
         bump(e, [M('damage', 'mul', 1.25)]);
-        addAb(e, 'senbon');
+        addAb(e, 'petalStorm');
         e.exposed = 1.5;
       },
     },
@@ -596,28 +596,28 @@ SCRIPTS.ayzen = {
     return false;
   },
 };
-// Frizo: 4 form. Her dönüşümde daha güçlü ve yeni skiller
+// Zorvak: 4 form. Her dönüşümde daha güçlü ve yeni skiller
 const FORMS = [
   [
-    'Frizo · 2. Form',
+    'Zorvak · 2. Form',
     '#ff8ae0',
-    'deathball',
-    'Frizo ikinci formuna dönüştü! Ölüm Topu geliyor!',
+    'starCore',
+    'Zorvak ikinci formuna dönüştü! Yıldız Küresi geliyor!',
   ],
   [
-    'Frizo · 3. Form',
+    'Zorvak · 3. Form',
     '#b0ff8a',
     'quake',
-    'Frizo üçüncü formda! Yer sarsılıyor!',
+    'Zorvak üçüncü formda! Yer sarsılıyor!',
   ],
   [
-    'Frizo · Tam Güç',
+    'Zorvak · Tam Güç',
     '#ffd84f',
     'ring',
-    'FRİZO TAM GÜÇTE! Her şey daha hızlı!',
+    'ZORVAK TAM GÜÇTE! Her şey daha hızlı!',
   ],
 ];
-SCRIPTS.frizo = {
+SCRIPTS.zorvak = {
   phases: [0.75, 0.5, 0.25].map((at, i) => ({
     at,
     text: FORMS[i][3],
@@ -635,12 +635,12 @@ SCRIPTS.frizo = {
     },
   })),
 };
-// Ulkiora: Segunda Etapa
-SCRIPTS.ulkiora = {
+// Velkor: İkinci Uyanış
+SCRIPTS.velkor = {
   phases: [
     {
       at: 0.66,
-      text: 'Ulkiora ciddileşti!',
+      text: 'Velkor ciddileşti!',
       enter(e) {
         bump(e, [M('haste', 'add', 20)]);
         e.exposed = 2;
@@ -648,24 +648,24 @@ SCRIPTS.ulkiora = {
     },
     {
       at: 0.4,
-      text: 'SEGUNDA ETAPA! Ulkiora gerçek formunu açtı!',
+      text: 'İKİNCİ UYANIŞ! Velkor gerçek formunu açtı!',
       enter(e) {
-        e.name = 'Ulkiora · Segunda Etapa';
+        e.name = 'Velkor · İkinci Uyanış';
         e.col = '#2a2a3a';
         e.r = Math.round(e.r * 1.15);
         bump(e, [M('damage', 'mul', 1.4), M('speed', 'mul', 1.15)]);
-        addAb(e, 'lanza', 'fan');
+        addAb(e, 'voidLance', 'fan');
         e.exposed = 2;
       },
     },
   ],
 };
-// Sukuno: Kutsal Mabet (arena: domain, 2. fazdan sonra iki kat çizgi) + Kesik Yelpazesi
-SCRIPTS.sukuno = {
+// Ragor: Kızıl Sunak (arena: domain, 2. fazdan sonra iki kat çizgi) + Kesik Yelpazesi
+SCRIPTS.ragor = {
   phases: [
     {
       at: 0.66,
-      text: 'KUTSAL MABET! Kesik çizgileri sıklaştı!',
+      text: 'KIZIL SUNAK! Kesik çizgileri sıklaştı!',
       enter(e) {
         bump(e, [M('damage', 'mul', 1.2), M('haste', 'add', 25)]);
         e.exposed = 1.5;
@@ -673,7 +673,7 @@ SCRIPTS.sukuno = {
     },
     {
       at: 0.33,
-      text: 'Sukuno son kozunu oynuyor! Yelpaze kesikleri başladı!',
+      text: 'Ragor son kozunu oynuyor! Yelpaze kesikleri başladı!',
       enter(e) {
         bump(e, [M('speed', 'mul', 1.2), M('haste', 'add', 40)]);
         addAb(e, 'cleavefan');

@@ -192,7 +192,7 @@ export function bossEffectItems(p) {
   const L = [],
     A = state.arena || {};
   if (state.reverse > 0)
-    L.push(bad('rev', '🔄', 'Tsukuyomi: Ters Kontrol', 'Yön tuşların ters çalışıyor. Atılmak büyüyü bozar.', state.reverse / 3, Math.ceil(state.reverse)));
+    L.push(bad('rev', '🔄', 'Kızıl Rüya: Ters Kontrol', 'Yön tuşların ters çalışıyor. Atılmak büyüyü bozar.', state.reverse / 3, Math.ceil(state.reverse)));
   if (A.dark) {
     const lit = A.dark.lights.some((l) => Math.hypot(l.x - p.x, l.y - p.y) < l.r);
     L.push(bad('dark', '🌑', 'Karanlık', lit ? 'Işık çemberindesin: güvendesin.' : 'Işık çemberi dışında can eriyor! Bir ışık çemberine gir.', A.dark.t / 6, Math.ceil(A.dark.t)));
@@ -205,9 +205,9 @@ export function bossEffectItems(p) {
   for (const e of state.ents) {
     if (!e.boss || e.hp <= 0 || !e.ar) continue;
     if (e.arena === 'gravity' && e.ar.m === 'pull')
-      L.push(bad('grav', '🧲', 'Shinra Tensei: Çekim', 'Bossa doğru çekiliyorsun; ardından patlama gelir. Atılarak kurtul.', e.ar.pt / 2.6, Math.ceil(e.ar.pt)));
+      L.push(bad('grav', '🧲', 'İtme Dalgası: Çekim', 'Bossa doğru çekiliyorsun; ardından patlama gelir. Atılarak kurtul.', e.ar.pt / 2.6, Math.ceil(e.ar.pt)));
     if (e.arena === 'aura' && e.ar.R && Math.hypot(e.x - p.x, e.y - p.y) < e.ar.R)
-      L.push(bad('aura', '💢', 'Ruhani Baskı', 'Bossa çok yakınsın: canın eriyor. Uzaklaş.'));
+      L.push(bad('aura', '💢', 'Savaş Aurası', 'Bossa çok yakınsın: canın eriyor. Uzaklaş.'));
   }
   const z = (state.zones || []).find((z) => z.team === 'e' && Math.hypot(z.x - p.x, z.y - p.y) < z.r + p.r);
   if (z) L.push(bad('zone', z.pull ? '🌀' : '🔥', z.pull ? 'Çeken Çukur' : 'Tehlikeli Zemin', (z.pull ? 'Çukur seni içine çekiyor ve yavaşlatıyor. ' : '') + 'Üstünde durdukça hasar alırsın. Alandan çık.'));

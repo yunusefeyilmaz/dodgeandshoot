@@ -155,7 +155,7 @@ function boltSprite(col) {
   });
 }
 
-// ---- yaprak (senbonzakura): pembe damla, koyu sap ucu
+// ---- yaprak (yaprak fırtınası): pembe damla, koyu sap ucu
 function petalSprite(col) {
   return get('petal' + col, () => {
     const [glint, lite, base, dark] = tones(col);

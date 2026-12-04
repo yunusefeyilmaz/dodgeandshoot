@@ -568,15 +568,15 @@ Object.assign(MECH, {
       for (let i = -1; i <= 1; i++) ray(e, base + i * 0.5, 60, 1.1, 38);
     },
   },
-  genjutsu: {
-    hint: 'Tsukuyomi! Kırmızı ekranda kontroller TERS döner (atılma bozar)!',
+  illusion: {
+    hint: 'Kızıl Rüya! Kırmızı ekranda kontroller TERS döner (atılma bozar)!',
     tick(e, ar, dt) {
       ar.t = (ar.t ?? 6) - dt;
       if (ar.t > 0 || idle(e)) return;
       ar.t = 11 - (e.phaseIdx || 0) * 2;
       state.reverse = 3;
       state.flash = 1;
-      toast('TSUKUYOMI! Kontroller ters!');
+      toast('KIZIL RÜYA! Kontroller ters!');
       ring(P().x, P().y, 200, '#ff2040');
     },
   },
@@ -612,7 +612,7 @@ Object.assign(MECH, {
     },
   },
   gravity: {
-    hint: 'Shinra Tensei! Çekilirsin, sonra patlama: patlamadan uzaklaş!',
+    hint: 'İtme Dalgası! Çekilirsin, sonra patlama: patlamadan uzaklaş!',
     tick(e, ar, dt) {
       const p = P();
       if (ar.m === 'pull') {
@@ -661,7 +661,7 @@ Object.assign(MECH, {
     },
   },
   aura: {
-    hint: "Ruhani baskı! Kenpaçi'ye fazla yaklaşma, yakınında can erir!",
+    hint: "Savaş aurası! Borak'a fazla yaklaşma, yakınında can erir!",
     tick(e, ar, dt) {
       const R = 200 + (e.phaseIdx || 0) * 60;
       ar.R = R;
@@ -684,7 +684,7 @@ Object.assign(MECH, {
     },
   },
   petals: {
-    hint: 'Senbonzakura! Yaprak spirallerinin arasından geç!',
+    hint: 'Yaprak Fırtınası! Yaprak spirallerinin arasından geç!',
     tick(e, ar, dt) {
       ar.t = (ar.t ?? 1.5) - dt;
       if (ar.t > 0 || idle(e)) return;
@@ -751,7 +751,7 @@ Object.assign(MECH, {
     },
   },
   butterfly: cloud(
-    'Reishi kelebekleri! Mor bulutlardan uzak dur!',
+    'Ruh kelebekleri! Mor bulutlardan uzak dur!',
     5.5,
     '#a070ff',
     11,
@@ -764,7 +764,7 @@ Object.assign(MECH, {
     },
   },
   domain: {
-    hint: 'Kutsal Mabet! Kesik çizgilerinin arasında kal!',
+    hint: 'Kızıl Sunak! Kesik çizgilerinin arasında kal!',
     tick(e, ar, dt) {
       ar.t = (ar.t ?? 3) - dt;
       if (ar.t > 0 || idle(e)) return;

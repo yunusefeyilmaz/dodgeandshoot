@@ -7,7 +7,7 @@ export const SPLASHES = [
   ['Bu sefer kesin kazanırsın', 'This run is the one'],
   ['Boss da insan sonuçta', 'Bosses have feelings too'],
   ['%100 piksel, %0 kalori', '100% pixels, 0% calories'],
-  ['Kusura bakma Itsugo', 'Sorry, Itsugo'],
+  ['Kusura bakma Ren', 'Sorry, Ren'],
   ['Sürü geliyor!', 'The swarm is coming!'],
   ['Bir tur daha…', 'Just one more wave…'],
   ['Kahve ile güçlendirildi', 'Powered by coffee'],

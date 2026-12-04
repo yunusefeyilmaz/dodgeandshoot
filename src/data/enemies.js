@@ -203,7 +203,7 @@ export const ENEMIES = {
     coin: 6,
     parts: [{ mods: [{ stat: 'attackSpeed', op: 'mul', value: 1.3 }] }],
   }),
-  // 'summonclone' skilli çağırır (Kakaşi)
+  // 'summonclone' skilli çağırır (Seiran)
   shadowclone: defineEnemy({
     id: 'shadowclone',
     name: 'Gölge Klon',

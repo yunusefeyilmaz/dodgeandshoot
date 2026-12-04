@@ -72,6 +72,30 @@ for (const [a, b] of Object.entries(RENAMED_CARDS)) {
       delete box[a];
     }
 }
+// Yeniden adlandırılan bosslar (boss adı kayıt anahtarı), sınıf ve başarım id'leri: eski kayıtlar yeni adlara taşınır
+export const RENAMED_BOSSES = {
+  'Nel · Don · Peshce': 'Mira · Bodo · Pip', Itsugo: 'Ren', Garu: 'Baran', 'Itaçi': 'Korvin', 'Kakaşi': 'Seiran',
+  Peyn: 'Orbis', 'Kenpaçi': 'Borak', Byakuro: 'Lavin', Ulkiora: 'Velkor', Grimjo: 'Zark', Ayzen: 'Valen',
+  Frizo: 'Zorvak', Sukuno: 'Ragor',
+};
+for (const [a, b] of Object.entries(RENAMED_BOSSES)) {
+  const k = meta.stats.bossKills;
+  if (a in k) {
+    k[b] = (k[b] || 0) + k[a];
+    delete k[a];
+  }
+  const i = meta.bossesDefeated.indexOf(a);
+  if (i >= 0) meta.bossesDefeated.splice(i, 1, ...(meta.bossesDefeated.includes(b) ? [] : [b]));
+}
+for (const [box, a, b] of [
+  [meta.found.classes, 'sylas', 'spellthief'],
+  [meta.ach, 'bpeyn', 'borbis'],
+  [meta.found.items, 'itsugo_blade', 'ren_blade'],
+])
+  if (box && a in box) {
+    box[b] = box[b] || box[a];
+    delete box[a];
+  }
 let dirty = false,
   last = 0,
   wiped = false;

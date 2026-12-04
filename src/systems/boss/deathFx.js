@@ -2,13 +2,13 @@
 // Animasyonun önemli anları (patlama, kılıcın saplanması) burada, oyun döngüsünde tetiklenir; çizim: render/bossFx.js.
 import { state } from '../../core/state.js';
 import { burst, shake, ring } from '../fx.js';
-import { onItsugoFall } from '../run/sideQuests.js';
+import { onRenFall } from '../run/sideQuests.js';
 import { lastWords } from '../../data/bossQuotes.js';
 
-const DUR = { itsugo: 2.2, boss: 1.6, mini: 0.9 };
+const DUR = { ren: 2.2, boss: 1.6, mini: 0.9 };
 
 export function pushDeath(e) {
-  const kind = e.script === 'itsugo' ? 'itsugo' : e.boss ? 'boss' : e.mini ? 'mini' : null,
+  const kind = e.script === 'ren' ? 'ren' : e.boss ? 'boss' : e.mini ? 'mini' : null,
     dur = DUR[kind] || 0.4;
   state.deaths.push({
     x: e.x,
@@ -32,13 +32,13 @@ export function updateDeaths(dt) {
     d.t -= dt;
     if (!d.kind) continue;
     const k = 1 - d.t / d.dur;
-    if (d.kind === 'itsugo' && !d.done && k >= 0.32) {
+    if (d.kind === 'ren' && !d.done && k >= 0.32) {
       // diz çöktü: kılıcını yere saplar
       d.done = true;
-      onItsugoFall(d);
+      onRenFall(d);
       burst(d.x + (d.flip ? -1 : 1) * d.r * 1.1, d.y + d.r * 0.9, '#d8e0f0', 22, 220, 0.5);
       shake(0.6);
-    } else if (d.kind !== 'itsugo' && !d.done && k >= (d.kind === 'boss' ? 0.62 : 0.5)) {
+    } else if (d.kind !== 'ren' && !d.done && k >= (d.kind === 'boss' ? 0.62 : 0.5)) {
       // parçalanma anı
       d.done = true;
       const big = d.kind === 'boss';

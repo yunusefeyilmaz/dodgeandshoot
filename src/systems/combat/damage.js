@@ -58,7 +58,7 @@ export function dealDamage(src, t, amt, tags = [], o = {}) {
       state.fx.push({ x: t.x, y: t.y, r: 90, t: 0.25, s: 'slash' });
       dealDamage(t, src, 34 * stat(t, 'damage'), ['Area'], { type: 'phys' });
     }
-  } // Garu: karşı duruş   // dash dokunulmazlığı; saldırı değerse mükemmel kaçış
+  } // Baran: karşı duruş   // dash dokunulmazlığı; saldırı değerse mükemmel kaçış
   const status = tags.includes('Status');
   if (
     o.dir !== undefined &&

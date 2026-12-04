@@ -557,7 +557,7 @@ def _shadowclone(s, a):
     s.p(12 - a.sw, G - 1, (200, 210, 225))
     s.rect(5, 10 + yo, 6, 7, 'smoke')
     s.rect(4, 11 + yo, 8, 4, 'smoke')
-    # baş: Kakaşi'ninki gibi sivri gri-mavi başlık, dumanlı yüz
+    # baş: Seiran'ınki gibi sivri gri-mavi başlık, dumanlı yüz
     s.ell(9, 6 + yo, 3, 3, 'skin')
     s.poly([(4, 7 + yo), (12, 4 + yo), (7, 0 + yo), (4, 3 + yo)], 'smoke2')
     s.rect(4, 5 + yo, 2, 4, 'smoke2')
@@ -855,8 +855,8 @@ def _bloodPriest(s, a):
     s.p(hx2 + 3, hy2 - 13 + a.f % 2, 'main')  # damlayan kan
 
 
-@char('nel', 32, 32, 'walk', {'main': ramp('#ff9ad5'), 'cloak': ramp('#e07ab8'), 'hair': ramp('#7ad0a0')})
-def _nel(s, a):
+@char('mira', 32, 32, 'walk', {'main': ramp('#ff9ad5'), 'cloak': ramp('#e07ab8'), 'hair': ramp('#7ad0a0')})
+def _mira(s, a):
     # küçük pembe kukuletalı mızrakçı: kısa boy, kocaman çift uçlu mızrak
     R = hum(s, a, dict(lh=4, th=7, tw=8, hr=5, leg='cloak', foot='leather', torso='main', arm='main', head='skin',
                        cape='cloak', cape_up=2, eye=(90, 60, 120)))
@@ -876,8 +876,8 @@ def _nel(s, a):
     s.rect(hx2 - 10, hy2 + 4, 2, 2, 'steel')
 
 
-@char('don', 32, 34, 'big', {'main': ramp('#6aa0ff'), 'belly': ramp('#b8d0ff', 0.6, 1.0), 'skin': ramp('#5a88d8'), 'pants': ramp('#3a4a7a')})
-def _don(s, a):
+@char('bodo', 32, 34, 'big', {'main': ramp('#6aa0ff'), 'belly': ramp('#b8d0ff', 0.6, 1.0), 'skin': ramp('#5a88d8'), 'pants': ramp('#3a4a7a')})
+def _bodo(s, a):
     # mavi göbekli dev: kova miğfer, kocaman yumruklar
     R = hum(s, a, dict(lh=6, th=11, tw=14, hr=5, leg='pants', foot='iron', torso='skin', arm='skin', aw=3, al=9,
                        hand='skin', head='skin', belt='leather', face=False, neck=3))
@@ -895,8 +895,8 @@ def _don(s, a):
         s.ell(x, y + 1, 3, 3, 'main')
 
 
-@char('peshce', 32, 32, 'walk', {'main': ramp('#6affc0'), 'body': ramp('#3ab88a'), 'leg': ramp('#2a7a60')})
-def _peshce(s, a):
+@char('pip', 32, 32, 'walk', {'main': ramp('#6affc0'), 'body': ramp('#3ab88a'), 'leg': ramp('#2a7a60')})
+def _pip(s, a):
     # sıska yeşil böcek-adam: uzun antenler, ince uzun kol/bacak, kambur
     G = s.h - 2
     yo = a.yo
@@ -940,9 +940,9 @@ def _kaboom(s, a):
     s.p(28, 19 + yo - a.arm, 'main')
 
 
-@char('itsugo', 32, 36, 'walk', {'main': ramp('#e0e0f0', 0.8, 1.0), 'coat': ramp('#d8d8e8', 0.6, 1.0),
+@char('ren', 32, 36, 'walk', {'main': ramp('#e0e0f0', 0.8, 1.0), 'coat': ramp('#d8d8e8', 0.6, 1.0),
                                   'hair': ramp('#2a2434'), 'sash': ramp('#c03040')})
-def _itsugo(s, a):
+def _ren(s, a):
     # beyaz uzun paltolu kılıççı, siyah at kuyruğu, kırmızı kuşak, kınında katana (iaido duruşu)
     R = hum(s, a, dict(lh=6, th=10, tw=8, hr=5, leg='black', foot='black', torso='coat', arm='coat',
                        robe='coat', robe_w=6, robe_up=2, belt='sash',
@@ -1269,9 +1269,9 @@ def _ancientSpirit(s, a):
         s.p(x, y - 3, (255, 250, 200))
 
 
-@char('garu', 32, 34, 'walk', {'main': ramp('#d9a35a'), 'gi': ramp('#d9a35a', 0.8, 0.8), 'pants': ramp('#3a3448'),
+@char('baran', 32, 34, 'walk', {'main': ramp('#d9a35a'), 'gi': ramp('#d9a35a', 0.8, 0.8), 'pants': ramp('#3a3448'),
                                'wrap': ramp('#e8e0cc', 0.5, 1.0)})
-def _garu(s, a):
+def _baran(s, a):
     # dövüşçü keşiş (tek özellik: sargılı yumruklar + darbe kıvılcımı): tıraşlı baş, renkli kolsuz üst, kalkık yumruk
     R = hum(s, a, dict(lh=7, th=9, tw=9, hr=5, leg='pants', foot='leather', torso='gi', arm='tan', aw=3, hand='wrap',
                        head='tan', belt='pants', al=7))
@@ -1286,8 +1286,8 @@ def _garu(s, a):
     sparks(s, [(hx2 + 5, hy2 - 10), (hx2 + 6, hy2 - 6), (hx2 + 4, hy2 - 12)], a.f, (255, 240, 200))
 
 
-@char('itachi', 32, 38, 'walk', {'main': ramp('#c01030'), 'cloak': ramp('#24202e', 1.0, 1.0), 'crow': ramp('#1e1a28')})
-def _itachi(s, a):
+@char('korvin', 32, 38, 'walk', {'main': ramp('#c01030'), 'cloak': ramp('#24202e', 1.0, 1.0), 'crow': ramp('#1e1a28')})
+def _korvin(s, a):
     # karga çağıran gölge kılıççı (tek özellik: omzundaki karga): kukuletalı koyu pelerin, kızıl gözler
     R = hum(s, a, dict(lh=5, th=11, tw=10, hr=5, leg='black', foot='black', torso='cloak', arm='cloak', aw=3,
                        robe='cloak', robe_w=8, head='pale', eye=(255, 40, 60), can_blink=False, hand='pale', face=False))
@@ -1311,9 +1311,9 @@ def _itachi(s, a):
     s.line(hx2 + 1, hy2 + 1, hx2 + 5, hy2 + 7, 'steel')  # aşağı tutulan kısa kılıç
 
 
-@char('kakashi', 32, 36, 'walk', {'main': ramp('#9bb0c8'), 'cloth': ramp('#4a5a70'), 'dark': ramp('#2e3648'),
+@char('seiran', 32, 36, 'walk', {'main': ramp('#9bb0c8'), 'cloth': ramp('#4a5a70'), 'dark': ramp('#2e3648'),
                                   'vest': ramp('#6a7a8a')})
-def _kakashi(s, a):
+def _seiran(s, a):
     # fırtına avcısı (tek özellik: elde çatırdayan mavi şimşek): gri-mavi sivri başlık, açık yüz, kısa pelerin
     R = hum(s, a, dict(lh=7, th=9, tw=8, hr=5, leg='cloth', foot='dark', torso='vest', arm='cloth', hand='skin',
                        head='skin', belt='dark', eye=INK, cape='main', cape_up=8))
@@ -1330,8 +1330,8 @@ def _kakashi(s, a):
     s.line(hx2 + 4, hy2 - 3, hx2 + 6, hy2 - 6 + a.f % 2, c[0])
 
 
-@char('pain', 32, 38, 'float', {'main': ramp('#ff9a3a'), 'robe': ramp('#ff9a3a', 0.8, 0.75), 'hood': ramp('#2a2638', 1.0, 1.0)})
-def _pain(s, a):
+@char('orbis', 32, 38, 'float', {'main': ramp('#ff9a3a'), 'robe': ramp('#ff9a3a', 0.8, 0.75), 'hood': ramp('#2a2638', 1.0, 1.0)})
+def _orbis(s, a):
     # yerçekimi bilgesi (tek özellik: elinin üstündeki kara küre + yörüngedeki taşlar): turuncu cüppe, koyu kukuleta
     G = s.h - 2
     hv = a.hv
@@ -1354,9 +1354,9 @@ def _pain(s, a):
         s.rect(x, y - hv - (i + a.f) % 2, 2, 2, 'stone')
 
 
-@char('kenpachi', 32, 40, 'big', {'main': ramp('#e04a3a'), 'armor': ramp('#5a2a2a'), 'helm': ramp('#4a3a40'),
+@char('borak', 32, 40, 'big', {'main': ramp('#e04a3a'), 'armor': ramp('#5a2a2a'), 'helm': ramp('#4a3a40'),
                                   'cloth': ramp('#3a3040')})
-def _kenpachi(s, a):
+def _borak(s, a):
     # dev savaş lordu (tek özellik: yere sürünen çentikli dev kılıç + kırmızı aura): boynuzlu kapalı miğfer, geniş zırh
     R = hum(s, a, dict(lh=8, th=12, tw=14, hr=6, leg='cloth', foot='black', torso='armor', arm='armor', aw=4,
                        hand='tan', head='helm', belt='main', face=False, neck=0, arm2='cloth'))
@@ -1378,9 +1378,9 @@ def _kenpachi(s, a):
     sparks(s, [(2, 20), (29, 14), (3, 31), (29, 28), (6, 8), (27, 6)], a.f, (255, 90, 70))
 
 
-@char('byakuro', 32, 38, 'walk', {'main': ramp('#ffb0d0'), 'coat': ramp('#ffb0d0', 0.45, 0.95), 'hat': ramp('#c8a070'),
+@char('lavin', 32, 38, 'walk', {'main': ramp('#ffb0d0'), 'coat': ramp('#ffb0d0', 0.45, 0.95), 'hat': ramp('#c8a070'),
                                   'cape': ramp('#ffb0d0', 1.0, 0.8)})
-def _byakuro(s, a):
+def _lavin(s, a):
     # yaprak kılıççısı (tek özellik: sürüklenen pembe yapraklar): geniş hasır şapka, açık pembe giysi, ince kılıç
     R = hum(s, a, dict(lh=6, th=10, tw=8, hr=5, leg='black', foot='black', torso='coat', arm='coat', robe='coat',
                        robe_w=6, head='skin', eye=INK, cape='cape', cape_up=4))
@@ -1397,9 +1397,9 @@ def _byakuro(s, a):
         s.p(x + 1 + ((a.f + i) % 2), yy, (255, 220, 236))
 
 
-@char('ulkiora', 32, 38, 'float', {'main': ramp('#37f08a'), 'robe': ramp('#4a5258'), 'wing': ramp('#2a2a3a'),
+@char('velkor', 32, 38, 'float', {'main': ramp('#c060ff'), 'robe': ramp('#4a5258'), 'wing': ramp('#2a2a3a'),
                                    'hood': ramp('#5a646a')})
-def _ulkiora(s, a):
+def _velkor(s, a):
     # kanatlı boşluk hayaleti (tek özellik: koyu yarasa kanatları): gri kukuletalı cüppe, yeşil kenar, yeşil göz/küre
     G = s.h - 2
     hv = a.hv
@@ -1421,9 +1421,9 @@ def _ulkiora(s, a):
     s.p(ox + 1, oy - 2, (220, 255, 230))
 
 
-@char('grimmjow', 32, 34, 'quad', {'main': ramp('#4ac8ff'), 'fur': ramp('#3a90d0'), 'pants': ramp('#2a2a3a'),
+@char('zark', 32, 34, 'quad', {'main': ramp('#ff8a2a'), 'fur': ramp('#c0602a'), 'pants': ramp('#2a2a3a'),
                                    'claw': ramp('#f0f0f8', 0.3, 1.0)})
-def _grimmjow(s, a):
+def _zark(s, a):
     # vahşi kedi-savaşçı: öne eğik, mavi yele ve kulaklar, uzun pençeler, kuyruk
     G = s.h - 2
     yo = a.yo
@@ -1448,9 +1448,9 @@ def _grimmjow(s, a):
             s.line(x + k, y + 6, x + k + 2 * side, y + 9, 'claw')
 
 
-@char('aizen', 32, 40, 'walk', {'main': ramp('#c08aff'), 'robe': ramp('#5a3a8a'), 'hood': ramp('#3a2a5a'),
+@char('valen', 32, 40, 'walk', {'main': ramp('#c08aff'), 'robe': ramp('#5a3a8a'), 'hood': ramp('#3a2a5a'),
                                 'wing': ((236, 214, 255), (192, 138, 255), (122, 80, 190))})
-def _aizen(s, a):
+def _valen(s, a):
     # kelebek hükümdarı (tek özellik: arkada yavaşça çırpan mor kelebek-enerji kanatları): koyu mor cüppe, sivri taç
     def butterfly(s, a, R):
         hx_, hy_ = R['hc']
@@ -1477,10 +1477,10 @@ def _aizen(s, a):
     sparks(s, [(hx2 + 3, hy2 - 1), (hx2 + 4, hy2 + 2), (hx2 + 2, hy2 - 3)], a.f, (230, 200, 255))
 
 
-@char('frieza', 32, 32, 'walk', {'main': ramp('#d070ff'), 'body': ramp('#f0ecf8', 0.4, 1.0), 'armor': ramp('#3a3450'),
-                                 'cape': ramp('#d070ff', 0.9, 0.8)})
-def _frieza(s, a):
-    # solgun boynuzlu tiran (tek özellik: solgun ten + öne kıvrık koç boynuzları): koyu zırh, mor pelerin, avuçta ışın küresi
+@char('zorvak', 32, 32, 'walk', {'main': ramp('#e0a030'), 'body': ramp('#9a6a50', 0.5, 0.9), 'armor': ramp('#3a3450'),
+                                 'cape': ramp('#e0a030', 0.9, 0.8)})
+def _zorvak(s, a):
+    # solgun boynuzlu tiran (tek özellik: solgun ten + öne kıvrık koç boynuzları): koyu zırh, altın pelerin, avuçta ışın küresi
     R = hum(s, a, dict(lh=5, th=8, tw=8, hr=5, leg='armor', foot='armor', torso='armor', arm='armor', hand='body',
                        head='body', eye=(255, 50, 70), can_blink=False, cape='cape', cape_up=2))
     hx_, hy_ = R['hc']
@@ -1491,14 +1491,14 @@ def _frieza(s, a):
     s.rect(R['tl'] - 1, R['ttop'], 3, 2, 'main')  # omuz uçları
     s.rect(R['tr'] - 1, R['ttop'], 3, 2, 'main')
     hx2, hy2 = R['h']
-    c = (255, 200, 255) if a.f % 2 else (220, 120, 255)
+    c = (255, 230, 150) if a.f % 2 else (255, 170, 60)
     s.ell(hx2 + 2, hy2, 1.5, 1.5, c)  # avuçta ışın küresi
     sparks(s, [(hx2 + 4, hy2 - 2), (hx2 + 4, hy2 + 2), (hx2 + 1, hy2 - 3)], a.f, (255, 230, 255))
 
 
-@char('sukuna', 32, 40, 'big', {'main': ramp('#ff3a5a'), 'robe': ramp('#2a2232', 1.0, 1.0), 'hair': ramp('#7a1a2a'),
+@char('ragor', 32, 40, 'big', {'main': ramp('#ff3a5a'), 'robe': ramp('#2a2232', 1.0, 1.0), 'hair': ramp('#7a1a2a'),
                                 'trim': ramp('#ff3a5a', 0.9, 0.9)})
-def _sukuna(s, a):
+def _ragor(s, a):
     # dört kollu kızıl iblis kral: kırmızı boynuzlar, koyu cüppe kırmızı kenarlı, alttaki ikinci kol çifti
     def lower_arms(s, a, R):
         y = R['ttop'] + 7

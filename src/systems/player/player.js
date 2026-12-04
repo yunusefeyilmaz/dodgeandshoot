@@ -11,7 +11,7 @@ export const inputDir = () => {
   if (state.reverse > 0) {
     dx = -dx;
     dy = -dy;
-  } // genjutsu: kontroller ters
+  } // illusion: kontroller ters
   return [dx, dy];
 };
 export function updatePlayer(dt) {

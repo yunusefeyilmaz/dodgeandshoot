@@ -1,5 +1,5 @@
 // YAN GÖREVLER: tur hedefinden ayrı, haritadaki nesnelerle etkileşim görevleri.
-// - Kılıç görevi: Itsugo ölürken kılıcını yere saplar (deathFx.js). 2 tur sonra "Kılıcı al" görevi gelir;
+// - Kılıç görevi: Ren ölürken kılıcını yere saplar (deathFx.js). 2 tur sonra "Kılıcı al" görevi gelir;
 //   kılıcın yanında durunca çekip çıkarır → özel eşya yuvasına (state.relic) eklenir, satılamaz.
 // - Çevre görevleri: bazı turlarda haritadaki bir yıkıntı/ağaç/sütun/kristal işaretlenir; yanında kısa süre
 //   durunca (kanal) ödül verir. Hasar alınca ilerleme yarıya düşer. 2 tur içinde yapılmazsa kaybolur.
@@ -45,17 +45,17 @@ const ENV = {
     give: () => { heal(1); state.rerolls++; } },
 };
 
-// Itsugo diz çöküp kılıcını sapladığında (deathFx.js). Koşu başına tek kılıç.
-export function onItsugoFall(d) {
+// Ren diz çöküp kılıcını sapladığında (deathFx.js). Koşu başına tek kılıç.
+export function onRenFall(d) {
   if (state.relic || state.props.some((o) => o.kind === 'sword')) return;
   const o = { kind: 'sword', x: d.x + (d.flip ? -1 : 1) * d.r * 1.1, y: d.y + d.r * 0.9 };
   state.props.push(o);
   state.quests.push({
     id: 'q_sword', kind: 'sword', wave: state.wave.n + 2, active: false,
     x: o.x, y: o.y - 20, cy: o.y, r: 50, h: 80, need: 2.4, t: 0,
-    title: 'Itsugo’nun kılıcını al', icon: '⚔', col: '#ff7a5a', reward: 'özel eşya', prop: o,
+    title: 'Ren’in kılıcını al', icon: '⚔', col: '#ff7a5a', reward: 'özel eşya', prop: o,
   });
-  toast('Itsugo kılıcını yere sapladı ve öldü...');
+  toast('Ren kılıcını yere sapladı ve öldü...');
 }
 
 // Tur başında (waves.js): bekleyen görevleri aç, süresi geçenleri kaldır, yeni çevre görevi ver.
@@ -63,7 +63,7 @@ export function waveQuests(n) {
   for (const q of state.quests) {
     if (q.kind === 'sword' && !q.active && n >= q.wave) {
       q.active = true;
-      toast('Yeni görev: Itsugo’nun kılıcını yerden çek!');
+      toast('Yeni görev: Ren’in kılıcını yerden çek!');
       sfx('level');
     }
     if (q.until && n > q.until && !q.done) {
@@ -96,7 +96,7 @@ export function updateSideQuests(dt) {
     if (o.pull && (o.pull.t += dt) >= 1.25 && !o.gone) {
       // kılıç havalandı ve oyuncunun eline geçti
       o.gone = true;
-      giveRelic('itsugo_blade');
+      giveRelic('ren_blade');
       ring(p.x, p.y, 140, '#ffd0a0');
       burst(p.x, p.y, '#ffd0a0', 30, 280, 0.7);
       shake(0.4);

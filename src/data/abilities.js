@@ -358,15 +358,15 @@ export const ABILITIES = {
     range: 460,
     effects: [{ type: 'Dash', windup: 0.6, speed: 620, dur: 0.3, damage: 18 }],
   },
-  cero: {
-    id: 'cero',
-    name: 'Cero',
-    tags: ['Cero', 'Projectile'],
+  chargeBeam: {
+    id: 'chargeBeam',
+    name: 'Yüklü Işın',
+    tags: ['Beam', 'Projectile'],
     dmgType: 'magic',
     cooldown: 5,
     range: 900,
     effects: [
-      { type: 'Cero', windup: 0.9, damage: 55, speed: 950, color: '#ff9ad5' },
+      { type: 'Beam', windup: 0.9, damage: 55, speed: 950, color: '#ff9ad5' },
     ],
   },
   dashstun: {
@@ -688,7 +688,7 @@ export const ABILITIES = {
     range: 900,
     effects: [
       {
-        type: 'Cero',
+        type: 'Beam',
         windup: 1,
         damage: 40,
         speed: 1100,
@@ -789,7 +789,7 @@ export const ABILITIES = {
   },
 };
 Object.values(ABILITIES).forEach((a) => a.tags.push('ab_' + a.id)); // her skile özel etiket: kartlar tek bir skili geliştirebilir
-// Boss-only skiller (anime esinli bosslar). ab_ etiketi YOK: yukarıdaki döngüden sonra eklenir (eski animeBosses.js davranışı).
+// Boss-only skiller (geç oyun bossları). ab_ etiketi YOK: yukarıdaki döngüden sonra eklenir (eski davranış).
 Object.assign(ABILITIES, {
   flurry: {
     id: 'flurry',
@@ -802,8 +802,8 @@ Object.assign(ABILITIES, {
       { type: 'Nova', damage: 14, radius: 52 },
     ],
   },
-  garupunch: {
-    id: 'garupunch',
+  baranPunch: {
+    id: 'baranPunch',
     name: 'Akış Yumruğu',
     tags: ['Dash'],
     dmgType: 'phys',
@@ -833,9 +833,9 @@ Object.assign(ABILITIES, {
       },
     ],
   },
-  amaterasu: {
-    id: 'amaterasu',
-    name: 'Amaterasu',
+  blackFlame: {
+    id: 'blackFlame',
+    name: 'Kara Alev',
     tags: ['Fire', 'Area'],
     dmgType: 'magic',
     cooldown: 7,
@@ -844,8 +844,8 @@ Object.assign(ABILITIES, {
       { type: 'Rain', count: 4, radius: 80, delay: 1.3, damage: 26, spread: 200 },
     ],
   },
-  chidori: {
-    id: 'chidori',
+  thunderBlade: {
+    id: 'thunderBlade',
     name: 'Şimşek Bıçağı',
     tags: ['Lightning', 'Dash'],
     dmgType: 'phys',
@@ -887,9 +887,9 @@ Object.assign(ABILITIES, {
       { type: 'Summon', id: 'shadowclone', count: 2, radius: 80 },
     ],
   },
-  shinra: {
-    id: 'shinra',
-    name: 'Shinra Tensei',
+  repulse: {
+    id: 'repulse',
+    name: 'İtme Dalgası',
     tags: ['Wind', 'Area'],
     dmgType: 'magic',
     cooldown: 8,
@@ -898,9 +898,9 @@ Object.assign(ABILITIES, {
       { type: 'Gust', radius: 340, delay: 1.1, force: 1300, damage: 38 },
     ],
   },
-  chibaku: {
-    id: 'chibaku',
-    name: 'Chibaku Tensei',
+  gravityCore: {
+    id: 'gravityCore',
+    name: 'Çekim Çekirdeği',
     tags: ['Wind', 'Area'],
     dmgType: 'magic',
     cooldown: 12,
@@ -917,9 +917,9 @@ Object.assign(ABILITIES, {
       },
     ],
   },
-  reiatsu: {
-    id: 'reiatsu',
-    name: 'Ruhani Darbe',
+  warAura: {
+    id: 'warAura',
+    name: 'Savaş Darbesi',
     tags: ['Weapon', 'Area'],
     dmgType: 'phys',
     cooldown: 2.6,
@@ -928,9 +928,9 @@ Object.assign(ABILITIES, {
       { type: 'Nova', damage: 40, radius: 130 },
     ],
   },
-  zan: {
-    id: 'zan',
-    name: 'Zan Zinciri',
+  rendChain: {
+    id: 'rendChain',
+    name: 'Yarma Zinciri',
     tags: ['Dash'],
     dmgType: 'phys',
     cooldown: 5,
@@ -939,9 +939,9 @@ Object.assign(ABILITIES, {
       { type: 'Dash', windup: 0.35, speed: 1000, dur: 0.26, damage: 68, chain: 2 },
     ],
   },
-  senbon: {
-    id: 'senbon',
-    name: 'Senbonzakura',
+  petalStorm: {
+    id: 'petalStorm',
+    name: 'Yaprak Fırtınası',
     tags: ['Projectile'],
     dmgType: 'phys',
     cooldown: 2,
@@ -959,9 +959,9 @@ Object.assign(ABILITIES, {
       },
     ],
   },
-  senkei: {
-    id: 'senkei',
-    name: 'Senkei',
+  bladeRing: {
+    id: 'bladeRing',
+    name: 'Kılıç Çemberi',
     tags: ['Area'],
     dmgType: 'phys',
     cooldown: 7,
@@ -970,20 +970,20 @@ Object.assign(ABILITIES, {
       { type: 'Rain', count: 9, radius: 45, delay: 1, damage: 18, spread: 330 },
     ],
   },
-  cerooscuras: {
-    id: 'cerooscuras',
-    name: 'Cero Oscuras',
-    tags: ['Cero', 'Projectile'],
+  voidBeam: {
+    id: 'voidBeam',
+    name: 'Hiçlik Işını',
+    tags: ['Beam', 'Projectile'],
     dmgType: 'magic',
     cooldown: 7,
     range: 900,
     effects: [
-      { type: 'Cero', windup: 1.3, damage: 82, speed: 1300, color: '#37f08a' },
+      { type: 'Beam', windup: 1.3, damage: 82, speed: 1300, color: '#c060ff' },
     ],
   },
-  lanza: {
-    id: 'lanza',
-    name: 'Lanza del Relámpago',
+  voidLance: {
+    id: 'voidLance',
+    name: 'Hiçlik Mızrağı',
     tags: ['Projectile'],
     dmgType: 'magic',
     cooldown: 4,
@@ -1001,8 +1001,8 @@ Object.assign(ABILITIES, {
       },
     ],
   },
-  garrapanther: {
-    id: 'garrapanther',
+  clawChain: {
+    id: 'clawChain',
     name: 'Pençe Zinciri',
     tags: ['Dash'],
     dmgType: 'phys',
@@ -1012,28 +1012,28 @@ Object.assign(ABILITIES, {
       { type: 'Dash', windup: 0.3, speed: 1100, dur: 0.22, damage: 38, chain: 4 },
     ],
   },
-  grandrey: {
-    id: 'grandrey',
-    name: 'Gran Rey Cero',
-    tags: ['Cero', 'Projectile'],
+  blueRoar: {
+    id: 'blueRoar',
+    name: 'Mavi Kükreme',
+    tags: ['Beam', 'Projectile'],
     dmgType: 'magic',
     cooldown: 8,
     range: 900,
     effects: [
       {
-        type: 'Cero',
+        type: 'Beam',
         windup: 1.1,
         damage: 62,
         speed: 1200,
-        color: '#4ac8ff',
+        color: '#ff8a2a',
         n: 5,
         fan: 0.9,
       },
     ],
   },
-  hado: {
-    id: 'hado',
-    name: 'Hadō #90',
+  arcaneRain: {
+    id: 'arcaneRain',
+    name: 'Kadim Yağmur',
     tags: ['Area'],
     dmgType: 'magic',
     cooldown: 8,
@@ -1042,9 +1042,9 @@ Object.assign(ABILITIES, {
       { type: 'Rain', count: 4, radius: 115, delay: 1.5, damage: 52, spread: 200 },
     ],
   },
-  reishi: {
-    id: 'reishi',
-    name: 'Reishi Küreleri',
+  spiritOrbs: {
+    id: 'spiritOrbs',
+    name: 'Ruh Küreleri',
     tags: ['Projectile'],
     dmgType: 'magic',
     cooldown: 4,
@@ -1062,28 +1062,28 @@ Object.assign(ABILITIES, {
       },
     ],
   },
-  deathbeam: {
-    id: 'deathbeam',
-    name: 'Ölüm Işını',
-    tags: ['Cero', 'Projectile'],
+  starLance: {
+    id: 'starLance',
+    name: 'Yıldız Işını',
+    tags: ['Beam', 'Projectile'],
     dmgType: 'magic',
     cooldown: 3,
     range: 950,
     effects: [
       {
-        type: 'Cero',
+        type: 'Beam',
         windup: 0.5,
         damage: 44,
         speed: 1700,
-        color: '#d070ff',
+        color: '#e0a030',
         n: 2,
         fan: 0.18,
       },
     ],
   },
-  deathball: {
-    id: 'deathball',
-    name: 'Ölüm Topu',
+  starCore: {
+    id: 'starCore',
+    name: 'Yıldız Küresi',
     tags: ['Area'],
     dmgType: 'magic',
     cooldown: 11,
@@ -1103,9 +1103,9 @@ Object.assign(ABILITIES, {
       { type: 'Dash', windup: 0.25, speed: 1100, dur: 0.22, damage: 66, chain: 3 },
     ],
   },
-  fuga: {
-    id: 'fuga',
-    name: 'Fuga',
+  flameArrow: {
+    id: 'flameArrow',
+    name: 'Alev Oku',
     tags: ['Fire', 'Area'],
     dmgType: 'magic',
     cooldown: 9,

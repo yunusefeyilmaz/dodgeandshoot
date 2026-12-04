@@ -152,7 +152,7 @@ export function drawFx(f) {
 export function drawDeaths() {
   for (const d of state.deaths) {
     if (d.kind) {
-      drawBigDeath(d); // boss / mini boss / Itsugo
+      drawBigDeath(d); // boss / mini boss / Ren
       continue;
     }
     if (drawDeathSprite(d)) continue;

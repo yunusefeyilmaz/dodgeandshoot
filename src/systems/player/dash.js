@@ -39,7 +39,7 @@ export function tryDash() {
   state.reverse = 0;
   p.dashV = { dx, dy, t: 0.16 };
   charDash();
-  p.invuln = stat(p, 'dashIframe'); // dash genjutsuyu da bozar
+  p.invuln = stat(p, 'dashIframe'); // dash yanılsamayı da bozar
   sfx('dash');
   burst(p.x, p.y, '#5cc8ff', 10, 260, 0.3);
   return true;

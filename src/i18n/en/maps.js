@@ -17,8 +17,8 @@ export const MAPS = {
   'Şanslı Bıçak': 'Lucky Blade',
   'Vahşi Kopya': 'Wild Copy',
   'Ok Yağmuru': 'Arrow Rain',
-  "Itaçi'yi yen": 'Defeat Itaçi',
-  "Kenpaçi'yi yen": 'Defeat Kenpaçi',
+  "Korvin'i yen": 'Defeat Korvin',
+  "Borak'ı yen": 'Defeat Borak',
 };
 
 export const MAP_OBJECTS = {

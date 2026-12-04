@@ -1,7 +1,7 @@
 import { defineBoss } from './enemyFactories.js';
-import { BOSS_PATTERNS, ITSUGO_CRIMSON } from './bossPatterns.js';
+import { BOSS_PATTERNS, REN_CRIMSON } from './bossPatterns.js';
 
-// Her 5 turda bir boss. Liste bitince başa döner, her döngüde %75 güçlenir. Özel: Hulud, Nel·Don·Peshce, Itsugo. Kendi tasarımlarım: Kaboom, Rüzgar Efendisi, Vesper, Kronos, Raiden. Sondaki 11 boss anime esinli (kendi skilleri, fazları (SCRIPTS) ve arena mekaniği var).
+// Her 5 turda bir boss. Liste bitince başa döner, her döngüde %75 güçlenir. Özel: Hulud, Mira·Bodo·Pip, Ren. Kendi tasarımlarım: Kaboom, Rüzgar Efendisi, Vesper, Kronos, Raiden. Sondaki 11 boss kendi tasarımım (kendi skilleri, fazları (SCRIPTS) ve arena mekaniği var).
 // arena: boss arena mekaniği (systems/boss/arena.js MECH tablosu). Demir Titan'ın kalkan kristalleri: systems/boss/bossScripts.js 'titan'
 // absorb: bu etiketli hasar bossu iyileştirir (oyuncu o skili kapatmalı)
 export const BOSSES = [
@@ -40,22 +40,22 @@ export const BOSSES = [
     },
   ),
   {
-    id: 'nelDonPeshce',
-    name: 'Nel · Don · Peshce',
+    id: 'miraTrio',
+    name: 'Mira · Bodo · Pip',
     col: '#ff9ad5',
     boss: true,
     group: [
-      defineBoss('nel', 'Nel', '#ff9ad5', 1500, 45, 30, ['cero', 'fan'], {
-        script: 'nel',
+      defineBoss('mira', 'Mira', '#ff9ad5', 1500, 45, 30, ['chargeBeam', 'fan'], {
+        script: 'mira',
         keep: 380,
         r: 24,
       }),
-      defineBoss('don', 'Don', '#6aa0ff', 1700, 110, 60, ['dashstun'], {
+      defineBoss('bodo', 'Bodo', '#6aa0ff', 1700, 110, 60, ['dashstun'], {
         keep: 0,
         r: 24,
         dr: 0.2,
       }),
-      defineBoss('peshce', 'Peshce', '#6affc0', 1400, 135, 40, ['dashstun'], {
+      defineBoss('pip', 'Pip', '#6affc0', 1400, 135, 40, ['dashstun'], {
         keep: 0,
         r: 22,
       }),
@@ -77,8 +77,8 @@ export const BOSSES = [
       arena: 'mines',
     },
   ), // bomba atan boss
-  defineBoss('itsugo', 'Itsugo', '#e0e0f0', 3600, 95, 60, ['katana', 'iaido'], {
-    script: 'itsugo',
+  defineBoss('ren', 'Ren', '#e0e0f0', 3600, 95, 60, ['katana', 'iaido'], {
+    script: 'ren',
     r: 20,
     dodge: true,
     dr: 0.2,
@@ -256,15 +256,15 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'garu',
-    'Garu',
+    'baran',
+    'Baran',
     '#d9a35a',
     1800,
     120,
     25,
     [],
     {
-      script: 'garu',
+      script: 'baran',
       arena: 'shock',
       keep: 0,
       r: 22,
@@ -272,28 +272,28 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'itachi',
-    'Itaçi',
+    'korvin',
+    'Korvin',
     '#c01030',
     2800,
     85,
     30,
-    ['crows', 'amaterasu', 'fan'],
+    ['crows', 'blackFlame', 'fan'],
     {
-      arena: 'genjutsu',
+      arena: 'illusion',
       keep: 260,
       shape: 'diamond',
       dodge: true,
     },
   ),
   defineBoss(
-    'kakashi',
-    'Kakaşi',
+    'seiran',
+    'Seiran',
     '#9bb0c8',
     3000,
     100,
     35,
-    ['chidori', 'summonclone', 'shuriken'],
+    ['thunderBlade', 'summonclone', 'shuriken'],
     {
       arena: 'storm',
       keep: 200,
@@ -301,13 +301,13 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'pain',
-    'Peyn',
+    'orbis',
+    'Orbis',
     '#ff9a3a',
     4000,
     60,
     40,
-    ['shinra', 'chibaku', 'fan'],
+    ['repulse', 'gravityCore', 'fan'],
     {
       arena: 'gravity',
       keep: 300,
@@ -315,15 +315,15 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'kenpachi',
-    'Kenpaçi',
+    'borak',
+    'Borak',
     '#e04a3a',
     4500,
     95,
     45,
-    ['reiatsu', 'zan'],
+    ['warAura', 'rendChain'],
     {
-      script: 'kenpachi',
+      script: 'borak',
       arena: 'aura',
       keep: 0,
       contact: 3,
@@ -332,13 +332,13 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'byakuro',
-    'Byakuro',
+    'lavin',
+    'Lavin',
     '#ffb0d0',
     3200,
     75,
     25,
-    ['senbon', 'senkei', 'katana'],
+    ['petalStorm', 'bladeRing', 'katana'],
     {
       arena: 'petals',
       keep: 240,
@@ -347,28 +347,28 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'ulkiora',
-    'Ulkiora',
-    '#37f08a',
+    'velkor',
+    'Velkor',
+    '#c060ff',
     4800,
     80,
     50,
-    ['cerooscuras', 'blink'],
+    ['voidBeam', 'blink'],
     {
-      script: 'ulkiora',
+      script: 'velkor',
       arena: 'abyss',
       keep: 330,
       dodge: true,
     },
   ),
   defineBoss(
-    'grimmjow',
-    'Grimjo',
-    '#4ac8ff',
+    'zark',
+    'Zark',
+    '#ff8a2a',
     4200,
     115,
     40,
-    ['garrapanther', 'grandrey'],
+    ['clawChain', 'blueRoar'],
     {
       arena: 'claws',
       keep: 0,
@@ -376,28 +376,28 @@ export const BOSSES = [
     },
   ),
   defineBoss(
-    'aizen',
-    'Ayzen',
+    'valen',
+    'Valen',
     '#c08aff',
     5200,
     70,
     60,
-    ['hado', 'reishi', 'blink'],
+    ['arcaneRain', 'spiritOrbs', 'blink'],
     {
-      script: 'ayzen',
+      script: 'valen',
       arena: 'butterfly',
       keep: 280,
       dodge: true,
     },
   ),
-  defineBoss('frieza', 'Frizo', '#d070ff', 6000, 70, 70, ['deathbeam', 'fan'], {
-    script: 'frizo',
+  defineBoss('zorvak', 'Zorvak', '#e0a030', 6000, 70, 70, ['starLance', 'fan'], {
+    script: 'zorvak',
     arena: 'planet',
     keep: 300,
     r: 24,
   }),
-  defineBoss('sukuna', 'Sukuno', '#ff3a5a', 7000, 90, 80, ['cleave', 'fuga'], {
-    script: 'sukuno',
+  defineBoss('ragor', 'Ragor', '#ff3a5a', 7000, 90, 80, ['cleave', 'flameArrow'], {
+    script: 'ragor',
     arena: 'domain',
     keep: 250,
     dodge: true,
@@ -409,5 +409,5 @@ export const BOSSES = [
 // saldırı kalıpları (data/bossPatterns.js): tanımı olmayan bosslara eklenir
 for (const b of BOSSES)
   for (const d of b.group || [b]) if (!d.pat && BOSS_PATTERNS[d.id]) d.pat = BOSS_PATTERNS[d.id];
-BOSSES.find((b) => b.id === 'itsugo').patCrimson = ITSUGO_CRIMSON;
+BOSSES.find((b) => b.id === 'ren').patCrimson = REN_CRIMSON;
 // Arena kapatma/daralma artık her bossa otomatik eklenmez; sadece temaya uyan bossların kalıbında (data/bossPatterns.js).

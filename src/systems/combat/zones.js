@@ -3,7 +3,7 @@ import { foes, nearest } from '../../core/entity.js';
 import { dealDamage } from './damage.js';
 import { ccOn } from './helpers.js';
 
-// Yer bölgeleri: Itsugo'nun yanan izi, hortumlar
+// Yer bölgeleri: Ren'in yanan izi, hortumlar
 export function updateZones(dt) {
   for (const z of state.zones) {
     z.t -= dt;
